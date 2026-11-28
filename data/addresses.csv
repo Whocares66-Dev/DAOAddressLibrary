@@ -67,7 +67,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 66,function,EclipseGame::ShutdownGUI,,0x00402070,0x00402160,0x00402070
 67,function,EclipseGame::ShutdownSound,,0x00402080,0x00402170,0x00402080
 68,function,EclipseGame::ShutdownGame,,0x00402090,0x00402180,0x00402090
-69,function,Resources::LoadCoreRimFiles,,0x00402100,0x004021f0,0x00402100
+69,function,EclipseGame::LoadCoreRimFiles,,0x00402100,0x004021f0,0x00402100
 70,function,Resources::AreCoreRimFilesLoaded,,0x004021c0,0x004022b0,0x004021c0
 71,function,Language::ReadInstalledCode,,0x00402270,0x00402360,0x00402270
 72,function,Language::CodeToLocaleName,,0x00402390,0x00402480,0x00402390
@@ -406,7 +406,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 405,function,Stub::ReturnTrue,,0x004137c0,0x00868f30,0x004137c0
 406,function,Stub::ReturnFalse_12,,0x004137d0,0x00726210,0x004137d0
 407,function,Eclipse::IPlatform::`scalar deleting destructor',,0x004137e0,0x00414000,0x004137e0
-408,function,std::char_traits<wchar_t>::compare,,0x00413800,0x00414020,0x00413800
+408,function,wmemcmp,,0x00413800,0x00414020,0x00413800
 409,function,ECInput::RawInputWin32::SetPendingEvent,,0x00413840,0x00414060,0x00413840
 410,function,Eclipse::SplashScreen::Destroy,,0x00413870,0x00414090,0x00413870
 411,function,Eclipse::PlatformWin32::HideMainWindow,,0x004138f0,0x00414110,0x004138f0
@@ -3133,7 +3133,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 3132,function,"std::_Construct<std::pair<std::wstring,std::wstring>,std::pair<std::wstring,std::wstring>>",,0x00474ec0,0x00768db0,0x00474ec0
 3133,function,ECBase::ECDynArray<unsigned char>::GetCount,,0x00474f20,0x00477120,0x00474f20
 3134,function,ECBase::ECDynArray<OnlineRec84>::GetCount,,0x00474f30,0x0084fdd0,0x00474f30
-3135,function,ECBase::ECDynArray<Elem148>::GetCount,,0x00474f50,0x0084fdf0,0x00474f50
+3135,function,std::vector<Online::DatedRecord>::size,,0x00474f50,0x0084fdf0,0x00474f50
 3136,function,ECBase::ECDynArray<Achievement>::GetCount,,0x00474f80,0x00853db0,0x00474f80
 3137,function,ECBase::ECDynArray<AddInRecord>::GetCount,,0x00474fb0,0x004bf380,0x00474fb0
 3138,function,Messages::MessageFactoryEntry::~MessageFactoryEntry,,0x00474fd0,0x004bf3a0,0x00474fd0
@@ -4712,7 +4712,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 4711,function,ECFileAccess::Aliases::Remove,,0x004ca710,0x0080bb10,0x004ca710
 4712,function,ECFileAccess::Aliases::Path,,0x004ca780,0x0080bb80,0x004ca780
 4713,function,ECFileAccess::Aliases::Find,"Looks up a non-empty wstring key in the alias list (head at [this], next at +0x38) by wstring equality and returns the node's second string at +0x1c, or a static empty wstring; many AddInsManager/OfferManager call sites; its relation to the Aliases class is INFERRED.",0x004ca8d0,0x0080bcd0,0x004ca8d0
-4714,function,ECBase::ECString::HasExtensionOfThree,,0x004ca910,0x0080bd10,0x004ca910
+4714,function,ECFileAccess::Aliases::HasExtensionOfThree,,0x004ca910,0x0080bd10,0x004ca910
 4715,function,Crc32,,0x004ca960,0x0080bd60,0x004ca960
 4716,function,Crc32Wide,,0x004ca9a0,0x0080bda0,0x004ca9a0
 4717,function,Multithreading::SynchSafeDeleteQueue::IsStillReferenced,,0x004caa00,0x0080be00,0x004caa00
@@ -5133,7 +5133,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 5132,function,Gff4::File::GetTemplateView,,0x004d9d50,0x0082ce20,0x004d9d50
 5133,function,Gff4::Block::FindChild,,0x004d9db0,0x0082ce80,0x004d9db0
 5134,function,Gff4::Block::FindChild,,0x004d9e10,0x0082cee0,0x004d9e10
-5135,function,Gff4::StructTypesMatch,,0x004d9e70,0x0082cf40,0x004d9e70
+5135,function,Gff4::File::StructTypesMatch,,0x004d9e70,0x0082cf40,0x004d9e70
 5136,function,Gff4::File::GetTemplateViewRef,,0x004d9f10,0x0082cfe0,0x004d9f10
 5137,function,Gff4::BlockRef::GetStructLabel,,0x004d9f30,0x0082d000,0x004d9f30
 5138,function,Gff4::BlockRef::GetField,,0x004d9f60,0x0082d030,0x004d9f60
@@ -5150,8 +5150,8 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 5149,function,Gff4::File::FindTemplateByLabel,,0x004da6b0,0x0082d700,0x004da6b0
 5150,function,"std::operator==<Gff4::Field,std::allocator<Gff4::Field> >",,0x004da7a0,0x004b7800,0x004da7a0
 5151,function,std::vector<Gff4::Field>::operator==,,0x004da850,0x004b7980,0x004da850
-5152,function,Gff4::TranslateStructType,,0x004da870,0x0082d7f0,0x004da870
-5153,function,Gff4::GetTypeLayout,,0x004da8e0,0x0082d860,0x004da8e0
+5152,function,Gff4::File::TranslateStructType,,0x004da870,0x0082d7f0,0x004da870
+5153,function,Gff4::File::GetTypeLayout,,0x004da8e0,0x0082d860,0x004da8e0
 5154,function,Gff4::File::NewBlock,,0x004da9b0,0x0082d930,0x004da9b0
 5155,function,Gff4::RootedFile::GetRootRef,"Reads RootedFile'""'""'s rootBlock (+0x30, 0x004DAABB), past Gff4::File'""'""'s 0x2C bytes; ret 4. It was named Gff4::File::GetRootRef (decomp-agent, read 2026-11-24)",0x004daaa0,0x0082da20,0x004daaa0
 5156,function,Gff4::File::FindTemplateByLabel,"No code of its own: one jmp to the function of the same name at 0x004DA6B0 (ID 5149), whose callers pass their arguments the same way. Not a function of the source; the linker or the code generator made it (decomp-agent, 2026-11-20)",0x004daae0,0x0082da60,0x004daae0
@@ -5341,7 +5341,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 5340,function,"std::basic_stringstream<char,std::char_traits<char>,std::allocator<char>>::basic_stringstream",,0x004e2710,0x0073de10,0x004e2710
 5341,function,"std::list<std::pair<std::wstring,std::pair<std::list<std::wstring>,std::wstring>>>::erase","Unlinks the node (checked iterator), destroys its value (0x00483980), frees it and decrements the size at +8, returning the next iterator; the list is IniFile's sections (value copy 0x00489350).",0x004e27b0,0x0082cab0,0x004e27b0
 5342,function,"std::list<std::pair<std::wstring,?>>::clear","Only a jmp to 0x00489550, the named list clear.",0x004e2820,0x0082cb20,0x004e2820
-5343,function,"std::list<std::pair<std::wstring,std::pair<std::list<std::wstring>,std::wstring>>>::pop_front","If the list is not empty copies the first value to the output and erases the node (0x004E27B0), else outputs the default value at +0xC; returns the output.",0x004e2830,0x0082cb30,0x004e2830
+5343,function,"Core::ListQueue<std::pair<std::wstring,std::pair<std::list<std::wstring>,std::wstring>>>::PopFront","If the list is not empty copies the first value to the output and erases the node (0x004E27B0), else outputs the default value at +0xC; returns the output.",0x004e2830,0x0082cb30,0x004e2830
 5344,function,IniFile::Clear,"Pops every section from the list at +0x1C (0x004E2830), destroying its inner list<wstring> and wstrings, clears the list and assigns an empty string to the base string; called by ~IniFile; name INFERRED.",0x004e2900,0x0082cc00,0x004e2900
 5345,function,ECFileAccess::JPGFileAccess::PatchExifTemplate,,0x004e29c0,0x00815fc0,0x004e29c0
 5346,function,ECFileAccess::JPGFileAccess::ReadExifSoftwareTag,,0x004e2a10,0x00816010,0x004e2a10
@@ -5442,7 +5442,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 5441,function,ECResMan::ResourceSource::AddReference,,0x004e65b0,0x0083dd20,0x004e65b0
 5442,function,ECResMan::ResourceSource::RemoveReference,,0x004e65d0,0x0083dd40,0x004e65d0
 5443,function,ECResMan::ResourceSource::GetReferenceCount,,0x004e6600,0x0083dd70,0x004e6600
-5444,function,"std::find<std::list<std::wstring>::iterator,std::wstring>",,0x004e6620,0x00839f80,0x004e6620
+5444,function,"std::find<std::list<ECBase::ECString>::iterator,ECBase::ECString>",,0x004e6620,0x00839f80,0x004e6620
 5445,function,ECResMan::ResourceSource::ComesBefore,,0x004e6660,0x0083dd90,0x004e6660
 5446,function,ECResMan::NameList::Contains,,0x004e66d0,0x0083a510,0x004e66d0
 5447,function,ECResMan::ResourceSource::Close,,0x004e6740,0x0083ded0,0x004e6740
@@ -5469,7 +5469,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 5468,function,RandomGenerator::RandomGenerator,"Constructor: allocates the 0x80-byte pool, stores the Tausworthe degrees 31/29/28/25, shifts 6/2/13/3 and 20/12/7/15 at +0x30..+0x5C, adds system entropy, takes a 16-byte entropy string, reads four seed words from it and calls Seed, then stamps QueryPerformanceCounter four times at +0x70..+0x8C and GetTickCount at +0x90 for AddTimingEntropy; called by EngineServices::EngineServices.",0x004e7510,0x00834740,0x004e7510
 5469,function,ScriptVariableNames::Entry::NameEquals_wcharptr,Compares the entry's name (wstring at entry+0xC) with a wide C string through the std::operator== overload 0x004C0E10; ScriptVariableKey::ScriptVariableKey 0x004E8750 uses it to walk a hash bucket's chain (class INFERRED from the +0xC name and +0x28 chain link read there).,0x004e7740,0x00834970,0x004e7740
 5470,function,ScriptVariableNames::Entry::NameEquals_wstring,Same against a std::wstring (operator== 0x004C0DE0); only 0x004E77E0 calls it.,0x004e7750,0x00834980,0x004e7750
-5471,function,,,0x004e7760,0x0072e8e0,0x004e7760
+5471,function,"std::_Tree<std::_Tmap_traits<unsigned int,?>>::_Max",,0x004e7760,0x0072e8e0,0x004e7760
 5472,function,std::_Tree::_Rrotate,"Right rotation of the node argument (ret 4, the tree in ecx), folded across the trees whose node has isnil at +0x21; 28 call sites",0x004e7780,0x00834990,0x004e7780
 5473,function,ScriptVariableKey::NameEquals_wstring,"Finds the entry the key (names table at +0, index at +4) points to in the table's entry vector, or the default entry when out of range, and compares its name to the wstring argument; with no table and index 0 it compares against the empty string 0x00C2BE00; ScriptVariableTable::WriteToSave and WriteToSaveFixedList call it.",0x004e77e0,0x00834a60,0x004e77e0
 5474,function,ECBase::ECDynArray<?>::At,,0x004e7850,0x0048c490,0x004e7850
@@ -5918,10 +5918,10 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 5917,retired,,,,,
 5918,function,Stub::GetAddress_0x8,"Returns this+8; the linker folded it for MaterialObjectRef's target (shader pointer at +8), Material, GStandardBlockAllocator and MaterialSemanticTemp slot 4.",0x004f9390,0x007e6c80,0x004f9390
 5919,function,Graphics::MaterialState::IsValid,,0x004f93a0,0x007f7ce0,0x004f93a0
-5920,function,Graphics::ParseDeviceStateName,,0x004f93b0,0x007f7cf0,0x004f93b0
-5921,function,Graphics::ParseDeviceStateValue,,0x004f98b0,0x007f81f0,0x004f98b0
-5922,function,Graphics::ParseSamplerStateName,,0x004f9de0,0x007f8720,0x004f9de0
-5923,function,Graphics::ParseSamplerStateValue,,0x004f9f10,0x007f8850,0x004f9f10
+5920,function,Graphics::MaterialState::ParseDeviceStateName,,0x004f93b0,0x007f7cf0,0x004f93b0
+5921,function,Graphics::MaterialState::ParseDeviceStateValue,,0x004f98b0,0x007f81f0,0x004f98b0
+5922,function,Graphics::MaterialState::ParseSamplerStateName,,0x004f9de0,0x007f8720,0x004f9de0
+5923,function,Graphics::MaterialState::ParseSamplerStateValue,,0x004f9f10,0x007f8850,0x004f9f10
 5924,function,std::vector<Graphics::MaterialStateEntry>::size,,0x004fa060,0x006b4b90,0x004fa060
 5925,function,std::allocator<Graphics::MaterialStateEntry>::allocate,,0x004fa080,0x007f89a0,0x004fa080
 5926,function,Multithreading::SynchSafePointer<?>::MakeWeak,"Sets the pointer's weak flag (+4) and releases the strong count on the target's list, finding the list base through the vbtable; same body as SynchSafePointer<Graphics::MaterialShader>::MakeWeak (0x004FD430) but with a virtual base.",0x004fa0e0,0x004b2a10,0x004fa0e0
@@ -6663,7 +6663,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 6662,function,"std::map<ECBase::ECString,GFxMovieDef *>::erase",,0x00514120,0x007bbd40,0x00514120
 6663,function,"std::map<ECBase::ECString,GPtr<GFxMovieView>>::erase",,0x005141f0,0x007bbe10,0x005141f0
 6664,function,std::vector<wchar_t>::operator=,,0x005142c0,0x004552f0,0x005142c0
-6665,function,"std::map<ECString,GFxMovieDef*>::insert",,0x005143e0,0x007bbee0,0x005143e0
+6665,function,WStringMap<GPtr<GFxMovieDef>>::Insert,,0x005143e0,0x007bbee0,0x005143e0
 6666,function,"std::map<ECString,GPtr<GFxMovieView>>::insert",,0x00514460,0x007bbf60,0x00514460
 6667,function,"std::map<ECString,GFxMovieDef*>::erase",,0x005144e0,0x007bbfe0,0x005144e0
 6668,function,"std::map<ECString,GPtr<GFxMovieView>>::erase",,0x00514550,0x007bc050,0x00514550
@@ -7820,7 +7820,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 7819,function,Animation::AccumulateOverrideVector4,,0x005448c0,0x007460b0,0x005448c0
 7820,function,Animation::ApplyAdditiveVector4,,0x005449d0,0x007461c0,0x005449d0
 7821,function,Animation::BlendTreeVector4,,0x00544ab0,0x007462a0,0x00544ab0
-7822,function,ECBase::ECDynArray<?>::At,,0x00544c60,0x004bc620,0x00544c60
+7822,function,ECBase::ECDynArray<Animation::BlendNode>::At,,0x00544c60,0x004bc620,0x00544c60
 7823,function,ECBase::ECDynArray<?>::At,,0x00544cb0,0x007464b0,0x00544cb0
 7824,function,"std::_Construct<std::pair<std::wstring,?>,std::pair<std::wstring,?>>",,0x00544ce0,0x00711760,0x00544ce0
 7825,function,"std::_Copy_opt<?*,?*>",,0x00544d40,0x004bc670,0x00544d40
@@ -7928,7 +7928,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 7927,function,GraphicsStructures::Object::RebindDependents,,0x00549740,0x0074ad40,0x00549740
 7928,function,GraphicsStructures::Object::TriggerEmitterBurst,,0x00549800,0x0074ae00,0x00549800
 7929,function,GraphicsStructures::Object::OnObjectAttached,,0x00549970,0x0074af70,0x00549970
-7930,function,ECBase::ECDynArray<GraphicsStructures::ExportValue>::back,,0x00549a00,0x004bcf50,0x00549a00
+7930,function,ECBase::ECDynArray<Animation::BlendNode>::Back,,0x00549a00,0x004bcf50,0x00549a00
 7931,function,std::vector<?>::erase,,0x00549a70,0x0074baa0,0x00549a70
 7932,function,std::vector<Elem20>::erase,,0x00549ad0,0x00575a50,0x00549ad0
 7933,function,"std::uninitialized_copy<?*,?*>",,0x00549b20,0x004bd030,0x00549b20
@@ -8758,7 +8758,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 8757,function,GraphicsStructures::GraphicsStructuresManager::DestroyObject,,0x00572530,0x00752aa0,0x00572530
 8758,function,GraphicsStructures::GraphicsStructuresManager::GetObject,,0x00572590,0x00752b00,0x00572590
 8759,function,GraphicsStructures::GraphicsStructuresManager::GetRenderable,,0x005725b0,0x00752b20,0x005725b0
-8760,function,GraphicsStructures::ReplaceFirstMeshNode,,0x005725d0,0x00752b40,0x005725d0
+8760,function,GraphicsStructures::GraphicsStructuresManager::ReplaceFirstMeshNode,,0x005725d0,0x00752b40,0x005725d0
 8761,function,Graphics::SetMaterialGlobalFlag,,0x00572610,0x00752b80,0x00572610
 8762,function,Graphics::GetMaterialGlobalFlag,"No code of its own: one jmp to the function of the same name at 0x00503130 (ID 6175), whose callers pass their arguments the same way. Not a function of the source; the linker or the code generator made it (decomp-agent, 2026-11-20)",0x00572620,0x00752b90,0x00572620
 8763,function,Stub::DestructTwoStrings_0x00_0x2C,,0x00572630,0x00710c30,0x00572630
@@ -9268,24 +9268,24 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 9267,function,Gff4::ReadVector4At,,0x0058ca80,0x0070d4c0,0x0058ca80
 9268,function,"std::_Uninit_copy_Unchecked<GraphicsStructures::ClothAttachment*,GraphicsStructures::ClothAttachment*>",,0x0058caa0,0x00787680,0x0058caa0
 9269,function,Catch_All@0058cb09,,0x0058cb09,0x007876e9,0x0058cb09
-9270,function,GraphicsStructures::ReadNodeTranslation,,0x0058cb40,0x00787720,0x0058cb40
+9270,function,GraphicsStructures::ModelHierarchyReader::ReadNodeTranslation,,0x0058cb40,0x00787720,0x0058cb40
 9271,function,GraphicsStructures::ModelHierarchyReader::VisitNodeChildren,,0x0058cbd0,0x007877b0,0x0058cbd0
 9272,function,"stdext::_Unchecked_move_backward<GraphicsStructures::TriangleIndices16*,GraphicsStructures::TriangleIndices16*>","Its bytes are stdext::_Unchecked_move_backward's (and std::_Move_backward's, the same code) as VC8 compiles them for an element with an out-of-line copy; std::copy_backward's are other code of the same length. Compiled and compared 2026-11-20 (decomp-agent asked: every model's copy_backward was 2 bytes off). Was named std::_Copy_backward<GraphicsStructures::TriangleIndices16*,GraphicsStructures::TriangleIndices16*>.",0x0058cdf0,0x007879d0,0x0058cdf0
 9273,function,Gff4::StructReader::ReadVector4,,0x0058ce20,0x0070d520,0x0058ce20
 9274,function,"stdext::_Unchecked_move_backward<GraphicsStructures::ClothAttachment*,GraphicsStructures::ClothAttachment*>","Its bytes are stdext::_Unchecked_move_backward's (and std::_Move_backward's, the same code) as VC8 compiles them for an element with an out-of-line copy; std::copy_backward's are other code of the same length. Compiled and compared 2026-11-20 (decomp-agent asked: every model's copy_backward was 2 bytes off). Was named std::_Copy_backward<GraphicsStructures::ClothAttachment*,GraphicsStructures::ClothAttachment*>.",0x0058ce90,0x00787a30,0x0058ce90
 9275,function,"std::_Uninit_fill_n_Unchecked<GraphicsStructures::ClothAttachment*,unsigned int,GraphicsStructures::ClothAttachment>",,0x0058cec0,0x00787af0,0x0058cec0
 9276,function,Catch_All@0058cf2b,,0x0058cf2b,0x00787b5b,0x0058cf2b
-9277,function,GraphicsStructures::ReadNodeRotation,,0x0058cf60,0x00787b90,0x0058cf60
-9278,function,GraphicsStructures::ReadNodeScale,,0x0058cfb0,0x00787be0,0x0058cfb0
+9277,function,GraphicsStructures::ModelHierarchyReader::ReadNodeRotation,,0x0058cf60,0x00787b90,0x0058cf60
+9278,function,GraphicsStructures::ModelHierarchyReader::ReadNodeScale,,0x0058cfb0,0x00787be0,0x0058cfb0
 9279,function,std::vector<GraphicsStructures::TriangleIndices16>::_Ufill,,0x0058d020,0x00787c50,0x0058d020
 9280,function,Gff4::StructReader::ReadVector4ById,,0x0058d060,0x0070d700,0x0058d060
-9281,function,GraphicsStructures::ReadAgeMapElement,,0x0058d0a0,0x00787cd0,0x0058d0a0
+9281,function,GraphicsStructures::ModelHierarchyReader::ReadAgeMapElement,,0x0058d0a0,0x00787cd0,0x0058d0a0
 9282,function,std::vector<GraphicsStructures::TriangleIndices16>::erase,,0x0058d180,0x00787db0,0x0058d180
 9283,function,ECBase::ECDynArray<GraphicsStructures::ModelExport>::Back,,0x0058d1e0,0x00787e10,0x0058d1e0
 9284,function,"std::_Uninit_copy<GraphicsStructures::TriangleIndices16*,GraphicsStructures::TriangleIndices16*>",,0x0058d250,0x00787e80,0x0058d250
 9285,function,std::vector<GraphicsStructures::ClothAttachment>::_Ufill,,0x0058d280,0x00787ef0,0x0058d280
 9286,function,std::vector<GraphicsStructures::ClothAttachment>::_Destroy,,0x0058d2c0,0x00787f30,0x0058d2c0
-9287,function,GraphicsStructures::ReadNodeBoundingBox,,0x0058d2f0,0x00787f60,0x0058d2f0
+9287,function,GraphicsStructures::ModelHierarchyReader::ReadNodeBoundingBox,,0x0058d2f0,0x00787f60,0x0058d2f0
 9288,function,std::vector<GraphicsStructures::ClothAttachment>::_Tidy,,0x0058d420,0x00788090,0x0058d420
 9289,function,std::vector<GraphicsStructures::ClothAttachment>::erase,,0x0058d470,0x007880e0,0x0058d470
 9290,function,"std::_Uninit_copy<GraphicsStructures::ClothAttachment*,GraphicsStructures::ClothAttachment*>",,0x0058d4f0,0x00788190,0x0058d4f0
@@ -9320,7 +9320,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 9319,function,GraphicsStructures::ModelHierarchyReader::ReadClothMeshGroup,"__thiscall (ecx read: add ecx, 0x10; ret 8); called only with this = the ModelHierarchyReader by GraphicsStructures::ReadClothBlueprint. It was named GraphicsStructures::ReadClothMeshGroup (DAODecomp VM agents via decomp-agent; ecx use, callers and handler-table stores read again here, 2026-11-25)",0x0058ece0,0x00789c90,0x0058ece0
 9320,function,GraphicsStructures::ModelHierarchyReader::ReadClothAttachment,"__thiscall (ecx read: lea edi, [ecx + 0x10]; ret 8); called only with this = the ModelHierarchyReader by GraphicsStructures::ReadClothAttachmentList. It was named GraphicsStructures::ReadClothAttachment (DAODecomp VM agents via decomp-agent; ecx use, callers and handler-table stores read again here, 2026-11-25)",0x0058f3e0,0x0078a390,0x0058f3e0
 9321,function,GraphicsStructures::ModelHierarchyReader::ReadExport,"__thiscall (ecx read: mov edi, ecx; ret 8); called only with this = the ModelHierarchyReader by GraphicsStructures::ReadAmbientLightBlueprint, GraphicsStructures::ReadBoneBlueprint, GraphicsStructures::ReadClothBlueprint, GraphicsStructures::ReadCrustBlueprint, GraphicsStructures::ReadEmitterBlueprint, GraphicsStructures::ReadEmitterGroupBlueprint, GraphicsStructures::ReadEmitterSplatParams, GraphicsStructures::ReadEmitterTargetBlueprint, GraphicsStructures::ReadLightProbeBlueprint, Graphics. It was named GraphicsStructures::ReadExport (DAODecomp VM agents via decomp-agent; ecx use, callers and handler-table stores read again here, 2026-11-25)",0x0058f690,0x0078a640,0x0058f690
-9322,function,GraphicsStructures::ReadSpawnVolumeMeshData,,0x0058f8e0,0x0078a890,0x0058f8e0
+9322,function,GraphicsStructures::ModelHierarchyReader::ReadSpawnVolumeMeshData,,0x0058f8e0,0x0078a890,0x0058f8e0
 9323,function,GraphicsStructures::ModelHierarchyReader::ReadWeapontrailBlueprint,"__thiscall (ecx read: mov dword ptr [esp + 0x18], ecx; ret 4); called only with this = the ModelHierarchyReader by GraphicsStructures::ReadAmbientLightBlueprint, GraphicsStructures::ReadBoneBlueprint, GraphicsStructures::ReadClothBlueprint, GraphicsStructures::ReadCrustBlueprint, GraphicsStructures::ReadEmitterBlueprint, GraphicsStructures::ReadEmitterGroupBlueprint, GraphicsStructures::ReadEmitterTargetBlueprint, GraphicsStructures::ReadLightProbeBlueprint, GraphicsStructures::ReadMeshBlueprint, GraphicsStruc. It was named GraphicsStructures::ReadWeapontrailBlueprint (DAODecomp VM agents via decomp-agent; ecx use, callers and handler-table stores read again here, 2026-11-25)",0x0058fac0,0x0078aa70,0x0058fac0
 9324,function,GraphicsStructures::ModelHierarchyReader::ReadSnaptoPointBlueprint,"__thiscall (ecx read: mov ebp, ecx; ret 4); called only with this = the ModelHierarchyReader by GraphicsStructures::ReadAmbientLightBlueprint, GraphicsStructures::ReadBoneBlueprint, GraphicsStructures::ReadClothBlueprint, GraphicsStructures::ReadCrustBlueprint, GraphicsStructures::ReadEmitterBlueprint, GraphicsStructures::ReadEmitterGroupBlueprint, GraphicsStructures::ReadEmitterTargetBlueprint, GraphicsStructures::ReadLightProbeBlueprint, GraphicsStructures::ReadMeshBlueprint, GraphicsStruc. It was named GraphicsStructures::ReadSnaptoPointBlueprint (DAODecomp VM agents via decomp-agent; ecx use, callers and handler-table stores read again here, 2026-11-25)",0x0058ff50,0x0078af00,0x0058ff50
 9325,function,GraphicsStructures::ModelHierarchyReader::ReadEmitterSplatParams,"__thiscall (ecx read: mov ebp, ecx; ret 8); called only with this = the ModelHierarchyReader by GraphicsStructures::ReadEmitterBlueprint. It was named GraphicsStructures::ReadEmitterSplatParams (DAODecomp VM agents via decomp-agent; ecx use, callers and handler-table stores read again here, 2026-11-25)",0x005902d0,0x0078b280,0x005902d0
@@ -9346,17 +9346,17 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 9345,function,GraphicsStructures::ModelHierarchyReader::LoadModelHierarchy,"__thiscall (ecx read: mov esi, ecx; ret 4); called only with this = the ModelHierarchyReader by GraphicsStructures::GraphicsStructuresManager::LoadObjectBlueprint. It was named GraphicsStructures::LoadModelHierarchy (DAODecomp VM agents via decomp-agent; ecx use, callers and handler-table stores read again here, 2026-11-25)",0x005968b0,0x00791860,0x005968b0
 9346,function,XML_Document_Node::GetName,,0x00596940,0x007918f0,0x00596940
 9347,function,XML_Document_Node::GetText,,0x00596960,0x00791910,0x00596960
-9348,function,GraphicsStructures::ParseExportControllerType,,0x00596980,0x00791930,0x00596980
-9349,function,GraphicsStructures::ParseEmitterType,,0x00596aa0,0x00791a50,0x00596aa0
-9350,function,GraphicsStructures::ParseFlipbookType,,0x00596ac0,0x00791a70,0x00596ac0
-9351,function,GraphicsStructures::ParseOrientationBehavior,,0x00596b00,0x00791ab0,0x00596b00
-9352,function,GraphicsStructures::ParseParticleInheritance,,0x00596b80,0x00791b30,0x00596b80
-9353,function,GraphicsStructures::ParseCollisionObjectType,,0x00596c20,0x00791bd0,0x00596c20
-9354,function,GraphicsStructures::ParseShapeType,,0x00596c60,0x00791c10,0x00596c60
-9355,function,GraphicsStructures::ParseJointType,,0x00596cf0,0x00791ca0,0x00596cf0
-9356,function,GraphicsStructures::ParseClothAttachmentType,,0x00596df0,0x00791da0,0x00596df0
-9357,function,GraphicsStructures::ParseCollisionGroup,,0x00596e40,0x00791df0,0x00596e40
-9358,function,GraphicsStructures::ParseEmitterAttachmentType,,0x00597000,0x00791fb0,0x00597000
+9348,function,GraphicsStructures::XMLToGff4Converter::ParseExportControllerType,,0x00596980,0x00791930,0x00596980
+9349,function,GraphicsStructures::XMLToGff4Converter::ParseEmitterType,,0x00596aa0,0x00791a50,0x00596aa0
+9350,function,GraphicsStructures::XMLToGff4Converter::ParseFlipbookType,,0x00596ac0,0x00791a70,0x00596ac0
+9351,function,GraphicsStructures::XMLToGff4Converter::ParseOrientationBehavior,,0x00596b00,0x00791ab0,0x00596b00
+9352,function,GraphicsStructures::XMLToGff4Converter::ParseParticleInheritance,,0x00596b80,0x00791b30,0x00596b80
+9353,function,GraphicsStructures::XMLToGff4Converter::ParseCollisionObjectType,,0x00596c20,0x00791bd0,0x00596c20
+9354,function,GraphicsStructures::XMLToGff4Converter::ParseShapeType,,0x00596c60,0x00791c10,0x00596c60
+9355,function,GraphicsStructures::XMLToGff4Converter::ParseJointType,,0x00596cf0,0x00791ca0,0x00596cf0
+9356,function,GraphicsStructures::XMLToGff4Converter::ParseClothAttachmentType,,0x00596df0,0x00791da0,0x00596df0
+9357,function,GraphicsStructures::XMLToGff4Converter::ParseCollisionGroup,,0x00596e40,0x00791df0,0x00596e40
+9358,function,GraphicsStructures::XMLToGff4Converter::ParseEmitterAttachmentType,,0x00597000,0x00791fb0,0x00597000
 9359,function,GraphicsStructures::XMLToGff4Converter::ReadXMLVertexData,"__thiscall (ecx read: mov esi, ecx; ret 8); called only with this = the XMLToGff4Converter by GraphicsStructures::ReadXMLPhysicsNodes. It was named GraphicsStructures::ReadXMLVertexData (DAODecomp VM agents via decomp-agent; ecx use, callers and handler-table stores read again here, 2026-11-25)",0x00597170,0x00792120,0x00597170
 9360,function,GraphicsStructures::XMLToGff4Converter::ReadXMLIndexData,"__thiscall (ecx read: mov esi, ecx; ret 8); called only with this = the XMLToGff4Converter by GraphicsStructures::ReadXMLPhysicsNodes. It was named GraphicsStructures::ReadXMLIndexData (DAODecomp VM agents via decomp-agent; ecx use, callers and handler-table stores read again here, 2026-11-25)",0x00597220,0x007921d0,0x00597220
 9361,function,NxShapeDesc::setToDefault,,0x005972d0,0x00497140,0x005972d0
@@ -9375,7 +9375,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 9374,function,GraphicsStructures::ObjectNodeClothBlueprint::CookClothMesh,"Builds a Physics::ClothMeshPrototype on the stack (vftable 0xAFC09C, size 0x38) from the blueprint mesh chunk at +0xB8, the per-vertex mass vector and the per-vertex flag vector, then has PhysicsManager::CookClothMesh (0x008196F0) cook it into a new Physics::MemoryStream (new 8); returns the stream, or 0 if the cooking failed.",0x00597b20,0x00792780,0x00597b20
 9375,function,,,0x00597cf0,0x004aa570,0x00597cf0
 9376,function,"std::_Tree_nod<std::map<std::wstring,?>>::_Node::_Node",,0x00597f00,0x00792950,0x00597f00
-9377,function,GraphicsStructures::ReadXMLAgeMap,,0x00597f60,0x007929b0,0x00597f60
+9377,function,GraphicsStructures::XMLToGff4Converter::ReadXMLAgeMap,,0x00597f60,0x007929b0,0x00597f60
 9378,function,GraphicsStructures::XMLToGff4Converter::ReadXMLAgeMapElement,"__thiscall (ecx read: mov esi, ecx; ret 8); called only with this = the XMLToGff4Converter by GraphicsStructures::ReadXMLModelNodes. It was named GraphicsStructures::ReadXMLAgeMapElement (DAODecomp VM agents via decomp-agent; ecx use, callers and handler-table stores read again here, 2026-11-25)",0x00598010,0x00792a60,0x00598010
 9379,function,GraphicsStructures::XMLToGff4Converter::ReadXMLSpawnVolume,"__thiscall (ecx read: mov dword ptr [esp + 0x18], ecx; ret 8); called only with this = the XMLToGff4Converter by GraphicsStructures::ReadXMLModelNodes. It was named GraphicsStructures::ReadXMLSpawnVolume (DAODecomp VM agents via decomp-agent; ecx use, callers and handler-table stores read again here, 2026-11-25)",0x005982a0,0x00792cf0,0x005982a0
 9380,function,GraphicsStructures::XMLToGff4Converter::ReadXMLTranslation,"__thiscall (ecx read: mov esi, ecx; ret 8); called only with this = the XMLToGff4Converter by GraphicsStructures::ReadXMLModelNodes. It was named GraphicsStructures::ReadXMLTranslation (DAODecomp VM agents via decomp-agent; ecx use, callers and handler-table stores read again here, 2026-11-25)",0x005988f0,0x00793340,0x005988f0
@@ -9384,12 +9384,12 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 9383,function,GraphicsStructures::XMLToGff4Converter::ReadXMLVertexMasses,"__thiscall (ecx read: mov edi, ecx; ret 8); called only with this = the XMLToGff4Converter by GraphicsStructures::ReadXMLModelNodes. It was named GraphicsStructures::ReadXMLVertexMasses (DAODecomp VM agents via decomp-agent; ecx use, callers and handler-table stores read again here, 2026-11-25)",0x00598af0,0x00793540,0x00598af0
 9384,function,GraphicsStructures::XMLToGff4Converter::ReadXMLVertexFlags,"__thiscall (ecx read: mov edi, ecx; ret 8); called only with this = the XMLToGff4Converter by GraphicsStructures::ReadXMLModelNodes. It was named GraphicsStructures::ReadXMLVertexFlags (DAODecomp VM agents via decomp-agent; ecx use, callers and handler-table stores read again here, 2026-11-25)",0x00598bd0,0x00793620,0x00598bd0
 9385,function,GraphicsStructures::XMLToGff4Converter::ReadXMLCollisionObject,"__thiscall (ecx read: mov ebp, ecx; ret 8); called only with this = the XMLToGff4Converter by GraphicsStructures::ReadXMLPhysicsNodes. It was named GraphicsStructures::ReadXMLCollisionObject (DAODecomp VM agents via decomp-agent; ecx use, callers and handler-table stores read again here, 2026-11-25)",0x00598cb0,0x00793700,0x00598cb0
-9386,function,GraphicsStructures::WriteVertexDeclaratorElement,,0x00598ed0,0x00793920,0x00598ed0
+9386,function,GraphicsStructures::XMLToGff4Converter::WriteVertexDeclaratorElement,,0x00598ed0,0x00793920,0x00598ed0
 9387,function,GraphicsStructures::XMLToGff4Converter::ReadXMLShapeBox,"__thiscall (ecx read: mov edi, ecx; ret 8); called only with this = the XMLToGff4Converter by GraphicsStructures::ReadXMLShape. It was named GraphicsStructures::ReadXMLShapeBox (DAODecomp VM agents via decomp-agent; ecx use, callers and handler-table stores read again here, 2026-11-25)",0x00598fd0,0x00793a20,0x00598fd0
 9388,function,GraphicsStructures::XMLToGff4Converter::ReadXMLShapeCapsule,"__thiscall (ecx read: mov ebp, ecx; ret 8); called only with this = the XMLToGff4Converter by GraphicsStructures::ReadXMLShape. It was named GraphicsStructures::ReadXMLShapeCapsule (DAODecomp VM agents via decomp-agent; ecx use, callers and handler-table stores read again here, 2026-11-25)",0x00599130,0x00793b80,0x00599130
 9389,function,GraphicsStructures::XMLToGff4Converter::ReadXMLShapeSphere,"__thiscall (ecx read: mov esi, ecx; ret 8); called only with this = the XMLToGff4Converter by GraphicsStructures::ReadXMLShape. It was named GraphicsStructures::ReadXMLShapeSphere (DAODecomp VM agents via decomp-agent; ecx use, callers and handler-table stores read again here, 2026-11-25)",0x00599300,0x00793d50,0x00599300
 9390,function,GraphicsStructures::XMLToGff4Converter::ReadXMLJointDistance,"__thiscall (ecx read: mov edi, ecx; ret 8); called only with this = the XMLToGff4Converter by GraphicsStructures::ReadXMLJoint. It was named GraphicsStructures::ReadXMLJointDistance (DAODecomp VM agents via decomp-agent; ecx use, callers and handler-table stores read again here, 2026-11-25)",0x00599400,0x00793e50,0x00599400
-9391,function,GraphicsStructures::CookPHYMeshShape,,0x005996e0,0x00794130,0x005996e0
+9391,function,GraphicsStructures::XMLToGff4Converter::CookPHYMeshShape,,0x005996e0,0x00794130,0x005996e0
 9392,function,"std::_Tree<std::map<std::wstring,?>>::_Buynode",,0x00599b60,0x007945b0,0x00599b60
 9393,function,"std::_Tree<std::map<std::wstring,?>>::_Buynode",,0x00599ba0,0x007945f0,0x00599ba0
 9394,function,Catch_All@00599c1d,,0x00599c1d,0x0079466d,0x00599c1d
@@ -9424,20 +9424,20 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 9423,function,GraphicsStructures::XMLToGff4Converter::ReadXMLModelHierarchy,"__thiscall (ecx read: mov dword ptr [esp + 0x20], ecx; ret 0xc); called only with this = the XMLToGff4Converter by GraphicsStructures::ReadXMLModelNodes, GraphicsStructures::ReadXMLPhysicsNodes. It was named GraphicsStructures::ReadXMLModelHierarchy (DAODecomp VM agents via decomp-agent; ecx use, callers and handler-table stores read again here, 2026-11-25)",0x0059de20,0x00798770,0x0059de20
 9424,function,GraphicsStructures::XMLToGff4Converter::ReadXMLNodeMesh,"__thiscall (ecx read: mov dword ptr [esp + 0x74], ecx; ret 0xc); called only with this = the XMLToGff4Converter by GraphicsStructures::ReadXMLModelNodes, GraphicsStructures::ReadXMLPhysicsNodes. It was named GraphicsStructures::ReadXMLNodeMesh (DAODecomp VM agents via decomp-agent; ecx use, callers and handler-table stores read again here, 2026-11-25)",0x0059e5f0,0x00798f40,0x0059e5f0
 9425,function,GraphicsStructures::XMLToGff4Converter::ReadXMLNode,"__thiscall (ecx read: mov ebx, ecx; ret 0xc); called only with this = the XMLToGff4Converter by GraphicsStructures::ReadXMLModelNodes, GraphicsStructures::ReadXMLPhysicsNodes. It was named GraphicsStructures::ReadXMLNode (DAODecomp VM agents via decomp-agent; ecx use, callers and handler-table stores read again here, 2026-11-25)",0x0059eec0,0x00799810,0x0059eec0
-9426,function,GraphicsStructures::ReadXMLNodeWeapontrail,,0x0059f100,0x00799a50,0x0059f100
+9426,function,GraphicsStructures::XMLToGff4Converter::ReadXMLNodeWeapontrail,,0x0059f100,0x00799a50,0x0059f100
 9427,function,GraphicsStructures::XMLToGff4Converter::ReadXMLNodeLight,"__thiscall (ecx read: mov esi, ecx; ret 0xc); called only with this = the XMLToGff4Converter by GraphicsStructures::ReadXMLModelNodes. It was named GraphicsStructures::ReadXMLNodeLight (DAODecomp VM agents via decomp-agent; ecx use, callers and handler-table stores read again here, 2026-11-25)",0x0059f320,0x00799c70,0x0059f320
 9428,function,GraphicsStructures::XMLToGff4Converter::ReadXMLNodeAmbientLight,"__thiscall (ecx read: mov esi, ecx; ret 8); called only with this = the XMLToGff4Converter by GraphicsStructures::ReadXMLModelNodes. It was named GraphicsStructures::ReadXMLNodeAmbientLight (DAODecomp VM agents via decomp-agent; ecx use, callers and handler-table stores read again here, 2026-11-25)",0x0059f8d0,0x0079a220,0x0059f8d0
-9429,function,GraphicsStructures::ReadXMLReflectionMap,,0x0059fa80,0x0079a3d0,0x0059fa80
+9429,function,GraphicsStructures::XMLToGff4Converter::ReadXMLReflectionMap,,0x0059fa80,0x0079a3d0,0x0059fa80
 9430,function,GraphicsStructures::XMLToGff4Converter::ReadXMLIrradianceMap,"__thiscall (ecx read: mov edi, ecx; ret 8); called only with this = the XMLToGff4Converter by GraphicsStructures::ReadXMLModelNodes. It was named GraphicsStructures::ReadXMLIrradianceMap (DAODecomp VM agents via decomp-agent; ecx use, callers and handler-table stores read again here, 2026-11-25)",0x0059fb00,0x0079a450,0x0059fb00
 9431,function,GraphicsStructures::XMLToGff4Converter::ReadXMLNodeEmitter,"__thiscall (ecx read: mov esi, ecx; ret ); called only with this = the XMLToGff4Converter by GraphicsStructures::ReadXMLModelNodes. It was named GraphicsStructures::ReadXMLNodeEmitter (DAODecomp VM agents via decomp-agent; ecx use, callers and handler-table stores read again here, 2026-11-25)",0x0059fd70,0x0079a6c0,0x0059fd70
 9432,function,GraphicsStructures::XMLToGff4Converter::ReadXMLSplatParticle,"__thiscall (ecx read: mov ebx, ecx; ret 8); called only with this = the XMLToGff4Converter by GraphicsStructures::ReadXMLModelNodes. It was named GraphicsStructures::ReadXMLSplatParticle (DAODecomp VM agents via decomp-agent; ecx use, callers and handler-table stores read again here, 2026-11-25)",0x005a1960,0x0079c2b0,0x005a1960
-9433,function,GraphicsStructures::ReadXMLNodeEmitterGroup,,0x005a20c0,0x0079ca10,0x005a20c0
+9433,function,GraphicsStructures::XMLToGff4Converter::ReadXMLNodeEmitterGroup,,0x005a20c0,0x0079ca10,0x005a20c0
 9434,function,GraphicsStructures::XMLToGff4Converter::ReadXMLEmitterAttachment,"__thiscall (ecx read: mov esi, ecx; ret 8); called only with this = the XMLToGff4Converter by GraphicsStructures::ReadXMLModelNodes. It was named GraphicsStructures::ReadXMLEmitterAttachment (DAODecomp VM agents via decomp-agent; ecx use, callers and handler-table stores read again here, 2026-11-25)",0x005a2190,0x0079cae0,0x005a2190
-9435,function,GraphicsStructures::ReadXMLNodeTerrain,,0x005a2360,0x0079ccb0,0x005a2360
-9436,function,GraphicsStructures::ReadXMLAttribute,,0x005a24b0,0x0079ce00,0x005a24b0
+9435,function,GraphicsStructures::XMLToGff4Converter::ReadXMLNodeTerrain,,0x005a2360,0x0079ccb0,0x005a2360
+9436,function,GraphicsStructures::XMLToGff4Converter::ReadXMLAttribute,,0x005a24b0,0x0079ce00,0x005a24b0
 9437,function,GraphicsStructures::XMLToGff4Converter::ReadXMLExport,"__thiscall (ecx read: mov ebp, ecx; ret 8); called only with this = the XMLToGff4Converter by GraphicsStructures::ReadXMLModelNodes. It was named GraphicsStructures::ReadXMLExport (DAODecomp VM agents via decomp-agent; ecx use, callers and handler-table stores read again here, 2026-11-25)",0x005a2580,0x0079ced0,0x005a2580
-9438,function,GraphicsStructures::ReadXMLNodeCrustHierarchy,,0x005a2740,0x0079d090,0x005a2740
-9439,function,GraphicsStructures::ReadXMLNamedNode,,0x005a2830,0x0079d180,0x005a2830
+9438,function,GraphicsStructures::XMLToGff4Converter::ReadXMLNodeCrustHierarchy,,0x005a2740,0x0079d090,0x005a2740
+9439,function,GraphicsStructures::XMLToGff4Converter::ReadXMLNamedNode,,0x005a2830,0x0079d180,0x005a2830
 9440,function,GraphicsStructures::XMLToGff4Converter::ReadXMLNodeCloth,"__thiscall (ecx read: mov dword ptr [esp + 0x30], ecx; ret ); called only with this = the XMLToGff4Converter by GraphicsStructures::ReadXMLModelNodes. It was named GraphicsStructures::ReadXMLNodeCloth (DAODecomp VM agents via decomp-agent; ecx use, callers and handler-table stores read again here, 2026-11-25)",0x005a28b0,0x0079d200,0x005a28b0
 9441,function,GraphicsStructures::XMLToGff4Converter::WriteMeshChunk,,0x005a4070,0x0079e9c0,0x005a4070
 9442,function,GraphicsStructures::XMLToGff4Converter::ReadXMLClothAttachment,"__thiscall (ecx read: mov ebx, ecx; ret 8); called only with this = the XMLToGff4Converter by GraphicsStructures::ReadXMLModelNodes. It was named GraphicsStructures::ReadXMLClothAttachment (DAODecomp VM agents via decomp-agent; ecx use, callers and handler-table stores read again here, 2026-11-25)",0x005a4770,0x0079f0c0,0x005a4770
@@ -9715,19 +9715,19 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 9714,function,GraphicsStructures::ParseVertexElementType,,0x005b3c40,0x007b37d0,0x005b3c40
 9715,function,GraphicsStructures::ParsePrimitiveType,,0x005b3dd0,0x007b3960,0x005b3dd0
 9716,function,GraphicsStructures::ParseIndexType,,0x005b3df0,0x007b3980,0x005b3df0
-9717,function,GraphicsStructures::ReadByteFromStream,,0x005b3e30,0x007b39c0,0x005b3e30
+9717,function,GraphicsStructures::XMLToGff4Converter::ReadByteFromStream,,0x005b3e30,0x007b39c0,0x005b3e30
 9718,function,std::vector<unsigned short>::erase,,0x005b3e50,0x00505b90,0x005b3e50
 9719,function,std::vector<unsigned short>::resize,,0x005b3eb0,0x0061b5a0,0x005b3eb0
 9720,function,ECBase::ECDynArray<unsigned short>::ECDynArray(unsigned int),,0x005b3f60,0x0061bef0,0x005b3f60
 9721,function,GraphicsStructures::StreamData::StreamData,,0x005b3fc0,0x007b39e0,0x005b3fc0
-9722,function,GraphicsStructures::ReadVector3FromStream,,0x005b4060,0x007b3a80,0x005b4060
+9722,function,GraphicsStructures::XMLToGff4Converter::ReadVector3FromStream,,0x005b4060,0x007b3a80,0x005b4060
 9723,function,GraphicsStructures::XMLToGff4Converter::ReadVector4FromStream,"__thiscall (ecx read: lea ecx, [ecx]; ret 8); called only with this = the XMLToGff4Converter by GraphicsStructures::ParseVector4Text, GraphicsStructures::ReadXMLBoundingBox, GraphicsStructures::ReadXMLJointD6. It was named GraphicsStructures::ReadVector4FromStream (DAODecomp VM agents via decomp-agent; ecx use, callers and handler-table stores read again here, 2026-11-25)",0x005b40a0,0x007b3ac0,0x005b40a0
 9724,function,GraphicsStructures::XMLToGff4Converter::ReadMatrix4FromStream,"__thiscall (ecx read: lea ecx, [ecx]; ret 8); called only with this = the XMLToGff4Converter by GraphicsStructures::ParseMatrix4Text. It was named GraphicsStructures::ReadMatrix4FromStream (DAODecomp VM agents via decomp-agent; ecx use, callers and handler-table stores read again here, 2026-11-25)",0x005b40e0,0x007b3b00,0x005b40e0
-9725,function,GraphicsStructures::ReadIntAndVector3FromStream,,0x005b4120,0x007b3b40,0x005b4120
-9726,function,GraphicsStructures::ReadIntListFromStream,,0x005b4160,0x007b3cc0,0x005b4160
-9727,function,GraphicsStructures::ReadFloatListFromStream,,0x005b4200,0x007b3b80,0x005b4200
-9728,function,GraphicsStructures::ReadUShortListFromStream,,0x005b42a0,0x007b3c20,0x005b42a0
-9729,function,GraphicsStructures::ReadFloatFromStream,,0x005b4340,0x007b3d60,0x005b4340
+9725,function,GraphicsStructures::XMLToGff4Converter::ReadIntAndVector3FromStream,,0x005b4120,0x007b3b40,0x005b4120
+9726,function,GraphicsStructures::XMLToGff4Converter::ReadIntListFromStream,,0x005b4160,0x007b3cc0,0x005b4160
+9727,function,GraphicsStructures::XMLToGff4Converter::ReadFloatListFromStream,,0x005b4200,0x007b3b80,0x005b4200
+9728,function,GraphicsStructures::XMLToGff4Converter::ReadUShortListFromStream,,0x005b42a0,0x007b3c20,0x005b42a0
+9729,function,GraphicsStructures::XMLToGff4Converter::ReadFloatFromStream,,0x005b4340,0x007b3d60,0x005b4340
 9730,function,GraphicsStructures::XMLToGff4Converter::ParseVector3Text,"__thiscall (ecx read: mov esi, ecx; ret 0xc,8); called only with this = the XMLToGff4Converter by GraphicsStructures::ReadXMLAgeMapElement, GraphicsStructures::ReadXMLClothAttachment, GraphicsStructures::ReadXMLJoint, GraphicsStructures::ReadXMLJointD6, GraphicsStructures::ReadXMLJointDistance, GraphicsStructures::ReadXMLJointPulley, GraphicsStructures::ReadXMLJointRevolute, GraphicsStructures::ReadXMLJointSpherical, GraphicsStructures::ReadXMLModelHierarchy, GraphicsStructures::ReadXMLNodeAmb. It was named GraphicsStructures::ParseVector3Text (DAODecomp VM agents via decomp-agent; ecx use, callers and handler-table stores read again here, 2026-11-25)",0x005b4360,0x007b3d80,0x005b4360
 9731,function,GraphicsStructures::XMLToGff4Converter::ParseVector4Text,"__thiscall (ecx read: mov esi, ecx; ret 0xc,8); called only with this = the XMLToGff4Converter by GraphicsStructures::ReadXMLJointD6, GraphicsStructures::ReadXMLNodeEmitter, GraphicsStructures::ReadXMLNodeMesh, GraphicsStructures::ReadXMLRotation, GraphicsStructures::ReadXMLShape, GraphicsStructures::ReadXMLSplatParticle, GraphicsStructures::ReadXMLTranslation. It was named GraphicsStructures::ParseVector4Text (DAODecomp VM agents via decomp-agent; ecx use, callers and handler-table stores read again here, 2026-11-25)",0x005b4400,0x007b3e20,0x005b4400
 9732,function,GraphicsStructures::XMLToGff4Converter::ParseMatrix4Text,"__thiscall (ecx read: mov esi, ecx; ret 0xc,8); called only with this = the XMLToGff4Converter by GraphicsStructures::ReadXMLIrradianceMap. It was named GraphicsStructures::ParseMatrix4Text (DAODecomp VM agents via decomp-agent; ecx use, callers and handler-table stores read again here, 2026-11-25)",0x005b44a0,0x007b3ec0,0x005b44a0
@@ -9735,7 +9735,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 9734,function,GraphicsStructures::XMLToGff4Converter::ParseFloatText,"__thiscall (ecx read: mov esi, ecx; ret 0xc,8); called only with this = the XMLToGff4Converter by GraphicsStructures::ReadXMLScale. It was named GraphicsStructures::ParseFloatText (DAODecomp VM agents via decomp-agent; ecx use, callers and handler-table stores read again here, 2026-11-25)",0x005b45e0,0x007b4000,0x005b45e0
 9735,function,GraphicsStructures::XMLToGff4Converter::ParseFloatListText,"__thiscall (ecx read: mov esi, ecx; ret 0xc,8); called only with this = the XMLToGff4Converter by GraphicsStructures::ReadXMLVertexData, GraphicsStructures::ReadXMLVertexMasses. It was named GraphicsStructures::ParseFloatListText (DAODecomp VM agents via decomp-agent; ecx use, callers and handler-table stores read again here, 2026-11-25)",0x005b4680,0x007b40a0,0x005b4680
 9736,function,GraphicsStructures::XMLToGff4Converter::ParseIntAndVector3Text,"__thiscall (ecx read: mov esi, ecx; ret 0xc,8); called only with this = the XMLToGff4Converter by GraphicsStructures::ReadXMLJointD6. It was named GraphicsStructures::ParseIntAndVector3Text (DAODecomp VM agents via decomp-agent; ecx use, callers and handler-table stores read again here, 2026-11-25)",0x005b4720,0x007b4140,0x005b4720
-9737,function,GraphicsStructures::ReadFloatsFromStream,,0x005b47c0,0x007b41e0,0x005b47c0
+9737,function,GraphicsStructures::XMLToGff4Converter::ReadFloatsFromStream,,0x005b47c0,0x007b41e0,0x005b47c0
 9738,function,GraphicsStructures::XMLToGff4Converter::ParseFloatsText,"__thiscall (ecx read: mov esi, ecx; ret 0xc); called only with this = the XMLToGff4Converter by GraphicsStructures::ReadXMLNodeEmitter. It was named GraphicsStructures::ParseFloatsText (DAODecomp VM agents via decomp-agent; ecx use, callers and handler-table stores read again here, 2026-11-25)",0x005b47f0,0x007b4210,0x005b47f0
 9739,function,GraphicsStructures::XMLToGff4Converter::ReadXMLStreamData,"__thiscall (ecx read: mov dword ptr [esp + 0x30], ecx; ret 4); called only with this = the XMLToGff4Converter by GraphicsStructures::ReadXMLData. It was named GraphicsStructures::ReadXMLStreamData (DAODecomp VM agents via decomp-agent; ecx use, callers and handler-table stores read again here, 2026-11-25)",0x005b48a0,0x007b42c0,0x005b48a0
 9740,function,Stub::SetByteArg3Zero_ReturnTrue_12,,0x005b4d80,0x00768bb0,0x005b4d80
@@ -10462,7 +10462,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 10461,function,CClientExoApp::InitializeGUISounds,,0x005d44f0,0x004beac0,0x005d44f0
 10462,function,CClientExoApp::DestroyGUISystem,,0x005d4500,0x004bead0,0x005d4500
 10463,function,Stub::ReturnOne_16,,0x005d4540,0x004beb10,0x005d4540
-10464,function,Resources::BuildModulePath,,0x005d4550,0x004bec40,0x005d4550
+10464,function,CClientExoApp::BuildModulePath,,0x005d4550,0x004bec40,0x005d4550
 10465,function,Resources::BuildPackagePath,,0x005d4740,0x004bee30,0x005d4740
 10466,function,CClientExoApp::NewSaveGame,,0x005d4770,0x004bee60,0x005d4770
 10467,function,CClientExoApp::DeleteSaveGame,,0x005d4810,0x004bef00,0x005d4810
@@ -12189,7 +12189,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 12188,function,"SmartData::Attribute<ECBase::ECDynArray<AbilityGUIInfo*>,SmartData::IndexedPointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::Attribute",,0x0062d220,0x005842b0,0x0062d220
 12189,function,ECBase::ECDynArray<?>::ECDynArray(unsigned int),,0x0062d2a0,0x00584330,0x0062d2a0
 12190,function,"SmartData::Attribute<ECBase::ECDynArray<SmartData::Attribute<AbilityInstance*,SmartData::PointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>,SmartData::IndexedMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::Set",,0x0062d310,0x005843a0,0x0062d310
-12191,function,"std::map<int,QuickslotEntry*>::map",,0x0062d350,0x005843e0,0x0062d350
+12191,function,"Map<int,QuickslotEntry*>::Map",,0x0062d350,0x005843e0,0x0062d350
 12192,function,CreatureAbilities::~CreatureAbilities,,0x0062d380,0x00584410,0x0062d380
 12193,function,CCCreatureStats::DefineCPS1Schema,,0x0062d550,0x005845e0,0x0062d550
 12194,function,CCCreatureStats::BuildCPS1Template,,0x0062d6d0,0x00584760,0x0062d6d0
@@ -12377,7 +12377,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 12376,function,std::list<?>::_Incsize,,0x00632c00,0x0060e6a0,0x00632c00
 12377,function,"std::map<?,?>::erase",,0x00632ca0,0x0060e740,0x00632ca0
 12378,function,"std::map<?,?>::_Insert",,0x00632f60,0x0060ea00,0x00632f60
-12379,function,std::vector<unsigned int>::operator!=,"Calls std::vector<unsigned int>::operator== 0x00739170 and negates it (7 instructions). CCArea::Update 0x0068AF30 uses it to compare the party's rooms this frame with last frame (+0x61C against +0x60C); other callers are ECDynArray and AnimBase templates, so it is a shared template instance and not the area's.",0x00633160,0x00872e40,0x00633160
+12379,function,ECBase::ECDynArray<unsigned int>::operator!=,"Calls std::vector<unsigned int>::operator== 0x00739170 and negates it (7 instructions). CCArea::Update 0x0068AF30 uses it to compare the party's rooms this frame with last frame (+0x61C against +0x60C); other callers are ECDynArray and AnimBase templates, so it is a shared template instance and not the area's.",0x00633160,0x00872e40,0x00633160
 12380,function,std::vector<?>::clear,,0x00633180,0x0060ec00,0x00633180
 12381,function,"std::vector<SmartData::Attribute<bool,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>::_Insert_n",,0x006331c0,0x0060ec40,0x006331c0
 12382,function,,,0x00633346,0x0060edc6,0x00633346
@@ -12668,7 +12668,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 12667,function,Gff4::BlockRef::GetUInt64,,0x00643ed0,0x0052c430,0x00643ed0
 12668,function,SaveGame::ExportStorySoFar,,0x00643f30,0x0052c490,0x00643f30
 12669,function,SaveGame::GetCampaignResource,,0x006453e0,0x0052d940,0x006453e0
-12670,function,Gff4::HasPcV40Header,,0x006454d0,0x0052da30,0x006454d0
+12670,function,SaveGame::HasPcV40Header,,0x006454d0,0x0052da30,0x006454d0
 12671,function,SaveGame::IsSupportedVersion,,0x00645510,0x0052da70,0x00645510
 12672,function,std::list<std::wstring>::front,,0x00645630,0x0052db90,0x00645630
 12673,function,SaveGame::Read,,0x00645650,0x0052dbb0,0x00645650
@@ -14825,8 +14825,8 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 14824,function,"stdext::hash_map<std::wstring,Resources>::hash_map",,0x006b0fb0,0x005a2990,0x006b0fb0
 14825,function,"ECBase::ECDynArray<SmartData::Attribute<short,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>::ECDynArray",,0x006b1030,0x005a2a10,0x006b1030
 14826,function,"ECBase::ECDynArray<SmartData::Attribute<short,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>::operator=",,0x006b1090,0x005a2a70,0x006b1090
-14827,function,std::set<unsigned int>::operator=,,0x006b10b0,0x005a2b20,0x006b10b0
-14828,function,std::set<unsigned int>::insert,,0x006b1120,0x005a2b90,0x006b1120
+14827,function,DefaultSet<unsigned int>::operator=,,0x006b10b0,0x005a2b20,0x006b10b0
+14828,function,DefaultSet<unsigned int>::Insert,,0x006b1120,0x005a2b90,0x006b1120
 14829,function,std::vector<AbilityHeader>::push_back,,0x006b1140,0x005a2bd0,0x006b1140
 14830,function,CCCreature::UpdateControllerExtents,,0x006b11d0,0x005a2c60,0x006b11d0
 14831,function,CCCreature::ForScript_GetClassRank,,0x006b1560,0x005a2ff0,0x006b1560
@@ -16148,8 +16148,8 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 16147,function,GameModeExplore::FlagSteeringReset,,0x0070ab00,0x005fc0e0,0x0070ab00
 16148,function,GameModeExplore::SetLodBandEdges,,0x0070ab10,0x005fc0f0,0x0070ab10
 16149,function,GameModeExplore::AimRingEffect,,0x0070ab20,0x005fc100,0x0070ab20
-16150,function,GameModeExplore::ResetAbilityTargeting,,0x0070ab60,0x005fc140,0x0070ab60
-16151,function,GameModeExplore::GetAimTargetType,,0x0070abe0,0x005fc1c0,0x0070abe0
+16150,function,CursorTarget::ResetAbilityTargeting,,0x0070ab60,0x005fc140,0x0070ab60
+16151,function,CursorTarget::GetAimTargetType,,0x0070abe0,0x005fc1c0,0x0070abe0
 16152,function,CameraZoomInMessage::GetType,,0x0070abf0,0x0050ab00,0x0070abf0
 16153,function,CameraZoomOutMessage::GetType,,0x0070ac30,0x0050aba0,0x0070ac30
 16154,function,PerformAbilityOnTargetUnderCursorMessage::GetType,,0x0070ac70,0x0050ac40,0x0070ac70
@@ -16239,7 +16239,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 16238,function,GameModeExplore::HandleMessage_DisableObjectGlowMessage,,0x0070d6c0,0x005fe870,0x0070d6c0
 16239,function,GameModeExplore::UpdateHighlightedObject,,0x0070d6e0,0x005fe890,0x0070d6e0
 16240,function,GameModeExplore::AutoLevelUpParty,,0x0070d760,0x005fe910,0x0070d760
-16241,function,GameModeExplore::DeliverTargetEvent,,0x0070d8d0,0x005fea80,0x0070d8d0
+16241,function,CursorTarget::DeliverTargetEvent,,0x0070d8d0,0x005fea80,0x0070d8d0
 16242,function,GameModeExplore::RegisterHandler_FocusCameraOnObject,,0x0070d9a0,0x005feb50,0x0070d9a0
 16243,function,GameModeExplore::RegisterHandler_SelectNextCharacterMessage,,0x0070da30,0x005febe0,0x0070da30
 16244,function,GameModeExplore::RegisterHandler_SelectPreviousCharacterMessage,,0x0070dac0,0x005fec70,0x0070dac0
@@ -17472,7 +17472,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 17471,function,std::vector<GUI::GUICharGen::SliderEntry>::_Tidy,,0x00739070,0x00644b60,0x00739070
 17472,function,std::vector<GUI::GUICharGen::SliderEntry>::erase,,0x007390c0,0x00644bb0,0x007390c0
 17473,function,"std::uninitialized_copy<GUI::GUICharGen::SliderEntry *,GUI::GUICharGen::SliderEntry *>",,0x00739140,0x00644c30,0x00739140
-17474,function,std::vector<unsigned int>::operator==,,0x00739170,0x006935d0,0x00739170
+17474,function,ECBase::ECDynArray<unsigned int>::operator==,,0x00739170,0x006935d0,0x00739170
 17475,function,std::vector<GUI::GUICharGen::SliderEntry>::~vector,,0x00739190,0x00644c60,0x00739190
 17476,function,std::vector<?>::_Insert_n,,0x007391a0,0x00644c70,0x007391a0
 17477,function,,,0x00739368,0x00644e38,0x00739368
@@ -18011,7 +18011,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 18010,function,CCItem::CanStack,,0x00755cb0,0x006644c0,0x00755cb0
 18011,function,CCItem::MergeStack,,0x00755d10,0x00664520,0x00755d10
 18012,function,CCItem::IgnoresRequirements,,0x00755e50,0x00664660,0x00755e50
-18013,function,"std::vector<SmartData::Attribute<int,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>::RemoveAt",,0x00755eb0,0x006646c0,0x00755eb0
+18013,function,"ECBase::ECDynArray<SmartData::Attribute<int,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>::RemoveAt",,0x00755eb0,0x006646c0,0x00755eb0
 18014,function,CCItem::~CCItem,,0x00755f60,0x00664770,0x00755f60
 18015,function,CCItem::GetClassInfo,,0x00756270,0x00664a80,0x00756270
 18016,function,CCItem::`scalar deleting destructor'`adjustor{56}',,0x00756280,0x00664ac0,0x00756280
@@ -18026,7 +18026,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 18025,function,CCItem::`scalar deleting destructor',,0x007564f0,0x00664d00,0x007564f0
 18026,function,"std::vector<SmartData::Attribute<int,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>::ReserveIfLarger",,0x00756510,0x00664d20,0x00756510
 18027,function,CCItem::SetMaterialType,"__thiscall on a CCItem (ret 4): removes the wearer's item stats (CCCreatureStats::ApplyItemStats with -1), stores the new material type through the attribute at +0x4FC, applies the stats again with +1, refreshes the wearer's appearance slot material and resizes the rune slot list for the new material. Also the item's own loaders call it (CCItem::LoadFromStruct 0x00758778, ReadFields, CopyFrom), besides ScriptCommand::SETITEMMATERIALTYPE.",0x00756540,0x00664d50,0x00756540
-18028,function,std::vector<?>::clear,,0x00756700,0x00664f10,0x00756700
+18028,function,ECBase::ECDynArray<?>::Clear,,0x00756700,0x00664f10,0x00756700
 18029,function,CCItem::AddProperty,,0x00756800,0x00665010,0x00756800
 18030,function,CCItem::CollectProperties,"__thiscall on a CCItem (ret 8: vector<unsigned>* out, includeRunes): appends each property id of the item's list (+0x680) not yet in out; with includeRunes == 1 recurses into the rune items (+0x4BC).",0x00756950,0x00665160,0x00756950
 18031,function,CCItem::CCItem,,0x00756a40,0x00665250,0x00756a40
@@ -18125,7 +18125,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 18124,function,,,0x0075d150,0x006a8320,0x0075d150
 18125,function,ECBase::ECDynArray<Resources>::Clear,"The element is the 4-byte Resources class, with a destructor: it resizes with resize(n, Resources()) through 0x00576DA0 and destroys Resources elements, where unsigned int has none. It was named ECDynArray<unsigned int>::Clear (vm-agent, 2026-11-25)",0x0075d700,0x006a88d0,0x0075d700
 18126,function,PlotManager::BuildSaveTemplate,,0x0075d7f0,0x006a89c0,0x0075d7f0
-18127,function,"std::map<std::wstring,PlotManager::PlotEntry>::operator[]",,0x0075d950,0x006a8b20,0x0075d950
+18127,function,"stdext::hash_map<std::wstring,PlotManager::PlotEntry>::operator[]",,0x0075d950,0x006a8b20,0x0075d950
 18128,function,"DefaultHashMap<std::wstring,PlotManager::PlotEntry>::DefaultHashMap","The base of PlotManager's first 0x5C bytes: the hash_map (0x0075D0D0), a key string at +0x28 and the default PlotEntry at +0x44, taken by value (ret 0x18); PlotManager::PlotManager (0x0075DB02) calls it with a zeroed entry. The same template as 0x00523710 (GUI::AtlasEntry's), instruction for instruction; DefaultHashMap is the name that one had (vm-agent, read 2026-11-25)",0x0075da30,0x006a8c00,0x0075da30
 18129,function,PlotManager::PlotManager,,0x0075dac0,0x006a8c90,0x0075dac0
 18130,function,PlotManager::Clear,,0x0075db30,0x006a8d00,0x0075db30
@@ -20707,7 +20707,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 20706,function,WStringArray::Clear,,0x007cece0,0x006b6080,0x007cece0
 20707,function,WStringArray::Resize,,0x007ced20,0x006b60c0,0x007ced20
 20708,function,ECBase::ECDynArray<EC::Cutscene::Actor::Action*>::At,,0x007cee30,0x006b61d0,0x007cee30
-20709,function,DoubleArray::Resize,,0x007cee60,0x006b6200,0x007cee60
+20709,function,FixedArray<double>::Resize,,0x007cee60,0x006b6200,0x007cee60
 20710,function,std::_Vector_const_iterator<?>::operator!=,,0x007cef80,0x007609f0,0x007cef80
 20711,function,WStringArray::Clear,"No code of its own: one jmp to the function of the same name at 0x007CECE0 (ID 20706), whose callers pass their arguments the same way. Not a function of the source; the linker or the code generator made it (decomp-agent, 2026-11-20)",0x007cefb0,0x006b6320,0x007cefb0
 20712,function,std::_Copy<EC::Cutscene::Actor::ClipRecord*>,,0x007cefc0,0x006b6330,0x007cefc0
@@ -20849,7 +20849,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 20848,function,"std::_Sort<float *,int>",,0x007d50b0,0x006bc3f0,0x007d50b0
 20849,function,,,0x007d51a0,0x006bc4e0,0x007d51a0
 20850,function,,,0x007d5210,0x006bc550,0x007d5210
-20851,function,"std::map<std::wstring,EC::Cutscene::Actor::FollowerAniHackEntry>::find",,0x007d5220,0x006bc560,0x007d5220
+20851,function,WStringMap<EC::Cutscene::Actor::FollowerAniHackEntry>::Find,,0x007d5220,0x006bc560,0x007d5220
 20852,function,,,0x007d5280,0x006bc5c0,0x007d5280
 20853,function,"std::map<std::wstring,EC::Cutscene::Actor::ActionFrameBufferEffect::ParameterValue>::erase",,0x007d52e0,0x006bc620,0x007d52e0
 20854,function,"std::map<?,?>::_Insert",,0x007d53b0,0x006bc6f0,0x007d53b0
@@ -21033,8 +21033,8 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 21032,function,std::vector<CutscenePlayer::BindRecord>::resize,,0x007e0b50,0x006c7fa0,0x007e0b50
 21033,function,std::vector<CutscenePlayer::BindRecord>::insert,,0x007e0c70,0x006c80c0,0x007e0c70
 21034,function,CutscenePlayer::AddActor,,0x007e0d20,0x006c8170,0x007e0d20
-21035,function,"std::map<std::wstring,EC::Cutscene::Actor::FollowerAniHackEntry>::map",,0x007e0dd0,0x006c8220,0x007e0dd0
-21036,function,"std::map<std::wstring,EC::Cutscene::Actor::FollowerAniHackEntry>::~map",,0x007e0e90,0x006c82e0,0x007e0e90
+21035,function,WStringMap<EC::Cutscene::Actor::FollowerAniHackEntry>::WStringMap,,0x007e0dd0,0x006c8220,0x007e0dd0
+21036,function,WStringMap<EC::Cutscene::Actor::FollowerAniHackEntry>::~WStringMap,,0x007e0e90,0x006c82e0,0x007e0e90
 21037,function,"std::map<unsigned int,CutscenePlayer::ActorDependencyList>::operator[]",,0x007e0f20,0x006c8370,0x007e0f20
 21038,function,std::vector<CutscenePlayer::BindRecord>::push_back,,0x007e1000,0x006c8450,0x007e1000
 21039,function,CutscenePlayer::~CutscenePlayer,"The destructor of CutscenePlayer (the class has no virtual table, so no deleting-destructor wrapper): sets state 7, resets and deletes the actors, puts bound objects back, restores the scene and shadow range, then destroys the members. All 11 callers (0x0068E42F, 0x0068EF6B, 0x0068F4B5, 0x0068F600, 0x0068FE09, 0x0068FE9E, 0x00691123, 0x00691444, 0x00691F1D, 0x006921B4, 0x006925B9) call operator delete (0x004136C0) on the object straight after.",0x007e10a0,0x006c84f0,0x007e10a0
@@ -22330,14 +22330,14 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 22329,function,std::vector<bool>::~vector,,0x00822fe0,0x0049a710,0x00822fe0
 22330,function,std::_Vb_const_iterator::operator+=,,0x00823010,0x0049a740,0x00823010
 22331,function,Physics::GetSweepQueryHitRange,,0x008230e0,0x0049a810,0x008230e0
-22332,function,std::set<Physics::PhysicsActor*>::find,,0x00823190,0x0049a8c0,0x00823190
+22332,function,DefaultSet<Physics::PhysicsActor*>::Find,,0x00823190,0x0049a8c0,0x00823190
 22333,function,std::vector<?>::_Ufill,,0x008231f0,0x005f7bc0,0x008231f0
 22334,function,std::vector<NxSweepQueryHit>::_Ufill,,0x00823230,0x0049a920,0x00823230
 22335,function,std::vector<NxSweepQueryHit>::_Ucopy,,0x00823270,0x0049a9c0,0x00823270
 22336,function,Physics::EraseAndDeleteMaterialRecord,,0x008232a0,0x0049a9f0,0x008232a0
 22337,function,Physics::PhysicsScene::PhysicsEntityReport<unsigned int>::~PhysicsEntityReport,,0x00823330,0x0049aa80,0x00823330
 22338,function,Physics::PhysicsScene::PhysicsEntityReport<unsigned int>::`scalar deleting destructor',,0x00823340,0x0049aa90,0x00823340
-22339,function,std::_Vb_const_iterator::_Getptr,,0x00823370,0x0049aac0,0x00823370
+22339,function,std::_Vb_reference<std::vector<bool>>::_Getptr,,0x00823370,0x0049aac0,0x00823370
 22340,function,std::_Vb_iterator::operator+,,0x008233c0,0x0049ab10,0x008233c0
 22341,function,"std::fill_n<unsigned int *,unsigned int,unsigned int>",,0x00823430,0x004b3300,0x00823430
 22342,function,Physics::VariableSetPool<Physics::PhysicsNxActorVariableSet<NxMat34>>::Release,,0x00823460,0x0049ab80,0x00823460
@@ -22880,7 +22880,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 22879,function,Console::Console::SetOpen,,0x00843df0,0x004948e0,0x00843df0
 22880,function,Console::Console::BindKey,,0x00843e70,0x00494960,0x00843e70
 22881,function,Console::Console::UnbindKey,,0x00843ec0,0x004949b0,0x00843ec0
-22882,function,std::_Tree<Elem>::~_Tree,,0x00843f00,0x00494a90,0x00843f00
+22882,function,Online::TextTable::~TextTable,,0x00843f00,0x00494a90,0x00843f00
 22883,function,Console::Console::Console,,0x00843f90,0x00494b20,0x00843f90
 22884,function,Console::Console::vfunction14,,0x00844120,0x00494cb0,0x00844120
 22885,function,Console::Console::~Console,,0x00844130,0x00494cc0,0x00844130
@@ -96312,7 +96312,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 96310,data,GraphicsStructures::ObjectNodeEmitterGroup::typeinfo,,0x00bf7ac8,0x00c09410,0x00bf7ac8
 96311,data,GraphicsStructures::EmitterUpdateTask::typeinfo,,0x00bf7b00,0x00c087ac,0x00bf7b00
 96312,data,GraphicsStructures::ObjectNodeEmitter::typeinfo,,0x00bf7b34,0x00c08638,0x00bf7b34
-96313,data,ECBase::ECDynArray<GraphicsStructures::EmitterAttachmentShape>::s_default,"12-byte out-of-range fallback element for ECDynArray<EmitterAttachmentShape>::operator[] in ObjectNodeEmitter::BindToPhysicsShapes (0x005420F0: +0xDF/+0x115/+0x14A/+0x181); previously named s_scratchShapeBinding.",0x00bf7b68,0x00c087e0,0x00bf7b68
+96313,data,ECBase::ECDynArray<GraphicsStructures::EmitterAttachmentShape>::s_default,12-byte out-of-range fallback element for ECDynArray<EmitterAttachmentShape>::operator[] in ObjectNodeEmitter::BindToPhysicsShapes (0x005420F0: +0xDF/+0x115/+0x14A/+0x181); previously named s_scratchShapeBinding.,0x00bf7b68,0x00c087e0,0x00bf7b68
 96314,data,,,0x00bf7b74,0x00c076df,0x00bf7b74
 96315,data,GraphicsStructures::IObjectNodeFunctor::typeinfo,,0x00bf7b78,0x00c076e0,0x00bf7b78
 96316,data,Graphics::IAnimatable::typeinfo,,0x00bf7bac,0x00c07714,0x00bf7bac
@@ -96325,7 +96325,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 96323,data,GraphicsStructures::PhysicsNodeFunctor::typeinfo,,0x00bf7ce4,0x00c0784c,0x00bf7ce4
 96324,data,GraphicsStructures::TriggerSubObject::typeinfo,,0x00bf7d18,0x00c07880,0x00bf7d18
 96325,data,GraphicsStructures::Object::typeinfo,,0x00bf7d4c,0x00c078b4,0x00bf7d4c
-96326,data,GraphicsStructures::Object::s_nullExportValue,"Static 0x30-byte entry used when an index is past the end of the export-value array (stride 0x30, kind word at +0x28): FindExportValueByTarget 0x00547C10, GetMemoryFootprint 0x00548000, BuildExportValues 0x00549E30 and the blueprint 0x005666A3 take its address at their out-of-range branch; INFERRED role.",0x00bf7d78,0x00c078e0,0x00bf7d78
+96326,data,ECBase::ECDynArray<GraphicsStructures::ExportValue>::s_default,"Static 0x30-byte entry used when an index is past the end of the export-value array (stride 0x30, kind word at +0x28): FindExportValueByTarget 0x00547C10, GetMemoryFootprint 0x00548000, BuildExportValues 0x00549E30 and the blueprint 0x005666A3 take its address at their out-of-range branch; INFERRED role.",0x00bf7d78,0x00c078e0,0x00bf7d78
 96327,data,GraphicsStructures::ObjectNodeEmitterSprite<GraphicsStructures::SpriteParticle>::typeinfo,,0x00bf7da8,0x00c085d8,0x00bf7da8
 96328,data,GraphicsStructures::ObjectNodeEmitterSprite<GraphicsStructures::PhysicsSpriteParticle>::typeinfo,,0x00bf7e08,0x00c08670,0x00bf7e08
 96329,data,General::Token::typeinfo,,0x00bf7e70,0x00bec4d8,0x00bf7e70
@@ -100592,7 +100592,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 100590,data,GraphicsStructures::Object::SetLightmapOnMeshNodes::s_guard,Init guard of s_lightmapOffsetAndScale,0x00c319c8,0x00c23024,0x00c319c8
 100591,data,GraphicsStructures::Object::GetBounds::s_epsilon,"Float 1.0e-8 (9.99999905e-9, from 0x00AF83DC) initialised on the first call of Object::GetBounds 0x00549b80 (0x00549bb0); GetBounds compares the squared length of boundsMax - boundsMin (+0x13c, +0x14c) against it (0x00549bf0) and recomputes the bounds from the nodes when the box is no larger.",0x00c319cc,0x00c23028,0x00c319cc
 100592,data,GraphicsStructures::Object::GetBounds::s_guard,Init guard of s_epsilon (bit 0); the distance 8 is padding,0x00c319d0,0x00c2302c,0x00c319d0
-100593,data,ECBase::ECDynArray<GraphicsStructures::ExportValue>::s_default,"Zeroed default element of 0x30 bytes (ExportValue is 0x30 bytes per dev structs.csv), initialised by 0x00ACF780; ECDynArray<ExportValue>::back 0x00549a00 (0x00549a60) and Object::BuildClipLists 0x0054d4b0 (0x0054d662) return its address for an out-of-range index.",0x00c319d8,0x00c1ad78,0x00c319d8
+100593,data,ECBase::ECDynArray<Animation::BlendNode>::s_default,"Zeroed default element of 0x30 bytes (ExportValue is 0x30 bytes per dev structs.csv), initialised by 0x00ACF780; ECDynArray<ExportValue>::back 0x00549a00 (0x00549a60) and Object::BuildClipLists 0x0054d4b0 (0x0054d662) return its address for an out-of-range index.",0x00c319d8,0x00c1ad78,0x00c319d8
 100594,data,ECBase::ECDynArray<GraphicsStructures::Object::ExportCopy>::s_default,Zeroed default element of 12 bytes (ExportCopy records {byte size; void* source; void* destination} per dev structs.csv Object+0x1e4): AddExportBinding 0x00571e20 (0x00571eb0) and Object::UpdateBoundsBoxAndExports 0x005476a0 (0x00547756).,0x00c31a08,0x00c23030,0x00c31a08
 100595,data,ECBase::ECDynArray<Elem8>::s_default,"Code shows an 8-byte element, bound by the table's own Elem8 constructor. The name TrackRow is not shown by any call or constructor (the row is passed by pointer into a virtual call), so TrackRow is not supported; Elem8 is the table's form.",0x00c31a14,0x00c2303c,0x00c31a14
 100596,data,ECBase::ECDynArray<Animation::ModelAnimationTree::Entry>::s_default,,0x00c31a1c,0x00c1acd4,0x00c31a1c
@@ -102413,7 +102413,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 102411,data,MeleeRings::s_emptyEdgeKey,,0x00c38df8,0x00c21838,0x00c38df8
 102412,data,ECBase::ECDynArray<MeleeRing*>::s_default,"Null pointer (4 bytes, zero bss) returned for an out-of-range index of a creature's array of rings, read by MeleeRings::At, ClearBody, ClaimNearest, NearestUsableRing, BuildEdgeDistanceKeys and ReleaseClaim (TURN_BASED.md line 358); the element type name is INFERRED.",0x00c38e00,0x00c21840,0x00c38e00
 102413,data,EC::Cutscene::Actor::FindFollowerAniHackEntry::s_loaded,"Byte, loaded-once flag: FindFollowerAniHackEntry (0x007E2210) reads GDA table 0x121 (columns Tag, Animation and two more) into s_entries when it is clear and sets it at 0x007E25AD.",0x00c38e08,0x00c21848,0x00c38e08
-102414,data,EC::Cutscene::Actor::FindFollowerAniHackEntry::s_entries,"std::map keyed by a std::wstring (0xC bytes in MSVC 8 layout, built at startup by 0x00AD3290, destroyed by 0x00AD87D0) filled from table 0x121 and looked up by the actor's tag text (0x007E25C6..0x007E25E7) to give the entry at +0x28; the table's name and purpose are INFERRED to be a follower animation substitution.",0x00c38e10,0x00c21850,0x00c38e10
+102414,data,s_followerAniHackEntries,"std::map keyed by a std::wstring (0xC bytes in MSVC 8 layout, built at startup by 0x00AD3290, destroyed by 0x00AD87D0) filled from table 0x121 and looked up by the actor's tag text (0x007E25C6..0x007E25E7) to give the entry at +0x28; the table's name and purpose are INFERRED to be a follower animation substitution.",0x00c38e10,0x00c21850,0x00c38e10
 102415,data,ECBase::ECStaticArray<double>::s_default,shared dummy 8-byte element for the action's array of doubles (a write sink when the index is out of range),0x00c38e78,0x00c218b8,0x00c38e78
 102416,data,ECBase::ECDynArray<EC::Cutscene::Curve*>::s_default,null element for the cutscene actions' vector of Curve pointers; element type (inferred),0x00c38e80,0x00c218c0,0x00c38e80
 102417,data,ECBase::ECDynArray<EC::Cutscene::Actor::Action*>::s_default,,0x00c38e84,0x00c218c4,0x00c38e84
