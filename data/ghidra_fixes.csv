@@ -14509,7 +14509,7 @@ address,what,value,why
 0x005D6480,convention,__cdecl,"plain ret, arguments on the stack"
 0x005D7080,signature,"void* __thiscall f(void* this, void* iterator)",ecx = list read at 0x005D7080; ret 4 at 0x005D70C6
 0x005D70D0,convention,__cdecl,ebp frame; plain ret 0x005D717D
-0x005D7840,signature,"void* __stdcall f(void* a1, unsigned int s0, unsigned int s1, unsigned int s2, unsigned int s3, unsigned int s4, unsigned int s5, unsigned int s6)",ret 0x20; ecx written before any read (0x005D7890); static
+0x005D7840,signature,"void* __thiscall f(void* this, void* a1, unsigned int s0, unsigned int s1, unsigned int s2, unsigned int s3, unsigned int s4, unsigned int s5, unsigned int s6)",ret 0x20; only callers 0x005DCE84/0x005DD024 in CClientExoApp::RefreshModuleInfoList load CClientExoApp* into ecx; proven by DAODecomp
 0x005D8090,convention,__cdecl,"plain ret 0x005D80FB; first,last at [esp+0x1c],[esp+0x20]"
 0x005D8100,convention,__cdecl,ebp frame; plain ret
 0x005D8360,signature,"void* __stdcall f(void* first, unsigned int count, void* value)","ret 0xC at 0x005D8399; ecx loaded as a value, not this"
