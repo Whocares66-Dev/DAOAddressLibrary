@@ -4760,7 +4760,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 4759,function,Math::VectorUA4f::Zero,"Returns a function-static VectorUA4f (0x00C2BEC8, not 16-aligned) copy-built once by VectorUA4f(const VectorUA4f&) 0x00933D70 from a zero block, with an atexit destructor. It was named Math::Vector4f::Zero, as 0x004D4E50 still is (read 2026-11-23)",0x004cbfe0,0x0080d370,0x004cbfe0
 4760,function,Math::VectorUA4f::UnitW,"Returns a function-static VectorUA4f (0x00C2BEEC, not 16-aligned) copy-built once by 0x00933D70 from (0, 0, 0, 1) at 0x00BF47BC, with an atexit destructor. Math::Vector4f's own UnitW is 0x00461FD0, whose static is 16-aligned (read 2026-11-23)",0x004cc020,0x0080d3b0,0x004cc020
 4761,function,Math::VectorUA4f::VectorUA4f(bool),"__thiscall, ret 4: copies VectorUA4f::UnitW (0x004CC020) when the bool is set, else VectorUA4f::Zero (0x004CBFE0), with four fld/fstp. Not Math::Vector4f's, which is 16-aligned (an __m128 union): EclipseGame builds one at +0x54 (0x0040DD0D) and ReadNodeRotation at esp+4 (0x0058CF69), and the statics it copies from (0x00C2BEC8, 0x00C2BEEC) are not 16-aligned either; built with VectorUA4f's copy constructor 0x00933D70 (read 2026-11-23)",0x004cc060,0x0080d3f0,0x004cc060
-4762,function,ECResMan::ErfSource::LoadDirectory,,0x004cc0a0,0x0080d430,0x004cc0a0
+4762,function,ECResMan::RIMSource::LoadDirectory,,0x004cc0a0,0x0080d430,0x004cc0a0
 4763,function,ECResMan::RIMSource::RequestRead,,0x004cc1b0,0x0080d540,0x004cc1b0
 4764,function,ECResMan::ResourceSource::GetFileName,,0x004cc1e0,0x0080d570,0x004cc1e0
 4765,function,ECResMan::GpuRimName,,0x004cc230,0x0080d5c0,0x004cc230
@@ -8997,7 +8997,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 8996,function,GraphicsStructures::ObjectNodeMeshBlueprint::`scalar deleting destructor',,0x0057cf10,0x007a65e0,0x0057cf10
 8997,function,GraphicsStructures::ObjectNodeMeshBlueprint::CollectMaterialNames,,0x0057cf30,0x007a6600,0x0057cf30
 8998,function,GraphicsStructures::ObjectNodeMeshBlueprint::Instantiate,,0x0057d010,0x007a66e0,0x0057d010
-8999,function,GraphicsStructures::ObjectNodeMesh::ApplyMorphVertices,,0x0057d430,0x007a6b00,0x0057d430
+8999,function,GraphicsStructures::ObjectNodeMeshBlueprint::ApplyMorphVertices,,0x0057d430,0x007a6b00,0x0057d430
 9000,function,GraphicsStructures::ObjectNodeMeshBlueprint::ObjectNodeMeshBlueprint,,0x0057d7d0,0x007a6ea0,0x0057d7d0
 9001,function,GraphicsStructures::ObjectNodeMeshBlueprint::ApplyMorph,,0x0057d940,0x007a7010,0x0057d940
 9002,function,GraphicsStructures::MeshChunk::GetVertexDataSize,,0x0057e3e0,0x007a7ab0,0x0057e3e0
