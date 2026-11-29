@@ -12956,7 +12956,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 12955,function,CCModule::SetSharedCharAreaName,,0x00652370,0x0053e070,0x00652370
 12956,function,CCModule::SetSharedChar2DAName,,0x006523d0,0x0053e0d0,0x006523d0
 12957,function,FixedArray<float>::Resize,"this is a {T* data, unsigned count} pair: allocates count*4, zero-fills, stores data and count. VisualEffectEntry::Load resizes its +0xBC array to 3 with it (0x007EA010) and reads the elements as floats (0x007EA065 fcomp dword ptr [eax]), with ECStaticArray<float>'s s_default (0x00C34AA4) when empty. FixedArray<unsigned int>::Resize (0x007CB2F0) is the same code for another element type. It was named ECBase::ECDynArray<?>::Resize (decomp-agent, read 2026-11-24)",0x00652430,0x0053e420,0x00652430
-12958,function,ECBase::ECDynArray<?>::At,,0x00652550,0x0053e540,0x00652550
+12958,function,ECBase::ECStaticArray<float>::At,At 0x00652554 the index is checked against the count at +4. Returns data + index * 4 or the float fallback at 0x00C34AA4. The 25-byte accessor also serves FixedArray<float>::At in GETCLUSTERCENTER.,0x00652550,0x0053e540,0x00652550
 12959,function,GUI::InvokeCallbackMessage::InvokeCallbackMessage,,0x00652570,0x0053e5b0,0x00652570
 12960,function,MapLocation::SetLocName,,0x00652600,0x0053e640,0x00652600
 12961,function,AutoLevelUpMessage::Clone,,0x00652650,0x0053e690,0x00652650
@@ -13446,7 +13446,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 13445,function,ScriptCommand::INTRIGGER,"Script INTRIGGER: pops the object and the trigger id; for a creature answers Core::VectorContains(creature+0xBA8, id) (0x0066DAEA), whether it is inside that trigger",0x0066da90,0x005598f0,0x0066da90
 13446,function,ScriptCommand::GETSINGLENEARESTOBJECTBYTAG,,0x0066db20,0x00559980,0x0066db20
 13447,function,ScriptCommand::SETWORLDMAPLOCATIONSTATUS,,0x0066dc90,0x00559af0,0x0066dc90
-13448,function,ScriptCommand::VectorFrontOrNull<?>,,0x0066dd20,0x00559b80,0x0066dd20
+13448,function,ECBase::ECDynArray<CreatureTreeEntry>::DataOrNull,0x00671BF4 passes the spatial query result. Tests the begin/end distance in eight-byte entries and returns the checked first element or null. All 55 bytes match the CreatureTreeEntry instantiation.,0x0066dd20,0x00559b80,0x0066dd20
 13449,function,CCCreatureStats::HasActiveModalAbility,,0x0066dd60,0x00559bc0,0x0066dd60
 13450,function,ScriptCommand::ISMODALABILITYACTIVE,,0x0066dd80,0x00559be0,0x0066dd80
 13451,function,CommandPool::Release,,0x0066de30,0x00559cf0,0x0066de30
