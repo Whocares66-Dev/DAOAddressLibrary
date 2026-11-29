@@ -21491,7 +21491,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 21490,function,,,0x007fa46e,0x006e717e,0x007fa46e
 21491,function,,,0x007fa520,0x006e7230,0x007fa520
 21492,function,"std::_Sort_heap<FilteredGroupedItemView::Entry *,FilteredGroupedItemView::EntryNameLess>",,0x007fa5b0,0x006e72c0,0x007fa5b0
-21493,function,std::vector<FilteredGroupedItemView::Entry>::_Reserve,,0x007fa640,0x006e7350,0x007fa640
+21493,function,ECBase::ECDynArray<FilteredGroupedItemView::Entry>::ReserveIfAboveSize,Compares the requested count with (end - begin) / 136 and tail-calls vector::reserve at 0x007FA110 when it is larger.,0x007fa640,0x006e7350,0x007fa640
 21494,function,std::vector<FilteredGroupedItemView::Entry>::operator=,,0x007fa680,0x006e7390,0x007fa680
 21495,function,std::vector<FilteredGroupedItemView::Entry>::resize,,0x007fa810,0x006e7520,0x007fa810
 21496,function,std::vector<FilteredGroupedItemView::Entry>::insert,,0x007fa930,0x006e7640,0x007fa930
@@ -21499,7 +21499,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 21498,function,std::vector<FilteredGroupedItemView::Entry>::push_back,,0x007fab30,0x006e7840,0x007fab30
 21499,function,"std::_Sort<FilteredGroupedItemView::Entry *,int,FilteredGroupedItemView::EntryNameLess>",,0x007fabe0,0x006e78f0,0x007fabe0
 21500,function,ECBase::ECDynArray<FilteredGroupedItemView::Entry>::ECDynArray(unsigned int),,0x007fad30,0x006e7a40,0x007fad30
-21501,function,std::vector<FilteredGroupedItemView::Entry>::_Tidy,,0x007fadb0,0x006e7ac0,0x007fadb0
+21501,function,ECBase::ECDynArray<FilteredGroupedItemView::Entry>::Clear,The bool argument selects release via vector::_Tidy at 0x007F8EA0 or resize to zero via 0x007FA810. Both paths return with ret 4.,0x007fadb0,0x006e7ac0,0x007fadb0
 21502,function,FilteredGroupedItemView::FilteredGroupedItemView,,0x007faeb0,0x006e7bc0,0x007faeb0
 21503,function,FilteredGroupedItemView::`scalar deleting destructor'`adjustor{28}',,0x007fb110,0x006e7e30,0x007fb110
 21504,function,FilteredGroupedItemView::`scalar deleting destructor'`adjustor{32}',,0x007fb120,0x006e7e40,0x007fb120
@@ -33395,7 +33395,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 33393,function,ECBase::ECDynArray<Math::Vector4f>::ECDynArray,,0x00a59f60,0x007005c0,0x00a59f60
 33394,function,GraphicsStructures::Array<?>::~Array,"As 0x0053FD60 (Array<?>::~Array) for 16-byte elements with an empty destructor (Stub::NoOp 0x005BDCF0) (decomp-agent, read 2026-11-24)",0x00a59f80,0x00700730,0x00a59f80
 33395,function,GraphicsStructures::Array<Math::PointUA4f>::SetCapacity,"builds its elements at 0x00A5A014. Math::PointUA4f (INFERRED type name, decomp-agent's math work, 2026-11-23): an unaligned homogeneous point with a (0, 0, 0, 1) default and an empty destructor. __ehvec_ctor (0x008E6707) builds the elements with 0x00462180, folded with Point4f's constructor, and Stub::NoOp 0x005BDCF0, behind a count cookie; Array<Math::Point4f> uses the plain vector constructor iterator and no destructor (read 2026-11-23)",0x00a59fb0,0x00700760,0x00a59fb0
-33396,function,ECBase::ECDynArray<Math::Vector4f>::PushBack,,0x00a5a0b0,0x00700860,0x00a5a0b0
+33396,function,GraphicsStructures::Array<Math::PointUA4f>::PushBack,ReadFromSave appends a quaternion from GetListElementQuaternion at 0x00A5BF16 using the array at +0x1C. Grows using Array<Math::PointUA4f>::SetCapacity at 0x00A59FB0 and writes four floats at data + size * 16. The vector path at 0x00A5BFB8 calls 0x00572830.,0x00a5a0b0,0x00700860,0x00a5a0b0
 33397,function,GraphicsStructures::Array<Math::PointUA4f>::operator=,"builds its elements at 0x00A5A1D1. Math::PointUA4f (INFERRED type name, decomp-agent's math work, 2026-11-23): an unaligned homogeneous point with a (0, 0, 0, 1) default and an empty destructor. __ehvec_ctor (0x008E6707) builds the elements with 0x00462180, folded with Point4f's constructor, and Stub::NoOp 0x005BDCF0, behind a count cookie; Array<Math::Point4f> uses the plain vector constructor iterator and no destructor (read 2026-11-23)",0x00a5a140,0x007008f0,0x00a5a140
 33398,function,CDataArrays::GetInteger,,0x00a5a220,0x00700a10,0x00a5a220
 33399,function,CDataArrays::GetFloat,,0x00a5a250,0x00700a40,0x00a5a250
