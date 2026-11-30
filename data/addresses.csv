@@ -1408,7 +1408,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 1407,function,,,0x0042f060,0x0042f300,0x0042f060
 1408,function,,,0x0042f070,0x0042f310,0x0042f070
 1409,function,,,0x0042f420,0x0042f6c0,0x0042f420
-1410,function,,,0x0042f4c0,0x0042f760,0x0042f4c0
+1410,function,TransactorImpl::Idle,"Vftable 0x00AE482C slot 1 (+0x08), called by ServiceHubImpl::Idle (0x0042D310); flushes queued packets and logs 'Queued packet missed from congestion, will try next idle.'",0x0042f4c0,0x0042f760,0x0042f4c0
 1411,function,,,0x0042f740,0x0042f9e0,0x0042f740
 1412,function,,,0x0042f830,0x0042fad0,0x0042f830
 1413,function,,,0x0042f920,0x0042fbc0,0x0042f920
@@ -4823,7 +4823,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 4822,function,ECResMan::DirectorySource::RequestRead,,0x004cec00,0x0080ff10,0x004cec00
 4823,function,ECResMan::DirectorySource::ListNames,,0x004ced00,0x00810010,0x004ced00
 4824,function,ECResMan::DirectorySource::ReleaseChildren,,0x004cedf0,0x00810100,0x004cedf0
-4825,function,"ECBase::ECList<ECFileAccess::DirectoryEntry>::ValueOrDefault",,0x004ceea0,0x005beff0,0x004ceea0
+4825,function,ECBase::ECList<ECFileAccess::DirectoryEntry>::ValueOrDefault,,0x004ceea0,0x005beff0,0x004ceea0
 4826,function,std::vector<ECBase::ECString>::_Destroy,,0x004ceee0,0x008101b0,0x004ceee0
 4827,function,ECResMan::ResourceMap::Find,,0x004cef10,0x008101e0,0x004cef10
 4828,function,ECResMan::ResourceMap::Remove,,0x004cef80,0x00810250,0x004cef80
@@ -8421,7 +8421,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 8420,function,GraphicsStructures::ObjectNodeEmitterBlueprint::~ObjectNodeEmitterBlueprint,,0x00561980,0x007ac000,0x00561980
 8421,function,Stub::GetByte_0x2BC,,0x00561a60,0x007ac0e0,0x00561a60
 8422,function,GraphicsStructures::ObjectNodeEmitterBlueprint::`scalar deleting destructor',,0x00561a70,0x007ac0f0,0x00561a70
-8423,function,std::vector<?>::vector(unsigned int),,0x00561a90,0x007ac110,0x00561a90
+8423,function,ECBase::ECDynArray<GraphicsStructures::AgeMapKey>::ECDynArray(unsigned int),Initializes empty base vector and calls resize(count) at 0x00561840 if count > 0; called by ObjectNodeEmitterBlueprint::ObjectNodeEmitterBlueprint at 0x00561CBB.,0x00561a90,0x007ac110,0x00561a90
 8424,function,GraphicsStructures::ObjectNodeEmitterBlueprint::ObjectNodeEmitterBlueprint,,0x00561b10,0x007ac190,0x00561b10
 8425,function,GraphicsStructures::ObjectNodeEmitterBlueprint::FinishLoading,,0x00561e30,0x007ac4b0,0x00561e30
 8426,function,GraphicsStructures::VertexPool::VertexPool,,0x00562250,0x007a8c50,0x00562250
@@ -13754,7 +13754,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 13753,function,"std::map<std::wstring,float>::operator[]",,0x00682500,0x0056e170,0x00682500
 13754,function,CCModule::GetLinkAreaMiniMaps,,0x006825e0,0x0056e2d0,0x006825e0
 13755,function,std::vector<float>::insert,,0x00682610,0x0056e300,0x00682610
-13756,function,std::vector<?>::_Tidy,,0x00682690,0x0056e380,0x00682690
+13756,function,ECBase::ECDynArray<CreatureTreeEntry>::Clear,"Checks bool release argument at [esp+0x30] (ret 4): erases and frees buffer if true, else resizes to 0 via 0x004E7D30; called by CCArea::SpatialQuerySphere at 0x00686F81.",0x00682690,0x0056e380,0x00682690
 13757,function,ECBase::ECDynArray<CCArea::StageEntry>::ECDynArray(unsigned int),,0x00682770,0x0056e460,0x00682770
 13758,function,ECBase::ECDynArray<unk_12byte>::ECDynArray(unsigned int),,0x006827e0,0x0056e4d0,0x006827e0
 13759,function,"std::map<unsigned long long,std::vector<unsigned int>>::erase",,0x00682850,0x0056e630,0x00682850
@@ -21495,7 +21495,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 21494,function,std::vector<FilteredGroupedItemView::Entry>::operator=,,0x007fa680,0x006e7390,0x007fa680
 21495,function,std::vector<FilteredGroupedItemView::Entry>::resize,,0x007fa810,0x006e7520,0x007fa810
 21496,function,std::vector<FilteredGroupedItemView::Entry>::insert,,0x007fa930,0x006e7640,0x007fa930
-21497,function,"std::_Sort<FilteredGroupedItemView::Entry *,int,FilteredGroupedItemView::EntryKeyLess>",,0x007fa9e0,0x006e76f0,0x007fa9e0
+21497,function,"std::_Sort<FilteredGroupedItemView::Entry *,int,FilteredGroupedItemView::EntryOrder>","Calls std::_Unguarded_partition<FilteredGroupedItemView::Entry*,FilteredGroupedItemView::EntryOrder> at 0x007F99D0; dispatched by FilteredGroupedItemView::Refresh when sort mode == 0.",0x007fa9e0,0x006e76f0,0x007fa9e0
 21498,function,std::vector<FilteredGroupedItemView::Entry>::push_back,,0x007fab30,0x006e7840,0x007fab30
 21499,function,"std::_Sort<FilteredGroupedItemView::Entry *,int,FilteredGroupedItemView::EntryNameLess>",,0x007fabe0,0x006e78f0,0x007fabe0
 21500,function,ECBase::ECDynArray<FilteredGroupedItemView::Entry>::ECDynArray(unsigned int),,0x007fad30,0x006e7a40,0x007fad30
@@ -31467,7 +31467,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 31465,function,,,0x00a08cf0,0x009df330,0x00a08cf0
 31466,function,,,0x00a08d30,0x009df370,0x00a08d30
 31467,function,,,0x00a08de0,0x009df420,0x00a08de0
-31468,function,,,0x00a08e60,0x009df4c0,0x00a08e60
+31468,function,OC3Ent::Face::FxString::Serialize,"__thiscall FxArchive&(FxArchive&) (ret 4); checks archive version < 1700, serializes length via 0x00A0E350 and char data via FxArchiveStore; called by FxArray<FxString>::Serialize and operator<<(FxArchive&, FxName&).",0x00a08e60,0x009df4c0,0x00a08e60
 31469,function,,,0x00a08fe0,0x009df640,0x00a08fe0
 31470,function,,,0x00a09010,0x009df670,0x00a09010
 31471,function,,,0x00a09060,0x009df6c0,0x00a09060
@@ -32528,7 +32528,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 32526,function,std::vector<?>::_Insert_n,,0x00a2e0b0,0x00822810,0x00a2e0b0
 32527,function,std::vector<?>::reserve,,0x00a2e260,0x008229c0,0x00a2e260
 32528,function,std::vector<unsigned char>::resize,,0x00a2e300,0x00822a60,0x00a2e300
-32529,function,std::vector<unsigned char>::reserve,,0x00a2e3b0,0x00822b10,0x00a2e3b0
+32529,function,ECBase::ECDynArray<unsigned char>::ReserveIfAboveSize,Checks count > (end - begin) and tail-calls std::vector<unsigned char>::reserve at 0x00A2E260; called by CVirtualMachine::RunScriptChunk at 0x00A30428.,0x00a2e3b0,0x00822b10,0x00a2e3b0
 32530,function,ScriptArray::ScriptArray,,0x00a2e3e0,0x00822b40,0x00a2e3e0
 32531,function,ScriptArray::ScriptArray,,0x00a2e490,0x00822bf0,0x00a2e490
 32532,function,ECBase::ECDynArray<unsigned char>::ECDynArray(unsigned int),,0x00a2e540,0x00822ca0,0x00a2e540
@@ -33374,7 +33374,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 33372,function,RIMTree::HasNoChildren,,0x00a58d40,0x006ff210,0x00a58d40
 33373,function,RIMTreeManager::IsLoaded,,0x00a58d50,0x006ff220,0x00a58d50
 33374,function,RIMTreeManager::IsLoading,,0x00a58d70,0x006ff240,0x00a58d70
-33375,function,"std::map<std::wstring,RIMTree *>::DeleteAllValues",,0x00a58d90,0x006ff2c0,0x00a58d90
+33375,function,WStringMap<RIMTree *>::ClearAndDeleteValues,"Iterates map entries, deletes each RIMTree* value, and clears the map; matches WStringMap<T>::ClearAndDeleteValues naming (IDs 2585, 9871, 9877, 9884).",0x00a58d90,0x006ff2c0,0x00a58d90
 33376,function,RIMTree::FindNode,,0x00a58e30,0x006ff360,0x00a58e30
 33377,function,RIMTreeManager::FindNode,,0x00a58f30,0x006ff460,0x00a58f30
 33378,function,RIMTree::AppendChildren,,0x00a58fc0,0x006ff580,0x00a58fc0

@@ -10771,7 +10771,7 @@ address,what,value,why
 0x007FA680,signature,"void * __thiscall f(void *this, const void *other)","ID 21494 std::vector<FilteredGroupedItemView::Entry>::operator= at 0x007FA680: ret N/4, the first use of ecx and the callers read in daoexe --disasm"
 0x007FA810,signature,"void __thiscall f(void *this, unsigned int n, int v0, int v1, int v2, int v3, int v4, int v5, int v6, int v7, int v8, int v9, int v10, int v11, int v12, int v13, int v14, int v15, int v16, int v17, int v18, int v19, int v20, int v21, int v22, int v23, int v24, int v25, int v26, int v27, int v28, int v29, int v30, int v31, int v32, int v33)","ID 21495 std::vector<FilteredGroupedItemView::Entry>::resize at 0x007FA810: ret N/4, the first use of ecx and the callers read in daoexe --disasm"
 0x007FA930,signature,"void __thiscall f(void *this, void *outIterator, void *whereContainer, void *wherePtr, const void *val)","ID 21496 std::vector<FilteredGroupedItemView::Entry>::insert at 0x007FA930: ret N/4, the first use of ecx and the callers read in daoexe --disasm"
-0x007FA9E0,signature,"void __cdecl f(void *first, void *last, int ideal, int pred)","ID 21497 std::_Sort<FilteredGroupedItemView::Entry *,int,FilteredGroupedItemView::EntryKeyLess> at 0x007FA9E0: ret N/4, the first use of ecx and the callers read in daoexe --disasm"
+0x007FA9E0,signature,"void __cdecl f(void *first, void *last, int ideal, int pred)","ID 21497 std::_Sort<FilteredGroupedItemView::Entry *,int,FilteredGroupedItemView::EntryOrder> at 0x007FA9E0: ret N/4, the first use of ecx and the callers read in daoexe --disasm"
 0x007FAB30,signature,"void __thiscall f(void *this, const void *val)","ID 21498 std::vector<FilteredGroupedItemView::Entry>::push_back at 0x007FAB30: ret N/4, the first use of ecx and the callers read in daoexe --disasm"
 0x007FABE0,signature,"void __cdecl f(void *first, void *last, int ideal, int pred)","ID 21499 std::_Sort<FilteredGroupedItemView::Entry *,int,FilteredGroupedItemView::EntryNameLess> at 0x007FABE0: ret N/4, the first use of ecx and the callers read in daoexe --disasm"
 0x007FAD30,signature,"void * __thiscall f(void *this, unsigned int n)","ID 21500 std::vector<FilteredGroupedItemView::Entry>::vector at 0x007FAD30: ret N/4, the first use of ecx and the callers read in daoexe --disasm"
@@ -15641,7 +15641,7 @@ address,what,value,why
 0x00A58D40,signature,bool __thiscall f(void *this),RIMTree::HasNoChildren: 0xA58D40-0xA58D4A
 0x00A58D50,signature,"bool __thiscall f(void *this, unsigned int treeId)",RIMTreeManager::IsLoaded: 0xA58D50-0xA58D61
 0x00A58D70,signature,"bool __thiscall f(void *this, unsigned int treeId)",RIMTreeManager::IsLoading: 0xA58D70-0xA58D81
-0x00A58D90,signature,void __thiscall f(void *this),"std::map<std::wstring,RIMTree *>::DeleteAllValues: 0xA58D90-0xA58E25"
+0x00A58D90,signature,void __thiscall f(void *this),"WStringMap<RIMTree *>::ClearAndDeleteValues: 0xA58D90-0xA58E25"
 0x00A59770,signature,"void __thiscall f(void *this, RIMTree *tree)",RIMTreeManager::RequestLoad: 0xA59770-0xA59857; a void * here is the class DAODecomp's matching definition gives
 0x00A59860,signature,"void __thiscall f(void *this, bool releaseStorage)",ECBase::ECDynArray<RIMTree *>::DeleteAll: 0xA59860-0xA59971
 0x00A59980,signature,"void __thiscall f(void *this, void *structReader, void *parent, void *name)",RIMTree::ReadFromStruct: 0xA59980-0xA59C4A
@@ -16964,7 +16964,7 @@ address,what,value,why
 0x00560430,convention,__cdecl,"plain ret, three stack arguments, add esp,0x18 after its inner call"
 0x00560430,signature,"void* __cdecl std::copy_backward<?*,?*>(void* first, void* last, void* destEnd)","plain ret, three stack arguments, add esp,0x18 after its inner call"
 0x00561A90,convention,__thiscall,"esi=ecx, ret 4"
-0x00561A90,signature,"void* __thiscall std::vector<?>::vector(unsigned int)(void* this, unsigned int count)","esi=ecx, ret 4"
+0x00561A90,signature,"void* __thiscall f(void* this, unsigned int count)","ID 8423 ECBase::ECDynArray<GraphicsStructures::AgeMapKey>::ECDynArray(unsigned int): esi=ecx, ret 4"
 0x00562700,convention,__thiscall,"reads [ecx+4] first, ret 8, result address returned in eax"
 0x00562700,signature,"void* __thiscall std::_Tree<?>::equal_range(void* this, void* result, unsigned int* key)","reads [ecx+4] first, ret 8, result address returned in eax"
 0x0055CC40,signature,"bool __thiscall f(void *this, const std::wstring *text, int x, int y, unsigned int color)","0x0055CC40: [ebp+0xC] fild at 0x55CC94 is the pen x reset at 0x55CD14, [ebp+0x10] fild at 0x55CC7F is stored at [esp+0x28] and added to each vertex y at 0x55CDF6, [ebp+0x14] goes t"
