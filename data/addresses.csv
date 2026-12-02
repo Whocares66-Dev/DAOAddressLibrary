@@ -2290,7 +2290,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 2289,function,Renderer::ShadowMaps::CreateBlurFilters,,0x00454510,0x0088f300,0x00454510
 2290,function,Renderer::IPartitionUmbraCommander::MarkObjectInPartition,,0x00454bd0,0x0088f9c0,0x00454bd0
 2291,function,Renderer::IPartitionUmbraCommander::MarkNodeInPartition,,0x00454d70,0x0088fb60,0x00454d70
-2292,function,Core::WideIostreamClearAndWrite,,0x00454f20,0x00489fb0,0x00454f20
+2292,function,WideStringStream::WideIostreamClearAndWrite,,0x00454f20,0x00489fb0,0x00454f20
 2293,function,Renderer::ShadowMaps::CreateTargets,,0x00454f60,0x0088fd10,0x00454f60
 2294,function,Renderer::IPartitionUmbraCommander::command,,0x004552a0,0x00890050,0x004552a0
 2295,function,Renderer::ShadowMaps::SetPartitions,,0x00455420,0x008901d0,0x00455420
@@ -8979,7 +8979,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 8978,function,Vector3::Normalized,,0x0057bec0,0x007a9b80,0x0057bec0
 8979,function,GraphicsStructures::SpriteParticle::Update,,0x0057bf30,0x007a9bf0,0x0057bf30
 8980,function,GraphicsStructures::SpriteParticle::ApplyMovementSpread,,0x0057c340,0x007aa000,0x0057c340
-8981,function,Vector3::UnitZ,,0x0057c4f0,0x007aa1e0,0x0057c4f0
+8981,function,Vector3f::UnitZ,"Returns Vector3f::UnitZ::s_vector (0x00C1EED0), set to (0, 0, 1) on the first call. Vector3f, the 16-aligned vector, not the 12-byte Vector3: its inlined copies share this function's static and guard, and the XMLToGff4Converter joint readers copy the static with movaps (0x0053E52C) (2026-12-02).",0x0057c4f0,0x007aa1e0,0x0057c4f0
 8982,function,GraphicsStructures::SpriteParticle::InitOrientation,,0x0057c520,0x007aa210,0x0057c520
 8983,function,GraphicsStructures::SpriteParticle::UpdateOrientation,,0x0057c7b0,0x007aa4a0,0x0057c7b0
 8984,function,GraphicsStructures::ObjectNodeMesh::Construct,,0x0057cb20,0x007a6240,0x0057cb20
@@ -9454,7 +9454,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 9453,function,GraphicsStructures::XMLToGff4Converter::BuildPHY,,0x005ab880,0x007a61d0,0x005ab880
 9454,function,std::list<?>::_Buynode,,0x005ab8f0,0x0076faa0,0x005ab8f0
 9455,function,"stdext::hash_map<const wchar_t *,?>::lower_bound",,0x005ab940,0x004ba5d0,0x005ab940
-9456,function,"stdext::hash_map<const wchar_t *,?>::find",,0x005abaf0,0x004ba850,0x005abaf0
+9456,function,"ECBase::ECHashMap<const wchar_t *,?>::FindCursor","ret 8 (hidden cursor out, const wchar_t* const& key): lower_bound 0x005AB940, then {node, position, found} in the out. One body for ECHashMap<const wchar_t*, unsigned int> (AnimationTree's node index, ModelAnimationTree::FindEntryIndex 0x00812320) and ECHashMap<const wchar_t*, DependencyEntry> (DependencyList::FindNoCase 0x005ABB60), so the value type is left open; FindCursor is DAODecomp's name (2026-12-02).",0x005abaf0,0x004ba850,0x005abaf0
 9457,function,Animation::FindNoCase,,0x005abb60,0x0076faf0,0x005abb60
 9458,function,std::list<?>::_Incsize,,0x005abc40,0x0076fbd0,0x005abc40
 9459,function,std::vector<?>::insert,,0x005abce0,0x004ef760,0x005abce0
@@ -13935,7 +13935,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 13934,function,ConversationData::`scalar deleting destructor'`adjustor{28}',,0x00690270,0x0057c2b0,0x00690270
 13935,function,ConversationData::`scalar deleting destructor'`adjustor{32}',,0x00690280,0x0057c290,0x00690280
 13936,function,ConversationData::`scalar deleting destructor'`adjustor{8}',,0x00690290,0x0057c2a0,0x00690290
-13937,function,ConversationData::StaticMessageReceiverType,,0x006902a0,0x0057c2c0,0x006902a0
+13937,function,ConversationData::StaticClassInfo,"Returns ConversationData::s_classInfo (0x00C01B78) after linking it once to SmartData::SmartObject's; the same code as every other ...::StaticClassInfo (TutorialControl's 0x00692E00). It was ConversationData::StaticMessageReceiverType (DAODecomp, byte-identical, 2026-12-02).",0x006902a0,0x0057c2c0,0x006902a0
 13938,function,ConversationData::GetClassInfo,,0x00690300,0x0057c320,0x00690300
 13939,function,ConversationData::RegisterHandler_SelectResponseMessage,,0x00690310,0x0057c330,0x00690310
 13940,function,ConversationData::RegisterMessageHandlers,,0x00690390,0x0057c3b0,0x00690390
@@ -14242,7 +14242,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 14241,function,CScriptEvent::CScriptEvent,,0x0069bac0,0x0058cdd0,0x0069bac0
 14242,function,CScriptEvent::CScriptEvent,,0x0069bb30,0x0058ce40,0x0069bb30
 14243,function,CScriptEvent::Equals,,0x0069bba0,0x0058ceb0,0x0069bba0
-14244,function,"std::basic_string<wchar_t,std::char_traits<wchar_t>,ECMemory::StringAllocator<wchar_t>>::basic_string",,0x0069bbd0,0x0058cee0,0x0069bbd0
+14244,function,"ECBase::ECString::ECString(const std::basic_string<wchar_t,std::char_traits<wchar_t>,ECMemory::StringAllocator<wchar_t>>&)","ret 4: copies a pool string into this through basic_string's copy constructor 0x004C2510 (the argument is DAODecomp's ECBase::PoolString, ECString's base); ScriptArray copies a resource-name element with it. A second, unfolded ECString constructor, byte-identical under this name (DAODecomp, 2026-12-02).",0x0069bbd0,0x0058cee0,0x0069bbd0
 14245,function,std::_Allocate<std::wstring>,,0x0069bbf0,0x007fbdf0,0x0069bbf0
 14246,function,CScriptEvent::WriteToResGFF,,0x0069bc60,0x0058cf00,0x0069bc60
 14247,function,CScriptEvent::ReadFromResGFF,,0x0069bcd0,0x0058cf70,0x0069bcd0
@@ -29276,11 +29276,11 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 29275,retired,,,,,
 29276,function,GASFunctionObject::GASFunctionObject,,0x009817e0,0x00957de0,0x009817e0
 29277,function,GASFunctionObject::`scalar deleting destructor'`adjustor{16}',,0x00981800,0x00957e00,0x00981800
-29278,function,GASObject::~GASObject,,0x00981810,0x00957e10,0x00981810
+29278,function,GASFunctionObject::~GASFunctionObject,"Stores GASObject's vftables (0x00B49B4C, 0x00B49AEC at +0x10) and destroys GASObject's members: GASFunctionObject's destructor, whose own vftable store is dead and dropped. Called by GASFunctionObject's scalar deleting destructor 0x00982880, GASCFunctionObject's destructor 0x00981950 and 0x00981AE0; GASObject's own deleting destructor 0x009C09F0 inlines the same body. Byte-identical as ~GASFunctionObject (DAODecomp, 2026-12-02).",0x00981810,0x00957e10,0x00981810
 29279,function,GASCFunctionObject::GASCFunctionObject,,0x00981860,0x00957e60,0x00981860
 29280,function,GASCFunctionObject::GASCFunctionObject,,0x00981890,0x00957e90,0x00981890
 29281,function,GASCFunctionObject::GASCFunctionObject,,0x00981920,0x00957f20,0x00981920
-29282,function,,,0x00981950,0x00957f50,0x00981950
+29282,function,GASCFunctionObject::~GASCFunctionObject,"Stores GASCFunctionObject's vftables (0x00B4EC9C, 0x00B4EC3C at +0x10) and jumps to GASFunctionObject::~GASFunctionObject 0x00981810.",0x00981950,0x00957f50,0x00981950
 29283,function,GASAsFunctionObject::GASAsFunctionObject,,0x00981970,0x00957f70,0x00981970
 29284,function,,,0x00981aa0,0x00973c50,0x00981aa0
 29285,function,GASAsFunctionObject::`scalar deleting destructor'`adjustor{16}',,0x00981ad0,0x009580a0,0x00981ad0
@@ -30142,12 +30142,12 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 30141,function,,,0x009b2b50,0x009892d0,0x009b2b50
 30142,function,,,0x009b2c60,0x009893e0,0x009b2c60
 30143,function,,,0x009b2c80,0x00989400,0x009b2c80
-30144,function,GASDateProto::DateValueOf,"Scaleform 2.1.57 GASNameFunction GAS_DateFunctionTable at 0x00B50E84 (""valueOf"", 2/2 table hits)",0x009b2c90,0x00989410,0x009b2c90
+30144,function,GASNumberProto::NumberValueOf,"Number.prototype.valueOf: GASFnCall::CheckThisPtr (0x00982E20) with type 9, and on a mismatch logs ""Number"" (0x00B50ED0); the name/function table at 0x00B50E84, which GASNumberProto installs (0x009B385B), pairs it with ""valueOf"". It was GASDateProto::DateValueOf, read from that table as the Date one (found beside DAODecomp's Boolean correction, 2026-12-02).",0x009b2c90,0x00989410,0x009b2c90
 30145,function,,,0x009b2d20,0x009894a0,0x009b2d20
 30146,function,,,0x009b2e20,0x009895a0,0x009b2e20
 30147,function,,,0x009b2fa0,0x00989720,0x009b2fa0
 30148,function,,,0x009b2ff0,0x00989770,0x009b2ff0
-30149,function,GASDateProto::DateToString,"Scaleform 2.1.57 GASNameFunction GAS_DateFunctionTable at 0x00B50E84 (""toString"", 2/2 table hits)",0x009b3010,0x00989790,0x009b3010
+30149,function,GASNumberProto::NumberToString,"Number.prototype.toString: GASFnCall::CheckThisPtr (0x00982E20) with type 9, and on a mismatch logs ""Number"" (0x00B50ED0); the name/function table at 0x00B50E84, which GASNumberProto installs (0x009B385B), pairs it with ""toString"". It was GASDateProto::DateToString, read from that table as the Date one (found beside DAODecomp's Boolean correction, 2026-12-02).",0x009b3010,0x00989790,0x009b3010
 30150,function,GASNumberCtorFunction::GASNumberCtorFunction,Stores GASNumberCtorFunction's vftable and installs its ActionScript methods from a name/function table (2026-11-20).,0x009b30f0,0x00989870,0x009b30f0
 30151,function,,,0x009b3200,0x00989980,0x009b3200
 30152,function,GASNumberObject::`scalar deleting destructor'`adjustor{16}',,0x009b3220,0x009899b0,0x009b3220
@@ -30293,8 +30293,8 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 30292,function,,,0x009b9170,0x0098f920,0x009b9170
 30293,function,,,0x009b9190,0x0098f940,0x009b9190
 30294,function,,,0x009b91b0,0x0098f960,0x009b91b0
-30295,function,GASDateProto::DateToString,"Scaleform 2.1.57 GASNameFunction GAS_DateFunctionTable at 0x00B51B84 (""toString"", 2/2 table hits)",0x009b91c0,0x0098f970,0x009b91c0
-30296,function,GASDateProto::DateValueOf,"Scaleform 2.1.57 GASNameFunction GAS_DateFunctionTable at 0x00B51B84 (""valueOf"", 2/2 table hits)",0x009b9270,0x0098fa20,0x009b9270
+30295,function,GASBooleanProto::BooleanToString,"Boolean.prototype.toString: GASFnCall::CheckThisPtr (0x00982E20) with type 10, and on a mismatch logs ""Boolean"" (0x00B51800); the name/function table at 0x00B51B84, which GASBooleanProto installs (0x009B984B), pairs it with ""toString"". It was GASDateProto::DateToString, read from that table as the Date one (DAODecomp, checked in the exe 2026-12-02).",0x009b91c0,0x0098f970,0x009b91c0
+30296,function,GASBooleanProto::BooleanValueOf,"Boolean.prototype.valueOf: GASFnCall::CheckThisPtr (0x00982E20) with type 10, and on a mismatch logs ""Boolean"" (0x00B51800); the name/function table at 0x00B51B84, which GASBooleanProto installs (0x009B984B), pairs it with ""valueOf"". It was GASDateProto::DateValueOf, read from that table as the Date one (DAODecomp, checked in the exe 2026-12-02).",0x009b9270,0x0098fa20,0x009b9270
 30297,function,GASBooleanCtorFunction::GlobalCtor,,0x009b92f0,0x0098faa0,0x009b92f0
 30298,function,,,0x009b93e0,0x0098fb90,0x009b93e0
 30299,function,GASBooleanCtorFunction::GASBooleanCtorFunction,,0x009b9430,0x0098fbe0,0x009b9430
@@ -30343,7 +30343,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 30342,function,,,0x009bb230,0x00991d10,0x009bb230
 30343,function,,,0x009bb290,0x00991d70,0x009bb290
 30344,function,GASMovieClipLoader::NotifyOnLoadStart,RTTI GASMovieClipLoader vftable slot 6; dispatches 'onLoadStart',0x009bb410,0x00991ef0,0x009bb410
-30345,function,GASMovieClipLoaderProto::GetProgress,RTTI GASMovieClipLoader vftable slot 8; fills 'bytesLoaded'/'bytesTotal',0x009bb4d0,0x00991fb0,0x009bb4d0
+30345,function,GASMovieClipLoader::NotifyOnLoadInit,"GASMovieClipLoader vftable 0x00B52474 slot 8, between NotifyOnLoadComplete and NotifyOnLoadError: sends the ""onLoadInit"" event (0x00B51490) to the listeners with the target character, ret 8. It was GASMovieClipLoaderProto::GetProgress (DAODecomp's Scaleform work, 2026-12-02).",0x009bb4d0,0x00991fb0,0x009bb4d0
 30346,function,GASMovieClipLoaderProto::getProgress,"Native of ActionScript's getProgress: the name/function table at 0x00B52328, which GASMovieClipLoaderProto's constructor installs, pairs it with ""getProgress"" (2026-11-20).",0x009bb590,0x00992070,0x009bb590
 30347,function,,,0x009bb700,0x009921e0,0x009bb700
 30348,function,GASMovieClipLoader::NotifyOnLoadComplete,RTTI GASMovieClipLoader vftable slot 7; dispatches 'onLoadComplete',0x009bb890,0x00992370,0x009bb890
@@ -31989,7 +31989,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 31988,function,,,0x00a19920,0x009efe30,0x00a19920
 31989,function,,,0x00a19ac0,0x009effd0,0x00a19ac0
 31990,function,,,0x00a19b20,0x009f0030,0x00a19b20
-31991,function,FxFaceGraph::Update,,0x00a19b60,0x009f0070,0x00a19b60
+31991,function,OC3Ent::Face::FxCompiledFaceGraph::Update,"Called by FxActorInstance::Tick (three times) and FxActorInstance::PlayAnimAt; byte-identical as a member of FaceFX's FxCompiledFaceGraph, not FxFaceGraph (DAODecomp, 2026-12-02).",0x00a19b60,0x009f0070,0x00a19b60
 31992,function,,,0x00a1a6e0,0x009f0bf0,0x00a1a6e0
 31993,function,,,0x00a1a7d0,0x009f0d50,0x00a1a7d0
 31994,function,,,0x00a1a880,0x009f0e30,0x00a1a880
@@ -97118,8 +97118,8 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 97117,data,"Messages::Private::MemberFunctionMessageHandler<GameModeDialog,SelectResponseMessage,&GameModeDialog::HandleMessage>::typeinfo",,0x00c01a40,0x00bf4300,0x00c01a40
 97118,data,"Messages::Private::MemberFunctionMessageHandler<GameModeDialog,SkipDialogMessage,&GameModeDialog::HandleMessage>::typeinfo",,0x00c01ad0,0x00bf4390,0x00c01ad0
 97119,data,ConversationData::typeinfo,,0x00c01b58,0x00bf4418,0x00c01b58
-97120,data,ConversationData::s_classInfo,"8-byte class record {int class id, record* parent} at 0x00C01B78 (-1 and 0 in the file), returned by ConversationData::StaticMessageReceiverType (the parent link at +4 is filled once there); the id is numbered by MessageRegistry::AssignClassId 0x004D7F20 when the class first registers a handler, the same shape as GameModeExplore::s_classInfo.",0x00c01b78,0x00bf4438,0x00c01b78
-97121,data,ConversationData::s_classInfo.parent,"Parent link (+4) of ConversationData::s_classInfo at 0x00C01B7C, stored by ConversationData::StaticMessageReceiverType at 0x006902E3; points at SmartData::SmartObject::s_classInfo 0x00BF047C. The listed size runs on into the next object (RTTI); the field is 4 bytes.",0x00c01b7c,0x00bf443c,0x00c01b7c
+97120,data,ConversationData::s_classInfo,"8-byte class record {int class id, record* parent} at 0x00C01B78 (-1 and 0 in the file), returned by ConversationData::StaticClassInfo (the parent link at +4 is filled once there); the id is numbered by MessageRegistry::AssignClassId 0x004D7F20 when the class first registers a handler, the same shape as GameModeExplore::s_classInfo.",0x00c01b78,0x00bf4438,0x00c01b78
+97121,data,ConversationData::s_classInfo.parent,"Parent link (+4) of ConversationData::s_classInfo at 0x00C01B7C, stored by ConversationData::StaticClassInfo at 0x006902E3; points at SmartData::SmartObject::s_classInfo 0x00BF047C. The listed size runs on into the next object (RTTI); the field is 4 bytes.",0x00c01b7c,0x00bf443c,0x00c01b7c
 97122,data,"Messages::Private::MemberFunctionMessageHandler<ConversationData,SelectResponseMessage,&ConversationData::HandleMessage>::typeinfo",,0x00c01b80,0x00bf4440,0x00c01b80
 97123,data,SkipCutsceneMessage::s_classInfo,,0x00c01c0c,0x00bf2f34,0x00c01c0c
 97124,data,SkipCutsceneMessage::s_classInfo.parent,,0x00c01c10,0x00bf2f38,0x00c01c10
@@ -99993,10 +99993,10 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 99992,data,Renderer::LightManagerDefault::pointLightsOther,,0x00c1eec0,0x00c317f4,0x00c1eec0
 99993,data,Renderer::LightManagerDefault::lightsOfType2,,0x00c1eec4,0x00c317f8,0x00c1eec4
 99994,data,Renderer::LightManagerDefault::lightsOfType3,,0x00c1eec8,0x00c317fc,0x00c1eec8
-99995,data,Vector3::UnitZ::s_vector,"A Vector3 (12 bytes) set to (0, 0, 1) the first time Vector3::UnitZ 0x0057C4F0 runs (fldz stores +0 and +4 at 0x0057C505 and 0x0057C50B, fld1 stores +8 at 0x0057C513); the function returns its address. Inlined copies read it in LightManagerDefault::LightManagerDefault 0x00464CC8 and Quaternion::FromTo 0x004EE288, which share the guard word.",0x00c1eed0,0x00c1ab00,0x00c1eed0
+99995,data,Vector3f::UnitZ::s_vector,"A Vector3f (16 bytes, 16-aligned: x, y, z and a pad) set to (0, 0, 1) the first time Vector3f::UnitZ 0x0057C4F0 runs (fldz stores +0 and +4 at 0x0057C505 and 0x0057C50B, fld1 stores +8 at 0x0057C513); the function returns its address. Inlined copies read it in LightManagerDefault::LightManagerDefault 0x00464CC8 and Quaternion::FromTo 0x004EE288, and the XMLToGff4Converter joint readers copy it whole with movaps (0x0053E52C); they share the guard word. It was Vector3::UnitZ::s_vector (DAODecomp, 2026-12-02).",0x00c1eed0,0x00c1ab00,0x00c1eed0
 99996,data,,,0x00c1eed4,0x00c1ab04,0x00c1eed4
 99997,data,,,0x00c1eed8,0x00c1ab08,0x00c1eed8
-99998,data,Vector3::UnitZ::s_guard,"guard word of the static (0,0,1)",0x00c1eee0,0x00c1ab10,0x00c1eee0
+99998,data,Vector3f::UnitZ::s_guard,"guard word of the static (0,0,1)",0x00c1eee0,0x00c1ab10,0x00c1eee0
 99999,data,Math::Vector4f::UnitW::s_vector,"A Math::Vector4f (16 bytes) set to (0, 0, 0, 1) the first time Math::Vector4f::UnitW 0x00461FD0 runs; the function returns its address; LightManagerDefault::GetSun 0x004626F5 inlines it and compares the caller's pointer with it (0x00462713).",0x00c1eef0,0x00c1ea70,0x00c1eef0
 100000,data,,,0x00c1eef4,0x00c1ea74,0x00c1eef4
 100001,data,,,0x00c1eef8,0x00c1ea78,0x00c1eef8
@@ -101345,7 +101345,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 101344,data,SkipDialogMessage::GetType::s_guard,"Bit 0 guard of GetType's one-time write of SkipDialogMessage::s_classInfo.parent; the same bit is tested by InitType, RegisterFactories, RegisterHandler_SkipDialogMessage, which inline the same link. It is also the outer guard of the nested GameMessage link (Messages::GameMessage::s_classInfoParentSet).",0x00c34ddc,0x00c1c634,0x00c34ddc
 101345,data,SelectResponseMessage::GetType::s_guard,"Bit 0 guard of GetType's one-time write of SelectResponseMessage::s_classInfo.parent; the same bit is tested by InitType, RegisterFactories, RegisterHandler_SelectResponseMessage, which inline the same link. It is also the outer guard of the nested GameMessage link (Messages::GameMessage::s_classInfoParentSet).",0x00c34de0,0x00c1c638,0x00c34de0
 101346,data,GameModeDialog::StaticClassInfo::s_guard,guard bit 0 of the one-time store of GameModeDialog class info parent (0xc01a3c),0x00c34de4,0x00c1e264,0x00c34de4
-101347,data,ConversationData::StaticMessageReceiverType::s_guard,guard bit 0 of its one-time init,0x00c34de8,0x00c1e268,0x00c34de8
+101347,data,ConversationData::StaticClassInfo::s_guard,guard bit 0 of its one-time init,0x00c34de8,0x00c1e268,0x00c34de8
 101348,data,GameModeDialog::AddResponse::s_continueText,"""the localised """"Continue"""" text object (string id 0x2c3aa), 0x28 bytes c34dec..c34e14; its cached std::wstring is at +8""",0x00c34dec,0x00c1e26c,0x00c34dec
 101349,data,,,0x00c34df4,0x00c1e274,0x00c34df4
 101350,data,GameModeDialog::AddResponse::s_guard,guard bit 0 of s_continueText,0x00c34e14,0x00c1e294,0x00c34e14
@@ -102592,7 +102592,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 102591,data,Physics::PhysicsScene::s_nxMat34VariableSetPool,,0x00c398e8,0x00c1a8d0,0x00c398e8
 102592,data,Physics::PhysicsScene::s_nxClothFloatVariableSetPool,"VariableSetPool<PhysicsNxClothVariableSet<float>> (at most 0x44 bytes in a 0x48 slot): constructed with capacity 0x1E by the startup initialiser 0x00AD37A0 (ctor 0x0082C120), destroyed by 0x00AD8A60; SetClothParameter (0x0082C8A8) allocates from it and PhysicsScene::ReleaseVariableSet (0x00823E87) releases into it.",0x00c39930,0x00c1a918,0x00c39930
 102593,data,Physics::PhysicsScene::s_nxVec3VariableSetPool,"VariableSetPool<PhysicsNxActorVariableSet<NxVec3>> (a 0x48 slot): capacity 0x1E by initialiser 0x00AD3760 (ctor 0x0082BFE0), destroyed by 0x00AD8A40; SetActorGlobalPosition (0x0082C7B9) allocates, ReleaseVariableSet (0x00823E3F) releases.",0x00c39978,0x00c1a960,0x00c39978
-102594,data,Physics::PhysicsScene::ReleaseVariableSet::s_nxUnknown16VariableSetPool,,0x00c399c0,0x00c1a9a8,0x00c399c0
+102594,data,Physics::PhysicsScene::s_nxUnknown16VariableSetPool,"The VariableSetPool<PhysicsNxActorVariableSet_Unknown16>, beside PhysicsScene's other pending-change pools; PhysicsScene::ReleaseVariableSet 0x00823DE0 releases into it. A class static like its siblings, not ReleaseVariableSet's local: DAODecomp's engine code matches only when it is declared so (2026-12-02).",0x00c399c0,0x00c1a9a8,0x00c399c0
 102595,data,Physics::PhysicsScene::s_nxQuatVariableSetPool,"VariableSetPool<PhysicsNxActorVariableSet<NxQuat>> (0x44 bytes before the next static at 0x00C39A4C): capacity 0x1E by initialiser 0x00AD3740 (ctor 0x0082BF30), destroyed by 0x00AD8A30; SetActorGlobalOrientation (0x0082C6C9) allocates, ReleaseVariableSet (0x00823E1B) releases.",0x00c39a08,0x00c1a9f0,0x00c39a08
 102596,data,Physics::PhysicsScene::AddRadialImpulse::s_shapeBuffer,"pointer to a 0x320-byte buffer (200 shape pointers) from operator new at 0x008225CC, allocated once; AddRadialImpulse hands it to the SDK's sphere-overlap query with a maximum of 0xC8 (0x00822602, scene vtable +0x1C4) and then walks the shapes it filled (0x00822620).",0x00c39a4c,0x00c1aa54,0x00c39a4c
 102597,data,Physics::PhysicsScene::AddRadialImpulse::s_guard,init guard dword of 102596,0x00c39a50,0x00c1aa58,0x00c39a50
