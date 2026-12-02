@@ -99,7 +99,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 98,function,IGUISystem::Clone,,0x00402b90,0x00402d10,0x00402b90
 99,function,IGUISystem::RegisterClass,,0x00402c10,0x00402d90,0x00402c10
 100,function,Input::DeviceStates::Get,,0x00402c30,0x00402db0,0x00402c30
-101,function,EclipseGame::Get,"No code of its own: one jmp to the function of the same name at 0x00401F30 (ID 55), whose callers pass their arguments the same way. Not a function of the source; the linker or the code generator made it (decomp-agent, 2026-11-20)",0x00402ca0,0x00402e20,0x00402ca0
+101,function,GetEclipseGame,"A second accessor of the game object: its whole body is a jmp to EclipseGame::Get 0x00401F30 (ID 55), and 163 calls reach it directly, so it is a function of the source, not the code generator's. INFERRED name: the exe does not hold one; DAODecomp builds it byte-identical as GetEclipseGame() in src/App/EclipseGame.cpp (2026-12-02).",0x00402ca0,0x00402e20,0x00402ca0
 102,function,EclipseGame::ShutdownUtilities,,0x00402cb0,0x00402e30,0x00402cb0
 103,function,AddInsManager::LoadAddInsXml,,0x00402ce0,0x00402e60,0x00402ce0
 104,function,EclipseGame::InitializeInput,,0x00402e10,0x00402f90,0x00402e10
@@ -107,7 +107,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 106,function,EclipseGame::SetTextureQuality,,0x00402e30,0x00402fb0,0x00402e30
 107,function,EclipseGame::Shutdown,,0x004031f0,0x00403370,0x004031f0
 108,function,EclipseGame::InitializeOnlineFeatures,,0x00403220,0x004033a0,0x00403220
-109,function,std::allocator<wchar_t>::allocate,,0x00403240,0x004033c0,0x00403240
+109,function,ECMemory::StringAllocator<wchar_t>::allocate,"ret 4, ecx unread: ECMemory::AllocateInPool 0x00413700 (count*2 bytes, 1, pool -1, the tag 0x00ADE43C), the engine's wide-string allocator rather than std::allocator's operator new; DAODecomp's StringAllocator instance builds it byte-identical (2026-12-02).",0x00403240,0x004033c0,0x00403240
 110,function,Stub::ReturnEmptyWString,,0x00403260,0x006ad670,0x00403260
 111,function,"SmartData::Attribute<ECBase::ECString,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::Attribute",,0x00403280,0x004033e0,0x00403280
 112,function,"SmartData::Attribute<ECBase::ECString,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::`scalar deleting destructor'",,0x00403300,0x00403460,0x00403300
