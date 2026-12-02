@@ -24203,25 +24203,25 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 24202,function,InputMapper::KeyWord::operator!=,,0x00880c20,0x004576a0,0x00880c20
 24203,function,InputWord::Validated,,0x00880c40,0x004576d0,0x00880c40
 24204,function,"std::pair<const int,std::wstring>::~pair",,0x00880cc0,0x00457750,0x00880cc0
-24205,function,"std::map<int,InputMapper::KeyRecord>::const_iterator::_Dec",,0x00880cd0,0x005dc7f0,0x00880cd0
-24206,function,"std::map<int,InputMapper::KeyRecord>::_Node::_Node",,0x00880d60,0x00457760,0x00880d60
-24207,function,"std::map<int,InputMapper::KeyRecord>::_Buynode",,0x00880dc0,0x00457830,0x00880dc0
-24208,function,"std::map<int,InputMapper::KeyRecord>::_Buynode::Catch_All@00880E3D",,0x00880e3d,0x004578ad,0x00880e3d
+24205,function,std::_Tree<?>::const_iterator::_Dec,"Shared code: called by Map<int,LocString>::insert (0x008819E0) and std::map<std::wstring,?>::insert (0x006F5EA0), so it is no one map's. It was std::map<int,InputMapper::KeyRecord>::const_iterator::_Dec (2026-12-02)",0x00880cd0,0x005dc7f0,0x00880cd0
+24206,function,"Map<int,LocString>::_Node::_Node",,0x00880d60,0x00457760,0x00880d60
+24207,function,"Map<int,LocString>::_Buynode",,0x00880dc0,0x00457830,0x00880dc0
+24208,function,"Map<int,LocString>::_Buynode::Catch_All@00880E3D",,0x00880e3d,0x004578ad,0x00880e3d
 24209,function,"std::map<int,std::wstring>::_Buynode",,0x00880e60,0x00457980,0x00880e60
 24210,function,"std::map<int,std::wstring>::_Buynode::Catch_All@00880EF1",,0x00880ef1,0x00457a11,0x00880ef1
-24211,function,"std::map<int,InputMapper::KeyRecord>::find",,0x00880f10,0x00457a30,0x00880f10
+24211,function,"Map<int,LocString>::find","The key is signed: the tree walk compares with jge (0x00880F2A) and jl (0x00880F4F); a node's value is a 0x28-byte LocString at +0x10, isnil at +0x39. It was std::map<int,InputMapper::KeyRecord>::find (decomp-agent, read 2026-12-02)",0x00880f10,0x00457a30,0x00880f10
 24212,function,"std::map<unsigned int,std::wstring>::find",,0x00880f80,0x00457aa0,0x00880f80
-24213,function,InputMapper::KeyRecordMap::Get,,0x00880ff0,0x00457b10,0x00880ff0
+24213,function,"Map<int,LocString>::GetOrDefault","ret 4: find (0x00880F10), then the found node's value (+0x10) or the map's default at this+0x10 (0x00881044), as WStringMap<?>::GetOrDefault does for its T; its one caller is InputWord::ToDisplayText. It was InputMapper::KeyRecordMap::Get (decomp-agent, read 2026-12-02)",0x00880ff0,0x00457b10,0x00880ff0
 24214,function,"std::map<int,std::wstring>::_Erase",,0x00881050,0x00457b70,0x00881050
 24215,function,InputWord::ToDisplayText,,0x00881090,0x00457bb0,0x00881090
-24216,function,"std::map<?,?>::_Insert",,0x00881310,0x00457ea0,0x00881310
+24216,function,"Map<int,LocString>::_Insert",,0x00881310,0x00457ea0,0x00881310
 24217,function,"std::map<?,?>::_Insert",,0x00881510,0x0085aeb0,0x00881510
 24218,function,"std::map<?,?>::erase",,0x00881710,0x004582a0,0x00881710
-24219,function,"std::map<?,?>::insert",,0x008819e0,0x00458570,0x008819e0
+24219,function,"Map<int,LocString>::insert","Its one caller is Map<int,LocString>::Insert (0x00881C70); it calls _Insert 0x00881310. It was std::map<?,?>::insert (2026-12-02)",0x008819e0,0x00458570,0x008819e0
 24220,function,InputNames::HasName,,0x00881aa0,0x004587e0,0x00881aa0
 24221,function,"std::map<?,?>::insert",,0x00881ae0,0x00458820,0x00881ae0
 24222,function,,,0x00881ba0,0x004588e0,0x00881ba0
-24223,function,InputMapper::KeyRecordMap::Add,,0x00881c70,0x004589b0,0x00881c70
+24223,function,"Map<int,LocString>::Insert","ret 8, returns a bool: copies the key and the LocString argument (byte +0, id +4, ECString +8 by 0x004C2510, bytes +0x24..+0x26) into a pair and inserts it (0x008819E0), returning the pair's bool; its one caller is InputMapper::BuildKeyNames, which fills the four key-text tables. It was InputMapper::KeyRecordMap::Add (decomp-agent, read 2026-12-02)",0x00881c70,0x004589b0,0x00881c70
 24224,function,"std::map<?,?>::insert",,0x00881d20,0x00458a60,0x00881d20
 24225,function,"std::map<unsigned int,std::wstring>::operator[]",,0x00881ee0,0x00458c20,0x00881ee0
 24226,function,"std::map<int,std::wstring>::~map",,0x00881fd0,0x00458d10,0x00881fd0
@@ -102746,10 +102746,10 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 102745,data,,,0x00c3b5bc,0x00c18b1c,0x00c3b5bc
 102746,data,InputNames::Get::s_instance,"the InputNames singleton (0x58 bytes to its guard at 0x00C3B650), the table that gives each input word a name (Register 0x00882010, NameOf 0x00882070, WordOf 0x008820F0); built on first Get, atexit 0x00AD8E80 named by the exe's own symbol.",0x00c3b5f8,0x00c18b58,0x00c3b5f8
 102747,data,InputNames::Get::s_guard,init guard dword of 102746,0x00c3b650,0x00c18bb0,0x00c3b650
-102748,data,g_keyboardKeyTexts,,0x00c3b654,0x00c18bb4,0x00c3b654
-102749,data,g_mouseKeyTexts,,0x00c3b68c,0x00c18bec,0x00c3b68c
-102750,data,g_axisTexts,,0x00c3b6c4,0x00c18c24,0x00c3b6c4
-102751,data,g_triggerTexts,,0x00c3b6fc,0x00c18c5c,0x00c3b6fc
+102748,data,g_keyboardKeyTexts,"Map<int,LocString> (0x38 bytes: the tree, a default key at +0xC and a default LocString at +0x10), the keyboard keys' texts; the mouse, axis and trigger tables follow at 0x38 steps; filled by InputMapper::BuildKeyNames through Map<int,LocString>::Insert (0x00881C70) (decomp-agent, read 2026-12-02)",0x00c3b654,0x00c18bb4,0x00c3b654
+102749,data,g_mouseKeyTexts,"Map<int,LocString> (0x38 bytes), as g_keyboardKeyTexts (0x00C3B654)",0x00c3b68c,0x00c18bec,0x00c3b68c
+102750,data,g_axisTexts,"Map<int,LocString> (0x38 bytes), as g_keyboardKeyTexts (0x00C3B654)",0x00c3b6c4,0x00c18c24,0x00c3b6c4
+102751,data,g_triggerTexts,"Map<int,LocString> (0x38 bytes), as g_keyboardKeyTexts (0x00C3B654)",0x00c3b6fc,0x00c18c5c,0x00c3b6fc
 102752,data,g_shiftPrefixText,,0x00c3b734,0x00c18c94,0x00c3b734
 102753,data,,,0x00c3b73c,0x00c18c9c,0x00c3b73c
 102754,data,g_ctrlPrefixText,,0x00c3b75c,0x00c18cbc,0x00c3b75c
