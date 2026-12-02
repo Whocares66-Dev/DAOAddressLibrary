@@ -780,7 +780,7 @@ def eh_rows():
 
 def work(limit=None):
     """The table's rows and the fixes, as the script wants them."""
-    rows, ours = [], {}
+    rows, ours, named = [], {}, set()
     with open(ROOT / "data" / "addresses.csv", newline="", encoding="utf-8") as f:
         for row in csv.DictReader(f):
             cell = row[BUILD]
@@ -788,12 +788,23 @@ def work(limit=None):
                 continue
             if row["kind"] == "data" and not row["name"]:
                 continue
+            address = int(cell, 16)
             parts = ghidra_parts(row["name"])
-            rows.append((row["kind"], int(cell, 16), parts))
             if parts:
-                ours.setdefault(int(cell, 16), set()).update(
+                ours.setdefault(address, set()).update(
                     {row["name"], "::".join(parts), parts[-1]}
                 )
+            # Where this build's linker folded two functions another build keeps
+            # apart, two IDs share the address and may hold different names (16
+            # pairs such as 3557 std::vector<unsigned int>::operator= and 103335
+            # std::vector<?>::operator=, 2026-12-02). Ghidra has one function
+            # there: the lowest ID's name is the one it gets, or each sync
+            # renamed it twice.
+            if row["kind"] == "function" and parts:
+                if address in named:
+                    continue
+                named.add(address)
+            rows.append((row["kind"], address, parts))
     path = ROOT / "data" / "ghidra_fixes.csv"
     with open(path, newline="", encoding="utf-8") as f:
         fixes = [

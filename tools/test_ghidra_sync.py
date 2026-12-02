@@ -168,6 +168,19 @@ class Work(unittest.TestCase):
                 ),
             )
 
+    def test_a_folded_address_gets_one_name(self):
+        # 3557 and 103335 share GOG 0x0048D870 under different names; the
+        # lower ID's is the one Ghidra is given.
+        rows, _fixes = work()
+        names = [
+            parts
+            for kind, a, parts in rows
+            if kind == "function" and a == 0x0048D870 and parts
+        ]
+        self.assertEqual(len(names), 1)
+        self.assertEqual(names[0][-1], "operator=")
+        self.assertIn("unsigned", "::".join(names[0]))
+
     def test_registers_rows_name_registers_and_a_stack(self):
         # eax,edx|8 or ecx|4c: registers, then what of the stack and who pops it.
         import re
