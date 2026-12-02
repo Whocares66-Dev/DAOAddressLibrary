@@ -30540,8 +30540,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 30539,function,,,0x009c49b0,0x0099b600,0x009c49b0
 30540,function,,,0x009c4b20,0x0099b7d0,0x009c4b20
 30541,function,,,0x009c4cb0,0x0099b960,0x009c4cb0
-30542,function,GASMatrixObject::SetMatrix,"Scaleform 2.1.57 unique string match: "", GASValue(m.M_[0][2]));
-    SetConstMemberRaw(psc""",0x009c4df0,0x0099baa0,0x009c4df0
+30542,function,GASMatrixObject::SetMatrix,"Scaleform 2.1.57 unique string match: "", GASValue(m.M_[0][2])); SetConstMemberRaw(psc""",0x009c4df0,0x0099baa0,0x009c4df0
 30543,function,,,0x009c4f20,0x0099bbd0,0x009c4f20
 30544,function,GASMatrixProto::ToString,"Scaleform 2.1.57 GASNameFunction GAS_MatrixFunctionTable at 0x00B53CE8 (""toString"", 13/13 table hits)",0x009c5070,0x0099bd20,0x009c5070
 30545,function,GASMatrixProto::concat,"Native of ActionScript's concat: the name/function table at 0x00B53CE8, which GASMatrixProto's constructor installs, pairs it with ""concat"" (2026-11-20).",0x009c5380,0x0099c030,0x009c5380
@@ -95712,7 +95711,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 95710,data,DirtySDK::g_memGroupStack,"Memory-group stack of DirtyMemGroupEnter; depth at 0x00C1E73C, first pushed element at index 1.",0x00bf2038,0x00bec038,0x00bf2038
 95711,data,,,0x00bf2078,0x00bec078,0x00bf2078
 95712,data,Renderer::ShadowMaps::Update::s_blurWidth,,0x00bf2084,0x00c0d294,0x00bf2084
-95713,data,Renderer::ShadowMaps::Partition::FitProjection::s_boundsSmoothing,,0x00bf2088,0x00c0d298,0x00bf2088
+95713,data,Renderer::ShadowMaps::Partition::s_boundsSmoothing,"It was Renderer::ShadowMaps::Partition::FitProjection::s_boundsSmoothing (decomp-agent): External-linkage static float (0x00BF2088) read in Partition::FitProjection (0x00453240); exe spills it to [esp+0x14] before writing casterBounds, proving external linkage rather than untaken function-local static (2026-11-26)",0x00bf2088,0x00c0d298,0x00bf2088
 95714,data,Renderer::ShadowMaps::s_overrideReach,float 15.0; copied to 0x00BF20BC when g_shadowRangeOverrideSq is above 0,0x00bf208c,0x00c0d29c,0x00bf208c
 95715,data,Renderer::ShadowMaps::SetLightDirection::s_lightAngleLimit,,0x00bf2090,0x00c0d2a0,0x00bf2090
 95716,data,g_shadowRangeOverrideSq,,0x00bf2094,0x00c0d2a4,0x00bf2094
@@ -99689,7 +99688,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 99687,data,INetLayer::typeinfo,,0x00c1cb68,0x00c0bc14,0x00c1cb68
 99688,data,CNetLayer::typeinfo,,0x00c1cb80,0x00c0bc2c,0x00c1cb80
 99689,data,EC::WorldTimer::typeinfo,,0x00c1cb98,0x00c0bd6c,0x00c1cb98
-99690,data,CResGFF::CResGFF::s_versionString,"char const* initial 0xb58c6c = ""V3.2"", the GFF version the constructor accepts; real size 4",0x00c1cbb4,0x00c0bda4,0x00c1cbb4
+99690,data,CResGFF::s_versionString,"char const* initial 0xb58c6c = ""V3.2"", the GFF version the constructor accepts; real size 4 It was CResGFF::CResGFF::s_versionString (decomp-agent): 0x00C1CBB4 alias for double-prefix typo CResGFF::CResGFF::s_versionString (2026-11-26)",0x00c1cbb4,0x00c0bda4,0x00c1cbb4
 99691,data,CExoGFF::typeinfo,,0x00c1cbb8,0x00c0bddc,0x00c1cbb8
 99692,data,GeodesicSphere::GeodesicSphere::s_icosahedronIndices,,0x00c1cbd0,0x00c0bb20,0x00c1cbd0
 99693,data,ReceiveUDPTask::typeinfo,,0x00c1ccc0,0x00c0bf44,0x00c1ccc0
@@ -99964,7 +99963,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 99962,data,,,0x00c1eb70,0x00c31770,0x00c1eb70
 99963,data,Renderer::Renderer::Renderer::s_physicsMaterialName,,0x00c1eb74,0x00c31774,0x00c1eb74
 99964,data,Renderer::Renderer::Renderer::s_physicsSemanticName,,0x00c1eb90,0x00c31790,0x00c1eb90
-99965,data,std::vector<std::wstring>::s_default2,Constructed with std::wstring::wstring and destroyed with ~wstring; SaveQueuedScreenshots returns it for an out-of-range index. Container form inferred.,0x00c1ebb0,0x00c317b0,0x00c1ebb0
+99965,data,Renderer::VectorAtOrEmpty<Renderer::ShaderParameter>::s_default,"A 0x40-byte default element built at startup by 0x00ACE6E0: an ECString at +0 (ECString(const wchar_t*) 0x004C2480), +0x1C..+0x30 zeroed and -1 at +0x3C, atexit destructor 0x00AD54B0; Renderer::SaveQueuedScreenshots (0x0045A500) returns it for an out-of-range index. It was std::vector<std::wstring>::s_default2, but a wstring is 0x1C bytes; decomp-agent matches SaveQueuedScreenshots byte-identical with it as VectorAtOrEmpty<ShaderParameter>'s default (2026-11-28, read in the exe 2026-12-02).",0x00c1ebb0,0x00c317b0,0x00c1ebb0
 99966,data,,,0x00c1ebcc,0x00c317cc,0x00c1ebcc
 99967,data,,,0x00c1ebd0,0x00c317d0,0x00c1ebd0
 99968,data,,,0x00c1ebd4,0x00c317d4,0x00c1ebd4
@@ -100707,11 +100706,11 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 100705,data,GraphicsStructures::GraphicsStructuresManager::CreateObject::s_guard,guard word for s_doneEvent and s_task,0x00c31fb8,0x00c23298,0x00c31fb8
 100706,data,ECBase::ECDynArray<Multithreading::SynchSafePointer<GraphicsStructures::Morph>>::s_default,"Null SynchSafePointer (8 bytes; dynamic initialiser 0x00ACFA80, atexit 0x00AD5FC0) returned for an index past the end of the manager's array of morph pointers; read by GraphicsStructuresManager::GetMemoryFootprint 0x00573A00, FindOrLoadMorph 0x0057ADA0, PurgeExpired 0x0057ABC0 and VectorBackOrDefault 0x00574D10. INFERRED element type.",0x00c31fbc,0x00c232a4,0x00c31fbc
 100707,data,GraphicsStructures::ParticleRandomSeedSpread,,0x00c31fc4,0x00c238dc,0x00c31fc4
-100708,data,GraphicsStructures::ObjectNodeMeshBlueprint::Instantiate::s_diffuseName,,0x00c31fcc,0x00c23850,0x00c31fcc
-100709,data,GraphicsStructures::ObjectNodeMeshBlueprint::Instantiate::s_normalMapName,,0x00c31fe8,0x00c2386c,0x00c31fe8
-100710,data,GraphicsStructures::ObjectNodeMeshBlueprint::Instantiate::s_specularMaskName,,0x00c32004,0x00c23888,0x00c32004
-100711,data,GraphicsStructures::ObjectNodeMeshBlueprint::Instantiate::s_tintMaskName,,0x00c32020,0x00c238a4,0x00c32020
-100712,data,GraphicsStructures::ObjectNodeMeshBlueprint::Instantiate::s_heraldryMapName,,0x00c3203c,0x00c238c0,0x00c3203c
+100708,data,GraphicsStructures::s_diffuseName,It was GraphicsStructures::ObjectNodeMeshBlueprint::Instantiate::s_diffuseName (decomp-agent): CRT-startup global ECBase::ECString initialized at 0x00ACFAA0 with atexit dtor 0x00AD5FF0 (cannot be function-local static); used by GraphicsStructures::ObjectNodeMeshBlueprint::Instantiate (0x0057D010) (2026-11-26),0x00c31fcc,0x00c23850,0x00c31fcc
+100709,data,GraphicsStructures::s_normalMapName,It was GraphicsStructures::ObjectNodeMeshBlueprint::Instantiate::s_normalMapName (decomp-agent): CRT-startup global ECBase::ECString initialized at 0x00ACFAC0 with atexit dtor 0x00AD6000 (cannot be function-local static); used by GraphicsStructures::ObjectNodeMeshBlueprint::Instantiate (0x0057D010) (2026-11-26),0x00c31fe8,0x00c2386c,0x00c31fe8
+100710,data,GraphicsStructures::s_specularMaskName,It was GraphicsStructures::ObjectNodeMeshBlueprint::Instantiate::s_specularMaskName (decomp-agent): CRT-startup global ECBase::ECString initialized at 0x00ACFAE0 with atexit dtor 0x00AD6010 (cannot be function-local static); used by GraphicsStructures::ObjectNodeMeshBlueprint::Instantiate (0x0057D010) (2026-11-26),0x00c32004,0x00c23888,0x00c32004
+100711,data,GraphicsStructures::s_tintMaskName,It was GraphicsStructures::ObjectNodeMeshBlueprint::Instantiate::s_tintMaskName (decomp-agent): CRT-startup global ECBase::ECString initialized at 0x00ACFB00 with atexit dtor 0x00AD6020 (cannot be function-local static); used by GraphicsStructures::ObjectNodeMeshBlueprint::Instantiate (0x0057D010) (2026-11-26),0x00c32020,0x00c238a4,0x00c32020
+100712,data,GraphicsStructures::s_heraldryMapName,It was GraphicsStructures::ObjectNodeMeshBlueprint::Instantiate::s_heraldryMapName (decomp-agent): CRT-startup global ECBase::ECString initialized at 0x00ACFB20 with atexit dtor 0x00AD6030 (cannot be function-local static); used by GraphicsStructures::ObjectNodeMeshBlueprint::Instantiate (0x0057D010) (2026-11-26),0x00c3203c,0x00c238c0,0x00c3203c
 100713,data,,,0x00c32058,0x00c1df2c,0x00c32058
 100714,data,g_meshVertexDeclaratorTemplate,"GFF4 struct-template index returned by Gff4::FlatFile::AddAlignedTemplate 0x0056F0D0 in MeshBuilderXML2::DefineMeshTemplates 0x00582CD0 for the vertex-declarator struct (fields 8026-8031: stream, offset, datatype, usage, usage index, method); ORed with 0xC0000000 (list of structs) as the type of MeshChunkVertexDeclarator (label 8025) at 0x00583090 and read by MeshChunkXMLBuilder::WriteVertexDeclarators 0x0057FBE0.",0x00c3205c,0x00c23648,0x00c3205c
 100715,data,g_meshChunkBoundsTemplate,"GFF4 struct-template index from AddAlignedTemplate in DefineMeshTemplates 0x00582CD0 for the chunk-bounds struct (box min 8017, box max 8018, sphere 8019); ORed with 0x40000000 (struct) as the type of MeshChunkBounds (label 8020) at 0x00583056.",0x00c32060,0x00c2364c,0x00c32060
@@ -101258,13 +101257,13 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 101256,data,,,0x00c346c8,,0x00c346c8
 101257,data,,,0x00c34700,,0x00c34700
 101258,data,,,0x00c34738,,0x00c34738
-101259,data,GameModeController::HandleMessage_TakeScreenshotMessage::s_screenshotPrefix,,0x00c34770,0x00c1dd00,0x00c34770
+101259,data,GameModeController::s_screenshotPrefix,"It was GameModeController::HandleMessage_TakeScreenshotMessage::s_screenshotPrefix (decomp-agent): CRT-startup global ECString initialized at 0x00ADB938->0x00AD0B10 with atexit dtor 0x00AD6C90 and NO function-local static guard in GameModeController::HandleMessage_TakeScreenshotMessage (0x00642050, 2551B, 0 bytes differ) (2026-11-26)",0x00c34770,0x00c1dd00,0x00c34770
 101260,data,,,0x00c3478c,0x00c1dd1c,0x00c3478c
 101261,data,,,0x00c34790,0x00c1dd20,0x00c34790
 101262,data,,,0x00c347a4,0x00c1dd34,0x00c347a4
 101263,data,SaveGame::IsSupportedVersion::s_acceptOldBuilds,,0x00c347a8,0x00c1dafc,0x00c347a8
 101264,data,ECBase::ECDynArray<CreatureProperty*>::s_default,,0x00c347ac,0x00c1db00,0x00c347ac
-101265,data,World::g_raycastResults,,0x00c347b0,0x00c1db08,0x00c347b0
+101265,data,World::Raycast::g_raycastResults,It was World::g_raycastResults (decomp-agent): 0x00C347B0 is function-local static guarded by World::Raycast::s_guard 0x00C347C0 with ctor+atexit inside World::Raycast 0x006497A0 (483/483B 0 bytes differ) (2026-11-28),0x00c347b0,0x00c1db08,0x00c347b0
 101266,data,,,0x00c347b4,0x00c1db0c,0x00c347b4
 101267,data,,,0x00c347b8,0x00c1db10,0x00c347b8
 101268,data,World::Raycast::s_guard,"guard bit 0 for the on-first-call construction of g_raycastResults (ctor 0x5d1da0, atexit 0xad6cf0)",0x00c347c0,0x00c1db18,0x00c347c0
@@ -101311,8 +101310,8 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 101309,data,ECBase::ECDynArray<std::wstring*>::s_default,"Out-of-range slot returned by ECDynArray<std::wstring*>::At (0x00a2dab0), named for the type.",0x00c34b84,0x00c1dfd0,0x00c34b84
 101310,data,ECBase::ECDynArray<CGameEffect*>::s_default,,0x00c34b88,0x00c1dfd8,0x00c34b88
 101311,data,ECBase::ECDynArray<Command*>::s_default,,0x00c34b8c,0x00c1dfdc,0x00c34b8c
-101312,data,g_skipCharGenKey,,0x00c34b90,0x00c1dfe0,0x00c34b90
-101313,data,g_debugOptionsKey,,0x00c34bac,0x00c1dffc,0x00c34bac
+101312,data,ScriptCommand::READINIENTRY::g_skipCharGenKey,It was g_skipCharGenKey (decomp-agent): Function-local static ECBase::ECString in ScriptCommand::READINIENTRY (0x00674E90) guarded by 0x00C34BC8 bit 2 with atexit dtor 0x00AD6E00 (2026-11-26),0x00c34b90,0x00c1dfe0,0x00c34b90
+101313,data,ScriptCommand::READINIENTRY::g_debugOptionsKey,It was g_debugOptionsKey (decomp-agent): Function-local static ECBase::ECString in ScriptCommand::READINIENTRY (0x00674E90) guarded by 0x00C34BC8 bit 1 with atexit dtor 0x00AD6E10 (2026-11-26),0x00c34bac,0x00c1dffc,0x00c34bac
 101314,data,ScriptCommand::READINIENTRY::s_guard,"""guard bits for the function-static strings of READINIENTRY (bit 0: L""""DebugOptions"""" at c34bac)""",0x00c34bc8,0x00c1e018,0x00c34bc8
 101315,data,FixedArray<unsigned int>::s_default,"InitTargetHookTables calls FixedArray<unsigned int>::Resize on the array whose out-of-range slot this is, then fills it.",0x00c34bcc,0x00c1e01c,0x00c34bcc
 101316,data,SaveGame::s_areaTemplate,,0x00c34bd0,0x00c1e020,0x00c34bd0
@@ -101535,7 +101534,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 101533,data,SmartData::IndexedPointerMemberLookup<ECBase::ECDynArray<PlotTip*>>::GetMemberName::s_guard,"4-byte (a dword whose bit 0 is the flag) MSVC guard for the function static s_name (ID 101532) of SmartData::IndexedPointerMemberLookup<ECBase::ECDynArray<PlotTip*>>::GetMemberName: tested at 0x006efdd5, set at 0x006efddd on the first call, cleared by the exception funclet 0x00aa7a90 if the constructor throws.",0x00c35c8c,0x00c1f164,0x00c35c8c
 101534,data,"SmartData::IndexedMemberLookup<ECBase::ECDynArray<SmartData::Attribute<TlkString,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>>::GetMemberName::s_name","std::wstring (0x1c) function static: the decimal string of the index, built by ScriptBackend::ForScript_IntToString 0x004c2b10 at 0x006f0ccf and returned by SmartData::IndexedMemberLookup<ECBase::ECDynArray<SmartData::Attribute<TlkString,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>>::GetMemberName (ID 15653) as the member's name; constructed on first call by std::wstring::wstring at 0x006f0ca3 (under the guard dword of the row beside), destroyed at exit by the atexit stub 0x00ad7390.",0x00c35c90,0x00c1f168,0x00c35c90
 101535,data,"SmartData::IndexedMemberLookup<ECBase::ECDynArray<SmartData::Attribute<TlkString,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>>::GetMemberName::s_guard","4-byte (a dword whose bit 0 is the flag) MSVC guard for the function static s_name (ID 101534) of SmartData::IndexedMemberLookup<ECBase::ECDynArray<SmartData::Attribute<TlkString,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>>::GetMemberName: tested at 0x006f0c95, set at 0x006f0c9d on the first call, cleared by the exception funclet 0x00aa7b40 if the constructor throws.",0x00c35cac,0x00c1f184,0x00c35cac
-101536,data,DebugOptions::LoadFromDragonAgeIni::s_iniSectionName,,0x00c35cb0,0x00c1f188,0x00c35cb0
+101536,data,DebugOptions::s_iniSectionName,"It was DebugOptions::LoadFromDragonAgeIni::s_iniSectionName (decomp-agent): CRT-startup global ECString initialized at 0x00AD1880 with atexit dtor 0x00AD73B0 and NO function-local static guard in DebugOptions::LoadFromDragonAgeIni (0x006F9F60, 624B, 0 bytes differ) (2026-11-26)",0x00c35cb0,0x00c1f188,0x00c35cb0
 101537,data,UsePlotActionMessage::GetType::s_guard,"Bit 0 guard of GetType's one-time write of UsePlotActionMessage::s_classInfo.parent; the same bit is tested by InitType, RegisterHandler_UsePlotActionMessage, which inline the same link. It is also the outer guard of the nested GameMessage link (Messages::GameMessage::s_classInfoParentSet).",0x00c35ccc,0x00c1c68c,0x00c35ccc
 101538,data,ArmyControl::StaticClassInfo::s_guard,function-static guard word for ArmyControl's class-info build,0x00c35cd0,0x00c1f1a4,0x00c35cd0
 101539,data,ECBase::ECDynArray<ArmyInfo*>::s_default,,0x00c35cd4,0x00c1f1a8,0x00c35cd4
@@ -102611,7 +102610,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 102609,data,ECBase::ECDynArray<Physics::PhysicsActor*>::s_default,,0x00c39aa8,0x00c1ab38,0x00c39aa8
 102610,data,,,0x00c39aac,0x00c1ab3c,0x00c39aac
 102611,data,,,0x00c39ab4,0x00c1ab44,0x00c39ab4
-102612,data,Physics::s_infinity,,0x00c39ae4,0x00c466fc,0x00c39ae4
+102612,data,Physics::s_infinity,"The compiler emits it as the COFF symbol _s_infinity (decomp-agent): VC8 emits internal-linkage namespace-scope static const float Physics::s_infinity (0x00C39AE4, CRT-initialized at 0x00AD3838) as COFF symbol _s_infinity (demangled s_infinity); required by JointPrototype ctors (0x00832170, 0x00832270) for single fld/fst/fstp (2026-11-26)",0x00c39ae4,0x00c466fc,0x00c39ae4
 102613,data,ECBase::ECDynArray<Physics::PhysicsScene*>::s_default,"4-byte null pointer returned for an out-of-range index of PhysicsWorld's scene array at this+8, whose elements AddImpulseToAllActors (0x00837290) and AddRadialImpulse (0x008372D2, which calls PhysicsScene::AddRadialImpulse 0x00822540 on the element) use. INFERRED for the element type",0x00c39ae8,0x00c1aad8,0x00c39ae8
 102614,data,,,0x00c39aec,,0x00c39aec
 102615,data,ECBase::ECDynArray<Console::ConsoleString*>::s_default,,0x00c39af0,0x00c1a5d8,0x00c39af0
@@ -102759,7 +102758,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 102757,data,,,0x00c3b78c,0x00c18cec,0x00c3b78c
 102758,data,g_unknownKeyText,,0x00c3b7ac,0x00c18d0c,0x00c3b7ac
 102759,data,,,0x00c3b7b4,0x00c18d14,0x00c3b7b4
-102760,data,InputMapper::BuildKeyNames::s_keyCodesByName,,0x00c3b7d4,0x00c18d34,0x00c3b7d4
+102760,data,InputMapper::s_keyCodesByName,"It was InputMapper::BuildKeyNames::s_keyCodesByName (decomp-agent): Non-trivial WStringMap<unsigned int> global in .bss immediately after g_unknownKeyText (0xC3B7AC+0x28=0xC3B7D4) accessed with no function-local static init guard in InputMapper::BuildKeyNames (0x00882680, 48856B, 0 bytes differ across all 48856 bytes) (2026-11-26)",0x00c3b7d4,0x00c18d34,0x00c3b7d4
 102761,data,g_inputModes,,0x00c3b800,0x00c18d60,0x00c3b800
 102762,data,,,0x00c3b804,,0x00c3b804
 102763,data,,,0x00c3b83c,,0x00c3b83c
