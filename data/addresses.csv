@@ -2641,7 +2641,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 2640,function,Renderer::LightManagerDefault::GetSun,,0x004625d0,0x0089c860,0x004625d0
 2641,retired,,,,,
 2642,function,Renderer::LightList::RefreshBrightness,,0x00462790,0x0089ca20,0x00462790
-2643,function,Renderer::LightManagerDefault::BeginUpdate,,0x00462800,0x0089ca90,0x00462800
+2643,function,ECBase::ECDynArray<General::SafePointer<Renderer::ObjectNodeLightReference>*>::Back,"Back or default: an empty array returns its s_default (0x0046288F mov eax,0x00C1EF2C), not the stock vector::back; the body of ECDynArray<?>::Back (0x00401740) for another 4-byte T. Its one caller is SafePointerList<Renderer::ObjectNodeLightReference>::~SafePointerList. It was std::vector<...>::back (decomp-agent, read 2026-12-02)",0x00462800,0x0089ca90,0x00462800
 2644,function,std::vector<General::SafePointer<Renderer::ObjectNodeLightReference> *>::back,,0x00462840,0x0089cad0,0x00462840
 2645,function,General::SafePointerList<Renderer::ObjectNodeLightReference>::RemoveReference,,0x004628a0,0x0089cb30,0x004628a0
 2646,function,General::SafePointer<Renderer::ObjectNodeLightReference>::Reset,,0x00462920,0x0089cbb0,0x00462920
@@ -6420,7 +6420,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 6419,function,Graphics::MaterialTemp::GetMaterial,,0x0050d070,0x007f7450,0x0050d070
 6420,function,Graphics::MaterialBuilderXML2::StartElement,,0x0050d090,0x007f7470,0x0050d090
 6421,function,Graphics::MaterialShader::MaterialShader,,0x0050d8f0,0x007fbd40,0x0050d8f0
-6422,function,std::allocator<std::wstring>::destroy,,0x0050d980,0x007fbea0,0x0050d980
+6422,function,ECBase::ECDynArray<std::wstring>::Back,"Back or default: an empty array returns 0x00BF5E30 (0x0050DA12), a 0x1C-byte string static in .data (size 0, capacity 7 at +0x18), the only code that reads it. A third such static beside ECDynArray<std::wstring>::s_default's two and ECDynArray<ECBase::ECString>'s, so the element type is open (wstring containers are ECString, 2026-11-23). Callers: MaterialStateBuilderXML2::ReadAttributes and EndElement. It was std::vector<std::wstring>::back (decomp-agent, read 2026-12-02)",0x0050d980,0x007fbea0,0x0050d980
 6423,function,std::vector<std::wstring>::back,,0x0050d9b0,0x007fbed0,0x0050d9b0
 6424,function,std::_Destroy_range<std::wstring>,,0x0050da20,0x007fbf40,0x0050da20
 6425,function,"std::_Copy_opt<std::wstring*,std::wstring*>",,0x0050da60,0x007fbf80,0x0050da60
@@ -8888,8 +8888,8 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 8887,function,GraphicsStructures::ConstructMergeObjectTask::~ConstructMergeObjectTask,,0x00576b60,0x00754540,0x00576b60
 8888,function,GraphicsStructures::ConstructMergeObjectTask::`scalar deleting destructor',,0x00576be0,0x007545c0,0x00576be0
 8889,function,std::vector<MeshLightmapRecord>::resize,,0x00576c00,0x00713310,0x00576c00
-8890,function,std::vector<MeshLightmapRecord>::vector(const std::vector<MeshLightmapRecord>&),,0x00576d20,0x007137c0,0x00576d20
-8891,function,std::vector<MeshLightmapRecord>::operator=,,0x00576d80,0x00713820,0x00576d80
+8890,function,ECBase::ECDynArray<MeshLightmapRecord>::ECDynArray(const ECBase::ECDynArray<MeshLightmapRecord>&),"Zeroes first, last and end (+4, +8, +0xC), then assigns through the vector's operator= (0x00576640); ret 4. MeshLightmapRecord is 0x48 bytes with strings at +0 and +0x2C (destroyed at 0x00573FB0..0x00573FCA). It was std::vector<MeshLightmapRecord>::vector(const std::vector<MeshLightmapRecord>&) (decomp-agent, read 2026-12-02)",0x00576d20,0x007137c0,0x00576d20
+8891,function,ECBase::ECDynArray<MeshLightmapRecord>::operator=,"Calls the vector's operator= (0x00576640) and returns this; ret 4. It was std::vector<MeshLightmapRecord>::operator= (decomp-agent, read 2026-12-02)",0x00576d80,0x00713820,0x00576d80
 8892,function,std::vector<Multithreading::SynchSafePointer<?>>::resize,,0x00576da0,0x004ef670,0x00576da0
 8893,function,GraphicsStructures::ObjectParams::ObjectParams(const GraphicsStructures::ObjectParams&),,0x00576e90,0x00713c00,0x00576e90
 8894,function,GraphicsStructures::ObjectParams::operator=,,0x00576f40,0x00713840,0x00576f40
@@ -8897,7 +8897,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 8896,function,GraphicsStructures::ConstructMergeObjectTask::Reset,,0x00577070,0x007546b0,0x00577070
 8897,function,stdext::_Hash<?>::~_Hash,,0x00577140,0x00754780,0x00577140
 8898,function,GraphicsStructures::GraphicsStructuresManager::CreateMergeObject,,0x005771b0,0x007547f0,0x005771b0
-8899,function,std::vector<MeshLightmapRecord>::_Tidy,,0x00577310,0x00754950,0x00577310
+8899,function,ECBase::ECDynArray<MeshLightmapRecord>::Clear,"Clear(bool), ret 4: true erases every element (0x00575500), destroys them (0x00573F80) and frees the storage; false builds a default record (0x005730C0) and resizes to 0 with it (0x00576C00). It was std::vector<MeshLightmapRecord>::_Tidy (decomp-agent, read 2026-12-02)",0x00577310,0x00754950,0x00577310
 8900,function,ECBase::ECDynArray<MeshLightmapRecord>::ECDynArray(unsigned int),,0x00577430,0x007141e0,0x00577430
 8901,function,GraphicsStructures::ConstructObjectTask::ConstructObjectTask,,0x005774a0,0x00754aa0,0x005774a0
 8902,function,GraphicsStructures::ConstructObjectTask::Reset,,0x00577520,0x00754b20,0x00577520
@@ -96077,7 +96077,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 96076,data,Graphics::MaterialPassTemp::typeinfo,,0x00bf5dac,0x00c0b3b0,0x00bf5dac
 96077,data,Graphics::MaterialBuilderXML2::typeinfo,,0x00bf5dd4,0x00c0b3d8,0x00bf5dd4
 96078,data,Graphics::MaterialStateBuilderXML2::typeinfo,,0x00bf5e00,0x00c0b830,0x00bf5e00
-96079,data,,,0x00bf5e30,0x00c0b860,0x00bf5e30
+96079,data,,"A 0x1C-byte string (size 0, capacity 7 at +0x18) returned by ECDynArray<std::wstring>::Back (0x0050D9B0) for an empty array, its only reader; which element type it belongs to is open (2026-12-02)",0x00bf5e30,0x00c0b860,0x00bf5e30
 96080,data,,,0x00bf5e34,0x00c0b864,0x00bf5e34
 96081,data,,,0x00bf5e44,0x00c0b874,0x00bf5e44
 96082,data,,,0x00bf5e48,0x00c0b878,0x00bf5e48
@@ -100009,7 +100009,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 100008,data,Math::Vector4f::NormalizedXYZ::s_guard,"Init guard word of NormalizedXYZ::s_unitX, tested at 0x004620c4 and set at 0x004620ce.",0x00c1ef20,0x00c1c580,0x00c1ef20
 100009,data,,,0x00c1ef24,0x00c22f24,0x00c1ef24
 100010,data,ECBase::ECDynArray<GraphicsStructures::ILight*>::s_default,"A null pointer returned in place of an out-of-range element of the vector of light nodes an object lists through its slot 0xB4: LightManagerDefault::AddLights 0x00464E9A (three reads, then calls slots 0x14 and 0x10 of the element) and RemoveLights; 31 users in all, EC::Cutscene::Actor binds among them. Element type INFERRED INFERRED",0x00c1ef28,0x00c218d0,0x00c1ef28
-100011,data,,,0x00c1ef2c,0x00c31804,0x00c1ef2c
+100011,data,ECBase::ECDynArray<General::SafePointer<Renderer::ObjectNodeLightReference>*>::s_default,"Out-of-range default element (a null pointer), returned by ECDynArray<SafePointer<ObjectNodeLightReference>*>::Back (0x00462840), its only reader (2026-12-02)",0x00c1ef2c,0x00c31804,0x00c1ef2c
 100012,data,Renderer::VectorAtOrEmpty<General::SafePointer<Renderer::ObjectNodeLightReference>>::s_default,default 8-byte SafePointer element,0x00c1ef30,0x00c31808,0x00c1ef30
 100013,data,g_lastProjectedScreenX,"Dword: ICameraInternal::ProjectToScreenInt 0x0046573C stores the x it just returned through its out parameter; no immediate reader found, so it is a leftover (or debug) copy.",0x00c1ef38,0x00c31bd0,0x00c1ef38
 100014,data,g_lastProjectedScreenY,Dword: ICameraInternal::ProjectToScreenInt 0x00465744 stores the y it just returned; no immediate reader found.,0x00c1ef3c,0x00c31bd4,0x00c1ef3c
