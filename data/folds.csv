@@ -191,3 +191,6 @@ id,name,evidence
 9853,"ECBase::ECDynArray<std::pair<ECBase::ECString,ECBase::ECString>>::At","0x005B7170 returns element[i] if i < size else s_default; called on ECDynArray<pair<ECString,ECString>> in CCArea::Load 0x0068B1B0 (3286/3286B) (2026-11-29)"
 12958,FixedArray<float>::At,"Both calls at 0x00671E0D and 0x00671E82 select the same 25-byte accessor as ECStaticArray<float>::At, including the fallback relocation at 0x00C34AA4."
 6557,GASWithStackEntry::~GASWithStackEntry,"one body with GPtr<GFxMovieView>::~GPtr at 0x005109E0; decomp-agent's checker matches it under either name (2026-12-01)"
+14358,CCPlaceable::SetPlotDestination,"slot 97 of CCPlaceable's vftable holds this body as well as CCCreature's; both classes derive straight from CCObject, whose slot is a no-op (2026-12-02)"
+17896,CCCreature::SetPlotGiver,"slot 98 of CCCreature's vftable holds this body as well as CCPlaceable's; both classes derive straight from CCObject, whose slot is a no-op (2026-12-02)"
+27895,std::ghashset_cached_entry<?>::ghashset_cached_entry,"Scaleform 2.1 GTL::ghashset_cached_entry copy constructor (#define GTL std in GTypes.h): the same four-dword copy; the ghash_set code at 0x009364A0, 0x00974270, 0x00973950, 0x00962380, 0x00960CE0 and 0x0090B410 calls it (decomp-agent, 2026-12-02)"

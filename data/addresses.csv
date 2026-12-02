@@ -14096,7 +14096,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 14095,function,CCCreature::SetRootMotionEndTime,,0x00695780,0x00586740,0x00695780
 14096,function,CCCreature::AnimationStepLength,,0x006957a0,0x00586760,0x006957a0
 14097,function,CCObject::OnAnimEventDetonateEmitter,,0x006958a0,0x00586860,0x006958a0
-14098,function,CCObject::GetModelObject,"(this) thiscall: the object's current model, as its interface at GraphicsStructures::Object+8 (vftable 0x00AF8434, GraphicsStructures::Object::vftable_at_8), or 0. It calls slot +0x60 of the CCObject vftable at this+0x70, CCObject::GetAnimation 0x0069A000 (the AnimBase at this+0x154), then returns [[anim+0x18]+4], AnimModelLods::currentModel. Callers then use that interface's slots: +0x4C AsAnimatable 0x0054F790 (lea eax,[ecx-8]: the Object itself, primary vftable 0x00AF85DC), +0x5C AsRenderable, +0x60 AsFaceAnimatable. 0x0054F790 sits in no other table, so a call through this result resolves to GraphicsStructures::Object. Read 2026-11-12.",0x006958d0,0x00586890,0x006958d0
+14098,function,CCObject::GetCurrentModel,"INFERRED name (2026-12-02): the non-virtual body that the virtual CCObject::GetModelObject (0x0069A100, ID 14210, slot 67 of CCObject and its 15 subclasses) jumps to; 49 calls reach it directly. (this) thiscall: the object's current model, as its interface at GraphicsStructures::Object+8 (vftable 0x00AF8434, GraphicsStructures::Object::vftable_at_8), or 0. It calls slot +0x60 of the CCObject vftable at this+0x70, CCObject::GetAnimation 0x0069A000 (the AnimBase at this+0x154), then returns [[anim+0x18]+4], AnimModelLods::currentModel. Callers then use that interface's slots: +0x4C AsAnimatable 0x0054F790 (lea eax,[ecx-8]: the Object itself, primary vftable 0x00AF85DC), +0x5C AsRenderable, +0x60 AsFaceAnimatable. 0x0054F790 sits in no other table, so a call through this result resolves to GraphicsStructures::Object. Read 2026-11-12.",0x006958d0,0x00586890,0x006958d0
 14099,function,CCObject::PlayOnAnimBase,,0x006958f0,0x005868b0,0x006958f0
 14100,function,CCObject::OnAnimationPlayed,"Virtual slot 69. Clears the byte at object+0x250. Its one caller is CCObject::Play (indirect call [vtable+0x114] at 0x0069B5EB, right after PlayOnAnimBase started the animation and +0x3D0 was zeroed); CCCreature overrides it to also run ResumeLookAt.",0x00695970,0x00586930,0x00695970
 14101,function,CCObject::ApplyRootMotion,,0x00695980,0x00586940,0x00695980
@@ -14208,7 +14208,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 14207,function,CCObject::GetObjectTimer,,0x0069a0c0,0x0058b3d0,0x0069a0c0
 14208,function,Stub::GetDword_0xE8,,0x0069a0d0,0x0058b3e0,0x0069a0d0
 14209,function,CCObject::MeleeRingSpot,,0x0069a0e0,0x0058b3f0,0x0069a0e0
-14210,function,CCObject::GetModelObject,"No code of its own: one jmp to the function of the same name at 0x006958D0 (ID 14098), whose callers pass their arguments the same way. Not a function of the source; the linker or the code generator made it (decomp-agent, 2026-11-20)",0x0069a100,0x0058b410,0x0069a100
+14210,function,CCObject::GetModelObject,"CCObject's virtual GetModelObject, slot 67 of CCObject's vftable and of 15 subclasses' (CCCreature, CCPlaceable, the triggers, CCWayPoint, Store, ...). Its whole body is a jmp to the non-virtual CCObject::GetCurrentModel 0x006958D0 (ID 14098), which direct calls use instead; DAODecomp builds it byte-identical as a virtual wrapper of a direct function (2026-12-02).",0x0069a100,0x0058b410,0x0069a100
 14211,function,CCObject::SetMouseOver,,0x0069a110,0x0058b420,0x0069a110
 14212,function,CCObject::RunEventScript`adjustor{112}',,0x0069a130,0x0058b440,0x0069a130
 14213,function,CCObject::~CCObject,,0x0069a140,0x0058b450,0x0069a140
@@ -14353,10 +14353,10 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 14352,function,CCCreature::HasEquippableSlotMatch,,0x0069f110,0x005902a0,0x0069f110
 14353,function,CCCreature::InPartyByte,,0x0069f140,0x005902d0,0x0069f140
 14354,function,CCCreature::UpdateApproachTimeout,,0x0069f150,0x005902e0,0x0069f150
-14355,function,CCObject::UpdateModelLoads,"No code of its own: one jmp to the function of the same name at 0x00695260 (ID 14066), whose callers pass their arguments the same way. Not a function of the source; the linker or the code generator made it (decomp-agent, 2026-11-20)",0x0069f170,0x00590300,0x0069f170
+14355,function,CCCreature::UpdateModelLoads,"CCCreature's override in slot 83, which CCObject and CCPlaceable fill with CCObject::UpdateModelLoads 0x00695260 (ID 14066): its whole body is a jmp there (2026-12-02).",0x0069f170,0x00590300,0x0069f170
 14356,function,CCCreature::SetModelLodLevel,,0x0069f180,0x00590310,0x0069f180
-14357,function,CCObject::SetModelLodMask,"No code of its own: one jmp to the function of the same name at 0x00695200 (ID 14063), whose callers pass their arguments the same way. Not a function of the source; the linker or the code generator made it (decomp-agent, 2026-11-20)",0x0069f1d0,0x00590360,0x0069f1d0
-14358,function,CCObject::SetPlotDestination,,0x0069f1e0,0x00657d80,0x0069f1e0
+14357,function,CCCreature::SetModelLodMask,"CCCreature's override in slot 82, which CCObject and CCPlaceable fill with CCObject::SetModelLodMask 0x00695200 (ID 14063): its whole body is a jmp there (2026-12-02).",0x0069f1d0,0x00590360,0x0069f1d0
+14358,function,CCCreature::SetPlotDestination,"Slot 97 (+0x184) of both CCCreature and CCPlaceable (CCObject itself has a no-op, 0x00455850, there): sets the byte CCObject+0x259 (is a plot destination) and, when it changed, calls UpdatePlotMarker (slot +0x18C), ret 4. The two classes' overrides are one body, folded; CCPlaceable's name is in data/folds.csv (2026-12-02).",0x0069f1e0,0x00657d80,0x0069f1e0
 14359,function,CCCreature::RefreshInputEffectGroups,,0x0069f200,0x00590370,0x0069f200
 14360,function,ClampReach60,,0x0069f330,0x005904a0,0x0069f330
 14361,function,CCCreature::SetDecayDelay,,0x0069f360,0x005904d0,0x0069f360
@@ -17894,7 +17894,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 17893,function,CCPlaceable::GetPatchUseSpot,,0x0074dfb0,0x00659f20,0x0074dfb0
 17894,function,CCPlaceable::StampTrapPatch,,0x0074e5e0,0x0065a550,0x0074e5e0
 17895,function,CCPlaceable::UnstampTrapPatch,,0x0074e640,0x0065a5b0,0x0074e640
-17896,function,CCObject::SetPlotGiver,"Slot 98 (+0x188) of both CCCreature and CCPlaceable (CCObject itself has a no-op there). Sets the byte CCObject+0x25A (is a plot giver) and, when it changed, tells the journal (AddPlotGiver 0x006F4640 or RemovePlotGiver 0x006F4680) and calls UpdatePlotMarker (slot +0x18C). Called with 0 by both destructors and by the SETPLOTGIVER script command through the slot.",0x0074e6a0,0x005948a0,0x0074e6a0
+17896,function,CCPlaceable::SetPlotGiver,"Slot 98 (+0x188) of both CCCreature and CCPlaceable (CCObject itself has a no-op there). Sets the byte CCObject+0x25A (is a plot giver) and, when it changed, tells the journal (AddPlotGiver 0x006F4640 or RemovePlotGiver 0x006F4680) and calls UpdatePlotMarker (slot +0x18C). Called with 0 by both destructors and by the SETPLOTGIVER script command through the slot. The two classes' overrides are one body, folded; CCCreature's name is in data/folds.csv (2026-12-02).",0x0074e6a0,0x005948a0,0x0074e6a0
 17897,function,CCPlaceable::HandleEmptiedContainer,,0x0074e710,0x0065a610,0x0074e710
 17898,function,CCPlaceable::UpdateDoorCollision,,0x0074e850,0x0065a750,0x0074e850
 17899,function,CCPlaceable::HandleMessage_InventoryClosedMessage,,0x0074e8d0,0x0065a7d0,0x0074e8d0
