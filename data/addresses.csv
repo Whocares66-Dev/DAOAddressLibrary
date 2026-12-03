@@ -21929,7 +21929,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 21928,function,Catch_All@0081227b,,0x0081227b,0x004ba81b,0x0081227b
 21929,function,std::vector<Animation::ModelAnimationTree::Entry>::_Destroy,,0x008122b0,0x004ba8c0,0x008122b0
 21930,function,std::vector<Animation::ModelAnimationTree::Entry>::_Ufill,,0x008122e0,0x004ba8f0,0x008122e0
-21931,function,Animation::ModelAnimationTree::FindEntryIndex,,0x00812320,0x004ba930,0x00812320
+21931,function,Animation::AnimationTree::FindEntryIndex,"__thiscall (const wchar_t* name key): looks the name up in the AnimationTree's name-to-node map at +0x24 (ECHashMap FindCursor 0x005ABAF0 on this+0x24), the map AnimationTree's constructors build (0x00813388, 0x0081346A) and Load fills (0x0081326D). Animation::ModelAnimationTree::FindNode 0x00813720 calls it on the tree its +8 SafePointer holds, as do GraphicsStructures::Object::GetAnimationNodeClipName and two cutscene actors. Was Animation::ModelAnimationTree::FindEntryIndex; DAODecomp's source matches it as AnimationTree's (decomp-agent, 2026-12-03)",0x00812320,0x004ba930,0x00812320
 21932,function,std::vector<Animation::ModelAnimationTree::Entry>::erase,,0x00812370,0x004ba980,0x00812370
 21933,function,"std::_Uninit_copy<Animation::ModelAnimationTree::Entry *,Animation::ModelAnimationTree::Entry *>",,0x008123f0,0x004baa00,0x008123f0
 21934,function,std::vector<?>::_Insert_n,,0x00812420,0x004bab80,0x00812420
@@ -58127,7 +58127,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 58126,function,,,0x00ace4d0,0x00acf230,0x00ace4d0
 58127,function,,,0x00ace510,0x00acf270,0x00ace510
 58128,function,`dynamic initializer for 'Renderer::s_renderContext'',Runs Renderer::RenderContext::RenderContext (0x00466120) on Renderer::s_renderContext 0x00C1E930 and registers 0x00AD5410 with atexit (0x00ACE530..0x00ACE544).,0x00ace530,0x00acf290,0x00ace530
-58129,function,,,0x00ace550,0x00acf2b0,0x00ace550
+58129,function,`dynamic initializer for 'Renderer::s_smartObject'',Runs SmartData::SmartObject::SmartObject (0x005C5CA0) on Renderer::s_smartObject 0x00C1E8D8 and registers 0x00AD53D0 with atexit (0x00ACE550..0x00ACE564).,0x00ace550,0x00acf2b0,0x00ace550
 58130,function,,,0x00ace570,0x00acf2d0,0x00ace570
 58131,function,`dynamic initializer for 'g_loadedFrameBufferEffects'',"Runs Renderer::FrameBufferEffects::FrameBufferEffects (0x004572D0, reserve 3) on g_loadedFrameBufferEffects 0x00C1EAB0 and registers 0x00AD5460 with atexit (0x00ACE5A0..0x00ACE5B1).",0x00ace5a0,0x00acf300,0x00ace5a0
 58132,function,`dynamic initializer for 'g_screenFrameBufferEffects'',"Runs Renderer::FrameBufferEffects::FrameBufferEffects (0x004572D0, reserve 3) on g_screenFrameBufferEffects 0x00C1EAC4 and registers 0x00AD5470 with atexit (0x00ACE5C0..0x00ACE5D1).",0x00ace5c0,0x00acf320,0x00ace5c0
@@ -58467,8 +58467,8 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 58466,function,,,0x00ad13c0,0x00acadd0,0x00ad13c0
 58467,function,,,0x00ad13f0,0x00acae00,0x00ad13f0
 58468,function,,,0x00ad1420,0x00acae30,0x00ad1420
-58469,function,,,0x00ad1450,0x00acae60,0x00ad1450
-58470,function,,,0x00ad1470,0x00acae80,0x00ad1470
+58469,function,`dynamic initializer for 'CCCreature::s_tintMaskColoursParamName'',"ECString(const wchar_t*) 0x004C2480 on CCCreature::s_tintMaskColoursParamName 0x00C3549C from 0x00B107A4, and 0x00AD70A0 registered with atexit",0x00ad1450,0x00acae60,0x00ad1450
+58470,function,`dynamic initializer for 'CCCreature::s_coarseSelectionActorName'',"ECString(const wchar_t*) 0x004C2480 on CCCreature::s_coarseSelectionActorName 0x00C354B8 from L""CoarseSelectionActor"" 0x00B0F420, and 0x00AD70B0 registered with atexit",0x00ad1470,0x00acae80,0x00ad1470
 58471,function,,,0x00ad1490,0x00acaea0,0x00ad1490
 58472,function,,,0x00ad14b0,0x00acaec0,0x00ad14b0
 58473,function,,,0x00ad14e0,0x00acaef0,0x00ad14e0
@@ -58837,7 +58837,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 58836,function,,,0x00ad5380,0x00acfc10,0x00ad5380
 58837,function,`dynamic atexit destructor for 'g_plasmaGlobalCrit'',,0x00ad5390,0x00acfc20,0x00ad5390
 58838,function,Stub::NoOp,,0x00ad53c0,0x00ad3000,0x00ad53c0
-58839,function,,,0x00ad53d0,0x00ad3970,0x00ad53d0
+58839,function,`dynamic atexit destructor for 'Renderer::s_smartObject'',SmartData::SmartObject::~SmartObject (0x005C5B30) on Renderer::s_smartObject 0x00C1E8D8 at exit.,0x00ad53d0,0x00ad3970,0x00ad53d0
 58840,function,,,0x00ad53e0,0x00ad3980,0x00ad53e0
 58841,function,`dynamic atexit destructor for 'Math::PointUA4f::GetOrigin::s_vector'',"A bare ret: the empty destructor of Math::PointUA4f, registered for GetOrigin's static (0x00C1EB34) by GetOrigin and the copies of it inlined in FBRenderTargetResource, AgeMapKey and IAreaLayout's constructor (read 2026-11-23)",0x00ad53f0,0x00ad2990,0x00ad53f0
 58842,function,,,0x00ad5400,0x00ad3990,0x00ad5400
@@ -59280,8 +59280,8 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 59279,function,,,0x00ad7070,0x00ad15e0,0x00ad7070
 59280,function,,,0x00ad7080,0x00ad15f0,0x00ad7080
 59281,function,`dynamic atexit destructor for 'CScriptEvent::GetResource::s_emptyString'',Static empty wstring returned by reference when the event's resource list is missing or the index is past its end.,0x00ad7090,0x00ad1600,0x00ad7090
-59282,function,,,0x00ad70a0,0x00ad1610,0x00ad70a0
-59283,function,,,0x00ad70b0,0x00ad1620,0x00ad70b0
+59282,function,`dynamic atexit destructor for 'CCCreature::s_tintMaskColoursParamName'',Destroys CCCreature::s_tintMaskColoursParamName (0x00C3549C) through 0x004C0DB0 at exit,0x00ad70a0,0x00ad1610,0x00ad70a0
+59283,function,`dynamic atexit destructor for 'CCCreature::s_coarseSelectionActorName'',Destroys CCCreature::s_coarseSelectionActorName (0x00C354B8) through 0x004C0DB0 at exit,0x00ad70b0,0x00ad1620,0x00ad70b0
 59284,function,,,0x00ad70c0,0x00ad0c40,0x00ad70c0
 59285,function,,,0x00ad70d0,0x00ad1630,0x00ad70d0
 59286,function,,,0x00ad70e0,0x00ad1640,0x00ad70e0
@@ -97426,9 +97426,9 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 97425,data,"Messages::Private::MemberFunctionMessageHandler<WorldMap,WorldMapPreTransitionMessage,&WorldMap::HandleMessage>::typeinfo",,0x00c062b8,0x00bf92b8,0x00c062b8
 97426,data,"Messages::Private::MemberFunctionMessageHandler<WorldMap,WorldMapSwapMapsMessage,&WorldMap::HandleMessage>::typeinfo",,0x00c06348,0x00bf9348,0x00c06348
 97427,data,WorldMap::typeinfo,,0x00c063d0,0x00bf93d0,0x00c063d0
-97428,data,,,0x00c063e8,0x00bf93e8,0x00c063e8
-97429,data,FormPackage::s_slots,,0x00c063ec,0x00bf93ec,0x00c063ec
-97430,data,,,0x00c06408,0x00bf9408,0x00c06408
+97428,data,FormPackage::s_slots,"The nine form-package slots, 0x40 bytes each: id at +0 (the first is 100080, 0x186F0, in the file), rim name ECString at +4, template name ECString at +0x20, loaded byte at +0x3C. The array begins here: the startup unwind code destroys each element from here (0x00AAA19A mov ecx,0x00C063E8; jmp 0x00A322A0, the 0x40-byte element's destructor) and its strings at +4 (0x00AAA190); FormPackage's functions loop esi 0..0x240 by 0x40 over the fields (decomp-agent, 2026-12-03)",0x00c063e8,0x00bf93e8,0x00c063e8
+97429,data,FormPackage::s_slots.rimName,"Slot 0's rim name, an ECString at +4 of the 0x40-byte slot: FormPackage's loader passes &s_slots[i].rimName to ECResMan::ResMan::IsRimRegistered (0x00706363) and stores the answer in .loaded. It was named FormPackage::s_slots, 4 bytes past the array's start (0x00C063E8), until 2026-12-03",0x00c063ec,0x00bf93ec,0x00c063ec
+97430,data,FormPackage::s_slots.templateName,"Slot 0's template name, an ECString at +0x20 of the 0x40-byte slot, read by FormPackage's per-template functions (0x00706500, ReleaseForCreatureTemplate 0x00706F85)",0x00c06408,0x00bf9408,0x00c06408
 97431,data,,,0x00c0641c,0x00bf941c,0x00c0641c
 97432,data,FormPackage::s_slots.loaded,,0x00c06424,0x00bf9424,0x00c06424
 97433,data,,,0x00c06428,0x00bf9428,0x00c06428
@@ -99928,7 +99928,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 99927,data,Renderer::s_pendingFBEffectRequests,pointer to the vector of queued frame-buffer effect requests; real size 4,0x00c1e8cc,0x00c313cc,0x00c1e8cc
 99928,data,Renderer::s_boundTargets,FixedArray<unsigned int> of 5: the targets currently bound per slot; 8 bytes with the count at +4; constructed by the initializer 0x00ACE510,0x00c1e8d0,0x00c313d0,0x00c1e8d0
 99929,data,,,0x00c1e8d4,0x00c313d4,0x00c1e8d4
-99930,data,Renderer::FrameBufferEffects::Startup::s_smartObject,,0x00c1e8d8,0x00c313d8,0x00c1e8d8
+99930,data,Renderer::s_smartObject,"A SmartData::SmartObject (0x58 bytes), a file static of the FrameBufferEffects unit, not Startup's local: its dynamic initializer 0x00ACE550, in the _cinit table at 0x00ADA964, builds it before main and registers its destructor 0x00AD53D0 with atexit; Renderer::FrameBufferEffects::Startup 0x00458B10, which has no guard, only pushes its address (0x00458C9F) for TokenManager::SetObject (decomp-agent, 2026-12-03)",0x00c1e8d8,0x00c313d8,0x00c1e8d8
 99931,data,Renderer::s_renderContext,"A file static of FrameBufferEffects.cpp (0x148 bytes), not DrawFilterQuad's local: built before main by its dynamic initializer 0x00ACE530 (in the _cinit table at 0x00ADA960), which runs Renderer::RenderContext::RenderContext and registers 0x00AD5410 with atexit; DrawFilterQuad (0x0045609F) is its only user and has no guard (decomp-agent, 2026-12-02)",0x00c1e930,0x00c31430,0x00c1e930
 99932,data,Renderer::s_sharedTargets,"std::map object (name to shared render target): find 0x00456F80 with this = 0xC1EA80 in IsRegistered (0x00457165), GetSharedTarget and RegisterSharedTarget; Shutdown (0x004587ED) clears it; INFERRED value type.",0x00c1ea80,0x00c31580,0x00c1ea80
 99933,data,,,0x00c1ea84,0x00c31584,0x00c1ea84
@@ -100056,7 +100056,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 100055,data,,,0x00c2398c,,0x00c2398c
 100056,data,,,0x00c23990,,0x00c23990
 100057,data,g_onlineFeatures,"The OnlineFeatures singleton: built by the dynamic initializer 0x00ace7e0 (constructor 0x0048f200) with atexit 0x00ad55c0, returned by EclipseGame::GetOnlineFeatures (0x00402900). The object is at least 0x6d2c bytes (OnlineFeatures::Initialize reads +0x6d28), well past this row's span.",0x00c23998,0x00c29b98,0x00c23998
-100058,data,GUI::GUIInventory::s_portraitRefreshEnabled,"Byte (zero-initialised .bss), 1 byte; GUIInventory::Close 0x007315E0 tests it at 0x0073162F and HandleMessage_SelectedGUICharacterChangedMessage 0x007319E0 at 0x00731A5E before re-saving the hero's portrait (the paperdoll call 0x007B2AF0 and then clearing the byte at [app-object+0x4AA]); it has only these two readers and no immediate writer, so with it 0 the refresh never runs (GUI.md 601) [C for the readers, I for the name].",0x00c23a75,0x00c29c75,0x00c23a75
+100058,data,g_onlineFeatures.isLoggedIn,"Not a global of its own: OnlineFeatures::isLoggedIn, the byte at +0xDD of g_onlineFeatures 0x00C23998 (the singleton runs to 0x00C2A8AC), which GUI::GUIInventory::OnShow (0x00731631) and HandleMessage_SelectedGUICharacterChangedMessage (0x00731A60) read by absolute address. OnlineFeatures::OnPersonaListReceived sets it (0x0047E7CF), OnConnectionLost and OnConnectionClosed clear it (0x00486711, 0x00486864). It was named GUI::GUIInventory::s_portraitRefreshEnabled until 2026-12-03 (decomp-agent)",0x00c23a75,0x00c29c75,0x00c23a75
 100059,data,ReConnectMessage::GetType::s_guard,"Bit 0 guard of GetType's one-time write of ReConnectMessage::s_classInfo.parent; the same bit is tested by InitType, RegisterHandler_ReConnectMessage, which inline the same link.",0x00c2a8ac,0x00c30aac,0x00c2a8ac
 100060,data,OnlineFeatures::StaticClassInfo::s_guard,"Init guard word of OnlineFeatures::s_classInfo, tested and set at the start of OnlineFeatures::StaticClassInfo (0x00474500).",0x00c2a8b0,0x00c30ab0,0x00c2a8b0
 100061,data,ReConnectMessage::GetName::s_name,"The function-static string (0x1c bytes, an ECString) GetName builds once from its literal and returns by address; an atexit destructor frees it",0x00c2a8b4,0x00c30ab4,0x00c2a8b4
@@ -101414,7 +101414,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 101413,data,,,0x00c3542c,0x00c1e95c,0x00c3542c
 101414,data,,,0x00c35464,0x00c1e994,0x00c35464
 101415,data,CCCreature::s_tintMaskColoursParamName,,0x00c3549c,0x00c1e9cc,0x00c3549c
-101416,data,CCCreature::FindCoarseSelectionActor::s_coarseSelectionActorName,,0x00c354b8,0x00c1e9e8,0x00c354b8
+101416,data,CCCreature::s_coarseSelectionActorName,"ECString L""CoarseSelectionActor"" (0x00B0F420): a file static of CCCreature's unit, not FindCoarseSelectionActor's local. Its dynamic initializer 0x00AD1470, in the _cinit table at 0x00ADBF84, builds it before main with no guard, right after s_tintMaskColoursParamName's; CCCreature::FindCoarseSelectionActor (0x006A1A23) reads it (decomp-agent, 2026-12-03)",0x00c354b8,0x00c1e9e8,0x00c354b8
 101417,data,FindEquipmentPartNode::s_chestNodeNames,,0x00c354d8,0x00c1ea08,0x00c354d8
 101418,data,,,0x00c354f4,0x00c1ea24,0x00c354f4
 101419,data,,,0x00c35510,0x00c1ea40,0x00c35510
