@@ -460,7 +460,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 459,function,WinMain,,0x00416ad0,0x00416e50,0x00416ad0
 460,function,GLock::Locker::~Locker,,0x00416d60,0x004170e0,0x00416d60
 461,function,GNewOverrideBase::operator delete,,0x00416d70,0x004170f0,0x00416d70
-462,function,GFxHeap::AllocRefCounted,"INFERRED from shape (medium): GMemory::Alloc then stamps 0x56471e89/0x9fe1234a refcount-base magic at +4/+8; 20 Scaleform callers; void* __cdecl(uint size) (decomp-agent, 2026-12-02)",0x00416d80,0x00417100,0x00416d80
+462,function,GRefCountBaseImpl::operator new,"void* __cdecl (size): GMemory::Alloc, then stamps the refcount base's magic 0x56471E89/0x9FE1234A at +4/+8, as the inlined copies before GFx constructors do (e.g. 0x00910AF4); 20 Scaleform callers. Was GFxHeap::AllocRefCounted, a shape guess; the name is DAODecomp's matched source's (0 bytes differ), which the exe neither names nor contradicts (decomp-agent, 2026-12-03)",0x00416d80,0x00417100,0x00416d80
 463,function,,,0x00416da0,0x00417120,0x00416da0
 464,function,GDefaultAcquireInterface::`vector deleting destructor',,0x00416de0,0x00417160,0x00416de0
 465,function,,,0x00416e40,0x004171c0,0x00416e40
@@ -28088,8 +28088,8 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 28087,function,,,0x0093d340,0x00914a80,0x0093d340
 28088,function,,,0x0093d7e0,0x00914f20,0x0093d7e0
 28089,function,GASEnvironment::SetVariable,"Scaleform 2.1.57 unique string match: ""Error: SetVariable failed: can't resolve the path """,0x0093da90,0x009151d0,0x0093da90
-28090,function,GAS_InvokeByName,"logs ""Error: Can't find method '%s' to invoke."" and ""Invoked method '%s' is not a function""; uchar(const char*,...) (decomp-agent, its strings read in the function 2026-12-02)",0x0093dc70,0x009153b0,0x0093dc70
-28091,function,GAS_InvokeMethodByName,"INFERRED from shape (high): same error strings, final GAS_Invoke; uint(const char*,...) (decomp-agent, 2026-12-02)",0x0093ddf0,0x00915530,0x0093ddf0
+28090,function,GAS_InvokeParsed,"The by-name overload: looks the method up on the object by name, logs ""Error: Can't find method '%s' to invoke."" or ""Invoked method '%s' is not a function"", else calls the value overload GAS_InvokeParsed (ID 27977) with the parsed argument format. Was GAS_InvokeByName, a shape guess; the name is DAODecomp's matched source's (0 bytes differ), which the exe neither names nor contradicts (decomp-agent, 2026-12-03)",0x0093dc70,0x009153b0,0x0093dc70
+28091,function,GAS_Invoke,"The by-name overload: looks the method up by name (the same two error logs), then calls the value overload GAS_Invoke (ID 27903); GFxSprite::OnEvent calls it. Was GAS_InvokeMethodByName, a shape guess; the name is DAODecomp's matched source's (0 bytes differ), which the exe neither names nor contradicts (decomp-agent, 2026-12-03)",0x0093ddf0,0x00915530,0x0093ddf0
 28092,function,GASActionBuffer::Execute,,0x0093df70,0x009156b0,0x0093df70
 28093,function,GASEnvironment::CheckExceptions,,0x00942e40,0x0091a580,0x00942e40
 28094,function,,,0x00943160,0x0091a8a0,0x00943160
@@ -28483,7 +28483,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 28482,function,,,0x00956910,0x0092e060,0x00956910
 28483,function,GFxMovieRoot::DoActions,Drains the action queue,0x009569d0,0x0092e120,0x009569d0
 28484,function,,,0x00956a20,0x0092e170,0x00956a20
-28485,function,GFxMovieRoot::ActionQueue::ExecuteEntry,"INFERRED from shape (medium): GASFnCall + GASFunctionRefBase::Invoke;  (decomp-agent, 2026-12-02)",0x00956c00,0x0092e350,0x00956c00
+28485,function,GFxMovieRoot::ChangeMouseCursorType,"__thiscall (mouse index, cursor type), ret 8: sets the mouse's cursor through the ActionScript Mouse handler when the movie has one (GASFnCall, GASFunctionRefBase::Invoke) or else GASMouseCtorFunction::SetCursorType, then stores it in the mouse's state. Called from GFxEditTextCharacter::PropagateMouseEvent. Was GFxMovieRoot::ActionQueue::ExecuteEntry, a shape guess the exe contradicts; DAODecomp's matched source names it (decomp-agent, 2026-12-03)",0x00956c00,0x0092e350,0x00956c00
 28486,function,,,0x00956df0,0x0092e540,0x00956df0
 28487,function,GFxMovieRoot::Invoke,,0x00956e80,0x0092e5d0,0x00956e80
 28488,function,GFxMovieRoot::Invoke,,0x009570e0,0x0092e830,0x009570e0
@@ -29193,7 +29193,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 29192,function,,,0x0097ec80,0x009552d0,0x0097ec80
 29193,function,,,0x0097ecc0,0x00955310,0x0097ecc0
 29194,function,,,0x0097ed00,0x00955350,0x0097ed00
-29195,function,GFxASCharacter::DuplicateMovieClip,"INFERRED from shape (medium): AddDisplayObject; duplicateMovieClip caller;  (decomp-agent, 2026-12-02)",0x0097ed80,0x009553d0,0x0097ed80
+29195,function,GFxASCharacter::CloneDisplayObject,"Clones the character into a new display-list entry (AddDisplayObject): what ActionScript's duplicateMovieClip runs, from GASMovieClipProto::duplicateMovieClip and the action buffer's DuplicateClip op (GASActionBuffer::Execute). Was GFxASCharacter::DuplicateMovieClip, a shape guess; the name is DAODecomp's matched source's (0 bytes differ), which the exe neither names nor contradicts (decomp-agent, 2026-12-03)",0x0097ed80,0x009553d0,0x0097ed80
 29196,function,,,0x0097ee60,0x009554b0,0x0097ee60
 29197,function,GFxASCharacter::SetMember,RTTI GFxASCharacter (GASObjectInterface vftable slot 4),0x0097ef20,0x00955570,0x0097ef20
 29198,function,,,0x0097f0c0,0x00955710,0x0097f0c0
@@ -30846,21 +30846,21 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 30845,function,,,0x009db7b0,0x009b23c0,0x009db7b0
 30846,function,GFxDrawingContext::CurveTo,"INFERRED from shape (high): four _ftol2 then GFxPathPacker::CurveToAbs; void (float,float,float,float) (decomp-agent, 2026-12-02)",0x009db7e0,0x009b23f0,0x009db7e0
 30847,function,,,0x009db820,0x009b2430,0x009db820
-30848,function,GFxDrawingContext::LineTo,"INFERRED from shape (medium): checks open path; computes delta line; void (float,float) (decomp-agent, 2026-12-02)",0x009db870,0x009b2480,0x009db870
+30848,function,GFxDrawingContext::SameLineStyle,"bool __thiscall, the six line-style arguments (ret 0x1C), no calls: whether the open path's current line style already is the one asked for. GFxSprite::LineStyle calls it first and skips the new style when it answers true (0x0096915E..0x00969165). Was GFxDrawingContext::LineTo, a shape guess the exe contradicts; DAODecomp's matched source names it (decomp-agent, 2026-12-03)",0x009db870,0x009b2480,0x009db870
 30849,function,,,0x009db930,0x009b2540,0x009db930
 30850,function,,,0x009db950,0x009b2560,0x009db950
 30851,function,GFxDrawingContext::PackPath,"INFERRED from shape (medium): GFxPathPacker::Pack if has path; void () (decomp-agent, 2026-12-02)",0x009db970,0x009b2580,0x009db970
-30852,function,GFxDrawingContext::LineStyle,"INFERRED from shape (medium): stores width ushort at +0x78 color +0x7c then AddLineStyle (FUN_009cfa20 copy); void (float width, uint color, ...) (decomp-agent, 2026-12-02)",0x009db990,0x009b25a0,0x009db990
+30852,function,GFxDrawingContext::SetLineStyle,"Stores the width (ushort, +0x78) and colour (+0x7C) and appends a line style (GFxArray<GFxLineStyle>::Resize, GFxLineStyle::operator=); ret 0x1C. GFxSprite::LineStyle calls it when SameLineStyle says no. Was GFxDrawingContext::LineStyle, a shape guess; the name is DAODecomp's matched source's (0 bytes differ), which the exe neither names nor contradicts (decomp-agent, 2026-12-03)",0x009db990,0x009b25a0,0x009db990
 30853,function,,,0x009dba80,0x009b2690,0x009dba80
 30854,function,GFxDrawingContext::CreateLineComplexFill,"INFERRED from shape (medium): caller GFxSprite::CreateLineComplexFill; void () (decomp-agent, 2026-12-02)",0x009dbaf0,0x009b2700,0x009dbaf0
 30855,function,,,0x009dbb50,0x009b2760,0x009dbb50
-30856,function,GFxDrawingContext::BeginBitmapFill,"INFERRED from shape (medium): BeginFill then GFxFillStyle::SetImageFill; void (...) (decomp-agent, 2026-12-02)",0x009dbbb0,0x009b27c0,0x009dbbb0
+30856,function,GFxDrawingContext::SetBitmapFill,"Begins a fill and makes it an image fill (jmp GFxFillStyle::SetImageFill); ret 0xC; GFxSprite::BeginBitmapFill calls it. Was GFxDrawingContext::BeginBitmapFill, a shape guess; the name is DAODecomp's matched source's (0 bytes differ), which the exe neither names nor contradicts (decomp-agent, 2026-12-03)",0x009dbbb0,0x009b27c0,0x009dbbb0
 30857,function,GFxDrawingContext::GFxDrawingContext,,0x009dbbd0,0x009b27e0,0x009dbbd0
 30858,function,,,0x009dbc30,0x009b2840,0x009dbc30
-30859,function,GFxDrawingContext::Finalize,"INFERRED from shape (medium): pack, ClosePath, flush; callers GetBounds/Display/PointTest; void (bool) (decomp-agent, 2026-12-02)",0x009dbc80,0x009b2890,0x009dbc80
-30860,function,GFxDrawingContext::GetBounds,"INFERRED from shape (medium): Finalize then jumps to shape vfunc (caller Sprite::GetBounds); void (...) (decomp-agent, 2026-12-02)",0x009dbd10,0x009b2920,0x009dbd10
+30859,function,GFxDrawingContext::AcquirePath,"Packs and closes the open path (GFxPathPacker::Pack, ClosePath, SetMoveTo); ret 4. GFxSprite::CreateDrawingContext and the context's ComputeBound, Display and DefPointTestLocal call it first. Was GFxDrawingContext::Finalize, a shape guess; the name is DAODecomp's matched source's (0 bytes differ), which the exe neither names nor contradicts (decomp-agent, 2026-12-03)",0x009dbc80,0x009b2890,0x009dbc80
+30860,function,GFxDrawingContext::ComputeBound,"AcquirePath, then the shape's bound; GFxSprite::GetBounds calls it. Was GFxDrawingContext::GetBounds, a shape guess; the name is DAODecomp's matched source's (0 bytes differ), which the exe neither names nor contradicts (decomp-agent, 2026-12-03)",0x009dbd10,0x009b2920,0x009dbd10
 30861,function,GFxDrawingContext::Display,"INFERRED from shape (medium): Finalize then GFxShapeBase::Display; caller Sprite::Display; void (...) (decomp-agent, 2026-12-02)",0x009dbd30,0x009b2940,0x009dbd30
-30862,function,GFxDrawingContext::PointTestLocal,"INFERRED from shape (medium): Finalize then shape vfunc; caller Sprite::PointTestLocal; bool (...) (decomp-agent, 2026-12-02)",0x009dbe40,0x009b2a50,0x009dbe40
+30862,function,GFxDrawingContext::DefPointTestLocal,"AcquirePath, then the shape's point test; GFxSprite::PointTestLocal and GetTopMostMouseEntity call it. Was GFxDrawingContext::PointTestLocal, a shape guess; the name is DAODecomp's matched source's (0 bytes differ), which the exe neither names nor contradicts (decomp-agent, 2026-12-03)",0x009dbe40,0x009b2a50,0x009dbe40
 30863,function,GFxTextHighlighterPosIterator::IsFinished,,0x009dbe60,0x009b2a70,0x009dbe60
 30864,function,,,0x009dbe70,0x009b2a80,0x009dbe70
 30865,function,,,0x009dbef0,0x009b2b00,0x009dbef0
