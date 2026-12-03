@@ -12670,7 +12670,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 12669,function,SaveGame::GetCampaignResource,,0x006453e0,0x0052d940,0x006453e0
 12670,function,SaveGame::HasPcV40Header,,0x006454d0,0x0052da30,0x006454d0
 12671,function,SaveGame::IsSupportedVersion,,0x00645510,0x0052da70,0x00645510
-12672,function,std::list<std::wstring>::front,,0x00645630,0x0052db90,0x00645630
+12672,function,ECBase::ECList<ECFileAccess::DirectoryEntry>::front,"Exe-proven ECList<ECFileAccess::DirectoryEntry>::front(): constructs local Cursor (0x005389F0) and calls ECList<DirectoryEntry>::front(Cursor*) (0x005D7080); called by SaveGame::FindSave, SaveLoadProxy::FindNewestSaveOfKind, SaveLoadProxy::GatherSaves.",0x00645630,0x0052db90,0x00645630
 12673,function,SaveGame::Read,,0x00645650,0x0052dbb0,0x00645650
 12674,function,std::list<std::wstring>::clear,,0x00645a50,0x00813a80,0x00645a50
 12675,function,SaveGame::MakeNewHeroFolderName,,0x00645a60,0x0052dfb0,0x00645a60
@@ -32447,7 +32447,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 32446,function,std::vector<?>::_Construct_n,,0x00a2b4a0,0x0081e9b0,0x00a2b4a0
 32447,function,,,0x00a2b540,0x0081ea50,0x00a2b540
 32448,function,"std::_Sort<Gff4::Field*,int,Gff4::FlatFile::FieldAlignmentGreater>",,0x00a2b560,0x0081eac0,0x00a2b560
-32449,function,"stdext::hash_map<unsigned int,unsigned int>::hash_map",,0x00a2b6a0,0x0081ec00,0x00a2b6a0
+32449,function,"stdext::_Hash<stdext::_Hmap_traits<unsigned int,unsigned int>>::_Hash","Exe-proven VC8 stdext::_Hash::_Hash(traits, alloc) for Gff4::FlatFile::RefMap: calls _Buynode 0x00822A40 and _Construct_n(9) 0x00A2B4A0; sole caller is Gff4::FlatFile::FlatFile 0x00A2C3C0.",0x00a2b6a0,0x0081ec00,0x00a2b6a0
 32450,function,Gff4::File::MakeSortedStruct,"Never reads this. Called by Gff4::File'""'""'s own members (ExpandStructTemplates 0x004DE29A, SetRootTemplate 0x004DE7DD, AddBuiltTemplate 0x004DF0C3) as well as FlatFile'""'""'s, so it is File'""'""'s; c060ccb had moved it to FlatFile with its neighbours (decomp-agent, read 2026-11-24)",0x00a2b720,0x0082e9c0,0x00a2b720
 32451,function,Gff4::FlatFile::AppendData,,0x00a2b800,0x0081ecd0,0x00a2b800
 32452,function,Gff4::SwapImageEndian,,0x00a2b900,0x0081edd0,0x00a2b900
