@@ -321,7 +321,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 320,function,"std::use_facet<std::num_get<wchar_t,std::istreambuf_iterator<wchar_t,std::char_traits<wchar_t>>>>",,0x0040a8e0,0x0040abd0,0x0040a8e0
 321,function,std::use_facet<std::numpunct<wchar_t>>,,0x0040aa10,0x0040ad00,0x0040aa10
 322,function,std::vector<ECBase::ECString>::push_back,,0x0040ab40,0x0040ae30,0x0040ab40
-323,function,"ECBase::ECHashMap<unsigned int,SmartData::IAttribute*,ECBase::ECHashParams<unsigned int>>::operator=","Copy-assigns a hash map: rebuilds the element list, resizes and refills the bucket vector (8-byte iterator pairs) and copies the two parameter words at +0x20/+0x24; callers are SmartData::Attribute<...>::Set and MembersFromString.",0x0040abf0,0x0040aee0,0x0040abf0
+323,function,"stdext::_Hash<stdext::_Hmap_traits<unsigned int,SmartData::IAttribute*>>::_Copy","Copy-assigns a hash map: rebuilds the element list, resizes and refills the bucket vector (8-byte iterator pairs) and copies the two parameter words at +0x20/+0x24; callers are SmartData::Attribute<...>::Set and MembersFromString.",0x0040abf0,0x0040aee0,0x0040abf0
 324,function,,,0x0040ad74,0x0040b064,0x0040ad74
 325,function,,,0x0040ade0,0x0040b0d0,0x0040ade0
 326,function,EclipseGame::CreateScene,,0x0040ae60,0x0040b150,0x0040ae60
@@ -442,7 +442,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 441,function,Eclipse::PlatformWin32::SetCursorClientPosition,,0x00414750,0x00414eb0,0x00414750
 442,function,Eclipse::PlatformWin32::PumpMessages,,0x004147b0,0x00414f10,0x004147b0
 443,function,Eclipse::PlatformWin32::QueueKeyEvent,,0x00414860,0x00414fc0,0x00414860
-444,function,"std::operator<(std::wstring const&,std::wstring const&)",,0x00414930,0x00415090,0x00414930
+444,function,std::less<std::wstring>::operator(),,0x00414930,0x00415090,0x00414930
 445,function,Eclipse::PlatformWin32::OnWindowMessage,"Window procedure. WM_ACTIVATE and WM_KILLFOCUS only clip or release the cursor (vftable slots 11, 12, 14); WM_ACTIVATEAPP sets the active byte +0x61 that IsWindowActive returns (0x00414B4E, 0x00414B65). Focus changes neither sound nor pause",0x00414970,0x004150d0,0x00414970
 446,function,std::_Tree<std::wstring>::_Lbound,,0x004151a0,0x00505ad0,0x004151a0
 447,function,Eclipse::PlatformWin32::WindowProc,,0x00415260,0x00415900,0x00415260
@@ -8621,7 +8621,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 8620,function,Vec16_AtOrDefault,,0x00569410,0x00484f80,0x00569410
 8621,function,Gff4::FlatRef::SetVector4FieldById,,0x00569450,0x00760aa0,0x00569450
 8622,function,Graphics::IMemoryFootprint::`scalar deleting destructor',,0x00569490,0x00744400,0x00569490
-8623,function,GraphicsStructures::Morph::NodeInfo::NodeInfo(const GraphicsStructures::Morph::NodeInfo&),,0x005694b0,0x00760ae0,0x005694b0
+8623,function,"std::pair<const ECBase::ECString,GraphicsStructures::Morph::NodeInfo>::pair",,0x005694b0,0x00760ae0,0x005694b0
 8624,function,GraphicsStructures::Morph::NodeInfo::Release,,0x00569500,0x00760b30,0x00569500
 8625,function,std::list<?>::_Buynode,,0x00569570,0x00760bc0,0x00569570
 8626,function,std::list<?>::_Buynode,,0x00569590,0x00760be0,0x00569590
@@ -24239,10 +24239,10 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 24238,function,InputModeGroup::SetAllowAllText,,0x0088e690,0x00465370,0x0088e690
 24239,function,"std::map<std::wstring,InputModeGroup>::_Max",,0x0088e6a0,0x00465380,0x0088e6a0
 24240,function,"std::map<std::wstring,InputModeGroup>::_Min",,0x0088e6c0,0x004653a0,0x0088e6c0
-24241,function,"std::map<std::wstring,InputModeGroup>::iterator::_Inc",,0x0088e6e0,0x004653c0,0x0088e6e0
+24241,function,"std::_Tree<std::_Tmap_traits<ECBase::ECString,InputModeGroup>>::const_iterator::_Inc",,0x0088e6e0,0x004653c0,0x0088e6e0
 24242,function,"std::map<std::wstring,InputModeGroup>::_Lrotate",,0x0088e760,0x004654b0,0x0088e760
 24243,function,"std::map<std::wstring,InputModeGroup>::_Rrotate",,0x0088e7c0,0x00465510,0x0088e7c0
-24244,function,"std::map<std::wstring,InputModeGroup>::iterator::_Dec",,0x0088e820,0x00465570,0x0088e820
+24244,function,"std::_Tree<std::_Tmap_traits<ECBase::ECString,InputModeGroup>>::const_iterator::_Dec",,0x0088e820,0x00465570,0x0088e820
 24245,function,"std::map<unsigned int,unsigned int>::_Buynode",,0x0088e8c0,0x006e5380,0x0088e8c0
 24246,function,"std::map<std::wstring,bool>::_Buynode",,0x0088e900,0x00465610,0x0088e900
 24247,function,,,0x0088e991,0x004656a1,0x0088e991
@@ -29404,9 +29404,9 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 29403,function,,,0x00986060,0x0095c6c0,0x00986060
 29404,function,,,0x00986080,0x0095c6e0,0x00986080
 29405,function,,,0x00986110,0x0095c770,0x00986110
-29406,function,GRangeDataArray::FindRangeIndex,"INFERRED from shape (medium): binary search over 12-byte range records; int (int) (decomp-agent, 2026-12-02)",0x00986170,0x0095c7d0,0x00986170
+29406,function,"GRangeDataArray<GPtr<GFxTextFormat>,std::garray<GRangeData<GPtr<GFxTextFormat> > > >::FindNearestRangeIndex",Binary search over 12-byte range records; verified byte-identical in DAODecomp GRangeDataArray.cpp (2026-12-03),0x00986170,0x0095c7d0,0x00986170
 29407,function,,,0x00986280,0x0095c8e0,0x00986280
-29408,function,GFxSGMLParser::ParseEntity,"strings quot; apos; nbsp; entity decoding; uint (GFxSGMLCharIter*) (decomp-agent, its strings read in the function 2026-12-02)",0x00986310,0x0095c970,0x00986310
+29408,function,GFxSGMLCharIter<char>::DecodeEscapedChar,"Decodes SGML/HTML entities (quot;, apos;, nbsp;, etc.) from GFxSGMLCharIter<char>; twin of GFxSGMLCharIter<wchar_t>::DecodeEscapedChar (0x009866A0); verified byte-identical in GFxSGMLParser.cpp (2026-12-03)",0x00986310,0x0095c970,0x00986310
 29409,function,,,0x00986580,0x0095cbe0,0x00986580
 29410,function,,,0x00986610,0x0095cc70,0x00986610
 29411,function,GFxSGMLCharIter<wchar_t>::DecodeEscapedChar,,0x009866a0,0x0095cd00,0x009866a0
@@ -29427,7 +29427,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 29426,function,,,0x00986e30,0x0095d460,0x00986e30
 29427,function,,,0x00986e80,0x0095d4b0,0x00986e80
 29428,function,,,0x00986ed0,0x0095d500,0x00986ed0
-29429,function,GFxSGMLParser::SkipWhitespace,"INFERRED from shape (medium): loops _iswspace advancing iterator; void () (decomp-agent, 2026-12-02)",0x00986f40,0x0095d570,0x00986f40
+29429,function,GFxSGMLParser<char>::SkipSpaces,Advances parser iterator past whitespace; twin of GFxSGMLParser<wchar_t>::SkipSpaces (0x00987300); verified byte-identical in GFxSGMLParser.cpp (2026-12-03),0x00986f40,0x0095d570,0x00986f40
 29430,function,,,0x00986fa0,0x0095d5d0,0x00986fa0
 29431,function,,,0x00987050,0x0095d680,0x00987050
 29432,function,,,0x00987180,0x0095d7b0,0x00987180
@@ -29477,7 +29477,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 29476,function,,,0x00989ae0,0x00960110,0x00989ae0
 29477,function,,,0x00989b00,0x00960130,0x00989b00
 29478,function,,,0x00989b20,0x00960150,0x00989b20
-29479,function,GFxTextParagraphFormat::GFxTextParagraphFormat,"INFERRED from shape (high): current library name; same address already named (shown under another label); void () (decomp-agent, 2026-12-02)",0x00989b40,0x00960170,0x00989b40
+29479,function,GFxSGMLStackElemDesc<wchar_t>::GFxSGMLStackElemDesc,"Zeroes +0..+8, constructs GFxTextFormat at +0x10 and GFxTextParagraphFormat at +0x3C; called by std::garray<GFxSGMLStackElemDesc<wchar_t>>::resize_impl (0x0098B040); verified byte-identical in GFxStyledText_unit.cpp (2026-12-03)",0x00989b40,0x00960170,0x00989b40
 29480,function,,,0x00989bd0,0x00960200,0x00989bd0
 29481,function,,,0x00989d30,0x00960360,0x00989d30
 29482,function,GFxStyledText::GetAllocator,"INFERRED from shape (medium): lazily allocates 0x1c-byte GFxTextAllocator (refcount magic) at +0x10; callers SetDefaultParagraphFormat, Clear; GFxTextAllocator* () (decomp-agent, 2026-12-02)",0x00989e90,0x009604c0,0x00989e90
@@ -31465,9 +31465,9 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 31464,function,OC3Ent::Face::FxArrayBase<char>::FxArrayBase,"INFERRED from shape (medium): FxAlloc + memcpy of length+1; void (FxStringData*, const FxString&) (decomp-agent, 2026-12-02)",0x00a08c90,0x009df2d0,0x00a08c90
 31465,function,OC3Ent::Face::FxString::operator=,"INFERRED from shape (medium): copies via 00A08C90, frees old with FxFree; FxString& (const FxString&) (decomp-agent, 2026-12-02)",0x00a08cf0,0x009df330,0x00a08cf0
 31466,function,,,0x00a08d30,0x009df370,0x00a08d30
-31467,function,OC3Ent::Face::FxString::Assign,"INFERRED from shape (medium): strlen, memcmp, FxAlloc/FxFree; many callers; void (const char*) (decomp-agent, 2026-12-02)",0x00a08de0,0x009df420,0x00a08de0
+31467,function,"OC3Ent::Face::operator==(const OC3Ent::Face::FxString&,const char*)","Free __cdecl equality check: returns false if cstr is null or strlen(cstr) != s.length, ensures s.data is allocated/NUL-terminated, and returns memcmp(s.data, cstr, len) == 0; called by FxName::operator== (0x00A08FE0) (verified against DAOrigins.exe, 2026-12-03)",0x00a08de0,0x009df420,0x00a08de0
 31468,function,OC3Ent::Face::FxString::Serialize,"__thiscall FxArchive&(FxArchive&) (ret 4); checks archive version < 1700, serializes length via 0x00A0E350 and char data via FxArchiveStore; called by FxArray<FxString>::Serialize and operator<<(FxArchive&, FxName&).",0x00a08e60,0x009df4c0,0x00a08e60
-31469,function,OC3Ent::Face::FxName::SetName,"INFERRED from shape (medium): defaults to NullName then calls FxString assign; void (const char*) (decomp-agent, 2026-12-02)",0x00a08fe0,0x009df640,0x00a08fe0
+31469,function,OC3Ent::Face::FxName::operator==(const char*),"Returns bool: defaults entry to NullName.entry if null and returns operator==((*entry)->string, text) via 0x00A08DE0; called by FxCompiledFaceGraph at 0x00A19AC0 (verified against DAOrigins.exe, 2026-12-03)",0x00a08fe0,0x009df640,0x00a08fe0
 31470,function,,,0x00a09010,0x009df670,0x00a09010
 31471,function,,,0x00a09060,0x009df6c0,0x00a09060
 31472,function,,,0x00a09100,0x009f0ed0,0x00a09100
@@ -31999,7 +31999,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 31998,function,,,0x00a1aa50,0x009f0fc0,0x00a1aa50
 31999,function,,,0x00a1aab0,0x009f1020,0x00a1aab0
 32000,function,OC3Ent::Face::FxArray<FxString>::DestroyRange16,"INFERRED from shape (medium): loops 16-byte elements FxFree; void (FxString16*, FxString16*) (decomp-agent, 2026-12-02)",0x00a1ab10,0x009e51c0,0x00a1ab10
-32001,function,OC3Ent::Face::FxFaceGraph::FindNodeIndex,"INFERRED from shape (medium): looks up name string via hash; callers FxActorInstance::Tick/PlayAnimAt; int (const FxName&) (decomp-agent, 2026-12-02)",0x00a1ab50,0x009f1080,0x00a1ab50
+32001,function,OC3Ent::Face::FxCompiledFaceGraph::FindNodeIndex,"Looks up name.GetCString() (0x00A09010) in FxCompiledFaceGraph::hash at this+0xC via FxHashTable::Find (0x00A1A920), returning index or -1; callers FxActorInstance::Tick/PlayAnimAt and 0x00A18F60 (verified against DAOrigins.exe, 2026-12-03)",0x00a1ab50,0x009f1080,0x00a1ab50
 32002,function,OC3Ent::Face::FxArray<FxArray<uint>>::DestroyRange,"INFERRED from shape (medium): FxFree of nested buffers; 4-callers; void (...) (decomp-agent, 2026-12-02)",0x00a1ab80,0x009f10b0,0x00a1ab80
 32003,function,,,0x00a1abd0,0x009f1100,0x00a1abd0
 32004,function,,,0x00a1acd0,0x009f1200,0x00a1acd0
