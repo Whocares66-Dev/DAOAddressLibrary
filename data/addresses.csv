@@ -2641,8 +2641,8 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 2640,function,Renderer::LightManagerDefault::GetSun,,0x004625d0,0x0089c860,0x004625d0
 2641,retired,,,,,
 2642,function,Renderer::LightList::RefreshBrightness,,0x00462790,0x0089ca20,0x00462790
-2643,function,ECBase::ECDynArray<General::SafePointer<Renderer::ObjectNodeLightReference>*>::Back,"Back or default: an empty array returns its s_default (0x0046288F mov eax,0x00C1EF2C), not the stock vector::back; the body of ECDynArray<?>::Back (0x00401740) for another 4-byte T. Its one caller is SafePointerList<Renderer::ObjectNodeLightReference>::~SafePointerList. It was std::vector<...>::back (decomp-agent, read 2026-12-02)",0x00462800,0x0089ca90,0x00462800
-2644,function,std::vector<General::SafePointer<Renderer::ObjectNodeLightReference> *>::back,,0x00462840,0x0089cad0,0x00462840
+2643,function,Renderer::LightManagerDefault::BeginUpdate,,0x00462800,0x0089ca90,0x00462800
+2644,function,ECBase::ECDynArray<General::SafePointer<Renderer::ObjectNodeLightReference>*>::Back,"Back or default: an empty array returns its s_default (0x0046288F mov eax,0x00C1EF2C), not the stock vector::back; the body of ECDynArray<?>::Back (0x00401740) for another 4-byte T. Its one caller is SafePointerList<Renderer::ObjectNodeLightReference>::~SafePointerList. It was std::vector<...>::back (decomp-agent, read 2026-12-02)",0x00462840,0x0089cad0,0x00462840
 2645,function,General::SafePointerList<Renderer::ObjectNodeLightReference>::RemoveReference,,0x004628a0,0x0089cb30,0x004628a0
 2646,function,General::SafePointer<Renderer::ObjectNodeLightReference>::Reset,,0x00462920,0x0089cbb0,0x00462920
 2647,function,std::_Destroy_range<General::SafePointer<Renderer::ObjectNodeLightReference> *>,,0x00462940,0x0089cbd0,0x00462940
@@ -6420,8 +6420,8 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 6419,function,Graphics::MaterialTemp::GetMaterial,,0x0050d070,0x007f7450,0x0050d070
 6420,function,Graphics::MaterialBuilderXML2::StartElement,,0x0050d090,0x007f7470,0x0050d090
 6421,function,Graphics::MaterialShader::MaterialShader,,0x0050d8f0,0x007fbd40,0x0050d8f0
-6422,function,ECBase::ECDynArray<std::wstring>::Back,"Back or default: an empty array returns 0x00BF5E30 (0x0050DA12), a 0x1C-byte string static in .data (size 0, capacity 7 at +0x18), the only code that reads it. A third such static beside ECDynArray<std::wstring>::s_default's two and ECDynArray<ECBase::ECString>'s, so the element type is open (wstring containers are ECString, 2026-11-23). Callers: MaterialStateBuilderXML2::ReadAttributes and EndElement. It was std::vector<std::wstring>::back (decomp-agent, read 2026-12-02)",0x0050d980,0x007fbea0,0x0050d980
-6423,function,std::vector<std::wstring>::back,,0x0050d9b0,0x007fbed0,0x0050d9b0
+6422,function,std::allocator<std::wstring>::destroy,,0x0050d980,0x007fbea0,0x0050d980
+6423,function,"ECBase::ECDynArray<std::basic_string<wchar_t,std::char_traits<wchar_t>,ECMemory::StringAllocator<wchar_t>>>::Back","Back or default: an empty array returns 0x00BF5E30 (0x0050DA12), its own s_default, where ECDynArray<ECBase::ECString>::Back (0x00507730) returns 0x00C1D23C: two instantiations of 0x1C-byte strings, and this family reaches the pool string's _Copy 0x00405EB0 (push_back, insert, resize), so its element is the pool basic_string (DAODecomp's ECBase::PoolString), ECString's base. Callers: MaterialStateBuilderXML2::ReadAttributes and EndElement. It was std::vector<std::wstring>::back (decomp-agent, read 2026-12-02)",0x0050d9b0,0x007fbed0,0x0050d9b0
 6424,function,std::_Destroy_range<std::wstring>,,0x0050da20,0x007fbf40,0x0050da20
 6425,function,"std::_Copy_opt<std::wstring*,std::wstring*>",,0x0050da60,0x007fbf80,0x0050da60
 6426,function,"std::_Uninit_fill_n<std::wstring*,unsigned,std::wstring>",,0x0050daa0,0x007fbfc0,0x0050daa0
@@ -6436,7 +6436,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 6435,function,std::vector<std::wstring>::_Ufill,,0x0050e240,0x007fc760,0x0050e240
 6436,function,std::vector<std::wstring>::erase,,0x0050e280,0x007fc7a0,0x0050e280
 6437,function,"std::_Move_backward<std::wstring*,std::wstring*>",,0x0050e2f0,0x007fc810,0x0050e2f0
-6438,function,std::vector<std::wstring>::_Tidy,,0x0050e350,0x007fc870,0x0050e350
+6438,function,"ECBase::ECDynArray<std::basic_string<wchar_t,std::char_traits<wchar_t>,ECMemory::StringAllocator<wchar_t>>>::~ECDynArray","No arguments, plain ret: destroys the elements (0x0050DA20), frees the storage and zeroes first, last and end; called by ~MaterialStateBuilderXML2 and three unwind funclets. The vector's _Tidy is the same body (folds.csv). It was std::vector<std::wstring>::_Tidy (decomp-agent, read 2026-12-02)",0x0050e350,0x007fc870,0x0050e350
 6439,function,std::vector<std::wstring>::pop_back,,0x0050e390,0x007fc8b0,0x0050e390
 6440,function,std::vector<std::wstring>::_Umove,,0x0050e3e0,0x007fc900,0x0050e3e0
 6441,function,"stdext::_Unchecked_move_backward<std::wstring*,std::wstring*>",,0x0050e410,0x007fc930,0x0050e410
@@ -96077,7 +96077,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 96076,data,Graphics::MaterialPassTemp::typeinfo,,0x00bf5dac,0x00c0b3b0,0x00bf5dac
 96077,data,Graphics::MaterialBuilderXML2::typeinfo,,0x00bf5dd4,0x00c0b3d8,0x00bf5dd4
 96078,data,Graphics::MaterialStateBuilderXML2::typeinfo,,0x00bf5e00,0x00c0b830,0x00bf5e00
-96079,data,,"A 0x1C-byte string (size 0, capacity 7 at +0x18) returned by ECDynArray<std::wstring>::Back (0x0050D9B0) for an empty array, its only reader; which element type it belongs to is open (2026-12-02)",0x00bf5e30,0x00c0b860,0x00bf5e30
+96079,data,"ECBase::ECDynArray<std::basic_string<wchar_t,std::char_traits<wchar_t>,ECMemory::StringAllocator<wchar_t>>>::s_default","Out-of-range default element: an empty pool string constant-initialized in .data (size 0, capacity 7 at +0x18), returned by Back (0x0050D9B0), its only reader (2026-12-02)",0x00bf5e30,0x00c0b860,0x00bf5e30
 96080,data,,,0x00bf5e34,0x00c0b864,0x00bf5e34
 96081,data,,,0x00bf5e44,0x00c0b874,0x00bf5e44
 96082,data,,,0x00bf5e48,0x00c0b878,0x00bf5e48
