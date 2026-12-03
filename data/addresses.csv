@@ -7563,7 +7563,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 7562,function,GraphicsStructures::Font::`scalar deleting destructor',,0x0053c6f0,0x00a66f20,0x0053c6f0
 7563,function,GraphicsStructures::Font::DrawText,,0x0053c710,0x00a66f40,0x0053c710
 7564,function,GraphicsStructures::Font::Font,,0x0053c770,0x00a66fa0,0x0053c770
-7565,function,GraphicsStructures::ObjectNodeLight::GetName`adjustor{384}',,0x0053c850,0x0076b8c0,0x0053c850
+7565,function,GraphicsStructures::ObjectNodeLight::GetLightName,"A function of its own, not a compiler adjustor: add ecx,-0x180; jmp GraphicsStructures::ObjectNode::GetName 0x0055D760. VC8's own adjustor thunks are sub ecx,N (531 in the table); this one lands on a method of ObjectNode, a different base, so it is a source tail call. It fills slot 3 of the ILight table at ObjectNodeLight+0x180 (and of PointLight's, LightProbe's and AmbientLight's). INFERRED method name (medium): the role is read, the name is DAODecomp's (decomp-agent, 2026-12-02; its source compiles to these bytes)",0x0053c850,0x0076b8c0,0x0053c850
 7566,function,GraphicsStructures::ObjectNodeLight::GetExportValue,,0x0053c860,0x0076b8d0,0x0053c860
 7567,function,GraphicsStructures::ObjectNodePointLight::Reach,,0x0053c870,0x0076b8e0,0x0053c870
 7568,function,GraphicsStructures::ObjectNodePointLight::SetIntensity,,0x0053c880,0x0076b8f0,0x0053c880
@@ -7596,7 +7596,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 7595,function,GraphicsStructures::ObjectNodeLight::MarkPriority,,0x0053cc30,0x0076bc70,0x0053cc30
 7596,function,SmartData::Attribute::Get,"Shared code (return [this+0xC]). At ILight slot 5 of the four light tables (0x00AF797C ObjectNodeLight, 0x00AF7A6C point, 0x00AF7B5C probe, 0x00AF7C4C ambient) this is GraphicsStructures::ILight::GetAffectDomain: this is the ILight at node +0x180, so it returns node +0x18C (affectDomain; 1 = figures, anything else = the level), read by LightManagerDefault::AddLights at 0x00464EA3.",0x0053cc40,0x0041f2e0,0x0053cc40
 7597,function,GraphicsStructures::ObjectNodeLight::~ObjectNodeLight,,0x0053cc50,0x0076bc80,0x0053cc50
-7598,function,GraphicsStructures::ObjectNodeLight::GetPosition`adjustor{288}',,0x0053cc90,0x0076bcc0,0x0053cc90
+7598,function,GraphicsStructures::ObjectNodeLight::GetPosition,"A function of its own, not a compiler adjustor: add ecx,-0x120; jmp Math::Matrix4x4f::GetTranslationDivW 0x0053CA70, so this becomes the node's world matrix at +0x60 and the light's position is its translation (ret 4: the Vector out). Slot 2 of the ILight table at ObjectNodeLight+0x180 and its subclasses' (decomp-agent, 2026-12-02; its source compiles to these bytes)",0x0053cc90,0x0076bcc0,0x0053cc90
 7599,function,GraphicsStructures::ObjectNodePointLight::ObjectNodePointLight,,0x0053cca0,0x0076bcd0,0x0053cca0
 7600,function,GraphicsStructures::ObjectNodePointLight::`scalar deleting destructor'`adjustor{4}',,0x0053cd20,0x0076bd70,0x0053cd20
 7601,function,GraphicsStructures::ObjectNodePointLight::`scalar deleting destructor'`adjustor{8}',,0x0053cd30,0x0076bd80,0x0053cd30
@@ -21203,7 +21203,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 21202,function,Store::`scalar deleting destructor'`adjustor{32}',,0x007ebcc0,0x006d3160,0x007ebcc0
 21203,function,Store::`scalar deleting destructor'`adjustor{1088}',,0x007ebcd0,0x006d3170,0x007ebcd0
 21204,function,Store::GetClassInfo,,0x007ebce0,0x006d31c0,0x007ebce0
-21205,function,SmartData::Attribute::Get`adjustor{1084}',,0x007ebcf0,0x005ac2b0,0x007ebcf0
+21205,function,Store::GetOwnerId,"A function of its own, not a compiler adjustor: add ecx,-0x43C; jmp 0x0053CC40 (mov eax,[ecx+0xC]), from the ItemPossessor base at +0x440 to the object's id attribute at +4 that CGameObject::CGameObject builds (0x00A5826F), so it returns the object id. ItemPossessor slot 5 in Store, CCCreature and CCPlaceable, one folded body; CCParty's is the same at 0x00639DA0 (decomp-agent, 2026-12-02; its source compiles to these bytes)",0x007ebcf0,0x005ac2b0,0x007ebcf0
 21206,function,Store::WillBuy,,0x007ebd00,0x006d31d0,0x007ebd00
 21207,function,Store::`scalar deleting destructor',,0x007ebdb0,0x006d3280,0x007ebdb0
 21208,function,Store::ReadFields,,0x007ebdd0,0x006d32a0,0x007ebdd0

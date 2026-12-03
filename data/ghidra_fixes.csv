@@ -17945,7 +17945,7 @@ address,what,value,why
 0x0053C6F0,signature,"void* __thiscall GraphicsStructures::Font::`scalar deleting destructor'(void* this, unsigned int flags)",ret 4; returns this (0x0053C708)
 0x0053C710,signature,"void __thiscall GraphicsStructures::Font::DrawText(void* this, void* text, int x, int y, unsigned int colour)",ret 0x10; the four arguments are forwarded to FontGlyphBatch::AddText (0x0053C758); the return value is not propagated
 0x0053C770,signature,"void* __thiscall GraphicsStructures::Font::Font(void* this, void* device, int sizeA, int sizeB)",ret 0xC; returns this (0x0053C835); sizeA and sizeB roles INFERRED
-0x0053C850,signature,void* __thiscall GraphicsStructures::ObjectNodeLight::GetName`adjustor{384}'(void* this),this is the ILight interface at node+0x180; plain ret via ObjectNode::GetName
+0x0053C850,signature,void* __thiscall GraphicsStructures::ObjectNodeLight::GetLightName(void* this),this is the ILight interface at node+0x180; plain ret via ObjectNode::GetName
 0x0053C860,signature,"void* __thiscall GraphicsStructures::ObjectNodeLight::GetExportValue(void* this, int tag, unsigned char* outOwnerValue)","jmp thunk to ObjectNode::GetExportValue, ret 8 there (0x0055DC5E)"
 0x0053C880,signature,"void __thiscall GraphicsStructures::ObjectNodePointLight::SetIntensity(void* this, float intensity)",ret 4 (0x0053C88A)
 0x0053C890,signature,"void* __thiscall GraphicsStructures::ObjectNodePointLight::GetExportValue(void* this, int tag, unsigned char* outOwnerValue)",ret 8 (0x0053C8C2)
@@ -17971,7 +17971,7 @@ address,what,value,why
 0x0053CC00,signature,void* __thiscall GraphicsStructures::ObjectNode::GetOwnerSimulatable(void* this),plain ret; this is the node+4 ISimulatableNode interface
 0x0053CC30,signature,void __thiscall GraphicsStructures::ObjectNodeLight::MarkPriority(void* this),plain ret; this is the ILight interface at node+0x180
 0x0053CC50,signature,void __thiscall GraphicsStructures::ObjectNodeLight::~ObjectNodeLight(void* this),called without stack arguments (0x0053D0A3)
-0x0053CC90,signature,"void __thiscall GraphicsStructures::ObjectNodeLight::GetPosition`adjustor{288}'(void* this, float* out)",ret 4 at the target (0x0053CACB); this is the ILight interface
+0x0053CC90,signature,"void __thiscall GraphicsStructures::ObjectNodeLight::GetPosition(void* this, float* out)",ret 4 at the target (0x0053CACB); this is the ILight interface
 0x0053CD20,signature,"void* __thiscall GraphicsStructures::ObjectNodePointLight::`scalar deleting destructor'`adjustor{4}'(void* this, unsigned int flags)",jmp to 0x0053D0C0 which is ret 4
 0x0053CD30,signature,"void* __thiscall GraphicsStructures::ObjectNodePointLight::`scalar deleting destructor'`adjustor{8}'(void* this, unsigned int flags)",jmp to 0x0053D0C0 which is ret 4
 0x0053CD40,signature,"void* __thiscall GraphicsStructures::ObjectNodePointLight::`scalar deleting destructor'`adjustor{384}'(void* this, unsigned int flags)",jmp to 0x0053D0C0 which is ret 4
