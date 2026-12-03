@@ -2232,7 +2232,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 2231,function,Renderer::ShadowMaps::BindBackbuffer,,0x00451910,0x0088d0f0,0x00451910
 2232,function,Renderer::ShadowMaps::ReleaseCommander,,0x00451930,0x0088d110,0x00451930
 2233,function,Vector3f::Vector3f,"INFERRED type name (decomp-agent'""'""'s math work, 2026-11-23): x, y and z zeroed, w untouched; all 11 references pass it to the vector constructor iterator with element size 0x10. A 12-byte Vector3'""'""'s default constructor would be the same code, so it may be folded with Vector3'""'""'s (read 2026-11-23)",0x00451950,0x00496170,0x00451950
-2234,function,Vector3::UnitX,,0x00451960,0x007aa1b0,0x00451960
+2234,function,Vector3f::UnitX,"The 16-byte Vector3f's unit X: (1, 0, 0) into a static whose guard is 16 bytes on (0x00C1E880), read with movaps (0x005A5704, 0x005A5712) (decomp-agent, 2026-12-02)",0x00451960,0x007aa1b0,0x00451960
 2235,function,Vector3::Magnitude,,0x00451990,0x00497740,0x00451990
 2236,function,Math::Vector4f::Distance,,0x004519d0,0x00531080,0x004519d0
 2237,function,Vector3::Normalized,,0x00451a30,0x004992c0,0x00451a30
@@ -2715,7 +2715,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 2714,function,Renderer::ICameraInternal::ProjectToScreenInt,,0x00465700,0x008af8e0,0x00465700
 2715,function,Renderer::ICameraInternal::GetNear,,0x00465750,0x008af930,0x00465750
 2716,function,Renderer::ICameraInternal::GetFar,,0x00465760,0x008af940,0x00465760
-2717,function,Vector3::Zero,,0x00465770,0x004a9840,0x00465770
+2717,function,Vector3f::Zero,"The 16-byte Vector3f's zero, not Vector3's: the same code as Vector3::Zero 0x004D4F10, but its static 0x00C1EF40 has its guard 16 bytes on (0x00C1EF50) and is read 16-aligned (movaps xmm0,[0xC1EF40] at 0x0059BCA1 and 0x005A5875); Vector3's static is 12 bytes, 8 mod 16 (decomp-agent, 2026-12-02)",0x00465770,0x004a9840,0x00465770
 2718,function,Graphics::ICamera::~ICamera,,0x004657a0,0x0073f310,0x004657a0
 2719,function,Graphics::ICamera::`scalar deleting destructor',,0x004657b0,0x0073f320,0x004657b0
 2720,function,Renderer::ICameraInternal::~ICameraInternal,,0x004657d0,0x008af950,0x004657d0
@@ -4985,7 +4985,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 4984,function,Math::VectorUA4f::SetFromVector3W,"INFERRED class: CGameEffect::GetVisualParams calls it on a local of a frame not 16-aligned (0x0079F571), which a Math::Vector4f cannot be; its other three callers have 16-aligned frames, so the code may be folded with Vector4f'""'""'s (decomp-agent, read 2026-11-23)",0x004d4e90,0x00816dc0,0x004d4e90
 4985,function,Vector3::Equals,,0x004d4eb0,0x00818280,0x004d4eb0
 4986,function,Vector3::NotEquals,,0x004d4ef0,0x00816e20,0x004d4ef0
-4987,function,Vector3::Zero,,0x004d4f10,0x00816e40,0x004d4f10
+4987,function,Vector3::Zero,"The 12-byte Vector3's zero: (0, 0, 0) into 0x00C2C028, guard 0x00C2C034 right after it; the same code as Vector3f::Zero 0x00465770 on another static",0x004d4f10,0x00816e40,0x004d4f10
 4988,function,Math::Sphere::Sphere,,0x004d4f40,0x0081ce60,0x004d4f40
 4989,function,Math::Sphere::SetCenterRadius,,0x004d4f80,0x0081cea0,0x004d4f80
 4990,function,Math::Sphere::Set,Copies a 16-byte aligned centre vector (arg0) to +0x10 and the radius float (arg1) to +0x20.,0x004d4fa0,0x0081cec0,0x004d4fa0
@@ -12955,8 +12955,8 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 12954,function,EquipSlotKey::EquipSlotKey,,0x00652340,0x0053e040,0x00652340
 12955,function,CCModule::SetSharedCharAreaName,,0x00652370,0x0053e070,0x00652370
 12956,function,CCModule::SetSharedChar2DAName,,0x006523d0,0x0053e0d0,0x006523d0
-12957,function,FixedArray<float>::Resize,"this is a {T* data, unsigned count} pair: allocates count*4, zero-fills, stores data and count. VisualEffectEntry::Load resizes its +0xBC array to 3 with it (0x007EA010) and reads the elements as floats (0x007EA065 fcomp dword ptr [eax]), with ECStaticArray<float>'s s_default (0x00C34AA4) when empty. FixedArray<unsigned int>::Resize (0x007CB2F0) is the same code for another element type. It was named ECBase::ECDynArray<?>::Resize (decomp-agent, read 2026-11-24)",0x00652430,0x0053e420,0x00652430
-12958,function,ECBase::ECStaticArray<float>::At,At 0x00652554 the index is checked against the count at +4. Returns data + index * 4 or the float fallback at 0x00C34AA4. The 25-byte accessor also serves FixedArray<float>::At in GETCLUSTERCENTER.,0x00652550,0x0053e540,0x00652550
+12957,function,FixedArray<float>::Resize,"this is a {T* data, unsigned count} pair: allocates count*4, zero-fills, stores data and count. VisualEffectEntry::Load resizes its +0xBC array to 3 with it (0x007EA010) and reads the elements as floats (0x007EA065 fcomp dword ptr [eax]), with FixedArray<float>'s s_default (0x00C34AA4) when empty. FixedArray<unsigned int>::Resize (0x007CB2F0) is the same code for another element type. It was named ECBase::ECDynArray<?>::Resize (decomp-agent, read 2026-11-24)",0x00652430,0x0053e420,0x00652430
+12958,function,FixedArray<float>::At,At 0x00652554 the index is checked against the count at +4. Returns data + index * 4 or the float fallback at 0x00C34AA4. The 25-byte accessor also serves FixedArray<float>::At in GETCLUSTERCENTER.,0x00652550,0x0053e540,0x00652550
 12959,function,GUI::InvokeCallbackMessage::InvokeCallbackMessage,,0x00652570,0x0053e5b0,0x00652570
 12960,function,MapLocation::SetLocName,,0x00652600,0x0053e640,0x00652600
 12961,function,AutoLevelUpMessage::Clone,,0x00652650,0x0053e690,0x00652650
@@ -17850,8 +17850,8 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 17849,function,CCPlaceable::HandleMessage_DisplayFloatyMessage,,0x0074be30,0x00657dd0,0x0074be30
 17850,function,InventoryClosedMessage::GetType,,0x0074be60,0x00509640,0x0074be60
 17851,function,CCPlaceable::StaticClassInfo,,0x0074bea0,0x00657e00,0x0074bea0
-17852,function,ECBase::ECStaticArray<Vector3f>::ECStaticArray,"builds its elements at 0x0074BF64. Vector3f (INFERRED type name, decomp-agent's math work, 2026-11-23; nothing in the exe names it) is a __declspec(align(16)) {x, y, z}, 16 bytes: its elements are built by Vector3f::Vector3f (0x00451950, x, y, z zeroed, w untouched) through the vector constructor iterator with size 0x10. Vector3 stays the name of the 12-byte type until its size is proven (read 2026-11-23)",0x0074bf00,0x00657e60,0x0074bf00
-17853,function,ECBase::ECStaticArray<Math::Vector4f>::At,,0x0074bf90,0x00657ef0,0x0074bf90
+17852,function,FixedArray<Vector3f>::FixedArray,"builds its elements at 0x0074BF64. Vector3f (INFERRED type name, decomp-agent's math work, 2026-11-23; nothing in the exe names it) is a __declspec(align(16)) {x, y, z}, 16 bytes: its elements are built by Vector3f::Vector3f (0x00451950, x, y, z zeroed, w untouched) through the vector constructor iterator with size 0x10. Vector3 stays the name of the 12-byte type until its size is proven (read 2026-11-23)",0x0074bf00,0x00657e60,0x0074bf00
+17853,function,FixedArray<Math::Vector4f>::At,,0x0074bf90,0x00657ef0,0x0074bf90
 17854,function,CCPlaceable::LoadTemplate,,0x0074bfb0,0x00657f10,0x0074bfb0
 17855,function,CCPlaceable::PlayImpactSound,,0x0074c110,0x00658070,0x0074c110
 17856,function,CCPlaceable::PlayOpenContainerSound,,0x0074c2b0,0x00658210,0x0074c2b0
@@ -17877,7 +17877,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 17876,function,"SmartData::Attribute<ItemRepository*,SmartData::IndexedPointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::Attribute",,0x0074d3b0,0x00659310,0x0074d3b0
 17877,function,"SmartData::Attribute<ItemRepository*,SmartData::IndexedPointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::`scalar deleting destructor'",,0x0074d3e0,0x00659350,0x0074d3e0
 17878,function,SmartData::IndexedPointerMemberLookup<ItemRepository>::GetMemberName,,0x0074d3f0,0x00659360,0x0074d3f0
-17879,function,ECBase::ECStaticArray<Pathfinding::AreaGridEntry*>::DeleteElements,,0x0074d470,0x006593e0,0x0074d470
+17879,function,FixedArray<Pathfinding::AreaGridEntry*>::DeleteElements,,0x0074d470,0x006593e0,0x0074d470
 17880,function,"SmartData::Attribute<ItemRepository*,SmartData::IndexedPointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::~Attribute",,0x0074d4b0,0x00659420,0x0074d4b0
 17881,function,"SmartData::Attribute<ItemRepository*,SmartData::IndexedPointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::GetMemberName",,0x0074d510,0x00659480,0x0074d510
 17882,function,"SmartData::Attribute<ItemRepository*,SmartData::IndexedPointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::CreateMemberIterator",,0x0074d530,0x006594a0,0x0074d530
@@ -96003,7 +96003,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 96002,data,ECResMan::ReadRequestTask::typeinfo,,0x00bf4c74,0x00c0bec8,0x00bf4c74
 96003,data,Messages::DataStream::typeinfo,,0x00bf4c9c,0x00c0a488,0x00bf4c9c
 96004,data,Messages::InputStringDataStream::typeinfo,,0x00bf4cc0,0x00c0bda8,0x00bf4cc0
-96005,data,ECBase::ECStaticArray<Math::Vector4f>::s_default,"Math::Vector4f (16 bytes, zeros in the file) returned by ECBase::ECStaticArray<Math::Vector4f>::At when the index is out of range, as in Geometry::PointInPolygon2D (0x004eb100); the static array is {data +0, count +4}.",0x00bf4cf0,0x00c02900,0x00bf4cf0
+96005,data,FixedArray<Math::Vector4f>::s_default,"Math::Vector4f (16 bytes, zeros in the file) returned by FixedArray<Math::Vector4f>::At when the index is out of range, as in Geometry::PointInPolygon2D (0x004eb100); the static array is {data +0, count +4}.",0x00bf4cf0,0x00c02900,0x00bf4cf0
 96006,data,EC::WDObject::typeinfo,,0x00bf4d00,0x00c0be88,0x00bf4d00
 96007,data,EC::GameObjectProxy::typeinfo,,0x00bf4d1c,0x00c0bea4,0x00bf4d1c
 96008,data,C2DASource::typeinfo,,0x00bf4d40,0x00c0be50,0x00bf4d40
@@ -99902,10 +99902,10 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 99901,data,,,0x00c1e840,0x00c31370,0x00c1e840
 99902,data,,,0x00c1e850,0x00c31380,0x00c1e850
 99903,data,,,0x00c1e860,0x00c31390,0x00c1e860
-99904,data,Vector3::UnitX::s_vector,,0x00c1e870,0x00c1aa40,0x00c1e870
+99904,data,Vector3f::UnitX::s_vector,,0x00c1e870,0x00c1aa40,0x00c1e870
 99905,data,,,0x00c1e874,0x00c1aa44,0x00c1e874
 99906,data,,,0x00c1e878,0x00c1aa48,0x00c1e878
-99907,data,Vector3::UnitX::s_guard,the static-initialisation guard word of UnitX's local static (bit 0); real size 4,0x00c1e880,0x00c1aa50,0x00c1e880
+99907,data,Vector3f::UnitX::s_guard,the static-initialisation guard word of UnitX's local static (bit 0); real size 4,0x00c1e880,0x00c1aa50,0x00c1e880
 99908,data,Stub::Vector4One::s_vector,"A (1, 1, 1, 1) function static of the inferred type Math::PointUA4f (decomp-agent's math work, 2026-11-23): built by inline fld1 stores behind a guard, with an empty destructor, and copied by plain dword moves. Its owning function is inlined everywhere and its name is not known: ShadowMaps::CreateTargets (0x004551D1), RenderContext::RenderContext (0x004661CE), the EmitterSplatParameters constructor (0x00541B69) and the ObjectNodeEmitterBlueprint constructor (0x00561B10) build it (read 2026-11-23)",0x00c1e884,0x00c23514,0x00c1e884
 99909,data,,,0x00c1e888,0x00c23518,0x00c1e888
 99910,data,,,0x00c1e88c,0x00c2351c,0x00c1e88c
@@ -100013,10 +100013,10 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 100012,data,ECBase::ECDynArray<General::SafePointer<Renderer::ObjectNodeLightReference>>::s_default,"The array's out-of-range default element (an 8-byte SafePointer): ECDynArray<SafePointer<ObjectNodeLightReference>>::At (0x00462317) returns it, and LightList's inlined lookups load it (0x00464AB7, 0x00464B8E, 0x00464BC3). Not ECDynArray<SafePointer<ObjectNodeLightReference>*>::s_default, which is 0x00C1EF2C",0x00c1ef30,0x00c31808,0x00c1ef30
 100013,data,g_lastProjectedScreenX,"Dword: ICameraInternal::ProjectToScreenInt 0x0046573C stores the x it just returned through its out parameter; no immediate reader found, so it is a leftover (or debug) copy.",0x00c1ef38,0x00c31bd0,0x00c1ef38
 100014,data,g_lastProjectedScreenY,Dword: ICameraInternal::ProjectToScreenInt 0x00465744 stores the y it just returned; no immediate reader found.,0x00c1ef3c,0x00c31bd4,0x00c1ef3c
-100015,data,Vector3::Zero::s_vector,"A Vector3 (12 bytes) set to (0, 0, 0) the first time Vector3::Zero 0x00465770 runs; the function returns its address; ICameraInternal::LoadSubmissionProgram 0x00465E1E inlines it for the camera constants at +0x120..+0x128.",0x00c1ef40,0x00c1aae0,0x00c1ef40
+100015,data,Vector3f::Zero::s_vector,"A Vector3f (16 bytes, 16-aligned; x, y, z written) set to (0, 0, 0) the first time Vector3f::Zero 0x00465770 runs; the function returns its address; read whole with movaps (0x0059BCA1, 0x0059BCAF, 0x005A5875, 0x005A5886); ICameraInternal::LoadSubmissionProgram 0x00465E1E inlines it for the camera constants at +0x120..+0x128.",0x00c1ef40,0x00c1aae0,0x00c1ef40
 100016,data,,,0x00c1ef44,0x00c1aae4,0x00c1ef44
 100017,data,,,0x00c1ef48,0x00c1aae8,0x00c1ef48
-100018,data,Vector3::Zero::s_guard,guard word of the zero vector,0x00c1ef50,0x00c1aaf0,0x00c1ef50
+100018,data,Vector3f::Zero::s_guard,guard word of the zero vector,0x00c1ef50,0x00c1aaf0,0x00c1ef50
 100019,data,Renderer::EclipseUmbraScene::s_nonOpaquePassMask,,0x00c1ef58,0x00c31810,0x00c1ef58
 100020,data,Renderer::EclipseUmbraScene::s_nonOpaquePassMask.high,,0x00c1ef5c,0x00c31814,0x00c1ef5c
 100021,data,ECBase::ECDynArray<?>::s_default,"A null pointer returned by PtrVector_AtOrDefault 0x00466F10 for an out-of-range index; EclipseUmbraScene::RemoveObject 0x00467728 and AddObject 0x004681DB, Object::SetLightmapOnMeshNodes and AnimBaseWield::LoadWeapon read it too (45 users: the scene's object-pointer vectors). Name from the function that returns it.",0x00c1ef60,0x00c1c5a8,0x00c1ef60
@@ -100085,8 +100085,8 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 100084,data,g_lockerManager,,0x00c2afb0,0x00c31140,0x00c2afb0
 100085,data,,,0x00c2afbc,,0x00c2afbc
 100086,data,,,0x00c2afc0,,0x00c2afc0
-100087,data,g_defaultLockerUploadRequest,,0x00c2afc8,0x00c31158,0x00c2afc8
-100088,data,ECBase::ECDynArray<LockerDownloadRequest>::s_default,LockerDownloadRequest returned for an out-of-range index by ECBase::ECDynArray<LockerDownloadRequest>::At (0x00491da0); built by the dynamic initializer 0x00ace960 (constructor 0x00491400) with atexit 0x00ad55e0.,0x00c2b030,0x00c311c0,0x00c2b030
+100087,data,ECBase::ECDynArray<LockerUploadRequest>::s_default,"LockerUploadRequest (0x68 bytes) returned for an out-of-range index by ECBase::ECDynArray<LockerUploadRequest>::At (mov eax,0xC2AFC8 at 0x00491DD7), the sibling of ECDynArray<LockerDownloadRequest>::s_default; was g_defaultLockerUploadRequest (decomp-agent, 2026-12-02)",0x00c2afc8,0x00c31158,0x00c2afc8
+100088,data,ECBase::ECDynArray<LockerDownloadRequest>::s_default,"LockerDownloadRequest returned for an out-of-range index by ECBase::ECDynArray<LockerDownloadRequest>::At (0x00491DE0, mov eax,0xC2B030 at 0x00491E18); built by the dynamic initializer 0x00ace960 (constructor 0x00491400) with atexit 0x00ad55e0.",0x00c2b030,0x00c311c0,0x00c2b030
 100089,data,,,0x00c2b080,,0x00c2b080
 100090,data,,,0x00c2b088,,0x00c2b088
 100091,data,,,0x00c2b08c,,0x00c2b08c
@@ -100219,10 +100219,10 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 100218,data,Math::Plane::IntersectSegment::s_guard,"Guard word of the scratch vector: bit 0 tested at 0x004d430e, set at 0x004d431f.",0x00c2c010,0x00c29a50,0x00c2c010
 100219,data,Math::Float4::Zero::s_vector,,0x00c2c014,0x00c255b4,0x00c2c014
 100220,data,Math::Float4::Zero::s_guard,Function-static guard word of Math::Float4::Zero (0x004D4E50),0x00c2c024,0x00c255c4,0x00c2c024
-100221,data,Vector3::Zero::s_vector2,,0x00c2c028,0x00c255c8,0x00c2c028
+100221,data,Vector3::Zero::s_vector,"A Vector3 (12 bytes) set to (0, 0, 0) the first time Vector3::Zero 0x004D4F10 runs, which returns its address; its guard follows at +0xC",0x00c2c028,0x00c255c8,0x00c2c028
 100222,data,,,0x00c2c02c,0x00c255cc,0x00c2c02c
 100223,data,,,0x00c2c030,0x00c255d0,0x00c2c030
-100224,data,Vector3::Zero::s_guard2,Function-static guard word of Vector3::Zero,0x00c2c034,0x00c255d4,0x00c2c034
+100224,data,Vector3::Zero::s_guard,Function-static guard word of Vector3::Zero,0x00c2c034,0x00c255d4,0x00c2c034
 100225,data,g_binkVertexDeclaration,"the Direct3D vertex declaration of the Bink quad, made beside g_binkQuadVertexBuffer; (inferred) from the element array built before the call (types 3 and 9)",0x00c2c038,0x00c4681c,0x00c2c038
 100226,data,g_binkQuadVertexBuffer,,0x00c2c03c,0x00c46820,0x00c2c03c
 100227,data,g_binkTargetHeight,,0x00c2c040,0x00c46824,0x00c2c040
@@ -100810,7 +100810,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 100809,data,,,0x00c32640,0x00c19000,0x00c32640
 100810,data,EC::ChunkManager::s_instance,"Pointer to the one ChunkManager, stored by ChunkManager::Initialize (0x005C96DE) and read by AreaLayout::Update (0x005CA1C0).",0x00c326cc,0x00c22260,0x00c326cc
 100811,data,EC::ChunkManager::s_globalFlags,"Dword of global flags (0x1C bytes to the next global), set by SetGlobalFlags (OR, 0x005C8414) and cleared by ClearGlobalFlags (0x005C8428); the flag bits were not identified.",0x00c326d0,0x00c22264,0x00c326d0
-100812,data,ECBase::ECStaticArray<IRoomLayout*>::s_default,,0x00c326ec,0x00c22280,0x00c326ec
+100812,data,FixedArray<IRoomLayout*>::s_default,,0x00c326ec,0x00c22280,0x00c326ec
 100813,data,ECBase::ECDynArray<EC::ChunkViewer*>::s_default,Null default element returned by ECDynArray<EC::ChunkViewer*>::At (0x005c8cb0) on an out-of-range index; the row's 0x18 is the distance to the next row.,0x00c326f0,0x00c22284,0x00c326f0
 100814,data,g_animNamesLoaded,,0x00c32700,0x00c222a8,0x00c32700
 100815,data,,,0x00c32708,,0x00c32708
@@ -101292,7 +101292,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 101291,data,ShowPartyPickerMessage::GetType::s_guard,"Bit 0 guard of GetType's one-time write of ShowPartyPickerMessage::s_classInfo.parent; the same bit is tested by InitType, RegisterHandler_ShowPartyPickerMessage, which inline the same link. It is also the outer guard of the nested GameMessage link (Messages::GameMessage::s_classInfoParentSet).",0x00c34a98,0x00c1c6cc,0x00c34a98
 101292,data,DisplayFloatyMessage::GetType::s_guard,"Bit 0 guard of GetType's one-time write of DisplayFloatyMessage::s_classInfo.parent; the same bit is tested by InitType, RegisterHandler_DisplayFloatyMessage, which inline the same link. It is also the outer guard of the nested GameMessage link (Messages::GameMessage::s_classInfoParentSet).",0x00c34a9c,0x00c1c73c,0x00c34a9c
 101293,data,,,0x00c34aa0,0x00c1df24,0x00c34aa0
-101294,data,ECBase::ECStaticArray<float>::s_default,"Zero float (no initialiser) returned by the {data, count} array's At 0x00652550 and the inlined index tests in CSpeedTreeWind::WindInstance (Oscillation::Fill 0x00A562B0, GetRustleAngles 0x00A563D0, GetRockAngles 0x00A56410, Advance 0x00A56BC0), CCVisualEffect::LoadFromRow 0x007EA550, VisualEffectCache::VisualEffectEntry::LoadRow 0x007E9E00 and GETCLUSTERCENTER 0x00671980 for an index past the end. INFERRED element type (float by the wind code's fld). The {data, count} layout is ECStaticArray (lib-agent-2: ECStaticArray::At 0x0074BF90 has the same shape).",0x00c34aa4,0x00c1df28,0x00c34aa4
+101294,data,FixedArray<float>::s_default,"Zero float (no initialiser) returned by the {data, count} array's At 0x00652550 and the inlined index tests in CSpeedTreeWind::WindInstance (Oscillation::Fill 0x00A562B0, GetRustleAngles 0x00A563D0, GetRockAngles 0x00A56410, Advance 0x00A56BC0), CCVisualEffect::LoadFromRow 0x007EA550, VisualEffectCache::VisualEffectEntry::LoadRow 0x007E9E00 and GETCLUSTERCENTER 0x00671980 for an index past the end. INFERRED element type (float by the wind code's fld). The {data, count} layout is FixedArray's (lib-agent-2: FixedArray<Math::Vector4f>::At 0x0074BF90 has the same shape).",0x00c34aa4,0x00c1df28,0x00c34aa4
 101295,data,AutoLevelUpMessage::GetName::s_name,"The function-static string (0x1c bytes, an ECString) GetName builds once from its literal and returns by address; an atexit destructor frees it",0x00c34aa8,0x00c1df30,0x00c34aa8
 101296,data,AutoLevelUpMessage::GetName::s_guard,Bit 0 guard of GetName's function-static string AutoLevelUpMessage::GetName::s_name; the atexit destructor clears it,0x00c34ac4,0x00c1df4c,0x00c34ac4
 101297,data,OpenStoreMessage::GetName::s_name,"The function-static string (0x1c bytes, an ECString) GetName builds once from its literal and returns by address; an atexit destructor frees it",0x00c34ac8,0x00c1df50,0x00c34ac8
@@ -101432,8 +101432,8 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 101431,data,HideAbilityHeaderMessage::GetType::s_guard,"Bit 0 guard of GetType's one-time write of HideAbilityHeaderMessage::s_classInfo.parent; the same bit is tested by InitType, RegisterHandler_HideAbilityHeaderMessage, which inline the same link. It is also the outer guard of the nested GameMessage link (Messages::GameMessage::s_classInfoParentSet).",0x00c3555c,0x00c1c778,0x00c3555c
 101432,data,ShowAbilityHeaderMessage::GetType::s_guard,"Bit 0 guard of GetType's one-time write of ShowAbilityHeaderMessage::s_classInfo.parent; the same bit is tested by InitType, RegisterHandler_ShowAbilityHeaderMessage, which inline the same link. It is also the outer guard of the nested GameMessage link (Messages::GameMessage::s_classInfoParentSet).",0x00c35560,0x00c1c77c,0x00c35560
 101433,data,CCCreature::StaticClassInfo::s_guard,function-static guard word for StaticClassInfo's class-info build,0x00c35564,0x00c1ea88,0x00c35564
-101434,data,ECBase::ECStaticArray<MeleeRing::Place*>::s_default,"Null pointer (4 bytes, zero bss) returned for an out-of-range index of a ring's array of 40 place-entry pointers (0x20-byte entries: own index, disabled byte +8, body id +0xC; TURN_BASED.md lines 255-262), read by RefreshMeleeRing (0x006AC510) and the MeleeRing methods (42 references); the element type name is INFERRED.",0x00c35568,0x00c1ea8c,0x00c35568
-101435,data,ECBase::ECStaticArray<Math::Vector4f*>::s_default,"Null pointer (4 bytes, zero bss) returned for an out-of-range index of a ring's array of 40 pointers to 16-byte points (ring +0x40, TURN_BASED.md line 248), read by RefreshMeleeRing (0x006AC6CC), BuildPlaces (0x007CB52F), PlaceMiddle and PlaceCoveredByCircle; the element type name is INFERRED.",0x00c3556c,0x00c1ea90,0x00c3556c
+101434,data,FixedArray<MeleeRing::Place*>::s_default,"Null pointer (4 bytes, zero bss) returned for an out-of-range index of a ring's array of 40 place-entry pointers (0x20-byte entries: own index, disabled byte +8, body id +0xC; TURN_BASED.md lines 255-262), read by RefreshMeleeRing (0x006AC510) and the MeleeRing methods (42 references); the element type name is INFERRED.",0x00c35568,0x00c1ea8c,0x00c35568
+101435,data,FixedArray<Math::Vector4f*>::s_default,"Null pointer (4 bytes, zero bss) returned for an out-of-range index of a ring's array of 40 pointers to 16-byte points (ring +0x40, TURN_BASED.md line 248), read by RefreshMeleeRing (0x006AC6CC), BuildPlaces (0x007CB52F), PlaceMiddle and PlaceCoveredByCircle; the element type name is INFERRED.",0x00c3556c,0x00c1ea90,0x00c3556c
 101436,data,SwitchWeaponSetMessage::GetName::s_name,"The function-static string (0x1c bytes, an ECString) GetName builds once from its literal and returns by address; an atexit destructor frees it",0x00c35570,0x00c1cf4c,0x00c35570
 101437,data,SwitchWeaponSetMessage::GetName::s_guard,Bit 0 guard of GetName's function-static string SwitchWeaponSetMessage::GetName::s_name; the atexit destructor clears it,0x00c3558c,0x00c1cf68,0x00c3558c
 101438,data,ApplyFacialHairColor::s_facialHairColourParamName,"std::wstring (0x1C) L""g_vFacialHairColour"" built under guard 0x00C355AC in ApplyFacialHairColor (0x006A0FA0) and destroyed by the atexit function 0x00AD70D0; the name of the material parameter it sets.",0x00c35590,0x00c1ea94,0x00c35590
@@ -102413,7 +102413,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 102412,data,ECBase::ECDynArray<MeleeRing*>::s_default,"Null pointer (4 bytes, zero bss) returned for an out-of-range index of a creature's array of rings, read by MeleeRings::At, ClearBody, ClaimNearest, NearestUsableRing, BuildEdgeDistanceKeys and ReleaseClaim (TURN_BASED.md line 358); the element type name is INFERRED.",0x00c38e00,0x00c21840,0x00c38e00
 102413,data,EC::Cutscene::Actor::FindFollowerAniHackEntry::s_loaded,"Byte, loaded-once flag: FindFollowerAniHackEntry (0x007E2210) reads GDA table 0x121 (columns Tag, Animation and two more) into s_entries when it is clear and sets it at 0x007E25AD.",0x00c38e08,0x00c21848,0x00c38e08
 102414,data,s_followerAniHackEntries,"std::map keyed by a std::wstring (0xC bytes in MSVC 8 layout, built at startup by 0x00AD3290, destroyed by 0x00AD87D0) filled from table 0x121 and looked up by the actor's tag text (0x007E25C6..0x007E25E7) to give the entry at +0x28; the table's name and purpose are INFERRED to be a follower animation substitution.",0x00c38e10,0x00c21850,0x00c38e10
-102415,data,ECBase::ECStaticArray<double>::s_default,shared dummy 8-byte element for the action's array of doubles (a write sink when the index is out of range),0x00c38e78,0x00c218b8,0x00c38e78
+102415,data,FixedArray<double>::s_default,shared dummy 8-byte element for the action's array of doubles (a write sink when the index is out of range),0x00c38e78,0x00c218b8,0x00c38e78
 102416,data,ECBase::ECDynArray<EC::Cutscene::Curve*>::s_default,null element for the cutscene actions' vector of Curve pointers; element type (inferred),0x00c38e80,0x00c218c0,0x00c38e80
 102417,data,ECBase::ECDynArray<EC::Cutscene::Actor::Action*>::s_default,,0x00c38e84,0x00c218c4,0x00c38e84
 102418,data,,,0x00c38e88,0x00c218c8,0x00c38e88
