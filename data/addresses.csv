@@ -4640,7 +4640,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 4639,function,ECResMan::ResMan::LoadRimTextures,,0x004c5ab0,0x00806f00,0x004c5ab0
 4640,function,ECBase::ECDynArray<ECBase::ECString>::Contains,"ecx the array (first +4, last +8), 13 callers with string arrays (ResMan, DirectorySource, MorphBuilder +0x90, SaveLoadProxy): whether an ECString is in it. It was named StringList::Contains (DAODecomp VM agents, 2026-11-25)",0x004c5b30,0x004925e0,0x004c5b30
 4641,function,ECResMan::ResMan::MakeSource,,0x004c5ba0,0x00806fe0,0x004c5ba0
-4642,function,"stdext::hash_map<std::wstring,?>::find_pair",,0x004c5bf0,0x00483a20,0x004c5bf0
+4642,function,StringMap<?>::Find,"Exe-proven 35-instruction StringMap::Find returning Cursor (std::pair<iterator,bool>) via hidden result pointer: calls lower_bound (0x00A28B50) and sets result.second=1 if != end(); all 16 callers are StringMap instances (ResMan x12, MaterialParameterNames::FindId, ObjectNodeEmitter::SetUserParameters, Morph::FindBlueprintNode, FacialAnimationBlueprint::GetBoneIndex).",0x004c5bf0,0x00483a20,0x004c5bf0
 4643,function,Core::ListQueue<?>::ListQueue,,0x004c5c60,0x00406ec0,0x004c5c60
 4644,function,ECResMan::ResMan::FindResource,,0x004c5c80,0x00807030,0x004c5c80
 4645,function,ECResMan::ResMan::HasResource,,0x004c5e40,0x008071f0,0x004c5e40
@@ -4649,7 +4649,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 4648,function,ECResMan::ResMan::SetRimState,,0x004c6180,0x00807530,0x004c6180
 4649,function,ECResMan::ResMan::IsRimRegistered,,0x004c6270,0x00807620,0x004c6270
 4650,function,ECResMan::ResMan::UnindexSourceByType,,0x004c6330,0x008076e0,0x004c6330
-4651,function,"stdext::hash_map<std::wstring,?>::erase",,0x004c6410,0x008077c0,0x004c6410
+4651,function,StringMap<ECResMan::RimEntry>::Erase,"Exe-proven 44-instruction StringMap::Erase taking Cursor* and returning next Cursor via hidden result pointer: clears where->second, calls _Hash::erase (0x0084CF30), and sets next.second=(next.first!=end()); sole caller ECResMan::ResMan::UnregisterRimsOfSource (0x004C65F0) on rimMap.",0x004c6410,0x008077c0,0x004c6410
 4652,function,ECResMan::ResMan::SweepClosedSources,,0x004c6490,0x00807840,0x004c6490
 4653,function,ECResMan::ResMan::UnregisterRimsOfSource,,0x004c65f0,0x008079a0,0x004c65f0
 4654,function,std::list<?>::_Incsize,,0x004c6700,0x00807ab0,0x004c6700
@@ -9201,12 +9201,12 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 9200,function,GraphicsStructures::MorphNodeXMLBuilder::`scalar deleting destructor',,0x00588940,0x00769f60,0x00588940
 9201,function,GraphicsStructures::TransformBuilder::TransformBuilder,,0x00588960,0x00769f80,0x00588960
 9202,function,GraphicsStructures::TransformBuilder::~TransformBuilder,,0x005889f0,0x0076a010,0x005889f0
-9203,function,GraphicsStructures::Morph::ReadNode,,0x00588a60,0x0076a080,0x00588a60
+9203,function,GraphicsStructures::MorphNodeXMLBuilder::ReadNode,"Exe-proven MorphNodeXMLBuilder method: ECX is MorphNodeXMLBuilder* (assigns morphName at +0x34, nodeInfo at +0x10, reads owner at +0x60, sets flag64 at +0x64); sole caller GraphicsStructures::MorphBuilderXML::Load (0x005895D0) constructs MorphNodeXMLBuilder and calls it on &builder.",0x00588a60,0x0076a080,0x00588a60
 9204,function,GraphicsStructures::MorphBuilderXML::StartChildElement,,0x005890f0,0x0076a710,0x005890f0
 9205,function,GraphicsStructures::MorphNodeXMLBuilder::StartChildElement,,0x005892c0,0x0076a8e0,0x005892c0
 9206,function,GraphicsStructures::TransformBuilder::`scalar deleting destructor',,0x00589420,0x0076ab30,0x00589420
 9207,function,GraphicsStructures::TransformBuilder::ParseFloatList,,0x00589440,0x0076ab50,0x00589440
-9208,function,GraphicsStructures::Morph::Load,,0x005895d0,0x0076ace0,0x005895d0
+9208,function,GraphicsStructures::MorphBuilderXML::Load,"Exe-proven MorphBuilderXML GFF4 overload: ECX is MorphBuilderXML* (stores new Morph(this->owner) at +0x10, reads owner at +0x14); called by MorphBuilderXML::Load(const void*) (0x00589B20) on this and BuildAppearanceModel (0x006C0DE0) on a local MorphBuilderXML.",0x005895d0,0x0076ace0,0x005895d0
 9209,function,GraphicsStructures::MorphBuilderXML::EndChildElement,,0x005899a0,0x0076b0b0,0x005899a0
 9210,function,GraphicsStructures::TransformBuilder::EndElement,,0x00589ad0,0x0076b1e0,0x00589ad0
 9211,function,GraphicsStructures::MorphBuilderXML::Load,,0x00589b20,0x0076b230,0x00589b20
@@ -21761,7 +21761,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 21760,function,GUI::GUIPaperdoll::SetBlushColor,,0x00805ae0,0x006f2680,0x00805ae0
 21761,function,GUI::GUIPaperdoll::SetLipColor,,0x00805d00,0x006f28a0,0x00805d00
 21762,function,GUI::GUIPaperdoll::ReadSlidersFromRecipe,,0x00805f20,0x006f2ac0,0x00805f20
-21763,function,std::vector<GUI::HeadPreset::ModelWeight>::erase,,0x00807ae0,0x006f4680,0x00807ae0
+21763,function,ECBase::ECDynArray<GUI::HeadPreset::ModelWeight>::RemoveAt,"Exe-proven 68-instruction ECDynArray::RemoveAt(unsigned int index) for 12-byte ModelWeight: checks first!=0 and index<size, builds checked iterators begin()+index..+1, calls std::vector<GUI::HeadPreset::ModelWeight>::erase (0x007BD4D0); sole caller GUI::GUIPaperdoll::SetMorphTargetWeight (0x00807D10).",0x00807ae0,0x006f4680,0x00807ae0
 21764,function,ECBase::ECDynArray<GUI::HeadPreset::ModelWeight>::operator=,"Exe-proven 19-byte ECDynArray::operator= wrapper: calls std::vector<GUI::HeadPreset::ModelWeight>::operator= (0x007BD9B0) and returns this; called by GUIPaperdoll::ApplySliderValues (0x0080855F), BuildMorphRecipe (0x00809CF2), and KeepNonSliderTargets (0x0080AB71).",0x00807ba0,0x006f4740,0x00807ba0
 21765,function,std::vector<GUI::HeadPreset::ModelWeight>::insert,,0x00807bc0,0x006f4760,0x00807bc0
 21766,function,std::vector<GUI::HeadPreset::ModelWeight>::push_back,,0x00807c70,0x006f4810,0x00807c70
