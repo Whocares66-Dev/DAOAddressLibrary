@@ -27020,7 +27020,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 27019,function,,,0x0090fa80,0x008e6dc0,0x0090fa80
 27020,function,,,0x0090fab0,0x008e6df0,0x0090fab0
 27021,function,,,0x0090fb90,0x008e6ed0,0x0090fb90
-27022,function,GFxString::~GFxString,"INFERRED from shape (medium): decrements node refcount and GMemory::Free at zero; void __fastcall(GFxString*) (decomp-agent, 2026-12-02)",0x0090fc30,0x008e6f70,0x0090fc30
+27022,function,GFxString::Clear,"Drops the string's data node (interlocked decrement, GMemory::Free at zero) and points it at the shared empty node 0x00C16D9C: the string stays live and empty. GFxMovieRoot::GetLevel0Path clears its out argument with it (0x0094E4C6..0x0094E4CA). Was GFxString::~GFxString, a reading of its strings or shape; DAODecomp's matched source (0 bytes differ) puts it here (decomp-agent, 2026-12-03)",0x0090fc30,0x008e6f70,0x0090fc30
 27023,function,GFxString::ToUpper,"INFERRED from shape (medium): loop of _towupper over decoded chars appended to result; GFxString* __thiscall(GFxString*) (decomp-agent, 2026-12-02)",0x0090fc70,0x008e6fb0,0x0090fc70
 27024,function,GFxString::ToLower,"INFERRED from shape (medium): loop of _towlower over decoded chars; caller GASStringNode::ResolveLowercase_Impl; GFxString* __thiscall(GFxString*) (decomp-agent, 2026-12-02)",0x0090fcc0,0x008e7000,0x0090fcc0
 27025,function,,,0x0090fd10,0x008e7050,0x0090fd10
@@ -28284,7 +28284,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 28283,function,,,0x0094d260,0x009249f0,0x0094d260
 28284,function,,,0x0094d280,0x00924a10,0x0094d280
 28285,function,,,0x0094d2a0,0x00924a30,0x0094d2a0
-28286,function,GFxIMEManager::LoadImm32,"LoadLibrary ""imm32.dll"", GetProcAddress ""ImmGetContext""/""ImmReleaseContext""; uint* __fastcall(uint*) (decomp-agent, its strings read in the function 2026-12-02)",0x0094d2c0,0x00924a50,0x0094d2c0
+28286,function,GFxIMEImm32Dll::GFxIMEImm32Dll,"The movie root's imm32 member's constructor: GFxMovieRoot::GFxMovieRoot calls it on this+0xAF0 (0x0095AD32..0x0095AD45); LoadLibrary ""imm32.dll"", GetProcAddress ""ImmGetContext""/""ImmReleaseContext"". Was GFxIMEManager::LoadImm32, a reading of its strings or shape; DAODecomp's matched source (0 bytes differ) puts it here (decomp-agent, 2026-12-03)",0x0094d2c0,0x00924a50,0x0094d2c0
 28287,function,,,0x0094d360,0x00924af0,0x0094d360
 28288,function,GFxMovieRoot::StickyVarNode::StickyVarNode,"INFERRED from shape (medium): builds GASValue node; caller AddStickyVariable; void* __thiscall(int*,uchar*,uchar) (decomp-agent, 2026-12-02)",0x0094d3a0,0x00924b30,0x0094d3a0
 28289,function,GFxLoadQueueEntryMT::GFxLoadQueueEntryMT,,0x0094d3d0,0x00924b60,0x0094d3d0
@@ -28656,7 +28656,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 28655,function,,,0x009618a0,0x00939040,0x009618a0
 28656,function,GFxTextureGlyphData::AddTextureGlyph,,0x009619b0,0x00939150,0x009619b0
 28657,function,,,0x009619f0,0x00939190,0x009619f0
-28658,function,GFxFontDataCompactedSwf::ReadDefineCompactedFont,"strings ""reading DefineCompactedFont:"" / ""Could not read tag DefineCompactedFont"";  (decomp-agent, its strings read in the function 2026-12-02)",0x00961a10,0x009391b0,0x00961a10
+28658,function,GFxFontDataCompactedGfx::Read,"Reads a DefineCompactedFont tag (""reading DefineCompactedFont:"", ""Could not read tag DefineCompactedFont"") into the font: GFx_DefineFontLoader calls it right after GFxFontDataCompactedGfx::GFxFontDataCompactedGfx 0x00961010 on the same object (0x00910AFB). Was GFxFontDataCompactedSwf::ReadDefineCompactedFont, a reading of its strings or shape; DAODecomp's matched source (0 bytes differ) puts it here (decomp-agent, 2026-12-03)",0x00961a10,0x009391b0,0x00961a10
 28659,function,,,0x00961b70,0x00939310,0x00961b70
 28660,function,,,0x00961b90,0x00939390,0x00961b90
 28661,function,,,0x00961c40,0x00939440,0x00961c40
@@ -28674,7 +28674,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 28673,function,GFxFontData::~GFxFontData,,0x009627c0,0x00939fc0,0x009627c0
 28674,function,,,0x00962840,0x0093a040,0x00962840
 28675,function,GFxFontData::GetCharRanges,,0x00962880,0x0093a080,0x00962880
-28676,function,GFxFontData::ReadDefineFont2,"strings ""reading DefineFont2: "" etc.;  (decomp-agent, its strings read in the function 2026-12-02)",0x009629c0,0x0093a1c0,0x009629c0
+28676,function,GFxFontDataCompactedSwf::Read,"Reads a DefineFont2/3 tag (""reading DefineFont2: "") into the font: GFx_DefineFontLoader calls it right after GFxFontDataCompactedSwf::GFxFontDataCompactedSwf 0x00960ED0 on the same object (0x00910B5A). Was GFxFontData::ReadDefineFont2, a reading of its strings or shape; DAODecomp's matched source (0 bytes differ) puts it here (decomp-agent, 2026-12-03)",0x009629c0,0x0093a1c0,0x009629c0
 28677,function,,,0x009635c0,0x0093adc0,0x009635c0
 28678,function,GFxFontDataCompactedGfx::GetCharRanges,,0x009635e0,0x0093ade0,0x009635e0
 28679,function,,,0x00963600,0x0093ae00,0x00963600
@@ -28685,7 +28685,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 28684,function,GFxFontDataCompactedSwf::GetGlyphShape,"INFERRED from shape (medium): vfunction7: decoder to GFxPathPacker::Pack;  (decomp-agent, 2026-12-02)",0x009639b0,0x0093b1b0,0x009639b0
 28685,function,GFxFontDataCompactedGfx::GetGlyphShape,"INFERRED from shape (medium): vfunction7: decoder to GFxPathPacker::Pack;  (decomp-agent, 2026-12-02)",0x00963b50,0x0093b350,0x00963b50
 28686,function,,,0x00963cf0,0x0093b4f0,0x00963cf0
-28687,function,GFxFontData::ReadDefineFont,"strings ""reading DefineFont"", ""offset[0] = %d"";  (decomp-agent, its strings read in the function 2026-12-02)",0x00963da0,0x0093b5a0,0x00963da0
+28687,function,GFxFontData::Read,"Reads a DefineFont tag (""reading DefineFont"", ""offset[0] = %d"") into the font; GFx_DefineFontLoader's third branch (0x00910B9A). Was GFxFontData::ReadDefineFont, a reading of its strings or shape; DAODecomp's matched source (0 bytes differ) puts it here (decomp-agent, 2026-12-03)",0x00963da0,0x0093b5a0,0x00963da0
 28688,function,GFxFontData::ReadFontInfo,,0x009649e0,0x0093c1e0,0x009649e0
 28689,function,,,0x00964b90,0x0093c390,0x00964b90
 28690,function,,,0x00964ba0,0x0093c3a0,0x00964ba0
@@ -28702,7 +28702,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 28701,function,GFxSprite::GetLevelMovie,"Scaleform 2.1.57 anchored vftable (GFxSprite slots 13..27 [GetTopMostMouseEntity..OnEvent] == sdk 13..27, slot 20)",0x00964ef0,0x0093c6f0,0x00964ef0
 28702,function,GFxSprite::GetASRootMovie,"Scaleform 2.1.57 anchored vftable (GFxSprite slots 13..27 [GetTopMostMouseEntity..OnEvent] == sdk 13..27, slot 21)",0x00964f00,0x0093c700,0x00964f00
 28703,function,,,0x00964f40,0x0093c740,0x00964f40
-28704,function,GFxMovieRoot::MakeLevelName,"gfc_sprintf ""_level%d"" + CreateStringNode;  (decomp-agent, its strings read in the function 2026-12-02)",0x00964f80,0x0093c780,0x00964f80
+28704,function,GFxSprite::SetLevel,"__thiscall (int level): stores the level at the sprite's +0x1A8 (0x00964F9F) and names it ""_level%d"" (gfc_sprintf, CreateStringNode); this is the new sprite in GFxMovieRoot::CreateEmptySprite (0x009559A3), GFxMovieDefImpl::CreateInstance and the load-queue paths. Was GFxMovieRoot::MakeLevelName, a reading of its strings or shape; DAODecomp's matched source (0 bytes differ) puts it here (decomp-agent, 2026-12-03)",0x00964f80,0x0093c780,0x00964f80
 28705,function,,,0x00965020,0x0093c820,0x00965020
 28706,function,GFxSprite::MoveDisplayObject,"INFERRED from shape (medium): calls GFxDisplayList::MoveDisplayObject;  (decomp-agent, 2026-12-02)",0x00965050,0x0093c850,0x00965050
 28707,function,,,0x00965070,0x0093c870,0x00965070
@@ -30173,8 +30173,8 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 30172,function,GFxMovieRoot::IsKeyDown,"INFERRED from shape (medium): tests bit key in 0xE5-bit set at +0x65c; bool (uint key) (decomp-agent, 2026-12-02)",0x009b3c50,0x0098a2d0,0x009b3c50
 30173,function,,,0x009b3c90,0x0098a310,0x009b3c90
 30174,function,,,0x009b3cd0,0x0098a350,0x009b3cd0
-30175,function,GFxMovieRoot::SetKeyDown,"INFERRED from shape (medium): sets bit in key set then FUN_009b3b70 (key listener notify); void (uint key) (decomp-agent, 2026-12-02)",0x009b3d10,0x0098a390,0x009b3d10
-30176,function,GFxMovieRoot::SetKeyUp,"INFERRED from shape (medium): clears bit in key set; void (uint key) (decomp-agent, 2026-12-02)",0x009b3d60,0x0098a3e0,0x009b3d60
+30175,function,GFxKeyboardState::SetKeyDown,"Sets the key's bit in the key set, then notifies the key listeners (0x009B3B70). this is the movie root's keyboard state pointer at +0x9D0 (GFxMovieRoot::NotifyMouseEvent 0x00950599..0x009505B1). Was GFxMovieRoot::SetKeyDown, a reading of its strings or shape; DAODecomp's matched source (0 bytes differ) puts it here (decomp-agent, 2026-12-03)",0x009b3d10,0x0098a390,0x009b3d10
+30176,function,GFxKeyboardState::SetKeyUp,"Clears the key's bit in the key set. this is the movie root's keyboard state pointer at +0x9D0 (GFxMovieRoot::NotifyMouseEvent 0x009505F5..0x0095060D). Was GFxMovieRoot::SetKeyUp, a reading of its strings or shape; DAODecomp's matched source (0 bytes differ) puts it here (decomp-agent, 2026-12-03)",0x009b3d60,0x0098a3e0,0x009b3d60
 30177,function,,,0x009b3db0,0x0098a430,0x009b3db0
 30178,function,,,0x009b3de0,0x0098a460,0x009b3de0
 30179,function,,,0x009b3ee0,0x0098a560,0x009b3ee0
