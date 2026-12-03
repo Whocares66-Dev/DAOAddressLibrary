@@ -58126,7 +58126,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 58125,function,,,0x00ace4c0,0x00ac8d50,0x00ace4c0
 58126,function,,,0x00ace4d0,0x00acf230,0x00ace4d0
 58127,function,,,0x00ace510,0x00acf270,0x00ace510
-58128,function,,,0x00ace530,0x00acf290,0x00ace530
+58128,function,`dynamic initializer for 'Renderer::s_renderContext'',Runs Renderer::RenderContext::RenderContext (0x00466120) on Renderer::s_renderContext 0x00C1E930 and registers 0x00AD5410 with atexit (0x00ACE530..0x00ACE544).,0x00ace530,0x00acf290,0x00ace530
 58129,function,,,0x00ace550,0x00acf2b0,0x00ace550
 58130,function,,,0x00ace570,0x00acf2d0,0x00ace570
 58131,function,`dynamic initializer for 'g_loadedFrameBufferEffects'',"Runs Renderer::FrameBufferEffects::FrameBufferEffects (0x004572D0, reserve 3) on g_loadedFrameBufferEffects 0x00C1EAB0 and registers 0x00AD5460 with atexit (0x00ACE5A0..0x00ACE5B1).",0x00ace5a0,0x00acf300,0x00ace5a0
@@ -58841,7 +58841,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 58840,function,,,0x00ad53e0,0x00ad3980,0x00ad53e0
 58841,function,`dynamic atexit destructor for 'Math::PointUA4f::GetOrigin::s_vector'',"A bare ret: the empty destructor of Math::PointUA4f, registered for GetOrigin's static (0x00C1EB34) by GetOrigin and the copies of it inlined in FBRenderTargetResource, AgeMapKey and IAreaLayout's constructor (read 2026-11-23)",0x00ad53f0,0x00ad2990,0x00ad53f0
 58842,function,,,0x00ad5400,0x00ad3990,0x00ad5400
-58843,function,,,0x00ad5410,0x00ad39a0,0x00ad5410
+58843,function,`dynamic atexit destructor for 'Renderer::s_renderContext'',"A bare ret: the atexit entry 0x00ACE53A registers for Renderer::s_renderContext, its only reference; the context's destruction left nothing to do.",0x00ad5410,0x00ad39a0,0x00ad5410
 58844,function,,,0x00ad5420,0x00ad39b0,0x00ad5420
 58845,function,,,0x00ad5430,0x00ad39c0,0x00ad5430
 58846,function,,,0x00ad5440,0x00ad39d0,0x00ad5440
@@ -99929,7 +99929,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 99928,data,Renderer::s_boundTargets,FixedArray<unsigned int> of 5: the targets currently bound per slot; 8 bytes with the count at +4; constructed by the initializer 0x00ACE510,0x00c1e8d0,0x00c313d0,0x00c1e8d0
 99929,data,,,0x00c1e8d4,0x00c313d4,0x00c1e8d4
 99930,data,Renderer::FrameBufferEffects::Startup::s_smartObject,,0x00c1e8d8,0x00c313d8,0x00c1e8d8
-99931,data,Renderer::FrameBufferEffects::DrawFilterQuad::s_renderContext,,0x00c1e930,0x00c31430,0x00c1e930
+99931,data,Renderer::s_renderContext,"A file static of FrameBufferEffects.cpp (0x148 bytes), not DrawFilterQuad's local: built before main by its dynamic initializer 0x00ACE530 (in the _cinit table at 0x00ADA960), which runs Renderer::RenderContext::RenderContext and registers 0x00AD5410 with atexit; DrawFilterQuad (0x0045609F) is its only user and has no guard (decomp-agent, 2026-12-02)",0x00c1e930,0x00c31430,0x00c1e930
 99932,data,Renderer::s_sharedTargets,"std::map object (name to shared render target): find 0x00456F80 with this = 0xC1EA80 in IsRegistered (0x00457165), GetSharedTarget and RegisterSharedTarget; Shutdown (0x004587ED) clears it; INFERRED value type.",0x00c1ea80,0x00c31580,0x00c1ea80
 99933,data,,,0x00c1ea84,0x00c31584,0x00c1ea84
 99934,data,,,0x00c1ea88,0x00c31588,0x00c1ea88
