@@ -5474,9 +5474,9 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 5473,function,ScriptVariableKey::NameEquals_wstring,"Finds the entry the key (names table at +0, index at +4) points to in the table's entry vector, or the default entry when out of range, and compares its name to the wstring argument; with no table and index 0 it compares against the empty string 0x00C2BE00; ScriptVariableTable::WriteToSave and WriteToSaveFixedList call it.",0x004e77e0,0x00834a60,0x004e77e0
 5474,function,ECBase::ECDynArray<?>::At,,0x004e7850,0x0048c490,0x004e7850
 5475,function,"std::fill<?*,?>",,0x004e7880,0x00711940,0x004e7880
-5476,function,NameEntryPool::ReleaseEntry,"Under the pool's mutex (+0x24) finds the given entry pointer in the entry vector at +0x10 and, if it is among the first +0x20 in-use ones, destroys its name (wstring at entry+0xC), swaps it past the in-use range, decrements the count and nulls the caller's pointer; the free side of NameEntryPool::AllocateEntry.",0x004e78b0,0x00834ad0,0x004e78b0
-5477,function,NameEntryPool::ReleaseAllEntries,"Loops over the in-use entries (count at +0x20) calling ReleaseEntry on each, then sets the count to 0.",0x004e79d0,0x00834bf0,0x004e79d0
-5478,function,NameEntryPool::~NameEntryPool,"Destructor: ReleaseAllEntries, deletes each block pointer in the vector at +0, destroys the mutex at +0x24 and tidies both vectors; its caller 58911 is the pool's atexit destructor.",0x004e7a20,0x00834c40,0x004e7a20
+5476,function,ChunkPool<ScriptVariableNames::Entry>::Release,"Under the pool's mutex (+0x24) finds the given entry pointer in the entry vector at +0x10 and, if it is among the first +0x20 in-use ones, destroys its name (wstring at entry+0xC), swaps it past the in-use range, decrements the count and nulls the caller's pointer; the free side of NameEntryPool::AllocateEntry.",0x004e78b0,0x00834ad0,0x004e78b0
+5477,function,ChunkPool<ScriptVariableNames::Entry>::ReleaseAll,"Loops over the in-use entries (count at +0x20) calling ReleaseEntry on each, then sets the count to 0.",0x004e79d0,0x00834bf0,0x004e79d0
+5478,function,ChunkPool<ScriptVariableNames::Entry>::~ChunkPool,"Destructor: ReleaseAllEntries, deletes each block pointer in the vector at +0, destroys the mutex at +0x24 and tidies both vectors; its caller 58911 is the pool's atexit destructor.",0x004e7a20,0x00834c40,0x004e7a20
 5479,function,std::vector<?>::_Insert_n,,0x004e7ad0,0x005060b0,0x004e7ad0
 5480,function,,,0x004e7c4a,0x0050622a,0x004e7c4a
 5481,function,,,0x004e7c56,0x00506236,0x004e7c56
@@ -5488,13 +5488,13 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 5487,function,ScriptVariableNames::RegisterEntry,,0x004e7ef0,0x00834f90,0x004e7ef0
 5488,function,std::vector<?>::_Destroy,,0x004e7fe0,0x00835080,0x004e7fe0
 5489,function,std::vector<Elem14>::_Tidy,,0x004e8010,0x008350b0,0x004e8010
-5490,function,NameEntryPool::Grow,,0x004e8060,0x00835100,0x004e8060
-5491,function,NameEntryPool::Allocate,,0x004e8110,0x008351b0,0x004e8110
+5490,function,ChunkPool<ScriptVariableNames::Entry>::Grow,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C2BE1C ECDynArray<ScriptVariableNames::Entry*>::s_default; 176 bytes; same call sequence as ChunkPool<160>::Grow, element-size / register differences only. Was NameEntryPool::Grow (decomp-agent, 2026-12-03; masked bytes checked here)",0x004e8060,0x00835100,0x004e8060
+5491,function,ChunkPool<ScriptVariableNames::Entry>::Acquire,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C2BE1C ECDynArray<ScriptVariableNames::Entry*>::s_default; 240 bytes; masked bytes = ChunkPool<CameraRigBehaviour>::Acquire. Was NameEntryPool::Allocate (decomp-agent, 2026-12-03; masked bytes checked here)",0x004e8110,0x008351b0,0x004e8110
 5492,function,std::fill<Elem14*>,,0x004e8200,0x008352a0,0x004e8200
 5493,function,std::_Uninit_copy<Elem14*>,,0x004e8240,0x008352e0,0x004e8240
 5494,function,Catch_All@004e82b3,,0x004e82b3,0x00835353,0x004e82b3
 5495,function,std::_Copy_backward<Elem14*>,,0x004e82f0,0x00835390,0x004e82f0
-5496,function,NameEntryPool::NameEntryPool,,0x004e8350,0x008353f0,0x004e8350
+5496,function,ChunkPool<ScriptVariableNames::Entry>::ChunkPool,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C2BE1C ECDynArray<ScriptVariableNames::Entry*>::s_default; 144 bytes; masked bytes = ChunkPool<CameraRigBehaviour>::ChunkPool. Was NameEntryPool::NameEntryPool (decomp-agent, 2026-12-03; masked bytes checked here)",0x004e8350,0x008353f0,0x004e8350
 5497,function,NameEntryPool::AllocateEntry,,0x004e83e0,0x00835480,0x004e83e0
 5498,function,std::_Copy<Elem14*>,,0x004e8440,0x008354e0,0x004e8440
 5499,function,std::_Uninit_fill_n<Elem14*>,,0x004e84a0,0x00835540,0x004e84a0
@@ -5549,15 +5549,15 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 5548,function,ECResMan::ReadRequestTask::~ReadRequestTask,,0x004e9b90,0x0083e6a0,0x004e9b90
 5549,function,ECResMan::ReadRequestTask::Init,,0x004e9bf0,0x0083e700,0x004e9bf0
 5550,function,ECResMan::ReadRequestTask::InitWithPath,,0x004e9c20,0x0083e730,0x004e9c20
-5551,function,ECBase::ECDynArray<unsigned int>::operator[],,0x004e9c60,0x0083e770,0x004e9c60
+5551,function,ECBase::ECDynArray<ECResMan::ReadRequestTask*>::operator[],,0x004e9c60,0x0083e770,0x004e9c60
 5552,function,ECResMan::ReadRequestTask::`scalar deleting destructor',,0x004e9c90,0x0083e7a0,0x004e9c90
-5553,function,ECResMan::TaskPool::Release,,0x004e9cb0,0x0083e7c0,0x004e9cb0
-5554,function,ECResMan::TaskPool::ReleaseAll,,0x004e9dd0,0x0083e8e0,0x004e9dd0
+5553,function,ChunkPool<ECResMan::ReadRequestTask>::Release,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C301F4 (library: ECDynArray<unsigned int>::s_default; rename proposed below): read by Release 0x004E9CB0 / Acquire 0x004EA130; the records hold the ReadRequestTask* slots Release takes; 288 bytes; same call sequence as ChunkPool<160>::Release, element-size / register differences only. Was ECResMan::TaskPool::Release (decomp-agent, 2026-12-03; masked bytes checked here)",0x004e9cb0,0x0083e7c0,0x004e9cb0
+5554,function,ChunkPool<ECResMan::ReadRequestTask>::ReleaseAll,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C301F4 (library: ECDynArray<unsigned int>::s_default; rename proposed below): read by Release 0x004E9CB0 / Acquire 0x004EA130; the records hold the ReadRequestTask* slots Release takes; 80 bytes; masked bytes = ChunkPool<CameraRigBehaviour>::ReleaseAll. Was ECResMan::TaskPool::ReleaseAll (decomp-agent, 2026-12-03; masked bytes checked here)",0x004e9dd0,0x0083e8e0,0x004e9dd0
 5555,function,ECResMan::ReadRequestTask::Execute,,0x004e9e20,0x0083e930,0x004e9e20
-5556,function,ECResMan::TaskPool::~TaskPool,,0x004e9fd0,0x0083eae0,0x004e9fd0
-5557,function,ECResMan::TaskPool::Grow,,0x004ea080,0x0083eb90,0x004ea080
-5558,function,ECResMan::TaskPool::Acquire,,0x004ea130,0x0083ec40,0x004ea130
-5559,function,ECResMan::TaskPool::TaskPool,,0x004ea220,0x0083ed30,0x004ea220
+5556,function,ChunkPool<ECResMan::ReadRequestTask>::~ChunkPool,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C301F4 (library: ECDynArray<unsigned int>::s_default; rename proposed below): read by Release 0x004E9CB0 / Acquire 0x004EA130; the records hold the ReadRequestTask* slots Release takes; 176 bytes; masked bytes = ChunkPool<CameraRigBehaviour>::~ChunkPool. Was ECResMan::TaskPool::~TaskPool (decomp-agent, 2026-12-03; masked bytes checked here)",0x004e9fd0,0x0083eae0,0x004e9fd0
+5557,function,ChunkPool<ECResMan::ReadRequestTask>::Grow,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C301F4 (library: ECDynArray<unsigned int>::s_default; rename proposed below): read by Release 0x004E9CB0 / Acquire 0x004EA130; the records hold the ReadRequestTask* slots Release takes; 176 bytes; same call sequence as ChunkPool<160>::Grow, element-size / register differences only. Was ECResMan::TaskPool::Grow (decomp-agent, 2026-12-03; masked bytes checked here)",0x004ea080,0x0083eb90,0x004ea080
+5558,function,ChunkPool<ECResMan::ReadRequestTask>::Acquire,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C301F4 (library: ECDynArray<unsigned int>::s_default; rename proposed below): read by Release 0x004E9CB0 / Acquire 0x004EA130; the records hold the ReadRequestTask* slots Release takes; 240 bytes; masked bytes = ChunkPool<CameraRigBehaviour>::Acquire. Was ECResMan::TaskPool::Acquire (decomp-agent, 2026-12-03; masked bytes checked here)",0x004ea130,0x0083ec40,0x004ea130
+5559,function,ChunkPool<ECResMan::ReadRequestTask>::ChunkPool,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C301F4 (library: ECDynArray<unsigned int>::s_default; rename proposed below): read by Release 0x004E9CB0 / Acquire 0x004EA130; the records hold the ReadRequestTask* slots Release takes; 144 bytes; masked bytes = ChunkPool<CameraRigBehaviour>::ChunkPool. Was ECResMan::TaskPool::TaskPool (decomp-agent, 2026-12-03; masked bytes checked here)",0x004ea220,0x0083ed30,0x004ea220
 5560,function,ECResMan::TaskPool::NewReadRequestTask,,0x004ea2b0,0x0083edc0,0x004ea2b0
 5561,function,ECResMan::ReadRequestTask::CreateForFile,,0x004ea310,0x0083ee20,0x004ea310
 5562,function,ECResMan::ReadRequestTask::CreateForPath,,0x004ea350,0x0083ee60,0x004ea350
@@ -8838,8 +8838,8 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 8837,function,ECBase::ECDynArray<?>::Back,,0x00574cb0,0x00753a40,0x00574cb0
 8838,function,ECBase::ECDynArray<Multithreading::SynchSafePointer<GraphicsStructures::Morph>>::Back,,0x00574d10,0x00753aa0,0x00574d10
 8839,function,ECBase::ECDynArray<Multithreading::SynchSafePointer<GraphicsStructures::ObjectBlueprint>>::Back,,0x00574d70,0x00753b00,0x00574d70
-8840,function,Renderer::LightStatePool::Release,,0x00574dd0,0x00753b60,0x00574dd0
-8841,function,Renderer::LightStatePool::ReleaseAll,,0x00574ef0,0x00753c80,0x00574ef0
+8840,function,ChunkPool<Renderer::LightState>::Release,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C31E1C ECDynArray<Renderer::LightState *>::s_default; 288 bytes; same call sequence as ChunkPool<160>::Release, element-size / register differences only. Was Renderer::LightStatePool::Release (decomp-agent, 2026-12-03; masked bytes checked here)",0x00574dd0,0x00753b60,0x00574dd0
+8841,function,ChunkPool<Renderer::LightState>::ReleaseAll,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C31E1C ECDynArray<Renderer::LightState *>::s_default; 80 bytes; masked bytes = ChunkPool<CameraRigBehaviour>::ReleaseAll. Was Renderer::LightStatePool::ReleaseAll (decomp-agent, 2026-12-03; masked bytes checked here)",0x00574ef0,0x00753c80,0x00574ef0
 8842,function,std::vector<?>::_Destroy,,0x00574f40,0x004edc30,0x00574f40
 8843,function,std::vector<Resources>::_Ufill,,0x00574f70,0x004edbf0,0x00574f70
 8844,function,std::basic_string<char>::_Construct<std::_String_const_iterator<wchar_t>>,,0x00574fb0,0x00753cd0,0x00574fb0
@@ -8852,7 +8852,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 8851,function,,,0x005753d0,0x00489500,0x005753d0
 8852,function,std::basic_filebuf<wchar_t>::close,,0x005754b0,0x004895e0,0x005754b0
 8853,function,std::vector<MeshLightmapRecord>::erase,,0x00575500,0x00712a00,0x00575500
-8854,function,Renderer::LightStatePool::~LightStatePool,,0x00575560,0x00754010,0x00575560
+8854,function,ChunkPool<Renderer::LightState>::~ChunkPool,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C31E1C ECDynArray<Renderer::LightState *>::s_default; 176 bytes; masked bytes = ChunkPool<CameraRigBehaviour>::~ChunkPool. Was Renderer::LightStatePool::~LightStatePool (decomp-agent, 2026-12-03; masked bytes checked here)",0x00575560,0x00754010,0x00575560
 8855,function,std::vector<?>::clear,,0x00575610,0x00712b10,0x00575610
 8856,function,std::vector<?>::_Tidy,,0x00575650,0x004ede60,0x00575650
 8857,function,std::vector<Multithreading::SynchSafePointer<?>>::erase,,0x005756a0,0x004edeb0,0x005756a0
@@ -8911,8 +8911,8 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 8910,function,std::_Tree<?>::_Tidy,,0x00577e90,0x007553e0,0x00577e90
 8911,function,stdext::_Hash<?>::_Hash,,0x00577ed0,0x00755420,0x00577ed0
 8912,function,ECBase::ECDynArray<?>::ECDynArray(unsigned int),,0x00577f50,0x004f0140,0x00577f50
-8913,function,Renderer::LightStatePool::Grow,,0x00577fc0,0x007554a0,0x00577fc0
-8914,function,Renderer::LightStatePool::Acquire,,0x00578080,0x00755560,0x00578080
+8913,function,ChunkPool<Renderer::LightState>::Grow,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C31E1C ECDynArray<Renderer::LightState *>::s_default; 192 bytes; same call sequence as ChunkPool<160>::Grow, element-size / register differences only. Was Renderer::LightStatePool::Grow (decomp-agent, 2026-12-03; masked bytes checked here)",0x00577fc0,0x007554a0,0x00577fc0
+8914,function,ChunkPool<Renderer::LightState>::Acquire,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C31E1C ECDynArray<Renderer::LightState *>::s_default; 240 bytes; masked bytes = ChunkPool<CameraRigBehaviour>::Acquire. Was Renderer::LightStatePool::Acquire (decomp-agent, 2026-12-03; masked bytes checked here)",0x00578080,0x00755560,0x00578080
 8915,function,GraphicsStructures::ObjectParams::ObjectParams,,0x00578170,0x00714280,0x00578170
 8916,function,GraphicsStructures::ConstructObjectTask::ConstructObjectTask,,0x00578200,0x00755650,0x00578200
 8917,function,GraphicsStructures::ConstructObjectTask::ConstructObjectTask,,0x00578260,0x007556b0,0x00578260
@@ -8925,7 +8925,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 8924,function,GraphicsStructures::GraphicsStructuresManager::WriteMeshGroupXml,,0x00578b90,0x00755fe0,0x00578b90
 8925,function,GraphicsStructures::GraphicsStructuresManager::CloseMeshXml,,0x00579300,0x00756750,0x00579300
 8926,function,Stub::DestroyListAndString_0x04_0x0C,,0x00579360,0x007567b0,0x00579360
-8927,function,Renderer::LightStatePool::LightStatePool,,0x005793f0,0x00756840,0x005793f0
+8927,function,ChunkPool<Renderer::LightState>::ChunkPool,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C31E1C ECDynArray<Renderer::LightState *>::s_default; 144 bytes; masked bytes = ChunkPool<CameraRigBehaviour>::ChunkPool. Was Renderer::LightStatePool::LightStatePool (decomp-agent, 2026-12-03; masked bytes checked here)",0x005793f0,0x00756840,0x005793f0
 8928,function,Renderer::LightStatePool::AcquireConstructed,,0x00579480,0x007568d0,0x00579480
 8929,function,Renderer::LightStatePool::AcquireConstructed`adjustor{176}',,0x005794e0,0x00756930,0x005794e0
 8930,function,GraphicsStructures::ConstructMorphMergeObjectTask::ConstructMorphMergeObjectTask,,0x005794f0,0x00756940,0x005794f0
@@ -12061,8 +12061,8 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 12060,function,std::vector<unsigned int>::back,,0x00628590,0x004b7550,0x00628590
 12061,function,std::vector<void*>::_Tidy,"No code of its own: one jmp to the function of the same name at 0x0046C760 (ID 2883), whose callers pass their arguments the same way. Whether the source has it as a function of its own is not known: many such forwarders are (2026-12-02) (decomp-agent, 2026-11-20)",0x006285e0,0x0068c680,0x006285e0
 12062,function,ECBase::ECDynArray<unsigned int>::Back,,0x006285f0,0x004b7760,0x006285f0
-12063,function,AlertPool::Release,,0x00628650,0x006a2a00,0x00628650
-12064,function,AlertPool::ReleaseAll,,0x00628770,0x006a2b20,0x00628770
+12063,function,ChunkPool<Alert>::Release,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C340B4 ECDynArray<Alert*>::s_default; 288 bytes; same call sequence as ChunkPool<160>::Release, element-size / register differences only. Was AlertPool::Release (decomp-agent, 2026-12-03; masked bytes checked here)",0x00628650,0x006a2a00,0x00628650
+12064,function,ChunkPool<Alert>::ReleaseAll,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C340B4 ECDynArray<Alert*>::s_default; 80 bytes; masked bytes = ChunkPool<CameraRigBehaviour>::ReleaseAll. Was AlertPool::ReleaseAll (decomp-agent, 2026-12-03; masked bytes checked here)",0x00628770,0x006a2b20,0x00628770
 12065,function,"SmartData::Attribute<ECBase::ECDynArray<Alert*>,SmartData::IndexedPointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::~Attribute",,0x006287c0,0x006a2b70,0x006287c0
 12066,function,"SmartData::Attribute<ECBase::ECDynArray<Alert*>,SmartData::IndexedPointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::`scalar deleting destructor'",,0x00628830,0x006a2be0,0x00628830
 12067,function,SmartData::IndexedPointerMemberLookup<ECBase::ECDynArray<Alert*>>::GetMemberName,,0x00628840,0x006a2bf0,0x00628840
@@ -12071,10 +12071,10 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 12070,function,"SmartData::Attribute<ECBase::ECDynArray<Alert*>,SmartData::IndexedPointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::CreateMemberIterator",,0x00628920,0x006a2cd0,0x00628920
 12071,function,"SmartData::Attribute<ECBase::ECDynArray<Alert*>,SmartData::IndexedPointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::`scalar deleting destructor'",,0x00628950,0x006a2d00,0x00628950
 12072,function,Notifications::RemoveByType,,0x00628970,0x006a2d20,0x00628970
-12073,function,AlertPool::~AlertPool,,0x006289e0,0x006a2d90,0x006289e0
+12073,function,ChunkPool<Alert>::~ChunkPool,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C340B4 ECDynArray<Alert*>::s_default; 176 bytes; masked bytes = ChunkPool<CameraRigBehaviour>::~ChunkPool. Was AlertPool::~AlertPool (decomp-agent, 2026-12-03; masked bytes checked here)",0x006289e0,0x006a2d90,0x006289e0
 12074,function,"SmartData::Attribute<ECBase::ECDynArray<Alert*>,SmartData::IndexedPointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::Attribute",,0x00628a90,0x006a2e40,0x00628a90
-12075,function,AlertPool::Grow,,0x00628b10,0x006a2ec0,0x00628b10
-12076,function,AlertPool::Acquire,,0x00628bc0,0x006a2f70,0x00628bc0
+12075,function,ChunkPool<Alert>::Grow,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C340B4 ECDynArray<Alert*>::s_default; 176 bytes; same call sequence as ChunkPool<160>::Grow, element-size / register differences only. Was AlertPool::Grow (decomp-agent, 2026-12-03; masked bytes checked here)",0x00628b10,0x006a2ec0,0x00628b10
+12076,function,ChunkPool<Alert>::Acquire,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C340B4 ECDynArray<Alert*>::s_default; 240 bytes; masked bytes = ChunkPool<CameraRigBehaviour>::Acquire. Was AlertPool::Acquire (decomp-agent, 2026-12-03; masked bytes checked here)",0x00628bc0,0x006a2f70,0x00628bc0
 12077,function,Notifications::~Notifications,,0x00628cb0,0x006a3060,0x00628cb0
 12078,function,Notifications::`scalar deleting destructor'`adjustor{32}',,0x00628de0,0x006a31a0,0x00628de0
 12079,function,Notifications::`scalar deleting destructor'`adjustor{8}',,0x00628df0,0x006a31b0,0x00628df0
@@ -12084,7 +12084,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 12083,function,Notifications::AddUberCodexAlert,,0x006290e0,0x006a3490,0x006290e0
 12084,function,Notifications::AddUberAbilityAlert,,0x006291c0,0x006a3570,0x006291c0
 12085,function,Notifications::ForScript_ShowAreaUnlockedNotification,,0x00629360,0x006a3710,0x00629360
-12086,function,AlertPool::AlertPool,,0x00629430,0x006a37e0,0x00629430
+12086,function,ChunkPool<Alert>::ChunkPool,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C340B4 ECDynArray<Alert*>::s_default; 144 bytes; masked bytes = ChunkPool<CameraRigBehaviour>::ChunkPool. Was AlertPool::AlertPool (decomp-agent, 2026-12-03; masked bytes checked here)",0x00629430,0x006a37e0,0x00629430
 12087,function,AlertPool::NewAlert,,0x006294c0,0x006a3870,0x006294c0
 12088,function,Notifications::Notifications,,0x00629520,0x006a38d0,0x00629520
 12089,function,Notifications::`scalar deleting destructor',,0x00629600,0x006a39b0,0x00629600
@@ -12509,53 +12509,53 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 12508,function,FloatyLayer::HasDescriptionFloaty,,0x0063c320,0x00526fa0,0x0063c320
 12509,function,FloatyLayer::CountFloatiesOfKind,,0x0063c3f0,0x00527070,0x0063c3f0
 12510,function,ECBase::ECDynArray<unsigned int>::IndexOf,"__thiscall (ecx to edi at 0x0063C4B6), ret 4: the index of the first element equal to *arg, or -1, with the checked iterators. ECDynArray<std::pair<unsigned int,unsigned int>>::IndexOf'""'""'s body (0x0062B140) with a one-dword compare and stride 4 (sar 2) for its two dwords and stride 8. Caller CCObject::SetSceneControlled (0x00698E50). It was named Core::VectorIndexOf<unsigned int> (decomp-agent, read 2026-11-24)",0x0063c4b0,0x004cbec0,0x0063c4b0
-12511,function,GUI::FloatyPool<StatsFloaty>::Release,,0x0063c540,0x00527130,0x0063c540
-12512,function,GUI::FloatyPool<MessageFloaty>::Release,,0x0063c660,0x00527250,0x0063c660
-12513,function,GUI::FloatyPool<IconFloaty>::Release,,0x0063c780,0x00527370,0x0063c780
-12514,function,GUI::FloatyPool<ActionBarFloaty>::Release,,0x0063c8a0,0x00527490,0x0063c8a0
-12515,function,GUI::FloatyPool<OffscreenIndicatorFloaty>::Release,,0x0063c9c0,0x005275b0,0x0063c9c0
-12516,function,GUI::FloatyPool<DebugWorldSpaceTextFloaty>::Release,,0x0063cae0,0x005276d0,0x0063cae0
-12517,function,GUI::FloatyPool<StatsFloaty>::ReleaseAll,,0x0063cc00,0x005277f0,0x0063cc00
-12518,function,GUI::FloatyPool<MessageFloaty>::ReleaseAll,,0x0063cc50,0x00527840,0x0063cc50
-12519,function,GUI::FloatyPool<IconFloaty>::ReleaseAll,,0x0063cca0,0x00527890,0x0063cca0
-12520,function,GUI::FloatyPool<ActionBarFloaty>::ReleaseAll,,0x0063ccf0,0x005278e0,0x0063ccf0
-12521,function,GUI::FloatyPool<OffscreenIndicatorFloaty>::ReleaseAll,,0x0063cd40,0x00527930,0x0063cd40
-12522,function,GUI::FloatyPool<DebugWorldSpaceTextFloaty>::ReleaseAll,,0x0063cd90,0x00527980,0x0063cd90
+12511,function,ChunkPool<StatsFloaty>::Release,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C34654:ECBase::ECDynArray<StatsFloaty*>::s_default; 288 bytes; same call sequence as ChunkPool<160>::Release, element-size / register differences only. Was GUI::FloatyPool<StatsFloaty>::Release (decomp-agent, 2026-12-03; masked bytes checked here)",0x0063c540,0x00527130,0x0063c540
+12512,function,ChunkPool<MessageFloaty>::Release,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C34658:ECBase::ECDynArray<MessageFloaty*>::s_default; 288 bytes; same call sequence as ChunkPool<160>::Release, element-size / register differences only. Was GUI::FloatyPool<MessageFloaty>::Release (decomp-agent, 2026-12-03; masked bytes checked here)",0x0063c660,0x00527250,0x0063c660
+12513,function,ChunkPool<IconFloaty>::Release,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C3465C:ECBase::ECDynArray<IconFloaty*>::s_default; 288 bytes; same call sequence as ChunkPool<160>::Release, element-size / register differences only. Was GUI::FloatyPool<IconFloaty>::Release (decomp-agent, 2026-12-03; masked bytes checked here)",0x0063c780,0x00527370,0x0063c780
+12514,function,ChunkPool<ActionBarFloaty>::Release,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C34660:ECBase::ECDynArray<ActionBarFloaty*>::s_default; 288 bytes; same call sequence as ChunkPool<160>::Release, element-size / register differences only. Was GUI::FloatyPool<ActionBarFloaty>::Release (decomp-agent, 2026-12-03; masked bytes checked here)",0x0063c8a0,0x00527490,0x0063c8a0
+12515,function,ChunkPool<OffscreenIndicatorFloaty>::Release,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C34664:ECBase::ECDynArray<OffscreenIndicatorFloaty*>::s_default; 288 bytes; same call sequence as ChunkPool<160>::Release, element-size / register differences only. Was GUI::FloatyPool<OffscreenIndicatorFloaty>::Release (decomp-agent, 2026-12-03; masked bytes checked here)",0x0063c9c0,0x005275b0,0x0063c9c0
+12516,function,ChunkPool<DebugWorldSpaceTextFloaty>::Release,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C34668:ECBase::ECDynArray<DebugWorldSpaceTextFloaty*>::s_default; 288 bytes; same call sequence as ChunkPool<160>::Release, element-size / register differences only. Was GUI::FloatyPool<DebugWorldSpaceTextFloaty>::Release (decomp-agent, 2026-12-03; masked bytes checked here)",0x0063cae0,0x005276d0,0x0063cae0
+12517,function,ChunkPool<StatsFloaty>::ReleaseAll,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C34654:ECBase::ECDynArray<StatsFloaty*>::s_default; 80 bytes; masked bytes = ChunkPool<CameraRigBehaviour>::ReleaseAll. Was GUI::FloatyPool<StatsFloaty>::ReleaseAll (decomp-agent, 2026-12-03; masked bytes checked here)",0x0063cc00,0x005277f0,0x0063cc00
+12518,function,ChunkPool<MessageFloaty>::ReleaseAll,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C34658:ECBase::ECDynArray<MessageFloaty*>::s_default; 80 bytes; masked bytes = ChunkPool<CameraRigBehaviour>::ReleaseAll. Was GUI::FloatyPool<MessageFloaty>::ReleaseAll (decomp-agent, 2026-12-03; masked bytes checked here)",0x0063cc50,0x00527840,0x0063cc50
+12519,function,ChunkPool<IconFloaty>::ReleaseAll,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C3465C:ECBase::ECDynArray<IconFloaty*>::s_default; 80 bytes; masked bytes = ChunkPool<CameraRigBehaviour>::ReleaseAll. Was GUI::FloatyPool<IconFloaty>::ReleaseAll (decomp-agent, 2026-12-03; masked bytes checked here)",0x0063cca0,0x00527890,0x0063cca0
+12520,function,ChunkPool<ActionBarFloaty>::ReleaseAll,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C34660:ECBase::ECDynArray<ActionBarFloaty*>::s_default; 80 bytes; masked bytes = ChunkPool<CameraRigBehaviour>::ReleaseAll. Was GUI::FloatyPool<ActionBarFloaty>::ReleaseAll (decomp-agent, 2026-12-03; masked bytes checked here)",0x0063ccf0,0x005278e0,0x0063ccf0
+12521,function,ChunkPool<OffscreenIndicatorFloaty>::ReleaseAll,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C34664:ECBase::ECDynArray<OffscreenIndicatorFloaty*>::s_default; 80 bytes; masked bytes = ChunkPool<CameraRigBehaviour>::ReleaseAll. Was GUI::FloatyPool<OffscreenIndicatorFloaty>::ReleaseAll (decomp-agent, 2026-12-03; masked bytes checked here)",0x0063cd40,0x00527930,0x0063cd40
+12522,function,ChunkPool<DebugWorldSpaceTextFloaty>::ReleaseAll,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C34668:ECBase::ECDynArray<DebugWorldSpaceTextFloaty*>::s_default; 80 bytes; masked bytes = ChunkPool<CameraRigBehaviour>::ReleaseAll. Was GUI::FloatyPool<DebugWorldSpaceTextFloaty>::ReleaseAll (decomp-agent, 2026-12-03; masked bytes checked here)",0x0063cd90,0x00527980,0x0063cd90
 12523,function,FloatyLayer::ReleaseFloaty,,0x0063cde0,0x005279d0,0x0063cde0
 12524,retired,,,,,
-12525,function,GUI::FloatyPool<StatsFloaty>::~FloatyPool,,0x0063cea0,0x00527a90,0x0063cea0
-12526,function,GUI::FloatyPool<MessageFloaty>::~FloatyPool,,0x0063cf50,0x00527b40,0x0063cf50
-12527,function,GUI::FloatyPool<IconFloaty>::~FloatyPool,,0x0063d000,0x00527bf0,0x0063d000
-12528,function,GUI::FloatyPool<ActionBarFloaty>::~FloatyPool,,0x0063d0b0,0x00527ca0,0x0063d0b0
-12529,function,GUI::FloatyPool<OffscreenIndicatorFloaty>::~FloatyPool,,0x0063d160,0x00527d50,0x0063d160
-12530,function,GUI::FloatyPool<DebugWorldSpaceTextFloaty>::~FloatyPool,,0x0063d210,0x00527e00,0x0063d210
+12525,function,ChunkPool<StatsFloaty>::~ChunkPool,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C2C10C:ECBase::ECDynArray<void*>::s_default; 176 bytes; masked bytes = ChunkPool<CameraRigBehaviour>::~ChunkPool. Was GUI::FloatyPool<StatsFloaty>::~FloatyPool (decomp-agent, 2026-12-03; masked bytes checked here)",0x0063cea0,0x00527a90,0x0063cea0
+12526,function,ChunkPool<MessageFloaty>::~ChunkPool,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C2C10C:ECBase::ECDynArray<void*>::s_default; 176 bytes; masked bytes = ChunkPool<CameraRigBehaviour>::~ChunkPool. Was GUI::FloatyPool<MessageFloaty>::~FloatyPool (decomp-agent, 2026-12-03; masked bytes checked here)",0x0063cf50,0x00527b40,0x0063cf50
+12527,function,ChunkPool<IconFloaty>::~ChunkPool,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C2C10C:ECBase::ECDynArray<void*>::s_default; 176 bytes; masked bytes = ChunkPool<CameraRigBehaviour>::~ChunkPool. Was GUI::FloatyPool<IconFloaty>::~FloatyPool (decomp-agent, 2026-12-03; masked bytes checked here)",0x0063d000,0x00527bf0,0x0063d000
+12528,function,ChunkPool<ActionBarFloaty>::~ChunkPool,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C2C10C:ECBase::ECDynArray<void*>::s_default; 176 bytes; masked bytes = ChunkPool<CameraRigBehaviour>::~ChunkPool. Was GUI::FloatyPool<ActionBarFloaty>::~FloatyPool (decomp-agent, 2026-12-03; masked bytes checked here)",0x0063d0b0,0x00527ca0,0x0063d0b0
+12529,function,ChunkPool<OffscreenIndicatorFloaty>::~ChunkPool,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C2C10C:ECBase::ECDynArray<void*>::s_default; 176 bytes; masked bytes = ChunkPool<CameraRigBehaviour>::~ChunkPool. Was GUI::FloatyPool<OffscreenIndicatorFloaty>::~FloatyPool (decomp-agent, 2026-12-03; masked bytes checked here)",0x0063d160,0x00527d50,0x0063d160
+12530,function,ChunkPool<DebugWorldSpaceTextFloaty>::~ChunkPool,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C2C10C:ECBase::ECDynArray<void*>::s_default; 176 bytes; masked bytes = ChunkPool<CameraRigBehaviour>::~ChunkPool. Was GUI::FloatyPool<DebugWorldSpaceTextFloaty>::~FloatyPool (decomp-agent, 2026-12-03; masked bytes checked here)",0x0063d210,0x00527e00,0x0063d210
 12531,function,"std::map<unsigned int,Floaty *>::erase",,0x0063d2c0,0x00527eb0,0x0063d2c0
 12532,function,std::vector<unsigned int>::resize,,0x0063d330,0x0074bf70,0x0063d330
-12533,function,GUI::FloatyPool<StatsFloaty>::Grow,,0x0063d340,0x00527f30,0x0063d340
-12534,function,GUI::FloatyPool<StatsFloaty>::Acquire,,0x0063d3f0,0x00527fe0,0x0063d3f0
-12535,function,GUI::FloatyPool<MessageFloaty>::Grow,,0x0063d4e0,0x005280d0,0x0063d4e0
-12536,function,GUI::FloatyPool<MessageFloaty>::Acquire,,0x0063d590,0x00528180,0x0063d590
-12537,function,GUI::FloatyPool<IconFloaty>::Grow,,0x0063d680,0x00528270,0x0063d680
-12538,function,GUI::FloatyPool<IconFloaty>::Acquire,,0x0063d730,0x00528320,0x0063d730
-12539,function,GUI::FloatyPool<ActionBarFloaty>::Grow,,0x0063d820,0x00528410,0x0063d820
-12540,function,GUI::FloatyPool<ActionBarFloaty>::Acquire,,0x0063d8d0,0x005284c0,0x0063d8d0
-12541,function,GUI::FloatyPool<OffscreenIndicatorFloaty>::Grow,,0x0063d9c0,0x005285b0,0x0063d9c0
-12542,function,GUI::FloatyPool<OffscreenIndicatorFloaty>::Acquire,,0x0063da70,0x00528660,0x0063da70
-12543,function,GUI::FloatyPool<DebugWorldSpaceTextFloaty>::Grow,,0x0063db60,0x00528750,0x0063db60
-12544,function,GUI::FloatyPool<DebugWorldSpaceTextFloaty>::Acquire,,0x0063dc10,0x00528800,0x0063dc10
+12533,function,ChunkPool<StatsFloaty>::Grow,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C34654:ECBase::ECDynArray<StatsFloaty*>::s_default; 176 bytes; same call sequence as ChunkPool<160>::Grow, element-size / register differences only. Was GUI::FloatyPool<StatsFloaty>::Grow (decomp-agent, 2026-12-03; masked bytes checked here)",0x0063d340,0x00527f30,0x0063d340
+12534,function,ChunkPool<StatsFloaty>::Acquire,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C34654:ECBase::ECDynArray<StatsFloaty*>::s_default; 240 bytes; masked bytes = ChunkPool<CameraRigBehaviour>::Acquire. Was GUI::FloatyPool<StatsFloaty>::Acquire (decomp-agent, 2026-12-03; masked bytes checked here)",0x0063d3f0,0x00527fe0,0x0063d3f0
+12535,function,ChunkPool<MessageFloaty>::Grow,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C34658:ECBase::ECDynArray<MessageFloaty*>::s_default; 176 bytes; same call sequence as ChunkPool<160>::Grow, element-size / register differences only. Was GUI::FloatyPool<MessageFloaty>::Grow (decomp-agent, 2026-12-03; masked bytes checked here)",0x0063d4e0,0x005280d0,0x0063d4e0
+12536,function,ChunkPool<MessageFloaty>::Acquire,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C34658:ECBase::ECDynArray<MessageFloaty*>::s_default; 240 bytes; masked bytes = ChunkPool<CameraRigBehaviour>::Acquire. Was GUI::FloatyPool<MessageFloaty>::Acquire (decomp-agent, 2026-12-03; masked bytes checked here)",0x0063d590,0x00528180,0x0063d590
+12537,function,ChunkPool<IconFloaty>::Grow,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C3465C:ECBase::ECDynArray<IconFloaty*>::s_default; 176 bytes; same call sequence as ChunkPool<160>::Grow, element-size / register differences only. Was GUI::FloatyPool<IconFloaty>::Grow (decomp-agent, 2026-12-03; masked bytes checked here)",0x0063d680,0x00528270,0x0063d680
+12538,function,ChunkPool<IconFloaty>::Acquire,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C3465C:ECBase::ECDynArray<IconFloaty*>::s_default; 240 bytes; masked bytes = ChunkPool<CameraRigBehaviour>::Acquire. Was GUI::FloatyPool<IconFloaty>::Acquire (decomp-agent, 2026-12-03; masked bytes checked here)",0x0063d730,0x00528320,0x0063d730
+12539,function,ChunkPool<ActionBarFloaty>::Grow,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C34660:ECBase::ECDynArray<ActionBarFloaty*>::s_default; 176 bytes; same call sequence as ChunkPool<160>::Grow, element-size / register differences only. Was GUI::FloatyPool<ActionBarFloaty>::Grow (decomp-agent, 2026-12-03; masked bytes checked here)",0x0063d820,0x00528410,0x0063d820
+12540,function,ChunkPool<ActionBarFloaty>::Acquire,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C34660:ECBase::ECDynArray<ActionBarFloaty*>::s_default; 240 bytes; masked bytes = ChunkPool<CameraRigBehaviour>::Acquire. Was GUI::FloatyPool<ActionBarFloaty>::Acquire (decomp-agent, 2026-12-03; masked bytes checked here)",0x0063d8d0,0x005284c0,0x0063d8d0
+12541,function,ChunkPool<OffscreenIndicatorFloaty>::Grow,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C34664:ECBase::ECDynArray<OffscreenIndicatorFloaty*>::s_default; 176 bytes; same call sequence as ChunkPool<160>::Grow, element-size / register differences only. Was GUI::FloatyPool<OffscreenIndicatorFloaty>::Grow (decomp-agent, 2026-12-03; masked bytes checked here)",0x0063d9c0,0x005285b0,0x0063d9c0
+12542,function,ChunkPool<OffscreenIndicatorFloaty>::Acquire,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C34664:ECBase::ECDynArray<OffscreenIndicatorFloaty*>::s_default; 240 bytes; masked bytes = ChunkPool<CameraRigBehaviour>::Acquire. Was GUI::FloatyPool<OffscreenIndicatorFloaty>::Acquire (decomp-agent, 2026-12-03; masked bytes checked here)",0x0063da70,0x00528660,0x0063da70
+12543,function,ChunkPool<DebugWorldSpaceTextFloaty>::Grow,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C34668:ECBase::ECDynArray<DebugWorldSpaceTextFloaty*>::s_default; 176 bytes; same call sequence as ChunkPool<160>::Grow, element-size / register differences only. Was GUI::FloatyPool<DebugWorldSpaceTextFloaty>::Grow (decomp-agent, 2026-12-03; masked bytes checked here)",0x0063db60,0x00528750,0x0063db60
+12544,function,ChunkPool<DebugWorldSpaceTextFloaty>::Acquire,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C34668:ECBase::ECDynArray<DebugWorldSpaceTextFloaty*>::s_default; 240 bytes; masked bytes = ChunkPool<CameraRigBehaviour>::Acquire. Was GUI::FloatyPool<DebugWorldSpaceTextFloaty>::Acquire (decomp-agent, 2026-12-03; masked bytes checked here)",0x0063dc10,0x00528800,0x0063dc10
 12545,function,FloatyLayer::RemoveFloaty,,0x0063dd00,0x005289d0,0x0063dd00
 12546,function,ObjectMap::EraseAllWithValue,,0x0063dd70,0x00528a40,0x0063dd70
-12547,function,GUI::FloatyPool<StatsFloaty>::FloatyPool,,0x0063de60,0x00528b30,0x0063de60
+12547,function,ChunkPool<StatsFloaty>::ChunkPool,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: ; 144 bytes; masked bytes = ChunkPool<CameraRigBehaviour>::ChunkPool. Was GUI::FloatyPool<StatsFloaty>::FloatyPool (decomp-agent, 2026-12-03; masked bytes checked here)",0x0063de60,0x00528b30,0x0063de60
 12548,function,GUI::FloatyPool<StatsFloaty>::AcquireAndConstruct,,0x0063def0,0x00528bc0,0x0063def0
-12549,function,GUI::FloatyPool<MessageFloaty>::FloatyPool,,0x0063df50,0x00528c20,0x0063df50
+12549,function,ChunkPool<MessageFloaty>::ChunkPool,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: ; 144 bytes; masked bytes = ChunkPool<CameraRigBehaviour>::ChunkPool. Was GUI::FloatyPool<MessageFloaty>::FloatyPool (decomp-agent, 2026-12-03; masked bytes checked here)",0x0063df50,0x00528c20,0x0063df50
 12550,function,GUI::FloatyPool<MessageFloaty>::AcquireAndConstruct,,0x0063dfe0,0x00528cb0,0x0063dfe0
-12551,function,GUI::FloatyPool<IconFloaty>::FloatyPool,,0x0063e040,0x00528d10,0x0063e040
+12551,function,ChunkPool<IconFloaty>::ChunkPool,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: ; 144 bytes; masked bytes = ChunkPool<CameraRigBehaviour>::ChunkPool. Was GUI::FloatyPool<IconFloaty>::FloatyPool (decomp-agent, 2026-12-03; masked bytes checked here)",0x0063e040,0x00528d10,0x0063e040
 12552,function,GUI::FloatyPool<IconFloaty>::AcquireAndConstruct,,0x0063e0d0,0x00528da0,0x0063e0d0
-12553,function,GUI::FloatyPool<ActionBarFloaty>::FloatyPool,,0x0063e130,0x00528e00,0x0063e130
+12553,function,ChunkPool<ActionBarFloaty>::ChunkPool,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: ; 144 bytes; masked bytes = ChunkPool<CameraRigBehaviour>::ChunkPool. Was GUI::FloatyPool<ActionBarFloaty>::FloatyPool (decomp-agent, 2026-12-03; masked bytes checked here)",0x0063e130,0x00528e00,0x0063e130
 12554,function,GUI::FloatyPool<ActionBarFloaty>::AcquireAndConstruct,,0x0063e1c0,0x00528e90,0x0063e1c0
-12555,function,GUI::FloatyPool<OffscreenIndicatorFloaty>::FloatyPool,,0x0063e220,0x00528ef0,0x0063e220
+12555,function,ChunkPool<OffscreenIndicatorFloaty>::ChunkPool,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: ; 144 bytes; masked bytes = ChunkPool<CameraRigBehaviour>::ChunkPool. Was GUI::FloatyPool<OffscreenIndicatorFloaty>::FloatyPool (decomp-agent, 2026-12-03; masked bytes checked here)",0x0063e220,0x00528ef0,0x0063e220
 12556,function,GUI::FloatyPool<OffscreenIndicatorFloaty>::AcquireAndConstruct,,0x0063e2b0,0x00528f80,0x0063e2b0
-12557,function,GUI::FloatyPool<DebugWorldSpaceTextFloaty>::FloatyPool,,0x0063e310,0x00528fe0,0x0063e310
+12557,function,ChunkPool<DebugWorldSpaceTextFloaty>::ChunkPool,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: ; 144 bytes; masked bytes = ChunkPool<CameraRigBehaviour>::ChunkPool. Was GUI::FloatyPool<DebugWorldSpaceTextFloaty>::FloatyPool (decomp-agent, 2026-12-03; masked bytes checked here)",0x0063e310,0x00528fe0,0x0063e310
 12558,function,GUI::FloatyPool<DebugWorldSpaceTextFloaty>::AcquireAndConstruct,,0x0063e3a0,0x00529070,0x0063e3a0
 12559,function,FloatyLayer::FloatyLayer,"FloatyLayer::Get (0x00523880) allocates 0x50 bytes (push 0x50 at 0x005238AA) and builds them with this (0x005238C6), keeping the result in FloatyLayer::Get::s_instance; it stores no vftable, so it is not the RTTI class GUI::GUIFloatyLayer (a 0xC0-byte GUIScene, constructor 0x00724FE0). It was named GUI::GUIFloatyLayer::GUIFloatyLayer (decomp-agent, read 2026-11-24)",0x0063e400,0x005290d0,0x0063e400
 12560,function,FloatyLayer::CreateFloaty,,0x0063e4a0,0x00529170,0x0063e4a0
@@ -13449,7 +13449,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 13448,function,ECBase::ECDynArray<CreatureTreeEntry>::DataOrNull,0x00671BF4 passes the spatial query result. Tests the begin/end distance in eight-byte entries and returns the checked first element or null. All 55 bytes match the CreatureTreeEntry instantiation.,0x0066dd20,0x00559b80,0x0066dd20
 13449,function,CCCreatureStats::HasActiveModalAbility,,0x0066dd60,0x00559bc0,0x0066dd60
 13450,function,ScriptCommand::ISMODALABILITYACTIVE,,0x0066dd80,0x00559be0,0x0066dd80
-13451,function,CommandPool::Release,,0x0066de30,0x00559cf0,0x0066de30
+13451,function,ChunkPool<Command>::Release,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C34B8C ECDynArray<Command*>::s_default; 288 bytes; same call sequence as ChunkPool<160>::Release, element-size / register differences only. Was CommandPool::Release (decomp-agent, 2026-12-03; masked bytes checked here)",0x0066de30,0x00559cf0,0x0066de30
 13452,function,ECBase::ECDynArray<CCItem*>::Back,,0x0066df50,0x00559e10,0x0066df50
 13453,function,CVirtualMachineCommands::DestroyGameDefinedStructure,,0x0066dfb0,0x00559e70,0x0066dfb0
 13454,function,ScriptCommand::IsPerceivingOrInAOE,,0x0066e040,0x00559f00,0x0066e040
@@ -13521,12 +13521,12 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 13520,function,"EffectMatcherVector::EffectMatcherVector(EffectMatcher::Fn,int,bool)",,0x006741e0,0x00560240,0x006741e0
 13521,function,ScriptCommand::GETITEMPROPERTIES,,0x00674260,0x005602c0,0x00674260
 13522,function,ScriptCommand::GETCONDITIONEDABILITIES,,0x006743a0,0x00560400,0x006743a0
-13523,function,CommandPool::AddBlock,,0x006744e0,0x00560540,0x006744e0
+13523,function,ChunkPool<Command>::Grow,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C34B8C ECDynArray<Command*>::s_default; 176 bytes; same call sequence as ChunkPool<160>::Grow, element-size / register differences only. Was CommandPool::AddBlock (decomp-agent, 2026-12-03; masked bytes checked here)",0x006744e0,0x00560540,0x006744e0
 13524,function,ScriptCommand::REMOVEEFFECT,,0x00674590,0x005605f0,0x00674590
 13525,function,ScriptCommand::REMOVEEFFECTSBYCREATOR,,0x00674690,0x005606f0,0x00674690
 13526,function,ScriptCommand::REMOVEITEMVFX,"REMOVEITEMVFX: pops an object and an effect id; for an item, removes its effects of type 4 with that id (RemoveMatchingEffects on +0x70), with +0x75 set while it runs",0x006747f0,0x00560850,0x006747f0
 13527,function,ScriptCommand::REMOVEALLITEMVFXS,,0x006748e0,0x00560940,0x006748e0
-13528,function,CommandPool::TakeFreeCommand,,0x006749a0,0x00560a00,0x006749a0
+13528,function,ChunkPool<Command>::Acquire,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C34B8C ECDynArray<Command*>::s_default; 240 bytes; masked bytes = ChunkPool<CameraRigBehaviour>::Acquire. Was CommandPool::TakeFreeCommand (decomp-agent, 2026-12-03; masked bytes checked here)",0x006749a0,0x00560a00,0x006749a0
 13529,function,CommandPool::AllocateCommand,,0x00674a90,0x00560af0,0x00674a90
 13530,function,CVirtualMachineCommands::CopyGameDefinedStructure,,0x00674af0,0x00560b50,0x00674af0
 13531,function,ScriptCommand::SETAPPEARANCETYPE,,0x00674c80,0x00560ce0,0x00674c80
@@ -15016,16 +15016,16 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 15015,function,CameraRig::ReleasePullIn,,0x006c35a0,0x005b4fe0,0x006c35a0
 15016,function,CameraRig::UpdatePullIn,,0x006c3710,0x005b5150,0x006c3710
 15017,function,CameraRig::IsFadedObject,,0x006c37a0,0x005b51e0,0x006c37a0
-15018,function,ChunkPool<160>::Release,,0x006c37f0,0x005b5230,0x006c37f0
-15019,function,ChunkPool<160>::ReleaseAll,,0x006c3910,0x005b5350,0x006c3910
+15018,function,ChunkPool<CameraRigBehaviour>::Release,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C33AE4 (unnamed; the default CameraRig::behaviours reads too; 160 = sizeof CameraRigBehaviour); 288 bytes; masked bytes = ChunkPool<CameraRigBehaviour>::Release. Was ChunkPool<160>::Release (decomp-agent, 2026-12-03; masked bytes checked here)",0x006c37f0,0x005b5230,0x006c37f0
+15019,function,ChunkPool<CameraRigBehaviour>::ReleaseAll,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C33AE4 (unnamed; the default CameraRig::behaviours reads too; 160 = sizeof CameraRigBehaviour); 80 bytes; masked bytes = ChunkPool<CameraRigBehaviour>::ReleaseAll. Was ChunkPool<160>::ReleaseAll (decomp-agent, 2026-12-03; masked bytes checked here)",0x006c3910,0x005b5350,0x006c3910
 15020,function,CameraRig::RemoveBehaviour,,0x006c3960,0x005b53a0,0x006c3960
-15021,function,ChunkPool<160>::~ChunkPool,,0x006c3a30,0x005b5470,0x006c3a30
-15022,function,ChunkPool<160>::Grow,,0x006c3ae0,0x005b55a0,0x006c3ae0
-15023,function,ChunkPool<160>::Acquire,,0x006c3b90,0x005b5650,0x006c3b90
+15021,function,ChunkPool<CameraRigBehaviour>::~ChunkPool,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C33AE4 (unnamed; the default CameraRig::behaviours reads too; 160 = sizeof CameraRigBehaviour); 176 bytes; masked bytes = ChunkPool<CameraRigBehaviour>::~ChunkPool. Was ChunkPool<160>::~ChunkPool (decomp-agent, 2026-12-03; masked bytes checked here)",0x006c3a30,0x005b5470,0x006c3a30
+15022,function,ChunkPool<CameraRigBehaviour>::Grow,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C33AE4 (unnamed; the default CameraRig::behaviours reads too; 160 = sizeof CameraRigBehaviour); 176 bytes; masked bytes = ChunkPool<CameraRigBehaviour>::Grow. Was ChunkPool<160>::Grow (decomp-agent, 2026-12-03; masked bytes checked here)",0x006c3ae0,0x005b55a0,0x006c3ae0
+15023,function,ChunkPool<CameraRigBehaviour>::Acquire,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C33AE4 (unnamed; the default CameraRig::behaviours reads too; 160 = sizeof CameraRigBehaviour); 240 bytes; masked bytes = ChunkPool<CameraRigBehaviour>::Acquire. Was ChunkPool<160>::Acquire (decomp-agent, 2026-12-03; masked bytes checked here)",0x006c3b90,0x005b5650,0x006c3b90
 15024,function,CameraRig::SetNearFadeTarget,,0x006c3c80,0x005b5740,0x006c3c80
 15025,function,CameraRig::ReleaseAllBehaviours,,0x006c3d60,0x005b5820,0x006c3d60
-15026,function,ChunkPool<160>::ChunkPool,,0x006c3dd0,0x005b5890,0x006c3dd0
-15027,function,ChunkPool<160>::AcquireAndInit,,0x006c3e60,0x005b5920,0x006c3e60
+15026,function,ChunkPool<CameraRigBehaviour>::ChunkPool,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C33AE4 (unnamed; the default CameraRig::behaviours reads too; 160 = sizeof CameraRigBehaviour); 144 bytes; masked bytes = ChunkPool<CameraRigBehaviour>::ChunkPool. Was ChunkPool<160>::ChunkPool (decomp-agent, 2026-12-03; masked bytes checked here)",0x006c3dd0,0x005b5890,0x006c3dd0
+15027,function,ChunkPool<CameraRigBehaviour>::AcquireAndInit,"Acquire (0x006C3B90), then CameraRigBehaviour::CameraRigBehaviour on the slot it got; CameraRig::AddBehaviour's. Not template code (the other pools' wrappers, AlertPool::NewAlert and the rest, stay with their owners); it moves with its pool, ChunkPool<160> until 2026-12-03, whose T is CameraRigBehaviour (160 = its size; records default 0x00C33AE4)",0x006c3e60,0x005b5920,0x006c3e60
 15028,function,CameraRig::CameraRig,"The rig's constructor (CameraRig, 0x120 bytes, no vtable): operator new(0x120) then this call at 0x006418BC..0x006418ED in GameModeController::Initialize; stores the result at GameModeController +0x5C. Sets every field: pitch limits from s_defaultLimits, FOV 60 (0xA0), countdown -1.0 (+4), release allowed 1 (+0x3C), pitch pi/2 (+0x20), far radius 1.0 (+0x4C), and allocates the 0x30-byte CameraRigShake at +0x114 (0x006C3F43).",0x006c3e80,0x005b5940,0x006c3e80
 15029,function,CameraRig::~CameraRig,,0x006c4070,0x005b5b30,0x006c4070
 15030,function,CameraRig::FadeNearbyObjects,,0x006c4130,0x005b5bf0,0x006c4130
@@ -17541,7 +17541,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 17540,function,CCObject::ClearCurrentCommand,,0x0073c730,0x006481b0,0x0073c730
 17541,function,CCCreature::ForScript_IsConjuring,,0x0073c7b0,0x00648230,0x0073c7b0
 17542,function,CCObject::StartNextCommand,,0x0073c7d0,0x00648250,0x0073c7d0
-17543,function,SubActionPool::Release,,0x0073c810,0x00648290,0x0073c810
+17543,function,ChunkPool<SubAction>::Release,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C36C0C ECDynArray<SubAction*>::s_default; 288 bytes; same call sequence as ChunkPool<160>::Release, element-size / register differences only. Was SubActionPool::Release (decomp-agent, 2026-12-03; masked bytes checked here)",0x0073c810,0x00648290,0x0073c810
 17544,function,CCObject::ForScript_ClearAllCommands,,0x0073c930,0x006483b0,0x0073c930
 17545,function,CCObject::ForScript_RemoveCommand,,0x0073c9e0,0x00648460,0x0073c9e0
 17546,function,CCObject::ForScript_RemoveCommandByIndex,,0x0073ca90,0x00648510,0x0073ca90
@@ -17550,12 +17550,12 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 17549,function,std::list<?>::push_front,"Inserts the value (one dword argument) as the first element of a std::list: _Buynode(first, first->prev, value), the size increment, then relinked at the head (0x0073CCD0..0x0073CD01). Counterpart of push_back 0x0054B3E0, which inserts before the head node. Reached for the front insert of QueueCommand (0x0073CD10), LinkSubAction (0x0073CF20) and ClientAIMaster::AddEventLater.",0x0073ccd0,0x00648750,0x0073ccd0
 17550,function,CCObject::AddCommand,"Queues a command on the object: a player command raises 0x5E; for a creature and command type 0x19, CheckModalAbilities is called (0x0073CEF3) Named from Engine.dll, the toolset's own link of the engine (2009-11-20): the function tools/exemap.py pairs with this one there logs ""CCObject::AddCommand Attempting to add a node that is NULL"". Was CCObject::QueueCommand.",0x0073cd10,0x00648790,0x0073cd10
 17551,function,CCObject::LinkSubAction,,0x0073cf20,0x006489a0,0x0073cf20
-17552,function,SubActionPool::Grow,,0x0073cf50,0x006489d0,0x0073cf50
+17552,function,ChunkPool<SubAction>::Grow,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C36C0C ECDynArray<SubAction*>::s_default; 176 bytes; same call sequence as ChunkPool<160>::Grow, element-size / register differences only. Was SubActionPool::Grow (decomp-agent, 2026-12-03; masked bytes checked here)",0x0073cf50,0x006489d0,0x0073cf50
 17553,function,CCObject::QueueNewCommand,,0x0073d000,0x00648a80,0x0073d000
 17554,function,CCObject::QueuePlayerCommand,,0x0073d060,0x00648ae0,0x0073d060
 17555,function,CCObject::QueueJumpToLocation,,0x0073d080,0x00648b00,0x0073d080
 17556,function,CCObject::QueuePlayAnimation,,0x0073d150,0x00648bd0,0x0073d150
-17557,function,SubActionPool::AllocateSubAction,,0x0073d230,0x00648cb0,0x0073d230
+17557,function,ChunkPool<SubAction>::Acquire,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C36C0C ECDynArray<SubAction*>::s_default; 240 bytes; masked bytes = ChunkPool<CameraRigBehaviour>::Acquire. Was SubActionPool::AllocateSubAction (decomp-agent, 2026-12-03; masked bytes checked here)",0x0073d230,0x00648cb0,0x0073d230
 17558,function,CCObject::StepCommands,,0x0073d320,0x00648da0,0x0073d320
 17559,function,SubActionPool::New,,0x0073d470,0x00648ef0,0x0073d470
 17560,function,CCObject::AddSubAction,,0x0073d4d0,0x00648f50,0x0073d4d0
@@ -17709,17 +17709,17 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 17708,function,CSCommandHandler::MoveToPointsStart,"command handler: stored in CSCommandHandler::startHandlers/endHandlers by CSCommandHandler::Initialize 0x00747480 and called (this->*h)(command, object) with ecx = the CSCommandHandler by CSCommandHandler::Start 0x00742DA0 / End 0x00742190; reads CSCommandHandler::endImmediate/endResult (+0x4C/+0x50). It was named Commands::MoveToPointsStart (DAODecomp VM agents via decomp-agent; ecx use, callers and handler-table stores read again here, 2026-11-25)",0x007457c0,0x00651620,0x007457c0
 17709,function,CSCommandHandler::DriveStart,"command handler: stored in CSCommandHandler::startHandlers/endHandlers by CSCommandHandler::Initialize 0x00747480 and called (this->*h)(command, object) with ecx = the CSCommandHandler by CSCommandHandler::Start 0x00742DA0 / End 0x00742190; reads CSCommandHandler::endImmediate/endResult (+0x4C/+0x50). It was named Commands::DriveStart (DAODecomp VM agents via decomp-agent; ecx use, callers and handler-table stores read again here, 2026-11-25)",0x00745870,0x006516d0,0x00745870
 17710,function,CSCommandHandler::UseObjectStart,"command handler: stored in CSCommandHandler::startHandlers/endHandlers by CSCommandHandler::Initialize 0x00747480 and called (this->*h)(command, object) with ecx = the CSCommandHandler by CSCommandHandler::Start 0x00742DA0 / End 0x00742190; reads CSCommandHandler::endImmediate/endResult (+0x4C/+0x50). It was named Commands::UseObjectStart (DAODecomp VM agents via decomp-agent; ecx use, callers and handler-table stores read again here, 2026-11-25)",0x00745920,0x00651780,0x00745920
-17711,function,CommandPool::ReleaseAll,,0x00745a90,0x006518f0,0x00745a90
+17711,function,ChunkPool<Command>::ReleaseAll,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C34B8C ECDynArray<Command*>::s_default; 80 bytes; masked bytes = ChunkPool<CameraRigBehaviour>::ReleaseAll. Was CommandPool::ReleaseAll (decomp-agent, 2026-12-03; masked bytes checked here)",0x00745a90,0x006518f0,0x00745a90
 17712,function,CurrentActionQueue::CurrentActionQueue,,0x00745ae0,0x00651940,0x00745ae0
 17713,function,CurrentActionQueue::ReleaseSubActions,,0x00745b10,0x00651970,0x00745b10
-17714,function,CommandPool::~CommandPool,,0x00745ba0,0x00651a00,0x00745ba0
+17714,function,ChunkPool<Command>::~ChunkPool,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C34B8C ECDynArray<Command*>::s_default; 176 bytes; masked bytes = ChunkPool<CameraRigBehaviour>::~ChunkPool. Was CommandPool::~CommandPool (decomp-agent, 2026-12-03; masked bytes checked here)",0x00745ba0,0x00651a00,0x00745ba0
 17715,function,CurrentActionQueue::~CurrentActionQueue,,0x00745c50,0x00651ab0,0x00745c50
 17716,function,CSCommandHandler::~CSCommandHandler,,0x00745cc0,0x00651b20,0x00745cc0
 17717,function,CSCommandHandler::ReleaseLookAtAndProjectiles,"Clears the creature's look-at shot-loaded byte (LookAt +0x0E), then pops projectile ids from the creature's queue and removes each from the projectile manager; the loop compares a rising count with the shrinking queue size, so only the first half of the queue is released __thiscall member of CSCommandHandler: its caller loads ecx from its saved this (a handler) before the call; ecx otherwise unread. It was named Commands::ReleaseLookAtAndProjectiles (DAODecomp VM agents via decomp-agent; ecx use, callers and handler-table stores read again here, 2026-11-25)",0x00745d70,0x00651bd0,0x00745d70
 17718,function,CSCommandHandler::`scalar deleting destructor',,0x00745dd0,0x00651c30,0x00745dd0
 17719,function,CClientExoApp::AcquireTimeScale,,0x00745df0,0x00651c50,0x00745df0
 17720,function,CSCommandHandler::DeathblowStart,"Deathblow command start (ret 8): once AddPlayAnimationSubAction answers, CClientExoApp::AcquireTimeScale (0x0074641C) and, with a placement, CameraControllerBase::SetObjectFollowed(id, 1) (0x00746440) and the command's data flag 1 set (CDataArrays::SetFlag, 0x0074644D); called with ecx = the handler command handler: stored in CSCommandHandler::startHandlers/endHandlers by CSCommandHandler::Initialize 0x00747480 and called (this->*h)(command, object) with ecx = the CSCommandHandler by CSCommandHandler::Start 0x00742DA0 / End 0x00742190; reads CSCommandHandler::endImmediate/endResult (+0x4C/+0x50). It was named Commands::DeathblowStart (DAODecomp VM agents via decomp-agent; ecx use, callers and handler-table stores read again here, 2026-11-25)",0x00745e10,0x00651c70,0x00745e10
-17721,function,CommandPool::CommandPool,,0x00746490,0x006522f0,0x00746490
+17721,function,ChunkPool<Command>::ChunkPool,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C34B8C ECDynArray<Command*>::s_default; 144 bytes; masked bytes = ChunkPool<CameraRigBehaviour>::ChunkPool. Was CommandPool::CommandPool (decomp-agent, 2026-12-03; masked bytes checked here)",0x00746490,0x006522f0,0x00746490
 17722,function,Command::BuildSaveTemplate,,0x00746520,0x00652380,0x00746520
 17723,function,SubAction::BuildSaveTemplate,,0x00746620,0x00652480,0x00746620
 17724,function,CurrentActionQueue::BuildSaveTemplate,,0x00746770,0x006525d0,0x00746770
@@ -19677,10 +19677,10 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 19676,function,VfxManager::Find,,0x0079d780,0x0066ee20,0x0079d780
 19677,function,VfxManager::StartHeldEffect,,0x0079d810,0x0066eeb0,0x0079d810
 19678,function,VfxManager::DetonateEmitter,,0x0079d850,0x0066eef0,0x0079d850
-19679,function,CCVisualEffectPool::Release,"Returns an effect to the pool: under the pool's mutex (+0x24) finds the pointer in the slot vector (+0x10), runs the effect's destructor without delete (slot 0 with 0, 0x0079D8F9), takes one off inUse (+0x20), swaps the freed slot with the last taken one and clears the caller's pointer. It touches only the pool's own fields; called by CCVisualEffectPool::ReleaseAll 0x0079D9D2 with the pool as this, and by VfxManager::FinishPlacement, DestroyEffect and ReleaseListedEffects with the manager, whose first 0x44 bytes are the pool. Was VfxManager::ReturnEffectToPool.",0x0079d880,0x0066ef20,0x0079d880
-19680,function,CCVisualEffectPool::ReleaseAll,,0x0079d9a0,0x0066f040,0x0079d9a0
+19679,function,ChunkPool<CCVisualEffect>::Release,"Returns an effect to the pool: under the pool's mutex (+0x24) finds the pointer in the slot vector (+0x10), runs the effect's destructor without delete (slot 0 with 0, 0x0079D8F9), takes one off inUse (+0x20), swaps the freed slot with the last taken one and clears the caller's pointer. It touches only the pool's own fields; called by CCVisualEffectPool::ReleaseAll 0x0079D9D2 with the pool as this, and by VfxManager::FinishPlacement, DestroyEffect and ReleaseListedEffects with the manager, whose first 0x44 bytes are the pool. Was VfxManager::ReturnEffectToPool.",0x0079d880,0x0066ef20,0x0079d880
+19680,function,ChunkPool<CCVisualEffect>::ReleaseAll,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C3534C ECDynArray<CCVisualEffect*>::s_default; 80 bytes; masked bytes = ChunkPool<CameraRigBehaviour>::ReleaseAll. Was CCVisualEffectPool::ReleaseAll (decomp-agent, 2026-12-03; masked bytes checked here)",0x0079d9a0,0x0066f040,0x0079d9a0
 19681,function,VfxManager::FinishPlacement,,0x0079d9f0,0x0066f090,0x0079d9f0
-19682,function,CCVisualEffectPool::~CCVisualEffectPool,,0x0079dae0,0x0066f180,0x0079dae0
+19682,function,ChunkPool<CCVisualEffect>::~ChunkPool,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C3534C ECDynArray<CCVisualEffect*>::s_default; 176 bytes; masked bytes = ChunkPool<CameraRigBehaviour>::~ChunkPool. Was CCVisualEffectPool::~CCVisualEffectPool (decomp-agent, 2026-12-03; masked bytes checked here)",0x0079dae0,0x0066f180,0x0079dae0
 19683,function,VfxManager::LoadAndPlace,,0x0079db90,0x0066f230,0x0079db90
 19684,function,std::vector<?>::reserve,,0x0079dd60,0x00582810,0x0079dd60
 19685,function,,,0x0079de4d,0x005828fd,0x0079de4d
@@ -19689,14 +19689,14 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 19688,function,VfxManager::DestroyEffect,,0x0079df10,0x0066f470,0x0079df10
 19689,function,VfxManager::DestroyAllEffects,,0x0079e0b0,0x0066f610,0x0079e0b0
 19690,function,"ECBase::ECDynArray<std::pair<unsigned int,CCVisualEffect *>>::Clear",,0x0079e110,0x0066f670,0x0079e110
-19691,function,CCVisualEffectPool::Grow,,0x0079e1f0,0x0066f750,0x0079e1f0
-19692,function,CCVisualEffectPool::Acquire,,0x0079e2b0,0x0066f810,0x0079e2b0
+19691,function,ChunkPool<CCVisualEffect>::Grow,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C3534C ECDynArray<CCVisualEffect*>::s_default; 192 bytes; same call sequence as ChunkPool<160>::Grow, element-size / register differences only. Was CCVisualEffectPool::Grow (decomp-agent, 2026-12-03; masked bytes checked here)",0x0079e1f0,0x0066f750,0x0079e1f0
+19692,function,ChunkPool<CCVisualEffect>::Acquire,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C3534C ECDynArray<CCVisualEffect*>::s_default; 240 bytes; masked bytes = ChunkPool<CameraRigBehaviour>::Acquire. Was CCVisualEffectPool::Acquire (decomp-agent, 2026-12-03; masked bytes checked here)",0x0079e2b0,0x0066f810,0x0079e2b0
 19693,function,VfxManager::DestroyEffectIfFinished,,0x0079e3a0,0x0066f900,0x0079e3a0
 19694,function,VfxManager::StopEffect,,0x0079e3e0,0x0066f940,0x0079e3e0
 19695,function,VfxManager::ReleaseListedEffects,,0x0079e460,0x0066f9c0,0x0079e460
 19696,function,VfxManager::CollectEffectsOfObject,,0x0079e4c0,0x0066fa20,0x0079e4c0
 19697,function,VfxManager::MoveAttachedEffects,,0x0079e580,0x0066fae0,0x0079e580
-19698,function,CCVisualEffectPool::CCVisualEffectPool,,0x0079e6a0,0x0066fc00,0x0079e6a0
+19698,function,ChunkPool<CCVisualEffect>::ChunkPool,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C3534C ECDynArray<CCVisualEffect*>::s_default; 144 bytes; masked bytes = ChunkPool<CameraRigBehaviour>::ChunkPool. Was CCVisualEffectPool::CCVisualEffectPool (decomp-agent, 2026-12-03; masked bytes checked here)",0x0079e6a0,0x0066fc00,0x0079e6a0
 19699,function,CCVisualEffectPool::NewEffect,,0x0079e730,0x0066fc90,0x0079e730
 19700,function,VfxManager::VfxManager,,0x0079e790,0x0066fcf0,0x0079e790
 19701,function,VfxManager::Get,,0x0079e820,0x0066fd80,0x0079e820
@@ -19863,9 +19863,9 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 19862,function,CSSubActionHandler::InteractWithObject,,0x007a6ea0,0x006783d0,0x007a6ea0
 19863,function,CSSubActionHandler::PlayEffectOneShotPlaced,,0x007a7290,0x006787c0,0x007a7290
 19864,function,CSSubActionHandler::Execute,,0x007a7300,0x00678830,0x007a7300
-19865,function,SubActionPool::ReleaseAll,,0x007a73f0,0x00678920,0x007a73f0
+19865,function,ChunkPool<SubAction>::ReleaseAll,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C36C0C ECDynArray<SubAction*>::s_default; 80 bytes; masked bytes = ChunkPool<CameraRigBehaviour>::ReleaseAll. Was SubActionPool::ReleaseAll (decomp-agent, 2026-12-03; masked bytes checked here)",0x007a73f0,0x00678920,0x007a73f0
 19866,function,CSSubActionHandler::UseAbility,,0x007a7440,0x00678970,0x007a7440
-19867,function,SubActionPool::~SubActionPool,,0x007a7840,0x00678d70,0x007a7840
+19867,function,ChunkPool<SubAction>::~ChunkPool,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C36C0C ECDynArray<SubAction*>::s_default; 176 bytes; masked bytes = ChunkPool<CameraRigBehaviour>::~ChunkPool. Was SubActionPool::~SubActionPool (decomp-agent, 2026-12-03; masked bytes checked here)",0x007a7840,0x00678d70,0x007a7840
 19868,function,CSSubActionHandler::UseObject,,0x007a78f0,0x00678e20,0x007a78f0
 19869,function,"std::map<?,?>::erase",,0x007a7c00,0x00719220,0x007a7c00
 19870,function,"std::map<unsigned int,std::pair<unsigned int,unsigned int>>::erase(iterator,iterator)","VC8'""'""'s _Tree::erase(iterator, iterator), ret 0x14 (hidden result, two iterators): the whole tree through _Erase (0x007A5F80) when the range is begin..end, else erase(iterator) (0x007A7C00) for each, stepping with _Inc (0x007A2330). ~CombatAnimPicker (0x007AAB16) calls it; decomp-agent'""'""'s compile of that destructor with the real VC8 map lands this call here (decomp-agent, 2026-11-24; read 2026-11-24)",0x007a7ec0,0x007195d0,0x007a7ec0
@@ -19881,7 +19881,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 19880,function,CSSubActionHandler::Drive,,0x007a8c20,0x00679dc0,0x007a8c20
 19881,function,CSSubActionHandler::CreaturesInTheWayInCombat,,0x007a8ff0,0x0067a190,0x007a8ff0
 19882,function,CSSubActionHandler::MoveUpdate,,0x007a9130,0x0067a2d0,0x007a9130
-19883,function,SubActionPool::SubActionPool,,0x007a98c0,0x0067aa60,0x007a98c0
+19883,function,ChunkPool<SubAction>::ChunkPool,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C36C0C ECDynArray<SubAction*>::s_default; 144 bytes; masked bytes = ChunkPool<CameraRigBehaviour>::ChunkPool. Was SubActionPool::SubActionPool (decomp-agent, 2026-12-03; masked bytes checked here)",0x007a98c0,0x0067aa60,0x007a98c0
 19884,function,ECBase::ECDynArray<unsigned int>::ECDynArray(unsigned int),,0x007a9950,0x0067aaf0,0x007a9950
 19885,function,CSSubActionHandler::MoveToLocation,,0x007a99b0,0x0067ab50,0x007a99b0
 19886,function,CSSubActionHandler::MoveToMultiLocations,,0x007a9bd0,0x0067ad70,0x007a9bd0
@@ -22340,21 +22340,21 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 22339,function,std::_Vb_reference<std::vector<bool>>::_Getptr,,0x00823370,0x0049aac0,0x00823370
 22340,function,std::_Vb_iterator::operator+,,0x008233c0,0x0049ab10,0x008233c0
 22341,function,"std::fill_n<unsigned int *,unsigned int,unsigned int>",,0x00823430,0x004b3300,0x00823430
-22342,function,Physics::VariableSetPool<Physics::PhysicsNxActorVariableSet<NxMat34>>::Release,,0x00823460,0x0049ab80,0x00823460
-22343,function,Physics::VariableSetPool<Physics::PhysicsNxActorVariableSet<NxQuat>>::Release,,0x00823580,0x0049aca0,0x00823580
-22344,function,Physics::VariableSetPool<Physics::PhysicsNxActorVariableSet<NxVec3>>::Release,,0x008236a0,0x0049adc0,0x008236a0
-22345,function,Physics::VariableSetPool<Physics::PhysicsNxActorVariableSet_Unknown16>::Release,,0x008237c0,0x0049aee0,0x008237c0
-22346,function,Physics::VariableSetPool<Physics::PhysicsNxClothVariableSet<float>>::Release,,0x008238e0,0x0049b000,0x008238e0
+22342,function,ChunkPool<Physics::PhysicsNxActorVariableSet<NxMat34>>::Release,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C39A5C:ECBase::ECDynArray<Physics::PhysicsNxActorVariableSet<NxMat34>*>::s_default; 288 bytes; same call sequence as ChunkPool<160>::Release, element-size / register differences only. Was Physics::VariableSetPool<Physics::PhysicsNxActorVariableSet<NxMat34>>::Release (decomp-agent, 2026-12-03; masked bytes checked here)",0x00823460,0x0049ab80,0x00823460
+22343,function,ChunkPool<Physics::PhysicsNxActorVariableSet<NxQuat>>::Release,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C39A60:ECBase::ECDynArray<Physics::PhysicsNxActorVariableSet<NxQuat>*>::s_default; 288 bytes; same call sequence as ChunkPool<160>::Release, element-size / register differences only. Was Physics::VariableSetPool<Physics::PhysicsNxActorVariableSet<NxQuat>>::Release (decomp-agent, 2026-12-03; masked bytes checked here)",0x00823580,0x0049aca0,0x00823580
+22344,function,ChunkPool<Physics::PhysicsNxActorVariableSet<NxVec3>>::Release,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C39A64:ECBase::ECDynArray<Physics::PhysicsNxActorVariableSet<NxVec3>*>::s_default; 288 bytes; same call sequence as ChunkPool<160>::Release, element-size / register differences only. Was Physics::VariableSetPool<Physics::PhysicsNxActorVariableSet<NxVec3>>::Release (decomp-agent, 2026-12-03; masked bytes checked here)",0x008236a0,0x0049adc0,0x008236a0
+22345,function,ChunkPool<Physics::PhysicsNxActorVariableSet_Unknown16>::Release,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C39A68:ECBase::ECDynArray<Physics::PhysicsNxActorVariableSet_Unknown16*>::s_default; 288 bytes; same call sequence as ChunkPool<160>::Release, element-size / register differences only. Was Physics::VariableSetPool<Physics::PhysicsNxActorVariableSet_Unknown16>::Release (decomp-agent, 2026-12-03; masked bytes checked here)",0x008237c0,0x0049aee0,0x008237c0
+22346,function,ChunkPool<Physics::PhysicsNxClothVariableSet<float>>::Release,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C39A6C:ECBase::ECDynArray<Physics::PhysicsNxClothVariableSet<float>*>::s_default; 288 bytes; same call sequence as ChunkPool<160>::Release, element-size / register differences only. Was Physics::VariableSetPool<Physics::PhysicsNxClothVariableSet<float>>::Release (decomp-agent, 2026-12-03; masked bytes checked here)",0x008238e0,0x0049b000,0x008238e0
 22347,function,std::vector<NxGroupsMask>::back,,0x00823a00,0x0049b120,0x00823a00
 22348,function,std::vector<?>::back,,0x00823a60,0x0049b180,0x00823a60
 22349,function,std::vector<NxMat34>::erase,,0x00823ad0,0x0049b280,0x00823ad0
 22350,function,std::vector<NxQuat>::_Destroy,,0x00823b30,0x0049b320,0x00823b30
 22351,function,std::vector<NxVec3>::_Destroy,,0x00823b60,0x0049b350,0x00823b60
-22352,function,Physics::VariableSetPool<Physics::PhysicsNxActorVariableSet<NxMat34>>::ReleaseAll,,0x00823b90,0x0049b380,0x00823b90
-22353,function,Physics::VariableSetPool<Physics::PhysicsNxActorVariableSet<NxQuat>>::ReleaseAll,,0x00823be0,0x0049b3d0,0x00823be0
-22354,function,Physics::VariableSetPool<Physics::PhysicsNxActorVariableSet<NxVec3>>::ReleaseAll,,0x00823c30,0x0049b420,0x00823c30
-22355,function,Physics::VariableSetPool<Physics::PhysicsNxActorVariableSet_Unknown16>::ReleaseAll,,0x00823c80,0x0049b470,0x00823c80
-22356,function,Physics::VariableSetPool<Physics::PhysicsNxClothVariableSet<float>>::ReleaseAll,,0x00823cd0,0x0049b4c0,0x00823cd0
+22352,function,ChunkPool<Physics::PhysicsNxActorVariableSet<NxMat34>>::ReleaseAll,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C39A5C:ECBase::ECDynArray<Physics::PhysicsNxActorVariableSet<NxMat34>*>::s_default; 80 bytes; masked bytes = ChunkPool<CameraRigBehaviour>::ReleaseAll. Was Physics::VariableSetPool<Physics::PhysicsNxActorVariableSet<NxMat34>>::ReleaseAll (decomp-agent, 2026-12-03; masked bytes checked here)",0x00823b90,0x0049b380,0x00823b90
+22353,function,ChunkPool<Physics::PhysicsNxActorVariableSet<NxQuat>>::ReleaseAll,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C39A60:ECBase::ECDynArray<Physics::PhysicsNxActorVariableSet<NxQuat>*>::s_default; 80 bytes; masked bytes = ChunkPool<CameraRigBehaviour>::ReleaseAll. Was Physics::VariableSetPool<Physics::PhysicsNxActorVariableSet<NxQuat>>::ReleaseAll (decomp-agent, 2026-12-03; masked bytes checked here)",0x00823be0,0x0049b3d0,0x00823be0
+22354,function,ChunkPool<Physics::PhysicsNxActorVariableSet<NxVec3>>::ReleaseAll,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C39A64:ECBase::ECDynArray<Physics::PhysicsNxActorVariableSet<NxVec3>*>::s_default; 80 bytes; masked bytes = ChunkPool<CameraRigBehaviour>::ReleaseAll. Was Physics::VariableSetPool<Physics::PhysicsNxActorVariableSet<NxVec3>>::ReleaseAll (decomp-agent, 2026-12-03; masked bytes checked here)",0x00823c30,0x0049b420,0x00823c30
+22355,function,ChunkPool<Physics::PhysicsNxActorVariableSet_Unknown16>::ReleaseAll,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C39A68:ECBase::ECDynArray<Physics::PhysicsNxActorVariableSet_Unknown16*>::s_default; 80 bytes; masked bytes = ChunkPool<CameraRigBehaviour>::ReleaseAll. Was Physics::VariableSetPool<Physics::PhysicsNxActorVariableSet_Unknown16>::ReleaseAll (decomp-agent, 2026-12-03; masked bytes checked here)",0x00823c80,0x0049b470,0x00823c80
+22356,function,ChunkPool<Physics::PhysicsNxClothVariableSet<float>>::ReleaseAll,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C39A6C:ECBase::ECDynArray<Physics::PhysicsNxClothVariableSet<float>*>::s_default; 80 bytes; masked bytes = ChunkPool<CameraRigBehaviour>::ReleaseAll. Was Physics::VariableSetPool<Physics::PhysicsNxClothVariableSet<float>>::ReleaseAll (decomp-agent, 2026-12-03; masked bytes checked here)",0x00823cd0,0x0049b4c0,0x00823cd0
 22357,function,Physics::PhysicsScene::ReleaseNxActor,,0x00823d20,0x0049b510,0x00823d20
 22358,function,Physics::PhysicsScene::ReleaseSdkResource,,0x00823da0,0x0049b590,0x00823da0
 22359,function,Physics::PhysicsScene::ReleaseVariableSet,,0x00823de0,0x0049b5d0,0x00823de0
@@ -22364,11 +22364,11 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 22363,function,std::vector<bool>::end,,0x00823f40,0x0049b730,0x00823f40
 22364,function,std::_Vb_iterator::operator-,,0x00823f90,0x0049b780,0x00823f90
 22365,function,std::list<?>::_Incsize,,0x00824000,0x004baa30,0x00824000
-22366,function,Physics::VariableSetPool<Physics::PhysicsNxActorVariableSet<NxMat34>>::~VariableSetPool,,0x008240a0,0x0049b7f0,0x008240a0
-22367,function,Physics::VariableSetPool<Physics::PhysicsNxActorVariableSet<NxQuat>>::~VariableSetPool,,0x00824150,0x0049b8a0,0x00824150
-22368,function,Physics::VariableSetPool<Physics::PhysicsNxActorVariableSet<NxVec3>>::~VariableSetPool,,0x00824200,0x0049b950,0x00824200
-22369,function,Physics::VariableSetPool<Physics::PhysicsNxActorVariableSet_Unknown16>::~VariableSetPool,,0x008242b0,0x0049ba00,0x008242b0
-22370,function,Physics::VariableSetPool<Physics::PhysicsNxClothVariableSet<float>>::~VariableSetPool,,0x00824360,0x0049bab0,0x00824360
+22366,function,ChunkPool<Physics::PhysicsNxActorVariableSet<NxMat34>>::~ChunkPool,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C2C10C:ECBase::ECDynArray<void*>::s_default; 176 bytes; masked bytes = ChunkPool<CameraRigBehaviour>::~ChunkPool. Was Physics::VariableSetPool<Physics::PhysicsNxActorVariableSet<NxMat34>>::~VariableSetPool (decomp-agent, 2026-12-03; masked bytes checked here)",0x008240a0,0x0049b7f0,0x008240a0
+22367,function,ChunkPool<Physics::PhysicsNxActorVariableSet<NxQuat>>::~ChunkPool,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C2C10C:ECBase::ECDynArray<void*>::s_default; 176 bytes; masked bytes = ChunkPool<CameraRigBehaviour>::~ChunkPool. Was Physics::VariableSetPool<Physics::PhysicsNxActorVariableSet<NxQuat>>::~VariableSetPool (decomp-agent, 2026-12-03; masked bytes checked here)",0x00824150,0x0049b8a0,0x00824150
+22368,function,ChunkPool<Physics::PhysicsNxActorVariableSet<NxVec3>>::~ChunkPool,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C2C10C:ECBase::ECDynArray<void*>::s_default; 176 bytes; masked bytes = ChunkPool<CameraRigBehaviour>::~ChunkPool. Was Physics::VariableSetPool<Physics::PhysicsNxActorVariableSet<NxVec3>>::~VariableSetPool (decomp-agent, 2026-12-03; masked bytes checked here)",0x00824200,0x0049b950,0x00824200
+22369,function,ChunkPool<Physics::PhysicsNxActorVariableSet_Unknown16>::~ChunkPool,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C2C10C:ECBase::ECDynArray<void*>::s_default; 176 bytes; masked bytes = ChunkPool<CameraRigBehaviour>::~ChunkPool. Was Physics::VariableSetPool<Physics::PhysicsNxActorVariableSet_Unknown16>::~VariableSetPool (decomp-agent, 2026-12-03; masked bytes checked here)",0x008242b0,0x0049ba00,0x008242b0
+22370,function,ChunkPool<Physics::PhysicsNxClothVariableSet<float>>::~ChunkPool,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C2C10C:ECBase::ECDynArray<void*>::s_default; 176 bytes; masked bytes = ChunkPool<CameraRigBehaviour>::~ChunkPool. Was Physics::VariableSetPool<Physics::PhysicsNxClothVariableSet<float>>::~VariableSetPool (decomp-agent, 2026-12-03; masked bytes checked here)",0x00824360,0x0049bab0,0x00824360
 22371,function,std::vector<NxQuat>::_Tidy,,0x00824410,0x0049be60,0x00824410
 22372,function,std::vector<NxVec3>::_Tidy,,0x00824460,0x0049beb0,0x00824460
 22373,function,std::vector<NxQuat>::erase,,0x008244b0,0x0049c440,0x008244b0
@@ -22449,15 +22449,15 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 22448,function,std::vector<Physics::ActorUserRecord>::resize,"Only a jmp to 0x00826B30, which takes that name.",0x00827bd0,0x004a00e0,0x00827bd0
 22449,function,ECBase::ECDynArray<Physics::ShapeUserRecord>::ECDynArray(unsigned int),,0x00827be0,0x004a00f0,0x00827be0
 22450,function,std::vector<Physics::ShapeUserRecord>::resize,"Only a jmp to 0x00826BC0, which takes that name.",0x00827c40,0x004a0150,0x00827c40
-22451,function,Physics::VariableSetPool<Physics::PhysicsNxActorVariableSet<NxMat34>>::Grow,,0x00827c50,0x004a0270,0x00827c50
-22452,function,Physics::VariableSetPool<Physics::PhysicsNxActorVariableSet<NxMat34>>::Allocate,,0x00827d10,0x004a0330,0x00827d10
-22453,function,Physics::VariableSetPool<Physics::PhysicsNxActorVariableSet<NxQuat>>::Grow,,0x00827e00,0x004a0420,0x00827e00
-22454,function,Physics::VariableSetPool<Physics::PhysicsNxActorVariableSet<NxQuat>>::Allocate,,0x00827ec0,0x004a04e0,0x00827ec0
-22455,function,Physics::VariableSetPool<Physics::PhysicsNxActorVariableSet<NxVec3>>::Grow,,0x00827fb0,0x004a05d0,0x00827fb0
-22456,function,Physics::VariableSetPool<Physics::PhysicsNxActorVariableSet<NxVec3>>::Allocate,,0x00828060,0x004a0680,0x00828060
-22457,function,Physics::VariableSetPool<Physics::PhysicsNxActorVariableSet_Unknown16>::Grow,,0x00828150,0x004a0770,0x00828150
-22458,function,Physics::VariableSetPool<Physics::PhysicsNxClothVariableSet<float>>::Grow,,0x00828200,0x004a0820,0x00828200
-22459,function,Physics::VariableSetPool<Physics::PhysicsNxClothVariableSet<float>>::Allocate,,0x008282b0,0x004a08d0,0x008282b0
+22451,function,ChunkPool<Physics::PhysicsNxActorVariableSet<NxMat34>>::Grow,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C39A5C:ECBase::ECDynArray<Physics::PhysicsNxActorVariableSet<NxMat34>*>::s_default; 192 bytes; same call sequence as ChunkPool<160>::Grow, element-size / register differences only. Was Physics::VariableSetPool<Physics::PhysicsNxActorVariableSet<NxMat34>>::Grow (decomp-agent, 2026-12-03; masked bytes checked here)",0x00827c50,0x004a0270,0x00827c50
+22452,function,ChunkPool<Physics::PhysicsNxActorVariableSet<NxMat34>>::Acquire,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C39A5C:ECBase::ECDynArray<Physics::PhysicsNxActorVariableSet<NxMat34>*>::s_default; 240 bytes; masked bytes = ChunkPool<CameraRigBehaviour>::Acquire. Was Physics::VariableSetPool<Physics::PhysicsNxActorVariableSet<NxMat34>>::Allocate (decomp-agent, 2026-12-03; masked bytes checked here)",0x00827d10,0x004a0330,0x00827d10
+22453,function,ChunkPool<Physics::PhysicsNxActorVariableSet<NxQuat>>::Grow,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C39A60:ECBase::ECDynArray<Physics::PhysicsNxActorVariableSet<NxQuat>*>::s_default; 192 bytes; same call sequence as ChunkPool<160>::Grow, element-size / register differences only. Was Physics::VariableSetPool<Physics::PhysicsNxActorVariableSet<NxQuat>>::Grow (decomp-agent, 2026-12-03; masked bytes checked here)",0x00827e00,0x004a0420,0x00827e00
+22454,function,ChunkPool<Physics::PhysicsNxActorVariableSet<NxQuat>>::Acquire,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C39A60:ECBase::ECDynArray<Physics::PhysicsNxActorVariableSet<NxQuat>*>::s_default; 240 bytes; masked bytes = ChunkPool<CameraRigBehaviour>::Acquire. Was Physics::VariableSetPool<Physics::PhysicsNxActorVariableSet<NxQuat>>::Allocate (decomp-agent, 2026-12-03; masked bytes checked here)",0x00827ec0,0x004a04e0,0x00827ec0
+22455,function,ChunkPool<Physics::PhysicsNxActorVariableSet<NxVec3>>::Grow,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C39A64:ECBase::ECDynArray<Physics::PhysicsNxActorVariableSet<NxVec3>*>::s_default; 176 bytes; same call sequence as ChunkPool<160>::Grow, element-size / register differences only. Was Physics::VariableSetPool<Physics::PhysicsNxActorVariableSet<NxVec3>>::Grow (decomp-agent, 2026-12-03; masked bytes checked here)",0x00827fb0,0x004a05d0,0x00827fb0
+22456,function,ChunkPool<Physics::PhysicsNxActorVariableSet<NxVec3>>::Acquire,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C39A64:ECBase::ECDynArray<Physics::PhysicsNxActorVariableSet<NxVec3>*>::s_default; 240 bytes; masked bytes = ChunkPool<CameraRigBehaviour>::Acquire. Was Physics::VariableSetPool<Physics::PhysicsNxActorVariableSet<NxVec3>>::Allocate (decomp-agent, 2026-12-03; masked bytes checked here)",0x00828060,0x004a0680,0x00828060
+22457,function,ChunkPool<Physics::PhysicsNxActorVariableSet_Unknown16>::Grow,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C39A68:ECBase::ECDynArray<Physics::PhysicsNxActorVariableSet_Unknown16*>::s_default; 176 bytes; same call sequence as ChunkPool<160>::Grow, element-size / register differences only. Was Physics::VariableSetPool<Physics::PhysicsNxActorVariableSet_Unknown16>::Grow (decomp-agent, 2026-12-03; masked bytes checked here)",0x00828150,0x004a0770,0x00828150
+22458,function,ChunkPool<Physics::PhysicsNxClothVariableSet<float>>::Grow,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C39A6C:ECBase::ECDynArray<Physics::PhysicsNxClothVariableSet<float>*>::s_default; 176 bytes; same call sequence as ChunkPool<160>::Grow, element-size / register differences only. Was Physics::VariableSetPool<Physics::PhysicsNxClothVariableSet<float>>::Grow (decomp-agent, 2026-12-03; masked bytes checked here)",0x00828200,0x004a0820,0x00828200
+22459,function,ChunkPool<Physics::PhysicsNxClothVariableSet<float>>::Acquire,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C39A6C:ECBase::ECDynArray<Physics::PhysicsNxClothVariableSet<float>*>::s_default; 240 bytes; masked bytes = ChunkPool<CameraRigBehaviour>::Acquire. Was Physics::VariableSetPool<Physics::PhysicsNxClothVariableSet<float>>::Allocate (decomp-agent, 2026-12-03; masked bytes checked here)",0x008282b0,0x004a08d0,0x008282b0
 22460,function,Physics::PhysicsScene::RecordLoadedActor,,0x008283a0,0x004a09c0,0x008283a0
 22461,function,Physics::PhysicsScene::RecordLoadedTriangleMesh,,0x008283d0,0x004a09f0,0x008283d0
 22462,function,Physics::RaycastReportAll::onHit,,0x00828400,0x004a0a20,0x00828400
@@ -22484,14 +22484,14 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 22483,function,"stdext::hash_map<unsigned int,?>::operator[]",,0x0082bc80,0x004a4330,0x0082bc80
 22484,function,"stdext::hash_map<?,?>::clear",,0x0082bd10,0x004a43c0,0x0082bd10
 22485,function,std::vector<bool>::_Insert_n,,0x0082bd80,0x004a4430,0x0082bd80
-22486,function,Physics::VariableSetPool<Physics::PhysicsNxActorVariableSet<NxMat34>>::VariableSetPool,,0x0082be50,0x004a4500,0x0082be50
+22486,function,ChunkPool<Physics::PhysicsNxActorVariableSet<NxMat34>>::ChunkPool,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: ; 144 bytes; masked bytes = ChunkPool<CameraRigBehaviour>::ChunkPool. Was Physics::VariableSetPool<Physics::PhysicsNxActorVariableSet<NxMat34>>::VariableSetPool (decomp-agent, 2026-12-03; masked bytes checked here)",0x0082be50,0x004a4500,0x0082be50
 22487,function,Physics::VariableSetPool<Physics::PhysicsNxActorVariableSet<NxMat34>>::Acquire,"Calls the pool's Allocate with the caller's ecx (Physics::PhysicsScene::s_nxMat34VariableSetPool) and constructs a PhysicsNxActorVariableSet<NxMat34> in what it returns: not a constructor (decomp-agent, 2026-11-20).",0x0082bee0,0x004a4590,0x0082bee0
-22488,function,Physics::VariableSetPool<Physics::PhysicsNxActorVariableSet<NxQuat>>::VariableSetPool,,0x0082bf30,0x004a45e0,0x0082bf30
+22488,function,ChunkPool<Physics::PhysicsNxActorVariableSet<NxQuat>>::ChunkPool,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: ; 144 bytes; masked bytes = ChunkPool<CameraRigBehaviour>::ChunkPool. Was Physics::VariableSetPool<Physics::PhysicsNxActorVariableSet<NxQuat>>::VariableSetPool (decomp-agent, 2026-12-03; masked bytes checked here)",0x0082bf30,0x004a45e0,0x0082bf30
 22489,function,Physics::PhysicsNxActorVariableSet<NxQuat>::PhysicsNxActorVariableSet<NxQuat>,,0x0082bfc0,0x004a4670,0x0082bfc0
-22490,function,Physics::VariableSetPool<Physics::PhysicsNxActorVariableSet<NxVec3>>::VariableSetPool,,0x0082bfe0,0x004a4690,0x0082bfe0
+22490,function,ChunkPool<Physics::PhysicsNxActorVariableSet<NxVec3>>::ChunkPool,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: ; 144 bytes; masked bytes = ChunkPool<CameraRigBehaviour>::ChunkPool. Was Physics::VariableSetPool<Physics::PhysicsNxActorVariableSet<NxVec3>>::VariableSetPool (decomp-agent, 2026-12-03; masked bytes checked here)",0x0082bfe0,0x004a4690,0x0082bfe0
 22491,function,Physics::VariableSetPool<Physics::PhysicsNxActorVariableSet<NxVec3>>::Acquire,"Calls the pool's Allocate with the caller's ecx (Physics::PhysicsScene::s_nxVec3VariableSetPool) and constructs a PhysicsNxActorVariableSet<NxVec3> in what it returns: not a constructor (decomp-agent, 2026-11-20).",0x0082c070,0x004a4720,0x0082c070
 22492,function,Physics::VariableSetPool<?>::VariableSetPool,,0x0082c090,0x004a4740,0x0082c090
-22493,function,Physics::VariableSetPool<Physics::PhysicsNxClothVariableSet<float>>::VariableSetPool,,0x0082c120,0x004a47d0,0x0082c120
+22493,function,ChunkPool<Physics::PhysicsNxClothVariableSet<float>>::ChunkPool,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: ; 144 bytes; masked bytes = ChunkPool<CameraRigBehaviour>::ChunkPool. Was Physics::VariableSetPool<Physics::PhysicsNxClothVariableSet<float>>::VariableSetPool (decomp-agent, 2026-12-03; masked bytes checked here)",0x0082c120,0x004a47d0,0x0082c120
 22494,function,Physics::VariableSetPool<Physics::PhysicsNxClothVariableSet<float>>::Acquire,"Calls the pool's Allocate with the caller's ecx (Physics::PhysicsScene::s_nxClothFloatVariableSetPool) and constructs a PhysicsNxClothVariableSet<float> in what it returns: not a constructor (decomp-agent, 2026-11-20).",0x0082c1b0,0x004a4860,0x0082c1b0
 22495,function,Physics::PhysicsScene::PhysicsEntityReport<unsigned int>::onEvent,,0x0082c1d0,0x004a4880,0x0082c1d0
 22496,function,Physics::PhysicsScene::FlushDeferred,,0x0082c2f0,0x004a49a0,0x0082c2f0
@@ -22997,15 +22997,15 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 22996,function,TexManager::TexturePool::AcquireTexture,,0x00849980,0x0048f990,0x00849980
 22997,function,TexManager::TexturePool::TexturePool,,0x00849b90,0x0048fba0,0x00849b90
 22998,function,ECBase::ECDynArray<TexManager::TextureLoadTask*>::operator[],"Returns the element's address, or 0x00C39ED0 (this instantiation's s_default) when out of range. Its one caller is TextureLoadTaskPool::Alloc, on the free list, which holds the TextureLoadTasks the pool hands out; the element type is INFERRED from that use. The blocks array's destructor reads 0x00C2C10C, ECDynArray<void*>'s, so the free list is another instantiation (decomp-agent, read 2026-11-24). It was named ECDynArray<void*>::operator[]",0x00849c50,0x0048c4c0,0x00849c50
-22999,function,TexManager::TextureLoadTaskPool::Free,,0x00849c80,0x0048c4f0,0x00849c80
-23000,function,TexManager::TextureLoadTaskPool::FreeAll,,0x00849da0,0x0048c610,0x00849da0
-23001,function,TexManager::TextureLoadTaskPool::~TextureLoadTaskPool,,0x00849df0,0x0048c660,0x00849df0
+22999,function,ChunkPool<TexManager::TextureLoadTask>::Release,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C39ED0 ECDynArray<TexManager::TextureLoadTask*>::s_default; 288 bytes; same call sequence as ChunkPool<160>::Release, element-size / register differences only. Was TexManager::TextureLoadTaskPool::Free (decomp-agent, 2026-12-03; masked bytes checked here)",0x00849c80,0x0048c4f0,0x00849c80
+23000,function,ChunkPool<TexManager::TextureLoadTask>::ReleaseAll,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C39ED0 ECDynArray<TexManager::TextureLoadTask*>::s_default; 80 bytes; masked bytes = ChunkPool<CameraRigBehaviour>::ReleaseAll. Was TexManager::TextureLoadTaskPool::FreeAll (decomp-agent, 2026-12-03; masked bytes checked here)",0x00849da0,0x0048c610,0x00849da0
+23001,function,ChunkPool<TexManager::TextureLoadTask>::~ChunkPool,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C39ED0 ECDynArray<TexManager::TextureLoadTask*>::s_default; 176 bytes; masked bytes = ChunkPool<CameraRigBehaviour>::~ChunkPool. Was TexManager::TextureLoadTaskPool::~TextureLoadTaskPool (decomp-agent, 2026-12-03; masked bytes checked here)",0x00849df0,0x0048c660,0x00849df0
 23002,function,"stdext::_Hash<stdext::_Hmap_traits<std::wstring,void *>>::_Hash",,0x00849ea0,0x00762670,0x00849ea0
 23003,function,,,0x00849f20,0x0048c840,0x00849f20
-23004,function,TexManager::TextureLoadTaskPool::AddBlock,,0x0084a4d0,0x0048cdf0,0x0084a4d0
-23005,function,TexManager::TextureLoadTaskPool::Alloc,,0x0084a580,0x0048cea0,0x0084a580
+23004,function,ChunkPool<TexManager::TextureLoadTask>::Grow,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C39ED0 ECDynArray<TexManager::TextureLoadTask*>::s_default; 176 bytes; same call sequence as ChunkPool<160>::Grow, element-size / register differences only. Was TexManager::TextureLoadTaskPool::AddBlock (decomp-agent, 2026-12-03; masked bytes checked here)",0x0084a4d0,0x0048cdf0,0x0084a4d0
+23005,function,ChunkPool<TexManager::TextureLoadTask>::Acquire,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C39ED0 ECDynArray<TexManager::TextureLoadTask*>::s_default; 240 bytes; masked bytes = ChunkPool<CameraRigBehaviour>::Acquire. Was TexManager::TextureLoadTaskPool::Alloc (decomp-agent, 2026-12-03; masked bytes checked here)",0x0084a580,0x0048cea0,0x0084a580
 23006,function,"stdext::hash_map<ECBase::ECString,void *>::operator[]","The key is an ECString (the pool string), not std::wstring: TexManager::PendingLoads (a StringMap<TextureLoadTask*, ECString>) calls it, and CCCreatureStats, MaterialParameterNames, GuiMovie and MoviePlayerInternal use it too, one body for 4-byte values (decomp-agent, read 2026-11-24)",0x0084a670,0x0061cad0,0x0084a670
-23007,function,TexManager::TextureLoadTaskPool::TextureLoadTaskPool,,0x0084a740,0x0048d060,0x0084a740
+23007,function,ChunkPool<TexManager::TextureLoadTask>::ChunkPool,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C39ED0 ECDynArray<TexManager::TextureLoadTask*>::s_default; 144 bytes; masked bytes = ChunkPool<CameraRigBehaviour>::ChunkPool. Was TexManager::TextureLoadTaskPool::TextureLoadTaskPool (decomp-agent, 2026-12-03; masked bytes checked here)",0x0084a740,0x0048d060,0x0084a740
 23008,function,StringMap<?>::StringMap,,0x0084a7d0,0x00763c60,0x0084a7d0
 23009,function,TexManager::TextureLoadTask::TextureLoadTask,,0x0084a840,0x0048d0f0,0x0084a840
 23010,function,TexManager::TextureLoadTask::~TextureLoadTask,,0x0084a8c0,0x0048d170,0x0084a8c0
@@ -28535,7 +28535,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 28534,function,GFxMovieRoot::`scalar deleting destructor',,0x0095b9a0,0x009330e0,0x0095b9a0
 28535,function,GFxCharacterDef::CreateCharacterInstance,"Scaleform 2.1.57 exact vftable (15/15 slots, 5 anchors, 0 conflicts): GFxMovieDataDef slot 8",0x0095b9c0,0x00933100,0x0095b9c0
 28536,function,,,0x0095ba00,0x00933140,0x0095ba00
-28537,function,Math::VectorUA4f::VectorUA4f,,0x0095ba40,0x00933180,0x0095ba40
+28537,function,GFxMorphCharacterDef::Edge::Edge,"Zeroes four floats at this (fldz, fst [ecx]..[ecx+0xC]) and returns this: GFxMorphCharacterDef::Edge's constructor (Cx, Cy, Ax, Ay = 0), which std::garray<GFxMorphCharacterDef::Edge>::resize_impl runs on each new 16-byte edge (0x0095CF66); the folded copy sits among GFxMorphCharacterDef's code. The same body is ClothWindChannel's constructor (ClothWind::ClothWind on its four channels at +0x80, 0x00586815..0x00586836) and serves CSpeedTreeWind::WindInstance::WindInstance (0x00A57379..0x00A57391). Was Math::VectorUA4f::VectorUA4f: the exe's VectorUA4f is trivially constructed (ECDynArray<VectorUA4f>'s resize 0x0046C420 builds T() with no stores) and nothing calls this on one (decomp-agent, 2026-12-03)",0x0095ba40,0x00933180,0x0095ba40
 28538,function,,,0x0095ba50,0x00933190,0x0095ba50
 28539,function,,,0x0095ba80,0x009331c0,0x0095ba80
 28540,function,,,0x0095bac0,0x00933200,0x0095bac0
@@ -28547,7 +28547,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 28546,function,GFxMorphCharacterDef::ReadMorphFillStyle,logs 'morph fill style begin color: ' / 'morph fill style end color: ',0x0095cb70,0x00934340,0x0095cb70
 28547,retired,,,,,
 28548,retired,,,,,
-28549,function,,,0x0095cee0,0x009346b0,0x0095cee0
+28549,function,std::garray<GFxMorphCharacterDef::Edge>::resize_impl,"__thiscall (size), ret 4: reserves (0x009229C0), then constructs each new 16-byte element with GFxMorphCharacterDef::Edge::Edge (0x0095CF60..0x0095CF71) (decomp-agent, 2026-12-03, its matched source)",0x0095cee0,0x009346b0,0x0095cee0
 28550,function,,,0x0095cf80,0x00934750,0x0095cf80
 28551,function,,,0x0095d130,0x00934900,0x0095d130
 28552,function,,,0x0095d190,0x00934960,0x0095d190
@@ -100271,7 +100271,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 100270,data,g_observerMutex,A Multithreading::Mutex (0x28 bytes) locked by a ScopedLock in Observer::StopObservingAll and GuiMovie::Reset around the observer lists; constructed by a dynamic initialiser at 0xacee10 and destroyed by its atexit stub 0xad58c0; role INFERRED from the two lockers,0x00c301c0,0x00c25594,0x00c301c0
 100271,data,,,0x00c301e8,,0x00c301e8
 100272,data,,,0x00c301f0,,0x00c301f0
-100273,data,ECBase::ECDynArray<unsigned int>::s_default,4-byte zero default element of ECResMan::TaskPool's free-index list (this+0x20 in Release 0x004e9cb0); also returned by std::vector<unsigned int>::operator[] (0x004e9c60).,0x00c301f4,0x00c29aa4,0x00c301f4
+100273,data,ECBase::ECDynArray<ECResMan::ReadRequestTask*>::s_default,"4-byte zero default element of the TaskPool's records array, ECDynArray<ECResMan::ReadRequestTask*> (ChunkPool<ECResMan::ReadRequestTask>'s Release 0x004E9CB0, ReleaseAll, Grow); also returned by its operator[] 0x004E9C60, whose one caller is the pool's Grow. Was ECDynArray<unsigned int>::s_default; no other reader (decomp-agent, 2026-12-03)",0x00c301f4,0x00c29aa4,0x00c301f4
 100274,data,ECResMan::ReadRequestTask::s_taskPool,The static ECResMan::TaskPool of ReadRequestTask objects (0x44 bytes),0x00c301f8,0x00c29aa8,0x00c301f8
 100275,data,,,0x00c3023c,0x00c29a54,0x00c3023c
 100276,data,ECBase::ECDynArray<Gff4::StructReader>::s_default,"The out-of-range element of M2DA's StructReader array (FindRow, InsertRowForId, MergePart, the Get*ByIndices), returned by At (0x004EBEC0); GetStringByIndices calls Gff4::StructReader::GetTemplateView on it. It was named std::vector<Gff4::StructReader>::s_default2 (decomp-agent, read 2026-11-24)",0x00c30240,0x00c29a58,0x00c30240
@@ -101062,7 +101062,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 101061,data,LoadGameMessage::GetType::s_guard,"Bit 0 guard of GetType's one-time write of LoadGameMessage::s_classInfo.parent; the same bit is tested by InitType, RegisterHandler_LoadGameMessage, which inline the same link. It is also the outer guard of the nested GameMessage link (Messages::GameMessage::s_classInfoParentSet).",0x00c33ac0,0x00c1c584,0x00c33ac0
 101062,data,LoadGameMessage::GetName::s_name,"The function-static string (0x1c bytes, an ECString) GetName builds once from its literal and returns by address; an atexit destructor frees it",0x00c33ac4,0x00c1c588,0x00c33ac4
 101063,data,LoadGameMessage::GetName::s_guard,Bit 0 guard of GetName's function-static string LoadGameMessage::GetName::s_name; the atexit destructor clears it,0x00c33ae0,0x00c1c5a4,0x00c33ae0
-101064,data,,,0x00c33ae4,0x00c1c5ac,0x00c33ae4
+101064,data,ECBase::ECDynArray<CameraRigBehaviour*>::s_default,"Null default element of ECDynArray<CameraRigBehaviour*>: ChunkPool<CameraRigBehaviour>'s Release, ReleaseAll and Grow return it, and so do CameraRig's behaviour functions (AddBehaviour, FindBehaviour, Update ...) for the rig's behaviours array (decomp-agent, 2026-12-03)",0x00c33ae4,0x00c1c5ac,0x00c33ae4
 101065,data,Console::AddRecipe::s_result,"""Function-static std::wstring (0x1c bytes) holding the console command's reply: the usage text, replaced by """"Added recipe %d"""" when the recipe was added""",0x00c33ae8,0x00c1c5b0,0x00c33ae8
 101066,data,,,0x00c33aec,0x00c1c5b4,0x00c33aec
 101067,data,,,0x00c33b00,0x00c1c5c8,0x00c33b00
