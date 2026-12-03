@@ -5051,7 +5051,7 @@ id,subsystem,class,how
 5098,ThirdParty:STL,,between
 5099,ThirdParty:STL,std::deque<?>,name
 5100,ThirdParty:STL,std::deque<Messages::PostedMessage>,name
-5101,ThirdParty:STL,std::deque<Messages::PostedMessage>,name
+5101,Messaging,MessageRegistry,name
 5102,ThirdParty:STL,,string
 5103,ThirdParty:STL,,owner
 5104,ThirdParty:STL,,owner
@@ -5141,7 +5141,7 @@ id,subsystem,class,how
 5188,ThirdParty:STL,,range
 5189,ThirdParty:STL,,range
 5190,ThirdParty:STL,,range
-5191,Resources,Gff4::File,name
+5191,Resources,Gff4::RootedFile,name
 5192,ThirdParty:STL,,range
 5193,ThirdParty:STL,,range
 5194,ThirdParty:STL,,range
@@ -7540,7 +7540,7 @@ id,subsystem,class,how
 7602,Rendering,GraphicsStructures::ObjectNodePointLight,name
 7603,Rendering,GraphicsStructures::ObjectNodePointLight,name
 7604,Rendering,GraphicsStructures::ObjectNodePointLight,name
-7605,Rendering,GraphicsStructures::ObjectNodeLight,name
+7605,Rendering,GraphicsStructures::ObjectNodePointLight,name
 7606,Rendering,GraphicsStructures::ObjectNodePointLight,name
 7607,Rendering,GraphicsStructures::ObjectNodePointLight,name
 7608,Rendering,GraphicsStructures::ObjectNodeLightProbe,name
@@ -10018,7 +10018,7 @@ id,subsystem,class,how
 10088,Audio,EclipsePrivate::CContent_FMOD,name
 10089,Audio,EclipsePrivate::CMusicThemeContent_FMOD,name
 10090,Audio,EclipsePrivate::CMusicThemeContent_FMOD,name
-10091,Core,Core,name
+10091,Core,WStringMap<ECBase::ECString *>,name
 10092,Audio,EclipsePrivate::CMusicThemeContent_FMOD,name
 10093,Audio,,callers
 10094,Audio,EclipsePrivate::CContentRenderer_FMOD,name
@@ -11576,7 +11576,7 @@ id,subsystem,class,how
 11648,Messaging,Stub,between
 11649,Messaging,LoadGameMessage,name
 11650,Messaging,LoadGameMessage,name
-11651,Game,Stub,callers
+11651,Game,CCObject,name
 11652,Game,Stub,callers
 11653,Core,ECBase::ECDynArray<unsigned int>,name
 11654,Core,Console,between
@@ -12337,7 +12337,7 @@ id,subsystem,class,how
 12409,Game,CCParty,name
 12410,Core,ECBase::ECDynArray<unsigned int>,name
 12411,ThirdParty:STL,"std::map<unsigned int,PartyStoredItem>",name
-12412,ThirdParty:STL,"stdext::hash_map<unsigned int,FollowerInfo>",name
+12412,ThirdParty:STL,"stdext::_Hash<stdext::_Hmap_traits<unsigned int,FollowerInfo>>",name
 12413,Core,ECBase::ECDynArray<unsigned int>,name
 12414,Data,"SmartData::Attribute<ECBase::ECDynArray<unsigned int>,ObjectIDArrayMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>",name
 12415,Data,"SmartData::Attribute<ECBase::ECDynArray<SmartData::Attribute<bool,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>,SmartData::IndexedMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>",name
@@ -12841,7 +12841,7 @@ id,subsystem,class,how
 12916,Messaging,TakeScreenshotMessage,name
 12917,Messaging,TakeScreenshotMessage,name
 12918,Messaging,TakeScreenshotMessage,name
-12919,Core,General::Token,name
+12919,Data,SmartData::TokenManager,name
 12920,Scripting,ScriptCommand,name
 12921,Scripting,ScriptCommand,name
 12922,Scripting,ScriptCommand,name
@@ -14083,7 +14083,7 @@ id,subsystem,class,how
 14159,Resources,Gff4::Block,name
 14160,Game,CCObject,name
 14161,Game,CCObject,name
-14162,ThirdParty:STL,std::list<unsigned int>,name
+14162,Core,ECBase::ECList<unsigned int>,name
 14163,Resources,Gff4::BlockRef,name
 14164,Game,CCObject,name
 14165,Game,CCObject,name
@@ -16802,7 +16802,7 @@ id,subsystem,class,how
 16888,Data,"SmartData::Attribute<FilteredGroupedItemView*,SmartData::IndexedPointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>",name
 16889,Data,"SmartData::Attribute<FilteredGroupedItemView*,SmartData::IndexedPointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>",name
 16890,Data,"SmartData::Attribute<FilteredGroupedItemView*,SmartData::IndexedPointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>",name
-16891,GUI,GUI,name
+16891,Data,SmartData::IndexedPointerMemberLookup<FilteredGroupedItemView*>,name
 16892,GUI,GUI::GUIStore,name
 16893,GUI,GUI::GUIStore,name
 16894,GUI,GUI::GUIStore,name
@@ -23580,7 +23580,7 @@ id,subsystem,class,how
 23727,Core,General::Token,name
 23728,Rendering,D3DDriver::D3DViewport,name
 23729,Rendering,D3DDriver::D3DVertexStreamDriver,name
-23730,Rendering,D3DDriver::D3DResetable,name
+23730,Rendering,D3DDriver::D3DVertexStreamDriver,name
 23731,Rendering,D3DDriver::D3DIndexStreamDriver,name
 23732,Rendering,D3DDriver::D3DVertexStreamDriver,name
 23733,Rendering,D3DDriver::D3DVertexStreamDriver,name
@@ -23692,7 +23692,7 @@ id,subsystem,class,how
 23839,ThirdParty:STL,std::vector<D3DDriver::ShaderMember>,name
 23840,ThirdParty:STL,std::vector<D3DDriver::ShaderMember>,name
 23841,ThirdParty:STL,std::vector<D3DDriver::ShaderConstant>,name
-23842,Rendering,Graphics::Shader,name
+23842,Rendering,D3DDriver::D3DPixelShader,name
 23843,Core,ECBase::ECDynArray<D3DDriver::ShaderMember>,name
 23844,ThirdParty:STL,std::vector<D3DDriver::ShaderParameter>,name
 23845,ThirdParty:STL,,string
@@ -23732,8 +23732,8 @@ id,subsystem,class,how
 23879,Rendering,D3DDriver::D3DRenderFX,name
 23880,Rendering,D3DDriver::D3DRenderFX,name
 23881,Rendering,D3DDriver::D3DRenderFX,name
-23882,Rendering,Graphics::Shader,name
-23883,Rendering,Graphics::Shader,name
+23882,Rendering,D3DDriver::D3DPixelShader,name
+23883,Rendering,D3DDriver::D3DPixelShader,name
 23884,Rendering,D3DDriver::D3DVertexShader,name
 23885,Rendering,D3DDriver::D3DVertexShader,name
 23886,Rendering,D3DDriver::D3DVertexShader,name
@@ -27690,7 +27690,7 @@ id,subsystem,class,how
 27891,ThirdParty:Scaleform,,range
 27892,ThirdParty:Scaleform,,range
 27893,ThirdParty:Scaleform,,range
-27894,ThirdParty:Scaleform,GASFunctionRef,name
+27894,ThirdParty:STL,"std::ghashset_entry<std::ghash_node<GASString,GASFunctionRef,GASStringHashFunctor>,std::ghash_node<GASString,GASFunctionRef,GASStringHashFunctor>::node_hashf>",name
 27895,Core,Math::VectorUA4f,name
 27896,ThirdParty:Scaleform,,range
 27897,ThirdParty:Scaleform,,range
@@ -27799,7 +27799,7 @@ id,subsystem,class,how
 28001,ThirdParty:Scaleform,GASKeyAsObject,name
 28002,ThirdParty:Scaleform,GASEnvironment,name
 28003,ThirdParty:Scaleform,,range
-28004,ThirdParty:Scaleform,GASObject,name
+28004,ThirdParty:Scaleform,GASStringHash<GASMember>,name
 28005,ThirdParty:Scaleform,,range
 28006,ThirdParty:Scaleform,GASLocalFrame,name
 28007,ThirdParty:Scaleform,GASLocalFrame,name
@@ -27978,8 +27978,8 @@ id,subsystem,class,how
 28182,ThirdParty:Scaleform,GFxSwfPathData::EdgesIterator,name
 28183,ThirdParty:Scaleform,"GFxVirtualPathIterator<GFxShapeNoStyles,GFxPathData>",builds
 28184,ThirdParty:Scaleform,"GFxVirtualPathIterator<GFxShapeNoStyles,GFxPathData>",vtable
-28185,ThirdParty:Scaleform,GFxArray<GFxFillStyle>,name
-28186,ThirdParty:Scaleform,GFxArray<GFxLineStyle>,name
+28185,ThirdParty:STL,std::garray<GFxFillStyle>,name
+28186,ThirdParty:STL,std::garray<GFxLineStyle>,name
 28187,ThirdParty:Scaleform,,range
 28188,ThirdParty:Scaleform,,range
 28189,ThirdParty:Scaleform,GFxShapeNoStyles,name
@@ -28104,7 +28104,7 @@ id,subsystem,class,how
 28308,ThirdParty:Scaleform,,range
 28309,ThirdParty:Scaleform,,range
 28310,ThirdParty:Scaleform,GFxMovieRoot,vtable
-28311,ThirdParty:Scaleform,GFxSprite,name
+28311,ThirdParty:Scaleform,GFxPlaceObject2,name
 28313,ThirdParty:Scaleform,GFxPlaceObject2,name
 28314,ThirdParty:Scaleform,,range
 28315,ThirdParty:Scaleform,GFxRemoveObject2,name
@@ -28811,7 +28811,7 @@ id,subsystem,class,how
 29021,ThirdParty:Scaleform,GFxBatchPackageData,name
 29022,ThirdParty:Scaleform,,range
 29023,ThirdParty:Scaleform,GFxFontCacheManagerImpl,name
-29024,ThirdParty:Scaleform,GFxTextLineBuffer,name
+29024,ThirdParty:Scaleform,GFxFontCacheManagerImpl,name
 29025,ThirdParty:Scaleform,,range
 29026,ThirdParty:Scaleform,GFxFontCacheManagerImpl::FontDisposeHandler,vtable
 29027,ThirdParty:Scaleform,,range
@@ -28895,7 +28895,7 @@ id,subsystem,class,how
 29105,ThirdParty:Scaleform,GFxImageFileKeyInterface,vtable
 29106,ThirdParty:Scaleform,GFxImageFileKeyInterface,vtable
 29107,ThirdParty:Scaleform,GFxImageFileKeyInterface,vtable
-29108,ThirdParty:Scaleform,GFxImageFileInfoKeyData,name
+29108,ThirdParty:Scaleform,GFxImageResource,name
 29109,ThirdParty:Scaleform,GFxImageFileInfoKeyData,name
 29110,ThirdParty:Scaleform,,range
 29111,ThirdParty:Scaleform,,range
@@ -29164,7 +29164,7 @@ id,subsystem,class,how
 29376,ThirdParty:Scaleform,,range
 29377,ThirdParty:Scaleform,,range
 29378,ThirdParty:Scaleform,,range
-29379,ThirdParty:Scaleform,,name
+29379,ThirdParty:Scaleform,GFxSGMLCharIter<char>,name
 29380,ThirdParty:Scaleform,,range
 29381,ThirdParty:Scaleform,,range
 29382,ThirdParty:Scaleform,GFxSGMLCharIter<wchar_t>,name
@@ -29204,13 +29204,13 @@ id,subsystem,class,how
 29416,ThirdParty:Scaleform,GFxTextHTMLImageTagDesc,name
 29417,ThirdParty:Scaleform,,range
 29418,ThirdParty:Scaleform,GFxStyledText,name
-29419,ThirdParty:Scaleform,GRangeDataArray,range
+29419,ThirdParty:STL,std::garray<GRangeData<GPtr<GFxTextFormat> > >,name
 29420,ThirdParty:Scaleform,,range
 29421,ThirdParty:Scaleform,,range
 29422,ThirdParty:Scaleform,,range
 29423,ThirdParty:Scaleform,,range
 29424,ThirdParty:Scaleform,,range
-29425,ThirdParty:Scaleform,GRangeDataArray,range
+29425,ThirdParty:Scaleform,"GRangeDataArray<GPtr<GFxTextFormat>,std::garray<GRangeData<GPtr<GFxTextFormat> > > >",range
 29426,ThirdParty:Scaleform,,range
 29427,ThirdParty:Scaleform,,range
 29428,ThirdParty:Scaleform,,range
@@ -29253,7 +29253,7 @@ id,subsystem,class,how
 29465,ThirdParty:Scaleform,,range
 29466,ThirdParty:Scaleform,,range
 29467,ThirdParty:Scaleform,,range
-29468,ThirdParty:Scaleform,GRangeDataArray,range
+29468,ThirdParty:STL,"std::garray_base<GRangeData<GPtr<GFxTextFormat> >,std::garray<GRangeData<GPtr<GFxTextFormat> > > >",name
 29469,ThirdParty:Scaleform,GRangeDataArray,range
 29470,ThirdParty:Scaleform,GFxTextFormat,name
 29471,ThirdParty:Scaleform,,range
@@ -29282,7 +29282,7 @@ id,subsystem,class,how
 29494,ThirdParty:Scaleform,GFxTextParagraph,name
 29495,ThirdParty:Scaleform,GFxTextParagraph,name
 29496,ThirdParty:Scaleform,GFxTextParagraph,name
-29497,ThirdParty:Scaleform,GFxTextParagraph,name
+29497,ThirdParty:Scaleform,"GRangeDataArray<GPtr<GFxTextFormat>,std::garray<GRangeData<GPtr<GFxTextFormat> > > >",range
 29498,ThirdParty:Scaleform,,range
 29499,ThirdParty:Scaleform,,range
 29500,ThirdParty:Scaleform,,range
@@ -29291,8 +29291,8 @@ id,subsystem,class,how
 29503,ThirdParty:Scaleform,GFxTextParagraph,name
 29504,ThirdParty:Scaleform,,range
 29505,ThirdParty:Scaleform,,range
-29506,ThirdParty:Scaleform,GFxStyledText,name
-29507,ThirdParty:Scaleform,GFxStyledText,name
+29506,ThirdParty:Scaleform,GFxTextAllocator,name
+29507,ThirdParty:Scaleform,GFxTextAllocator,name
 29508,ThirdParty:Scaleform,,range
 29509,ThirdParty:Scaleform,GFxTextParagraph,name
 29510,ThirdParty:Scaleform,,range
@@ -29305,9 +29305,9 @@ id,subsystem,class,how
 29517,ThirdParty:Scaleform,GFxStyledText,name
 29518,ThirdParty:Scaleform,,range
 29519,ThirdParty:Scaleform,,range
-29520,ThirdParty:Scaleform,GArray<GFxTextParagraph*>,range
+29520,ThirdParty:STL,std::garray<GFxStyledText::ParagraphPtrWrapper>,name
 29521,ThirdParty:Scaleform,GFxStyledText,name
-29522,ThirdParty:Scaleform,GArray<GFxTextParagraph*>,range
+29522,ThirdParty:STL,"std::garray_base<GFxStyledText::ParagraphPtrWrapper,std::garray<GFxStyledText::ParagraphPtrWrapper> >",name
 29523,ThirdParty:Scaleform,GArray<GFxTextParagraph*>,range
 29524,ThirdParty:Scaleform,,range
 29525,ThirdParty:Scaleform,,range
@@ -29409,7 +29409,7 @@ id,subsystem,class,how
 29622,ThirdParty:Scaleform,,range
 29623,ThirdParty:Scaleform,,range
 29624,ThirdParty:Scaleform,,range
-29625,ThirdParty:Scaleform,GArray<GFxImageDesc>,range
+29625,ThirdParty:STL,"std::garray_base<GFxTextDocView::ImageSubstitutor::Element,std::garray<GFxTextDocView::ImageSubstitutor::Element> >",name
 29626,ThirdParty:Scaleform,GFxTextDocView::ImageSubstitutor,name
 29627,ThirdParty:Scaleform,GFxTextDocView,name
 29628,ThirdParty:Scaleform,,range
@@ -29424,7 +29424,7 @@ id,subsystem,class,how
 29638,ThirdParty:Scaleform,,range
 29639,ThirdParty:Scaleform,,range
 29640,ThirdParty:Scaleform,,range
-29641,ThirdParty:Scaleform,GFxTextEditorKit,name
+29641,ThirdParty:Scaleform,GFxTextDocView,name
 29642,ThirdParty:Scaleform,,range
 29643,ThirdParty:Scaleform,,range
 29644,ThirdParty:Scaleform,GFxTextDocView,name
@@ -29482,7 +29482,7 @@ id,subsystem,class,how
 29696,ThirdParty:Scaleform,GFxTextEditorKit,name
 29697,ThirdParty:Scaleform,,range
 29698,ThirdParty:Scaleform,GFxTextCompositionString,name
-29699,ThirdParty:Scaleform,GFxTextEditorKit,name
+29699,ThirdParty:Scaleform,GFxTextCompositionString,name
 29700,ThirdParty:Scaleform,,range
 29701,ThirdParty:Scaleform,GFxTextEditorKit,name
 29702,ThirdParty:Scaleform,,range
@@ -29595,7 +29595,7 @@ id,subsystem,class,how
 29811,ThirdParty:Scaleform,,range
 29812,ThirdParty:Scaleform,,range
 29813,ThirdParty:Scaleform,,range
-29814,ThirdParty:Scaleform,GHashSet,range
+29814,ThirdParty:STL,"std::ghash_set<GFxFontManager::NodePtr,GFxFontManager::NodePtrHashOp,GFxFontManager::NodePtrHashOp,std::ghashset_cached_entry<GFxFontManager::NodePtr,GFxFontManager::NodePtrHashOp> >",name
 29815,ThirdParty:Scaleform,,range
 29816,ThirdParty:Scaleform,,range
 29817,ThirdParty:Scaleform,,range
@@ -29799,7 +29799,7 @@ id,subsystem,class,how
 30018,ThirdParty:Scaleform,TextStyleParserHandler<char>,name
 30019,ThirdParty:Scaleform,TextStyleParserHandler<wchar_t>,name
 30020,ThirdParty:Scaleform,,range
-30021,ThirdParty:Scaleform,GFxTextFormat,name
+30021,ThirdParty:Scaleform,GFxTextStyle,name
 30022,ThirdParty:Scaleform,,range
 30023,ThirdParty:Scaleform,,range
 30024,ThirdParty:Scaleform,,range
@@ -29854,10 +29854,10 @@ id,subsystem,class,how
 30073,ThirdParty:Scaleform,GASStyleSheetCtorFunction,name
 30074,ThirdParty:Scaleform,GASStyleSheetCtorFunction,vtable
 30075,ThirdParty:Scaleform,,range
-30076,ThirdParty:Scaleform,GFxIMEHelper,name
+30076,ThirdParty:Scaleform,GFxIMEManager,name
 30077,ThirdParty:Scaleform,,range
-30078,ThirdParty:Scaleform,GFxIMEHelper,name
-30079,ThirdParty:Scaleform,GFxIMEHelper,name
+30078,ThirdParty:Scaleform,GFxIMEManager,name
+30079,ThirdParty:Scaleform,GFxIMEManager,name
 30080,ThirdParty:Scaleform,,range
 30081,ThirdParty:Scaleform,,range
 30082,ThirdParty:Scaleform,,range
@@ -29906,7 +29906,7 @@ id,subsystem,class,how
 30126,ThirdParty:Scaleform,GFxTextLineBuffer::GlyphIterator,name
 30127,ThirdParty:Scaleform,,range
 30128,ThirdParty:Scaleform,GFxTextLineBuffer,name
-30129,ThirdParty:Scaleform,GFxTextDocView,name
+30129,ThirdParty:Scaleform,GFxTextLineBuffer,name
 30130,ThirdParty:Scaleform,,range
 30131,ThirdParty:Scaleform,GFxTextLineBuffer,name
 30132,ThirdParty:Scaleform,GFxTextLineBuffer,name
@@ -29923,7 +29923,7 @@ id,subsystem,class,how
 30143,ThirdParty:Scaleform,GASNumberObject,vtable
 30144,ThirdParty:Scaleform,GASNumberProto,name
 30145,ThirdParty:Scaleform,,range
-30146,ThirdParty:Scaleform,,name
+30146,ThirdParty:Scaleform,GASNumberUtil,name
 30147,ThirdParty:Scaleform,,range
 30148,ThirdParty:Scaleform,GASNumberObject,name
 30149,ThirdParty:Scaleform,GASNumberProto,name
@@ -29996,7 +29996,7 @@ id,subsystem,class,how
 30216,ThirdParty:Scaleform,,range
 30217,ThirdParty:Scaleform,"GASPrototype<GASStringObject,GASEnvironment>",name
 30218,ThirdParty:Scaleform,,name
-30219,ThirdParty:Scaleform,GASGlobalContext,name
+30219,ThirdParty:Scaleform,GASStringBuiltinManager,name
 30220,ThirdParty:Scaleform,GASGlobalContext,name
 30221,ThirdParty:Scaleform,,range
 30222,ThirdParty:Scaleform,,range
@@ -30481,14 +30481,14 @@ id,subsystem,class,how
 30705,ThirdParty:Scaleform,GFxGradientImageResourceCreator,vtable
 30706,ThirdParty:Scaleform,,range
 30707,ThirdParty:Scaleform,,range
-30708,ThirdParty:Scaleform,GFxRect,name
+30708,ThirdParty:Scaleform,GFxMesh,name
 30709,ThirdParty:Scaleform,,range
 30710,ThirdParty:Scaleform,,range
 30711,ThirdParty:Scaleform,,range
 30712,ThirdParty:Scaleform,,range
 30713,ThirdParty:Scaleform,,range
 30714,ThirdParty:Scaleform,,range
-30715,ThirdParty:Scaleform,GArrayDataBase<?>,range
+30715,ThirdParty:STL,"std::garray_base<unsigned short,std::garray<unsigned short> >",name
 30716,ThirdParty:Scaleform,,range
 30717,ThirdParty:Scaleform,,range
 30718,ThirdParty:Scaleform,,range
@@ -30515,7 +30515,7 @@ id,subsystem,class,how
 30739,ThirdParty:Scaleform,GFxMeshSet,name
 30740,ThirdParty:Scaleform,GFxMeshSet,name
 30741,ThirdParty:Scaleform,GFxMeshSet,name
-30742,ThirdParty:Scaleform,GFxScale9Grid,name
+30742,ThirdParty:Scaleform,GFxScale9GridInfo,name
 30743,ThirdParty:Scaleform,,range
 30744,ThirdParty:Scaleform,,range
 30745,ThirdParty:Scaleform,,range
@@ -30544,7 +30544,7 @@ id,subsystem,class,how
 30768,ThirdParty:Scaleform,,range
 30769,ThirdParty:Scaleform,,range
 30770,ThirdParty:Scaleform,,range
-30771,ThirdParty:Scaleform,GFxFilterDesc,name
+30771,ThirdParty:Scaleform,,name
 30772,ThirdParty:Scaleform,,name
 30773,ThirdParty:Scaleform,,range
 30774,ThirdParty:Scaleform,,range
@@ -30552,7 +30552,7 @@ id,subsystem,class,how
 30776,ThirdParty:Scaleform,,range
 30777,ThirdParty:Scaleform,,range
 30778,ThirdParty:Scaleform,,range
-30779,ThirdParty:Scaleform,GHashSet<int>,range
+30779,ThirdParty:STL,"std::ghash_set<std::ghash_node<GFxGlyphParam,GFxGlyphNode *,GFxGlyphParam>,std::ghash_node<GFxGlyphParam,GFxGlyphNode *,GFxGlyphParam>::node_hashf,std::ghash_node<GFxGlyphParam,GFxGlyphNode *,GFxGlyphParam>::node_althashf,std::ghashset_entry<std::ghash_node<GFxGlyphParam,GFxGlyphNode *,GFxGlyphParam>,std::ghash_node<GFxGlyphParam,GFxGlyphNode *,GFxGlyphParam>::node_hashf> >",name
 30780,ThirdParty:Scaleform,,range
 30781,ThirdParty:Scaleform,,range
 30782,ThirdParty:Scaleform,,range
@@ -30652,7 +30652,7 @@ id,subsystem,class,how
 30877,ThirdParty:Scaleform,,range
 30878,ThirdParty:Scaleform,GFxTextHighlighter,name
 30879,ThirdParty:Scaleform,,range
-30880,ThirdParty:Scaleform,GArray<GFxDrawingContext>,range
+30880,ThirdParty:STL,"std::garray_base<GFxTextHighlightDesc,std::garray<GFxTextHighlightDesc> >",name
 30881,ThirdParty:Scaleform,,range
 30882,ThirdParty:Scaleform,,range
 30883,ThirdParty:Scaleform,,range
@@ -30822,7 +30822,7 @@ id,subsystem,class,how
 31049,ThirdParty:Scaleform,,range
 31050,ThirdParty:Scaleform,GPodBVector<GTessellator::PendingEnd>,range
 31051,ThirdParty:Scaleform,,range
-31052,ThirdParty:Scaleform,GPodBVector<GTessellator::Monotone>,range
+31052,ThirdParty:Scaleform,"GPodBVector<GTessellator::MonotoneType,6>",range
 31053,ThirdParty:Scaleform,GPodBVector<GTessellator::Triangle>,range
 31054,ThirdParty:Scaleform,GPodBVector<GTessellator::CoherentTriangle>,range
 31055,ThirdParty:Scaleform,GTessellator,range
@@ -30858,7 +30858,7 @@ id,subsystem,class,how
 31085,ThirdParty:Scaleform,GTessellator,range
 31086,ThirdParty:Scaleform,GTessellator,range
 31087,ThirdParty:Scaleform,GTessellator,range
-31088,ThirdParty:Scaleform,GEdgeAA,range
+31088,ThirdParty:Scaleform,GFxEdgeAAGenerator,name
 31089,ThirdParty:Scaleform,,range
 31091,ThirdParty:Scaleform,,range
 31092,ThirdParty:Scaleform,,range
@@ -31228,7 +31228,7 @@ id,subsystem,class,how
 31461,ThirdParty:FaceFX,OC3Ent::Face::FxName,name
 31462,ThirdParty:FaceFX,,range
 31463,ThirdParty:FaceFX,,range
-31464,ThirdParty:FaceFX,OC3Ent::Face::FxString,name
+31464,ThirdParty:FaceFX,OC3Ent::Face::FxArrayBase<char>,name
 31465,ThirdParty:FaceFX,OC3Ent::Face::FxString,name
 31466,ThirdParty:FaceFX,,range
 31467,ThirdParty:FaceFX,OC3Ent::Face::FxString,name
@@ -32117,8 +32117,8 @@ id,subsystem,class,how
 32350,Rendering,Renderer::GDynamicVertexStream,name
 32351,ThirdParty:Scaleform,GTexture,builds
 32352,ThirdParty:Scaleform,GTexture,name
-32353,ThirdParty:Scaleform,GTexture,name
-32354,ThirdParty:Scaleform,GTexture,name
+32353,ThirdParty:Scaleform,GTextureImplNode,name
+32354,ThirdParty:Scaleform,GTextureImplNode,name
 32355,ThirdParty:Scaleform,GTextureImplNode,name
 32356,ThirdParty:Scaleform,GTextureImplNode,between
 32357,ThirdParty:Scaleform,GTextureImplNode,between
@@ -49830,8 +49830,8 @@ id,subsystem,class,how
 50072,Messaging,StoreChangedMessage,owner
 50073,Messaging,CloseStoreMessage,owner
 50074,Messaging,CloseStoreMessage,owner
-50075,GUI,GUI,owner
-50076,GUI,GUI,owner
+50075,Data,SmartData::IndexedPointerMemberLookup<FilteredGroupedItemView*>,owner
+50076,Data,SmartData::IndexedPointerMemberLookup<FilteredGroupedItemView*>,owner
 50077,GUI,GUI::GUIStore,owner
 50078,GUI,GUI::GUIStore,owner
 50079,GUI,GUI::GUIStore,owner
@@ -59153,7 +59153,7 @@ id,subsystem,class,how
 59395,Compiler:AtexitDtors,,range
 59396,Compiler:AtexitDtors,,range
 59397,Compiler:AtexitDtors,,range
-59398,GUI,`dynamic atexit destructor for 'GUI::IntToStaticString,pointer
+59398,Data,`dynamic atexit destructor for 'SmartData::IndexedPointerMemberLookup<FilteredGroupedItemView*>::GetMemberName,pointer
 59399,Compiler:AtexitDtors,,range
 59400,Data,`dynamic atexit destructor for 'SmartData::IndexedPointerMemberLookup<ECBase::ECDynArray<GUI::TournamentScoreboardEntry*>>::GetMemberName,pointer
 59401,Data,`dynamic atexit destructor for 'SmartData::IndexedPointerMemberLookup<ECBase::ECDynArray<GUI::ChampionshipScoreboardEntry*>>::GetMemberName,pointer

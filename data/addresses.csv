@@ -7603,7 +7603,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 7602,function,GraphicsStructures::ObjectNodePointLight::`scalar deleting destructor'`adjustor{384}',,0x0053cd40,0x0076bd50,0x0053cd40
 7603,function,GraphicsStructures::ObjectNodePointLight::`scalar deleting destructor'`adjustor{12}',,0x0053cd50,0x0076bd60,0x0053cd50
 7604,function,GraphicsStructures::ObjectNodePointLight::~ObjectNodePointLight,,0x0053cd60,0x0076bd90,0x0053cd60
-7605,function,GraphicsStructures::ObjectNodePointLight::Color,"Returns color at +0x1A0 (tinted by owner variationTint when +0x196 is set). Linker ICF-folded with ObjectNodeAmbientLight::Color (GOG keeps PointLight's copy at 0x0053CD90; Steam keeps AmbientLight's at 0x0076BFF0).",0x0053cd90,0x0076bff0,0x0053cd90
+7605,function,GraphicsStructures::ObjectNodePointLight::Color,Returns color at +0x1A0 (tinted by owner variationTint when +0x196 is set). Linker ICF-folded with ObjectNodeAmbientLight::Color (GOG keeps PointLight's copy at 0x0053CD90; Steam keeps AmbientLight's at 0x0076BFF0).,0x0053cd90,0x0076bff0,0x0053cd90
 7606,function,GraphicsStructures::ObjectNodePointLight::SetColor,,0x0053ce10,0x0076bdc0,0x0053ce10
 7607,function,GraphicsStructures::ObjectNodePointLight::RefreshBrightness,,0x0053ce60,0x0076be10,0x0053ce60
 7608,function,GraphicsStructures::ObjectNodeLightProbe::ObjectNodeLightProbe,,0x0053cec0,0x0076be70,0x0053cec0
@@ -12410,7 +12410,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 12409,function,CCParty::WriteToSave,,0x006343a0,0x0060ff10,0x006343a0
 12410,function,ECBase::ECDynArray<unsigned int>::ClearAndFree,,0x00634db0,0x00610920,0x00634db0
 12411,function,"std::map<unsigned int,PartyStoredItem>::operator[]","operator[] of the map CCParty keeps at +0x434 (item id to PartyStoredItem: owner id, slot, set; a missing key is inserted with the 12-byte value zeroed, 0x00634E10). Callers: ForScript_StorePartyInventory 0x00638DE6, StoreFollowerInventory 0x00638F9E, the restore pair and CCParty::Load. CCParty::ForgetStoredItem erases from the same map with find/erase of std::map<unsigned int,PartyStoredItem>.",0x00634e10,0x00610980,0x00634e10
-12412,function,"stdext::hash_map<unsigned int,FollowerInfo>::hash_map",,0x00634ea0,0x00610a10,0x00634ea0
+12412,function,"stdext::_Hash<stdext::_Hmap_traits<unsigned int,FollowerInfo>>::_Hash","Exe-proven VC8 stdext::_Hash::_Hash(traits, alloc) for FollowerInfo map: calls _Buynode 0x0087D9C0 and _Construct_n(9) 0x006AFE40; called by CCParty constructors 0x006398B0 and 0x0063A3C0.",0x00634ea0,0x00610a10,0x00634ea0
 12413,function,ECBase::ECDynArray<unsigned int>::Clear,,0x00634f20,0x00720cd0,0x00634f20
 12414,function,"SmartData::Attribute<ECBase::ECDynArray<unsigned int>,ObjectIDArrayMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::Attribute",,0x00635000,0x00610a90,0x00635000
 12415,function,"SmartData::Attribute<ECBase::ECDynArray<SmartData::Attribute<bool,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>,SmartData::IndexedMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::Attribute",,0x00635080,0x00610b10,0x00635080
@@ -14160,7 +14160,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 14159,function,Gff4::Block::ReadQuaternionChecked,,0x00697aa0,0x00588d10,0x00697aa0
 14160,function,CCObject::OnPositionChanged,,0x00697ae0,0x00588d70,0x00697ae0
 14161,function,CCObject::LoadPlacementFromStruct,"Field 4 into SetPosition (default the current +0x120), field 5 into +0x140 (default the current +0x140, 0x00697BA8), then SetOrientation(GetYAxis(+0x140)); answers 1",0x00697b50,0x00588de0,0x00697b50
-14162,function,std::list<unsigned int>::front,,0x00697bf0,0x0059f620,0x00697bf0
+14162,function,ECBase::ECList<unsigned int>::front,Exe-proven ECList<unsigned int>::front(): constructs local Cursor (0x005389F0) and calls ECList::GetFirst (0x004DF670).,0x00697bf0,0x0059f620,0x00697bf0
 14163,function,Gff4::BlockRef::GetQuaternion,,0x00697c10,0x00588e80,0x00697c10
 14164,function,CCObject::UpdateMovement,,0x00697c90,0x00588fc0,0x00697c90
 14165,function,CCObject::SaveToStruct,"Field 5 (when the struct has it, HasField 0x00697F38) is the model's AnimBase::GetOrientation if there is a model (+0x70 slot 0x60), else FromYawPitchRoll(ToAngle(+0x130), Elevation(+0x130), 0); +0x140 is not saved",0x00697ee0,0x00589210,0x00697ee0
@@ -16889,7 +16889,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 16888,function,"SmartData::Attribute<FilteredGroupedItemView*,SmartData::IndexedPointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::HasMember",,0x007294a0,0x006353a0,0x007294a0
 16889,function,"SmartData::Attribute<FilteredGroupedItemView*,SmartData::IndexedPointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::GetMemberCount",,0x007294c0,0x006353c0,0x007294c0
 16890,function,"SmartData::Attribute<FilteredGroupedItemView*,SmartData::IndexedPointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::`scalar deleting destructor'",,0x007294d0,0x006353d0,0x007294d0
-16891,function,GUI::IntToStaticString,,0x007294f0,0x006353f0,0x007294f0
+16891,function,SmartData::IndexedPointerMemberLookup<FilteredGroupedItemView*>::GetMemberName,"Sole caller is SmartData::Attribute<FilteredGroupedItemView*,SmartData::IndexedPointerMemberLookup,...>::GetMemberName (0x00729AF0); formats index into function-static ECString s_buffer (0x00C367B0) via ECString::IntToWide.",0x007294f0,0x006353f0,0x007294f0
 16892,function,GUI::GUIStore::~GUIStore,,0x00729570,0x00635470,0x00729570
 16893,function,GUI::GUIStore::`scalar deleting destructor'`adjustor{28}',,0x00729620,0x00635530,0x00729620
 16894,function,GUI::GUIStore::`scalar deleting destructor'`adjustor{32}',,0x00729630,0x00635540,0x00729630
@@ -27747,7 +27747,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 27746,function,,,0x0092b8c0,0x00902fa0,0x0092b8c0
 27747,function,GFxEditTextCharacter::SetFilters,"Scaleform 2.1.57 anchored vftable (GFxEditTextCharacter slots 0..10 [~..GetBounds] == sdk 0..10, slot 8)",0x0092b8f0,0x00902fd0,0x0092b8f0
 27748,function,GFxEditTextCharacter::SetStandardMember,"Scaleform 2.1.57 anchored vftable (GFxEditTextCharacter slots 59..61 [GetStandardMemberBitMask..GetStandardMember] == sdk 57..59, slot 60)",0x0092b910,0x00902ff0,0x0092b910
-27749,function,GFxEditTextCharacter::IsUrlAtPoint,"INFERRED from shape (medium): TransformByInverse then GFxTextDocView::IsUrlAtPoint; uint __thiscall(uint,uint*,uint*) (decomp-agent, 2026-12-02)",0x0092bce0,0x009033c0,0x0092bce0
+27749,function,GFxEditTextCharacter::IsUrlUnderMouseCursor,"Scaleform GFxEditTextCharacter::IsUrlUnderMouseCursor(UInt mouseIndex, GPointF*, GRange*): reads MouseState[mouseIndex] from GetMovieRoot(), transforms by inverse world matrix, calls GFxTextDocView::IsUrlAtPoint.",0x0092bce0,0x009033c0,0x0092bce0
 27750,function,GFxEditTextCharacter::OnButtonEvent,"Scaleform 2.1.57 anchored vftable (GFxEditTextCharacter slots 51..59 [GetFocusRect..GetStandardMemberBitMask] == sdk 49..57, slot 55)",0x0092bd90,0x00903470,0x0092bd90
 27751,function,GFxEditTextCharacter::OnFocus,"INFERRED from shape (medium): vfunction49: calls GFxASCharacter::OnFocus and TextEditorKit OnSetFocus/OnKillFocus; void __thiscall(int,int,int) (decomp-agent, 2026-12-02)",0x0092bf00,0x009035e0,0x0092bf00
 27752,function,GFxEditTextCharacter::GetBounds,,0x0092c050,0x00903730,0x0092c050
@@ -30074,7 +30074,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 30073,function,GASStyleSheetCtorFunction::GASStyleSheetCtorFunction,,0x009ae540,0x00984c90,0x009ae540
 30074,function,,,0x009ae560,0x00984cb0,0x009ae560
 30075,function,,,0x009ae590,0x00984ce0,0x009ae590
-30076,function,GFxIMEHelper::IsCandidateListActive,"string _global.gfx_ime_candidate_list_state; bool () (decomp-agent, its strings read in the function 2026-12-02)",0x009ae730,0x00984e80,0x009ae730
+30076,function,GFxIMEManager::IsCandidateListLoaded,"Scaleform GFxIMEManager::IsCandidateListLoaded() const: reads _global.gfx_ime_candidate_list_state, checks movie level 9999 (0x270F) and state == 2.0; called by GFxIMEManager::SetCandidateListStyle/GetCandidateListStyle.",0x009ae730,0x00984e80,0x009ae730
 30077,function,,,0x009ae7b0,0x00984f00,0x009ae7b0
 30078,function,GFxIMEManager::SetCandidateListStyle,"INFERRED from shape (medium): calls IsCandidateListActive then vfunc 0x5c; companion of 009AE820; bool (...) (decomp-agent, 2026-12-02)",0x009ae7e0,0x00984f30,0x009ae7e0
 30079,function,GFxIMEManager::GetCandidateListStyle,"INFERRED from shape (medium): vfunc 0x60 after check; bool (...) (decomp-agent, 2026-12-02)",0x009ae820,0x00984f70,0x009ae820
@@ -59396,7 +59396,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 59395,function,,,0x00ad77d0,0x00ad1f30,0x00ad77d0
 59396,function,,,0x00ad77e0,0x00ad1f40,0x00ad77e0
 59397,function,,,0x00ad77f0,0x00ad1f50,0x00ad77f0
-59398,function,`dynamic atexit destructor for 'GUI::IntToStaticString::s_buffer'',destroys the static wstring IntToStaticString returns at exit,0x00ad7800,0x00ad1f60,0x00ad7800
+59398,function,`dynamic atexit destructor for 'SmartData::IndexedPointerMemberLookup<FilteredGroupedItemView*>::GetMemberName::s_buffer'',Destroys the function-static ECString 0x00C367B0 of IndexedPointerMemberLookup<FilteredGroupedItemView*>::GetMemberName at exit.,0x00ad7800,0x00ad1f60,0x00ad7800
 59399,function,,,0x00ad7810,0x00ad1f70,0x00ad7810
 59400,function,`dynamic atexit destructor for 'SmartData::IndexedPointerMemberLookup<ECBase::ECDynArray<GUI::TournamentScoreboardEntry*>>::GetMemberName::s_name'',Static wstring assigned the decimal text of the index parameter on each call and returned as the member name.,0x00ad7820,0x00ad1f80,0x00ad7820
 59401,function,`dynamic atexit destructor for 'SmartData::IndexedPointerMemberLookup<ECBase::ECDynArray<GUI::ChampionshipScoreboardEntry*>>::GetMemberName::s_name'',Static wstring assigned the decimal text of the index parameter on each call and returned as the member name.,0x00ad7830,0x00ad1f90,0x00ad7830
@@ -101775,8 +101775,8 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 101774,data,CloseStoreMessage::GetType::s_guard,"Bit 0 guard of GetType's one-time write of CloseStoreMessage::s_classInfo.parent; the same bit is tested by InitType, RegisterHandler_CloseStoreMessage, which inline the same link.",0x00c3678c,0x00c200c8,0x00c3678c
 101775,data,CloseStoreMessage::GetName::s_name,"The function-static string (0x1c bytes, an ECString) GetName builds once from its literal and returns by address; an atexit destructor frees it",0x00c36790,0x00c200cc,0x00c36790
 101776,data,CloseStoreMessage::GetName::s_guard,Bit 0 guard of GetName's function-static string CloseStoreMessage::GetName::s_name; the atexit destructor clears it,0x00c367ac,0x00c200e8,0x00c367ac
-101777,data,GUI::IntToStaticString::s_buffer,function-static ECString IntToStaticString assigns the int to and returns by reference; 0x1c bytes,0x00c367b0,0x00c200ec,0x00c367b0
-101778,data,GUI::IntToStaticString::s_guard,"4-byte (a dword whose bit 0 is the flag) MSVC guard for the function static s_text (ID 101777) of GUI::IntToStaticString: tested at 0x00729515, set at 0x0072951d on the first call, cleared by the exception funclet 0x00aad7a0 if the constructor throws.",0x00c367cc,0x00c20108,0x00c367cc
+101777,data,SmartData::IndexedPointerMemberLookup<FilteredGroupedItemView*>::GetMemberName::s_buffer,Function-static ECString (0x1c bytes) formatted with the index in IndexedPointerMemberLookup<FilteredGroupedItemView*>::GetMemberName (0x007294F0) and returned by address; destroyed by atexit destructor 0x00AD7800.,0x00c367b0,0x00c200ec,0x00c367b0
+101778,data,SmartData::IndexedPointerMemberLookup<FilteredGroupedItemView*>::GetMemberName::s_guard,"4-byte (bit 0) MSVC guard for function-static s_buffer (ID 101777) of IndexedPointerMemberLookup<FilteredGroupedItemView*>::GetMemberName: tested at 0x00729515, set at 0x0072951D, cleared by EH funclet 0x00AAD7A0.",0x00c367cc,0x00c20108,0x00c367cc
 101779,data,TestMessage::GetType::s_guard,"Bit 0 guard of GetType's one-time write of TestMessage::s_classInfo.parent; the same bit is tested by InitType, RegisterHandler_TestMessage, which inline the same link.",0x00c367d0,0x00c2010c,0x00c367d0
 101780,data,TestMessage::GetName::s_name,"The function-static string (0x1c bytes, an ECString) GetName builds once from its literal and returns by address; an atexit destructor frees it",0x00c367d4,0x00c20110,0x00c367d4
 101781,data,TestMessage::GetName::s_guard,Bit 0 guard of GetName's function-static string TestMessage::GetName::s_name; the atexit destructor clears it,0x00c367f0,0x00c2012c,0x00c367f0
