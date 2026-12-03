@@ -13141,7 +13141,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 13140,function,ScriptCommand::SetEffectProperty,,0x0065c360,0x005480c0,0x0065c360
 13141,function,ScriptCommand::EFFECT,,0x0065c460,0x005481c0,0x0065c460
 13142,function,ScriptCommand::SETINDIVIDUALIMPACTAOEEVENT,,0x0065c580,0x005482e0,0x0065c580
-13143,function,CGameEffect::Prepare,,0x0065c760,0x005484c0,0x0065c760
+13143,function,ScriptCommand::Prepare,"Fills a CGameEffect from five stack arguments (effect, durationType, duration, creatorId, ability); ret 0x14. The ScriptCommand handlers APPLYEFFECTATLOCATION, APPLYEFFECTONOBJECT and APPLYEFFECTONPARTY call it with their this in ecx (0x0065C95E, 0x0065CB27, 0x00672312). Was CGameEffect::Prepare. A member though it never reads this: every caller loads ecx right before the call (decomp-agent, 2026-12-03; DAODecomp defines it so).",0x0065c760,0x005484c0,0x0065c760
 13144,function,IsObjectInArea,,0x0065c7d0,0x00548530,0x0065c7d0
 13145,function,ScriptCommand::APPLYEFFECTATLOCATION,"After CGameEffect::Prepare, SetVector(0, loc+0) at 0x0065C986 and SetVector(1, loc+0x10) at 0x0065C9AF",0x0065c830,0x00548590,0x0065c830
 13146,function,ScriptCommand::APPLYEFFECTONOBJECT,,0x0065ca20,0x00548780,0x0065ca20
@@ -13870,14 +13870,14 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 13869,function,ConversationData::SetTextAndHasVO,,0x0068cbd0,0x00578960,0x0068cbd0
 13870,function,GameModeDialogData::FreeContents,,0x0068cc00,0x00578990,0x0068cc00
 13871,function,GameModeDialog::IsParticipant,,0x0068cc30,0x005789c0,0x0068cc30
-13872,function,GUI::InvokeConversationOnNPCLineFinished,,0x0068cc60,0x005789f0,0x0068cc60
+13872,function,GameModeDialog::InvokeConversationOnNPCLineFinished,"No arguments, plain ret: runs the conversation's NPC-line-finished handler. GameModeDialog::Update calls it with its this (0x0068E0B5), and EC::Cutscene::Actor::ActionSpeakLine::Update with the controller's game mode 4, the dialog mode (0x007CFC69). Was GUI::InvokeConversationOnNPCLineFinished. A member though it never reads this: every caller loads ecx right before the call (decomp-agent, 2026-12-03; DAODecomp defines it so).",0x0068cc60,0x005789f0,0x0068cc60
 13873,function,GameModeDialog::IsPointInBounds,"Whether a point lies inside the xy box +0x2D0..+0x2E4 (the no-cut participants, or the cutscene's stage bounds)",0x0068ccf0,0x00578a80,0x0068ccf0
 13874,function,GameModeDialog::UpdateCursorShape,"One call of GameMode::UpdateIdleCursor with the same argument. Three modes' vftables hold it: GameModeDialog's, GameModeCutscene's and GameModeMovie's.",0x0068cd50,0x005cd9b0,0x0068cd50
 13875,function,EclipseGame::IsCapturingMovie,,0x0068cd60,0x00578ae0,0x0068cd60
 13876,function,GameModeDialog::GetReplyIconLabel,,0x0068cd80,0x00578b00,0x0068cd80
 13877,function,GameModeDialog::SetNPCLine,,0x0068ced0,0x00578c50,0x0068ced0
 13878,function,GameModeDialogData::Create,,0x0068cee0,0x00578c60,0x0068cee0
-13879,function,GetHeroCreature,,0x0068cfa0,0x00578d50,0x0068cfa0
+13879,function,GameModeDialog::GetHeroCreature,"No arguments, plain ret: the hero creature. GameModeDialog::GetCameraPartner tail-calls it with its this in ecx (0x0068D293). Was GetHeroCreature. A member though it never reads this: every caller loads ecx right before the call (decomp-agent, 2026-12-03; DAODecomp defines it so).",0x0068cfa0,0x00578d50,0x0068cfa0
 13880,function,Conversation::GetVOBank,,0x0068cfd0,0x00578d80,0x0068cfd0
 13881,function,GameModeDialog::QueueReply,,0x0068d020,0x00578dd0,0x0068d020
 13882,function,GameModeDialog::HandleMessage_SelectResponseMessage,,0x0068d050,0x00578e00,0x0068d050
@@ -14358,7 +14358,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 14357,function,CCCreature::SetModelLodMask,"CCCreature's override in slot 82, which CCObject and CCPlaceable fill with CCObject::SetModelLodMask 0x00695200 (ID 14063): its whole body is a jmp there (2026-12-02).",0x0069f1d0,0x00590360,0x0069f1d0
 14358,function,CCCreature::SetPlotDestination,"Slot 97 (+0x184) of both CCCreature and CCPlaceable (CCObject itself has a no-op, 0x00455850, there): sets the byte CCObject+0x259 (is a plot destination) and, when it changed, calls UpdatePlotMarker (slot +0x18C), ret 4. The two classes' overrides are one body, folded; CCPlaceable's name is in data/folds.csv (2026-12-02).",0x0069f1e0,0x00657d80,0x0069f1e0
 14359,function,CCCreature::RefreshInputEffectGroups,,0x0069f200,0x00590370,0x0069f200
-14360,function,ClampReach60,,0x0069f330,0x005904a0,0x0069f330
+14360,function,CCCreature::ClampReach60,"Clamps its one float argument to 60.0 (0x00ADEF18); ret 4. Callers pass the creature in ecx: GameModeExplore::UpdateAim (0x007110B1), CSCommandHandler::GetAbilityAutoDraw (0x007430AC) and UseAbilityStart (0x00744363). Was ClampReach60. A member though it never reads this: every caller loads ecx right before the call (decomp-agent, 2026-12-03; DAODecomp defines it so).",0x0069f330,0x005904a0,0x0069f330
 14361,function,CCCreature::SetDecayDelay,,0x0069f360,0x005904d0,0x0069f360
 14362,function,CCCreature::SnapshotAppearance,,0x0069f3a0,0x00590510,0x0069f3a0
 14363,function,CCCreature::ForScript_InitHeartbeat,,0x0069f440,0x005905b0,0x0069f440
@@ -30831,8 +30831,8 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 30830,function,GFxDisplayList::PropagateKeyEvent,,0x009db070,0x009b1c80,0x009db070
 30831,function,,,0x009db0c0,0x009b1cd0,0x009db0c0
 30832,function,,,0x009db160,0x009b1d70,0x009db160
-30833,function,GFxDisplayList::RemoveEntryAt,"INFERRED from shape (medium): releases entry then memmove 8-byte records; caller RemoveEntryAtIndex; void (uint) (decomp-agent, 2026-12-02)",0x009db1a0,0x009b1db0,0x009db1a0
-30834,function,GTL::garray_base<GFxDisplayList::DisplayEntry>::insert,,0x009db200,0x009b1e10,0x009db200
+30833,function,"std::garray_base<GFxDisplayList::DisplayEntry,std::garray<GFxDisplayList::DisplayEntry> >::remove","__thiscall (UPInt index), ret 4: resizes to 0 when it is the last element (0x009DB1A3..0x009DB1AB), else releases the entry and moves the 8-byte entries after it down; GFxDisplayList::RemoveEntryAtIndex and SwapDepths call it. Was GFxDisplayList::RemoveEntryAt, a shape guess (decomp-agent, 2026-12-03: DAODecomp's matched source, an explicit instantiation in its GFxDisplayList.cpp written with GTL, a macro for std)",0x009db1a0,0x009b1db0,0x009db1a0
+30834,function,"std::garray_base<GFxDisplayList::DisplayEntry,std::garray<GFxDisplayList::DisplayEntry> >::insert","__thiscall (UPInt index, const GFxDisplayList::DisplayEntry&): the display list's entry array insert. Was GTL::garray_base<GFxDisplayList::DisplayEntry>::insert (decomp-agent, 2026-12-03: DAODecomp's matched source, an explicit instantiation in its GFxDisplayList.cpp written with GTL, a macro for std)",0x009db200,0x009b1e10,0x009db200
 30835,function,GFxDisplayList::SwapDepths,"INFERRED from shape (medium): caller MovieClipProto::swapDepths; uses FindDisplayIndex/GetDisplayIndex; bool (...) (decomp-agent, 2026-12-02)",0x009db280,0x009b1e90,0x009db280
 30836,function,GFxDisplayList::Clear,"INFERRED from shape (medium): releases all entries; callers Sprite::ClearDisplayList, OnEventUnload; void () (decomp-agent, 2026-12-02)",0x009db3f0,0x009b2000,0x009db3f0
 30837,function,GFxDisplayList::RemoveEntryAtIndex,,0x009db440,0x009b2050,0x009db440

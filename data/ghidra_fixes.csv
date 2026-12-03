@@ -4892,7 +4892,7 @@ address,what,value,why
 0x00687570,signature,void __thiscall f(void *this),plain ret
 0x0068CC00,signature,void __thiscall f(void *this),plain ret; vtable slot 0 of GameModeDialogData
 0x0068CC30,signature,"bool __thiscall f(void *this, unsigned int creatureId)",ret 4 on all paths; ecx moved to eax at 0x0068CC30
-0x0068CC60,signature,void __cdecl f(void),"plain ret, ecx not read"
+0x0068CC60,signature,void __thiscall f(void *this),"plain ret, ecx not read; __thiscall: its callers load the dialog game mode into ecx (0x0068E0B5, 0x007CFC69), DAODecomp's member (2026-12-03)"
 0x0068CCF0,signature,"bool __thiscall f(void *this, float *xy)","ret 4; [ecx+0x2D0] read first, pointer at [esp+4]"
 0x00695280,signature,"void __cdecl f(void *builder, int unused)","jmp to 0x007048D0 (plain ret, builder in [esp+0xBC])"
 0x00695290,signature,"void __cdecl f(void *builder, int unused)",jmp to 0x0079F1E0 -> 0x00A64CE0 (plain ret)
@@ -5189,7 +5189,7 @@ address,what,value,why
 0x0068CD80,signature,"void * __stdcall f(void *out, int icon)","ret 8 at 0x0068CECD, ecx never read, out is returned (0x0068CEAD)"
 0x0068CED0,signature,"void __thiscall f(void *this, void *text, int hasVO)",ret 8 via the forwarded 0x68CBD0 (0x68CED0)
 0x0068CEE0,signature,"void * __cdecl f(unsigned int ownerId, unsigned int targetId, void *name, unsigned char force)","plain ret, four stack args read at 0x68CF38-0x68CF60; caller 0x697748 cleans 0x10"
-0x0068CFA0,signature,void * __cdecl f(void),"no this, no stack args, plain ret at 0x0068CFC6"
+0x0068CFA0,signature,void * __thiscall f(void *this),"no stack args, plain ret at 0x0068CFC6, ecx not read; __thiscall: GameModeDialog::GetCameraPartner tail-calls it with its this in ecx (0x0068D293), DAODecomp's member (2026-12-03)"
 0x0068CFD0,signature,void * __thiscall f(void *this),"ecx = conversation, +0x20 taken at 0x68CFD8; plain ret"
 0x0068D020,signature,"bool __thiscall f(void *this, unsigned int index)","ret 4 at 0x0068D045 and 0x0068D04A, al = 1 or 0"
 0x0068D4B0,signature,void __thiscall f(void *this),"ecx to edi at 0x0068D4BF, plain ret at 0x0068D80D"
@@ -19593,7 +19593,7 @@ address,what,value,why
 0x0069E690,signature,bool __stdcall f(void *event),proven by DAODecomp: its definition `bool CCCreature::SwingIsMainHand(void* event)` (member) compiles to this function's bytes; ret 0x4 read in the code
 0x0069EB30,signature,void __thiscall f(void *this),proven by DAODecomp: its definition `void CCCreature::MarkEffectsDirty()` (member) compiles to this function's bytes; ret plain read in the code
 0x0069EBD0,signature,void __thiscall f(void *this),proven by DAODecomp: its definition `void CCCreature::RefreshControllerInteraction()` (member) compiles to this function's bytes; ret plain read in the code
-0x0069F330,signature,float __stdcall f(float value),proven by DAODecomp: its definition `float __stdcall ClampReach60(float value)` (free) compiles to this function's bytes; ret 0x4 read in the code
+0x0069F330,signature,"float __thiscall f(void *this, float value)","ret 0x4 read in the code, ecx not read; __thiscall: every caller loads the creature into ecx (0x007110B1, 0x007430AC, 0x00744363), and DAODecomp's CCCreature::ClampReach60 compiles to these bytes (2026-12-03)"
 0x0069F360,signature,"void __thiscall f(void *this, int delay)",proven by DAODecomp: its definition `void CCCreature::SetDecayDelay(int delay)` (member) compiles to this function's bytes; ret 0x4 read in the code
 0x0069F440,signature,"void __thiscall f(void *this, float interval)",proven by DAODecomp: its definition `void ScriptBackend::ForScript_InitHeartbeat(float interval)` (member) compiles to this function's bytes; ret 0x4 read in the code
 0x0069F460,signature,void __thiscall f(void *this),proven by DAODecomp: its definition `void CCCreature::ForScript_EndHeartbeat()` (member) compiles to this function's bytes; ret plain read in the code
@@ -20899,7 +20899,7 @@ address,what,value,why
 0x0065BDE0,signature,"int __stdcall f(int param_1, int param_2)","proven by DAODecomp: its definition `int ScriptCommand::CLEARALLCOMMANDS(int, int)` (member) compiles to this function's bytes; ret 0x8 read in the code"
 0x0065BFA0,signature,"int __stdcall f(int param_1, int param_2)","proven by DAODecomp: its definition `int ScriptCommand::GETCOMMANDBYINDEX(int, int)` (member) compiles to this function's bytes; ret 0x8 read in the code"
 0x0065C270,signature,"int __thiscall f(void *this, int prop, int param_2)","proven by DAODecomp: its definition `int ScriptCommand::GETEFFECTPROPERTY(int prop, int)` (member) compiles to this function's bytes; ret 0x8 read in the code"
-0x0065C760,signature,"void __stdcall f(CGameEffect *self, int type, float f, int creatorId, int ability)","proven by DAODecomp: its definition `void __stdcall CGameEffect::Prepare(CGameEffect* self, int type, float f, int creatorId, int ability)` (static) compiles to this function's bytes; ret 0x14 read in the code"
+0x0065C760,signature,"void __thiscall f(void *this, CGameEffect *self, int type, float f, int creatorId, int ability)","ret 0x14 read in the code, ecx not read; __thiscall: the three APPLYEFFECT* handlers pass their ScriptCommand this in ecx (0x0065C95E, 0x0065CB27, 0x00672312), and DAODecomp's ScriptCommand::Prepare compiles to these bytes (2026-12-03)"
 0x0065CEB0,signature,"int __stdcall f(int param_1, int param_2)","proven by DAODecomp: its definition `int ScriptCommand::PLAYSOUND(int, int)` (member) compiles to this function's bytes; ret 0x8 read in the code"
 0x0065D0C0,signature,"int __stdcall f(int param_1, int param_2)","proven by DAODecomp: its definition `int ScriptCommand::ACTIVATE_SOUND_BY_TAG(int, int)` (member) compiles to this function's bytes; ret 0x8 read in the code"
 0x0065D1B0,signature,"int __stdcall f(int param_1, int param_2)","proven by DAODecomp: its definition `int ScriptCommand::SET_MUSIC_VOLUME_STATE_BY_TAG(int, int)` (member) compiles to this function's bytes; ret 0x8 read in the code"
