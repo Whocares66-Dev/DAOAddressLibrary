@@ -29176,7 +29176,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 29175,function,,,0x0097db20,0x00954170,0x0097db20
 29176,function,GFxASCharacter::SetName,"Scaleform 2.1.57 anchored vftable (GFxASCharacter slots 0..33 [~..PropagateMouseEvent] == sdk 0..33, slot 9)",0x0097dba0,0x009541f0,0x0097dba0
 29177,function,GFxASCharacter::GetCharacterHandle,,0x0097dc20,0x00954270,0x0097dc20
-29178,function,GFxASCharacter::UpdateMask,"INFERRED from shape (medium): TransformByInverse; Button/Sprite AdvanceFrame;  (decomp-agent, 2026-12-02)",0x0097dd20,0x00954370,0x0097dd20
+29178,function,GFxASCharacter::DoMouseDrag,"GFx's per-frame drag update: reads the movie root's drag state, checks the dragged character is this one, takes the mouse through the parent's world matrix (GFxCharacter::GetWorldMatrix, GMatrix2D::TransformByInverse), clamps it to the drag bounds and sets _x/_y (TwipsToPixels). __thiscall, no arguments; GFxSprite::AdvanceFrame 0x0096AB70 and GFxButtonCharacter::AdvanceFrame 0x009705A0 call it first. Was GFxASCharacter::UpdateMask, a shape guess; DAODecomp's daocheck-matched source (decomp-agent, 2026-12-03)",0x0097dd20,0x00954370,0x0097dd20
 29179,function,,,0x0097df10,0x00954560,0x0097df10
 29180,function,GFxASCharacter::GetName,"Scaleform 2.1.57 anchored vftable (GFxASCharacter slots 0..33 [~..PropagateMouseEvent] == sdk 0..33, slot 2)",0x0097df50,0x009545a0,0x0097df50
 29181,function,,,0x0097df70,0x009545c0,0x0097df70
@@ -29395,7 +29395,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 29394,function,GFxTextParagraph::SetText,,0x00985dd0,0x0095c4f0,0x00985dd0
 29395,function,GFxTextParagraph::SetFormat,,0x00985e10,0x0095c530,0x00985e10
 29396,function,GFxStyledText::SetDefaultParagraphFormat,,0x00985e50,0x00937920,0x00985e50
-29397,function,GArrayDataBase<byte>::Resize,"INFERRED from shape (medium): alloc/realloc/free with 2 high flag bits; shared array-resize shape; void (uint) (decomp-agent, 2026-12-02)",0x00985e80,0x0095c570,0x00985e80
+29397,function,,,0x00985e80,0x0095c570,0x00985e80
 29398,function,,,0x00985f10,0x0095c600,0x00985f10
 29399,function,,,0x00985f50,0x0097fae0,0x00985f50
 29400,function,,,0x00985fe0,0x0095c640,0x00985fe0
@@ -29947,7 +29947,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 29946,function,GASRectangleProto::toString,"Native of ActionScript's toString: the name/function table at 0x00B504D8, which GASRectangleProto's constructor installs, pairs it with ""toString"" (2026-11-20).",0x009a65d0,0x0097d030,0x009a65d0
 29947,function,GFxRectangle_GetSize,,0x009a67b0,0x0097d210,0x009a67b0
 29948,function,GFxRectangle_SetSize,,0x009a6820,0x0097d280,0x009a6820
-29949,function,GASRectangle::ToRectF,"INFERRED from shape (medium): reads x y width height members via GetMember and ToNumber; callers Rectangle contains/containsPoint; void (GASEnvironment*, GASObject*) (decomp-agent, 2026-12-02)",0x009a6860,0x0097d2c0,0x009a6860
+29949,function,GASRectangleObject::GetProperties,"__thiscall (GASEnvironment*, GASRect&), ret 8: reads the object's x, y, width and height members (GetMember, GASValue::ToNumber) into the rect. Called by the GASRectangleProto methods (contains, containsPoint, containsRectangle, equals, inflate, inflatePoint, intersects, intersection, union), GASRectangleObject::GetMember/SetMember, and the Sprite and Button SetStandardMember. Was GASRectangle::ToRectF, a shape guess; DAODecomp's matched source (decomp-agent, 2026-12-03, medium-high)",0x009a6860,0x0097d2c0,0x009a6860
 29950,function,GASRectangleProto::contains,"Native of ActionScript's contains: the name/function table at 0x00B504D8, which GASRectangleProto's constructor installs, pairs it with ""contains"" (2026-11-20).",0x009a6950,0x0097d3b0,0x009a6950
 29951,function,GASRectangleProto::containsPoint,"Native of ActionScript's containsPoint: the name/function table at 0x00B504D8, which GASRectangleProto's constructor installs, pairs it with ""containsPoint"" (2026-11-20).",0x009a6ac0,0x0097d520,0x009a6ac0
 29952,function,GASRectangleProto::containsRectangle,"Native of ActionScript's containsRectangle: the name/function table at 0x00B504D8, which GASRectangleProto's constructor installs, pairs it with ""containsRectangle"" (2026-11-20).",0x009a6c40,0x0097d6a0,0x009a6c40
