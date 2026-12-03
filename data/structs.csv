@@ -3561,7 +3561,7 @@ GraphicsStructures::Object,0x2A4,0x4,Animation::AnimationTask*,animationTask,"0x
 GraphicsStructures::Object,0x2B0,0x10,Math::Vector4f,boundingSphereCenter,"0x0054579b fstp [esi+0x2ac] (esi = Object+4); cached world sphere centre, w = 1.0 at 0x005457b1"
 GraphicsStructures::Object,0x2C0,0x4,float,boundingSphereRadius,0x005457c1 fstp [esi+0x2bc] (esi = Object+4); read back at 0x00545817
 GraphicsStructures::Object,0x2C4,0x10,Math::VectorUA4f,tintColor,"0x0054531a lea ecx,[edi+0x2c4]; 0x0054531f Vector4 copy of the tint; its w at +0x2D0 is read by SetTintColor 0x00546939"
-GraphicsStructures::Object,0x2D4,0x10,float[4],variationTint,0x0053CDCF fmul [eax+0x2D4] in ObjectNodeLight::Color when +0x196 is set
+GraphicsStructures::Object,0x2D4,0x10,float[4],variationTint,0x0053CDCF fmul [eax+0x2D4] in ObjectNodePointLight::Color when +0x196 is set
 GraphicsStructures::Object,0x2E8,0x8,double,animationSpeed,"0x0054F834 fstp qword [ecx+0x2E8] (SetAnimationSpeed 0x0054F830, primary slot 36); 0x0054FD5E starts it at 1.0; 0x005502F3 fmul qword [esi+0x2E8] in GetFrameDelta 0x005502D0; 0x0054E732 copied in the model swap"
 GraphicsStructures::Object,0x2F0,0x4,int,soundMaterial,"0x005429C0 mov eax,[ecx+0x2f0]; written at 0x00543EA3 from the root node blueprint's +0x108; starts -1 (0x0054FD64 with ebp = -1 from 0x0054FAFD)"
 GraphicsStructures::Object,0x2F4,0x4,void*,remoteMaterial,"0x005687ED mov [ebx+0x2F4],eax; 0x00568144 (crust variant); the remote material object (0x40 bytes), made when the blueprint has one"
@@ -3723,10 +3723,6 @@ GraphicsStructures::ObjectNodeLight,0x194,0x1,bool,priority,"0x0053CC30 mov byte
 GraphicsStructures::ObjectNodeLight,0x195,0x1,bool,canBeOccluded,"0x0055FB3B mov [edi+0x195],al (blueprint +0x15E) in Instantiate; 0x00463ED0 cmp byte [esi+0x195],0 in ChooseFor"
 GraphicsStructures::ObjectNodeLight,0x196,0x1,char,useVariationTint,"0x0055FB5A mov [edi+0x196],al; ambient 0x0055F856 and probe 0x0055F95A store the base slot false"
 GraphicsStructures::ObjectNodeLight,0x197,0x1,uint8_t,version,"0x0055FB47 mov [edi+0x197],al (blueprint +0x15D) in Instantiate; 0x00461EDD mov al,[esi+0x197] in LightBefore (lower version first)"
-GraphicsStructures::ObjectNodeLight,0x1A0,0x4,float,colorR,"0x0053CD99 mov edx, dword ptr [ecx + 0x1a0] in GraphicsStructures::ObjectNodeLight::Color: a 4-byte access at +0x1A0 (re-read 2026-11-23; DAODecomp's definition had put it here)"
-GraphicsStructures::ObjectNodeLight,0x1A4,0x4,float,colorG,"0x0053CDA5 mov edx, dword ptr [ecx + 0x1a4] in GraphicsStructures::ObjectNodeLight::Color: a 4-byte access at +0x1A4 (re-read 2026-11-23; DAODecomp's definition had put it here)"
-GraphicsStructures::ObjectNodeLight,0x1A8,0x4,float,colorB,"0x0053CDAE mov edx, dword ptr [ecx + 0x1a8] in GraphicsStructures::ObjectNodeLight::Color: a 4-byte access at +0x1A8 (re-read 2026-11-23; DAODecomp's definition had put it here)"
-GraphicsStructures::ObjectNodeLight,0x1AC,0x4,float,colorA,"0x0053CDB7 mov ecx, dword ptr [ecx + 0x1ac] in GraphicsStructures::ObjectNodeLight::Color: a 4-byte access at +0x1AC (re-read 2026-11-23; DAODecomp's definition had put it here)"
 GraphicsStructures::ObjectNodeLightProbe,0x0,0x1A0,struct,sizeof,"0x0055FA90 mov eax,0x1A0; 0x0055F930 add [edi],0x1A0"
 GraphicsStructures::ObjectNodeLightProbeBlueprint,0x0,0x220,struct,sizeof,"0x00593F65 push 0x220 (allocation); 0x0055F7A6 add [esi],0x220"
 GraphicsStructures::ObjectNodeLightProbeBlueprint,0x130,0x1C,std::wstring,envMapName,"0x0055FEFB lea edi,[esi+0x130]; 0x0055FF04 operator=; length +0x144 read at 0x0055F7AC"
