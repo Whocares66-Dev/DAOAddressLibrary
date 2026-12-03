@@ -40,7 +40,8 @@ What a run does, on the GOG build's addresses:
   table names);
   `clear` removes a misleading label at the address (`value` the label,
   as Ghidra holds it, with or without its namespaces,
-  or empty for every non-primary one); `nofunction` removes a function
+  or empty for every non-primary one), and where `value` is the function's
+  own name, gives the function back Ghidra's default name; `nofunction` removes a function
   Ghidra defined where the table has none (a start inside another
   function's instruction), so the body goes back to its function;
   `returns` (value empty) marks a function Ghidra took for one that never
@@ -241,6 +242,19 @@ for address, what, value in W["fixes"]:
         elif what == "clear":
             # A function's own symbol is never a label to clear: deleting it
             # deletes the function, as a thunk's inherited name did 2026-11-01.
+            # A name the table gave a function and took back (155 Fesl names,
+            # 70ade6c, 2026-12-02) is cleared by renaming it to Ghidra's default
+            # name in the global namespace instead: an unnamed row is skipped by
+            # the names, so the wrong name would otherwise stay.
+            # Its plate comment, which spoke for that name, goes too; the
+            # comments, applied after the fixes, put back one the table has.
+            f = fm.getFunctionAt(a)
+            if f is not None and value and value in (f.getName(), f.getName(True)):
+                f.getSymbol().setNameAndNamespace(
+                    None, program.getGlobalNamespace(), SourceType.DEFAULT
+                )
+                from ghidra.program.model.listing import CodeUnit
+                listing.setComment(a, CodeUnit.PLATE_COMMENT, None)
             for s in list(st.getSymbols(a)):
                 named = value in (s.getName(), s.getName(True))
                 if s.getSymbolType() != SymbolType.FUNCTION and (
