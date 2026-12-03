@@ -27537,7 +27537,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 27536,function,GFxTextKeyMap::FindFirstEntry,,0x009228f0,0x008fa400,0x009228f0
 27537,function,GFxTextKeyMap::FindNextEntry,,0x00922930,0x008fa440,0x00922930
 27538,function,GFxTextKeyMap::Find,,0x00922970,0x008fa480,0x00922970
-27539,function,,,0x009229c0,0x00946570,0x009229c0
+27539,function,"std::garray_base<GASValue,std::garray<GASValue> >::reserve","The GASValue array's reserve (decomp-agent, 2026-12-03: DAODecomp's matched source; GTL's garray, which its GTLTypes.h puts in namespace std, as rows 29488/29489 have it)",0x009229c0,0x00946570,0x009229c0
 27540,function,,,0x00922a50,0x009a79a0,0x00922a50
 27541,function,,,0x00922ae0,0x008fa4d0,0x00922ae0
 27542,function,,,0x00922b30,0x008fa520,0x00922b30
@@ -27569,7 +27569,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 27568,function,GASTextFieldProto::MakeStyle,,0x00923fa0,0x008fb930,0x00923fa0
 27569,function,GASTextFieldProto::getIMECompositionStringStyle,"Native of ActionScript's getIMECompositionStringStyle: the name/function table at 0x00B49470, which GASTextFieldProto's constructor installs, pairs it with ""getIMECompositionStringStyle"" (2026-11-20).",0x009241d0,0x008fbb60,0x009241d0
 27570,function,GFxTextClipboard::`scalar deleting destructor',,0x00924300,0x008fbc90,0x00924300
-27571,function,,,0x00924320,0x008fbcb0,0x00924320
+27571,function,std::garray<GASValue>::resize_impl,"The GASValue array's resize: push_back (0x0092626B) calls it with size+1 (decomp-agent, 2026-12-03: DAODecomp's matched source; GTL's garray, which its GTLTypes.h puts in namespace std, as rows 29488/29489 have it)",0x00924320,0x008fbcb0,0x00924320
 27572,function,,,0x009243e0,0x008fbd70,0x009243e0
 27573,function,,,0x00924480,0x008fbe10,0x00924480
 27574,function,,,0x009244b0,0x008fbe40,0x009244b0
@@ -27608,7 +27608,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 27607,function,GASTextFieldProto::setNewTextFormat,"Native of ActionScript's setNewTextFormat: the name/function table at 0x00C18170, which GASTextFieldProto's constructor installs, pairs it with ""setNewTextFormat"" (2026-11-20).",0x00925d20,0x008fd410,0x00925d20
 27608,function,GFxEditTextCharacter::ApplyLinkStyle,"uses ""a:hover""/""a:active"" style names with InsertStyledText/Remove; caller PropagateMouseEvent; void __thiscall(uint,int,int*) (decomp-agent, its strings read in the function 2026-12-02)",0x00925e10,0x008fd500,0x00925e10
 27609,function,,,0x009261f0,0x008fd8e0,0x009261f0
-27610,function,GFxArray<GASValue>::PushBack,"INFERRED from shape (medium): resize(size+1) then GASValue::operator= at end; void __thiscall(const GASValue*) (decomp-agent, 2026-12-02)",0x00926260,0x008fd950,0x00926260
+27610,function,"std::garray_base<GASValue,std::garray<GASValue> >::push_back","__thiscall (const GASValue&), ret 4: resize_impl to size+1 (0x00924320), then GASValue::operator= on the last element. GFxSprite::AddDisplayObject pushes constructor arguments into a GASValueArray with it; GFxEditTextCharacter::ShadowParams::ShadowParams calls it too. Was GFxArray<GASValue>::PushBack (decomp-agent, 2026-12-03: DAODecomp's matched source; GTL's garray, which its GTLTypes.h puts in namespace std, as rows 29488/29489 have it)",0x00926260,0x008fd950,0x00926260
 27611,function,GASPagedStack<GASValue>::PopPage,,0x00926290,0x008fd980,0x00926290
 27612,function,,,0x00926310,0x008fda00,0x00926310
 27613,function,,,0x00926390,0x008fda80,0x00926390
@@ -27620,7 +27620,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 27619,function,,,0x00926aa0,0x008fe190,0x00926aa0
 27620,function,GFxTextKeyMap::AddKeyEntry,,0x00926af0,0x008fe1e0,0x00926af0
 27621,function,GFxTextKeyMap::InitWindowsKeyMap,,0x00926b20,0x008fe210,0x00926b20
-27622,function,,,0x00926ea0,0x008fe590,0x00926ea0
+27622,function,std::garray<GASValue>::~garray,"The GASValue array's destructor; ShadowParams::ShadowParams and GFxSprite::AddDisplayObject, which fill such arrays with push_back, destroy them with it (decomp-agent, 2026-12-03: DAODecomp's matched source; GTL's garray, which its GTLTypes.h puts in namespace std, as rows 29488/29489 have it)",0x00926ea0,0x008fe590,0x00926ea0
 27623,function,,,0x00926ec0,0x008fe5b0,0x00926ec0
 27624,function,,,0x00926f20,0x008fe610,0x00926f20
 27625,function,,,0x00926f50,0x008fe640,0x00926f50
@@ -30170,7 +30170,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 30169,function,,,0x009b3b40,0x0098a1c0,0x009b3b40
 30170,function,,,0x009b3b70,0x0098a1f0,0x009b3b70
 30171,function,,,0x009b3c00,0x0098a280,0x009b3c00
-30172,function,GFxMovieRoot::IsKeyDown,"INFERRED from shape (medium): tests bit key in 0xE5-bit set at +0x65c; bool (uint key) (decomp-agent, 2026-12-02)",0x009b3c50,0x0098a2d0,0x009b3c50
+30172,function,GFxKeyboardState::IsKeyDown,"bool __thiscall (key): tests the key's bit (keys 0..0xE4) in the key set; the keyboard state's, beside its SetKeyDown/SetKeyUp (0x009B3D10, 0x009B3D60). GASKeyAsObject::IsKeyDown (0x00934254) calls it on the state it holds. Was GFxMovieRoot::IsKeyDown, a shape guess (decomp-agent, 2026-12-03)",0x009b3c50,0x0098a2d0,0x009b3c50
 30173,function,,,0x009b3c90,0x0098a310,0x009b3c90
 30174,function,,,0x009b3cd0,0x0098a350,0x009b3cd0
 30175,function,GFxKeyboardState::SetKeyDown,"Sets the key's bit in the key set, then notifies the key listeners (0x009B3B70). this is the movie root's keyboard state pointer at +0x9D0 (GFxMovieRoot::NotifyMouseEvent 0x00950599..0x009505B1). Was GFxMovieRoot::SetKeyDown, a reading of its strings or shape; DAODecomp's matched source (0 bytes differ) puts it here (decomp-agent, 2026-12-03)",0x009b3d10,0x0098a390,0x009b3d10
@@ -30843,7 +30843,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 30842,function,GFxDrawingContext::Reset,"INFERRED from shape (medium): zeros +0x1c and flag +0x8d; void () (decomp-agent, 2026-12-02)",0x009db760,0x009b2370,0x009db760
 30843,function,,,0x009db770,0x009b2380,0x009db770
 30844,function,GFxDrawingContext::MoveTo,"INFERRED from shape (high): _ftol2 twice into GFxPathPacker::SetMoveTo (caller MovieClip.moveTo path); void (float x, float y) (decomp-agent, 2026-12-02)",0x009db780,0x009b2390,0x009db780
-30845,function,,,0x009db7b0,0x009b23c0,0x009db7b0
+30845,function,GFxDrawingContext::LineTo,"__thiscall (float x, float y), ret 8: both to integers (_ftol2_sse), GFxPathPacker::LineToAbs on the path packer at +0x14, then clears the fresh-line-style byte at +0x8D. CurveTo 0x009DB7E0 is its sibling. DAODecomp's matched source (decomp-agent, 2026-12-03)",0x009db7b0,0x009b23c0,0x009db7b0
 30846,function,GFxDrawingContext::CurveTo,"INFERRED from shape (high): four _ftol2 then GFxPathPacker::CurveToAbs; void (float,float,float,float) (decomp-agent, 2026-12-02)",0x009db7e0,0x009b23f0,0x009db7e0
 30847,function,,,0x009db820,0x009b2430,0x009db820
 30848,function,GFxDrawingContext::SameLineStyle,"bool __thiscall, the six line-style arguments (ret 0x1C), no calls: whether the open path's current line style already is the one asked for. GFxSprite::LineStyle calls it first and skips the new style when it answers true (0x0096915E..0x00969165). Was GFxDrawingContext::LineTo, a shape guess the exe contradicts; DAODecomp's matched source names it (decomp-agent, 2026-12-03)",0x009db870,0x009b2480,0x009db870
