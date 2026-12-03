@@ -23836,8 +23836,8 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 23835,function,std::vector<D3DDriver::ShaderConstant>::_Ufill,,0x008726a0,0x00479120,0x008726a0
 23836,function,"stdext::_Unchecked_move_backward<D3DDriver::ShaderConstant*,D3DDriver::ShaderConstant*>","Its bytes are stdext::_Unchecked_move_backward's (and std::_Move_backward's, the same code) as VC8 compiles them for an element with an out-of-line copy; std::copy_backward's are other code of the same length. Compiled and compared 2026-11-20 (decomp-agent asked: every model's copy_backward was 2 bytes off). Was named std::copy_backward<D3DDriver::ShaderConstant*,D3DDriver::ShaderConstant*>.",0x008726e0,0x00479160,0x008726e0
 23837,function,"std::_Destroy_range<D3DDriver::ShaderParameter,std::allocator<D3DDriver::ShaderParameter>>",,0x00872710,0x00479190,0x00872710
-23838,function,std::vector<unsigned char>::operator=,,0x00872760,0x00479290,0x00872760
-23839,function,std::vector<D3DDriver::ShaderMember>::operator=,,0x00872780,0x004792b0,0x00872780
+23838,function,ECBase::ECDynArray<unsigned char>::operator=,"Exe-proven 19-byte ECDynArray::operator= wrapper: calls std::vector<unsigned char>::operator= (0x006807E0) and returns this; called by D3DDriver::ShaderParameter::ShaderParameter(const ShaderParameter&) (0x00872DD0).",0x00872760,0x00479290,0x00872760
+23839,function,ECBase::ECDynArray<D3DDriver::ShaderMember>::operator=,"Exe-proven 19-byte ECDynArray::operator= wrapper: calls std::vector<D3DDriver::ShaderMember>::operator= (0x00872380) and returns this; called by D3DDriver::ShaderParameter::ShaderParameter(const ShaderParameter&) (0x00872DD0).",0x00872780,0x004792b0,0x00872780
 23840,function,std::vector<D3DDriver::ShaderMember>::resize,,0x008727a0,0x004792d0,0x008727a0
 23841,function,std::vector<D3DDriver::ShaderConstant>::_Ucopy,,0x008727f0,0x00479320,0x008727f0
 23842,function,D3DDriver::D3DPixelShader::GetMemoryFootprint,,0x00872820,0x0047b020,0x00872820
@@ -24158,7 +24158,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 24157,function,,,0x0087e891,0x004747a1,0x0087e891
 24158,function,std::vector<?>::resize,,0x0087e8b0,0x00454ea0,0x0087e8b0
 24159,function,std::vector<?>::insert,,0x0087e960,0x00454f50,0x0087e960
-24160,function,std::vector<unsigned short>::reserve,,0x0087e9f0,0x00455240,0x0087e9f0
+24160,function,ECBase::ECDynArray<unsigned short>::ReserveIfAboveSize,"Exe-proven 38-byte ECDynArray::ReserveIfAboveSize wrapper: compares arg against InlineSize() (2-byte elements) and tail-jumps to std::vector<unsigned short>::reserve (0x0087E690); called by ECInput::RawInputWin32::RawInputWin32 (0x0087F890).",0x0087e9f0,0x00455240,0x0087e9f0
 24161,function,ECBase::ECDynArray<D3DDriver::D3DStateChange>::ReserveIfAboveSize,"INFERRED name: __thiscall, ret 4: when the argument is greater than the size (16-byte elements), tail-jumps to the vector'""'""'s reserve (0x0087E7A0) with it; otherwise does nothing (decomp-agent, read 2026-11-24)",0x0087ea20,0x004747c0,0x0087ea20
 24162,function,std::vector<unsigned short>::push_back,,0x0087ea50,0x00455270,0x0087ea50
 24163,function,std::vector<?>::insert,,0x0087ead0,0x004ef930,0x0087ead0
