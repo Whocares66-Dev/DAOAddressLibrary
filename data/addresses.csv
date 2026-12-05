@@ -10232,7 +10232,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 10231,function,EC::ChunkManager::LoadInteriorRooms,,0x005c8f90,0x006fbc20,0x005c8f90
 10232,function,EC::ChunkManager::HasPendingRooms,,0x005c9170,0x006fbe00,0x005c9170
 10233,function,"std::_Tree<std::map<?,std::wstring>>::_Buynode",,0x005c91b0,0x00535c60,0x005c91b0
-10234,function,ECBase::ECDynArray<void*>::DataOrNull,"Folded 4-byte-element ECDynArray::DataOrNull (if empty return 0; else return &front(); ret 0). Formerly misnamed std::vector<?>::begin.",0x005c91f0,0x00775f30,0x005c91f0
+10234,function,ECBase::ECDynArray<void*>::DataOrNull,Folded 4-byte-element ECDynArray::DataOrNull (if empty return 0; else return &front(); ret 0). Formerly misnamed std::vector<?>::begin.,0x005c91f0,0x00775f30,0x005c91f0
 10235,function,std::vector<?>::_Ufill,,0x005c9230,0x00581bd0,0x005c9230
 10236,function,"std::_Tree<std::map<?,std::wstring>>::_Erase",,0x005c9270,0x006fbe40,0x005c9270
 10237,function,EC::ChunkManager::RemovePendingRoom,,0x005c92b0,0x006fbe80,0x005c92b0
@@ -12132,8 +12132,8 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 12131,function,CreatureAbilities::FindInstance,,0x0062af90,0x00581aa0,0x0062af90
 12132,function,CreatureAbilities::SetInstanceError,"(ability, reason, tag) ret 0xC: FindInstance(ability, tag); when found, sets the instance's IsError (+0x78) = reason != -1 and Error (+0x88) = reason through the attributes' slot 0x54 (AbilityInstance::AbilityInstance 0x0075A230 defaults IsError 0, Error -1)",0x0062afd0,0x00581ae0,0x0062afd0
 12133,function,"CreatureAbilities::DeleteAndClearMap<int,QuickslotEntry *>",,0x0062b020,0x00581b30,0x0062b020
-12134,function,"ECBase::ECDynArray<std::pair<unsigned int,unsigned int>>::Contains",,0x0062b0c0,0x00581c10,0x0062b0c0
-12135,function,"ECBase::ECDynArray<std::pair<unsigned int,unsigned int>>::IndexOf",,0x0062b140,0x00581cc0,0x0062b140
+12134,function,ECBase::ECDynArray<QueuedAbility>::Contains,"Compares an element's +4 before its +0 (0x0062B105, 0x0062B10C), QueuedAbility's operator== testing itemId first; one caller, AbilityChains::CollectEntriesNotIn (0x0062E364). Was ECDynArray<std::pair<unsigned int,unsigned int>>::Contains (2026-12-05)",0x0062b0c0,0x00581c10,0x0062b0c0
+12135,function,ECBase::ECDynArray<QueuedAbility>::IndexOf,"Compares an element's +4 before its +0 (0x0062B171, 0x0062B178), as Contains; -1 when absent; one caller, AbilityChains::CollectEntriesNotIn (0x0062E38D). Was ECDynArray<std::pair<unsigned int,unsigned int>>::IndexOf (2026-12-05)",0x0062b140,0x00581cc0,0x0062b140
 12136,function,CreatureAbilities::SaveQuickbars,,0x0062b1e0,0x00581da0,0x0062b1e0
 12137,function,DeletingMap::DeleteAll,,0x0062b530,0x007c0100,0x0062b530
 12138,function,"std::vector<SmartData::Attribute<AbilityInstance*,SmartData::PointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>::_Ufill",,0x0062b5c0,0x005820f0,0x0062b5c0
@@ -12187,7 +12187,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 12186,function,"ECBase::ECDynArray<SmartData::Attribute<AbilityInstance*,SmartData::PointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>::Resize",,0x0062d160,0x005841f0,0x0062d160
 12187,function,"SmartData::Attribute<ECBase::ECDynArray<AbilityInstance*>,SmartData::IndexedPointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::Attribute",,0x0062d1a0,0x00584230,0x0062d1a0
 12188,function,"SmartData::Attribute<ECBase::ECDynArray<AbilityGUIInfo*>,SmartData::IndexedPointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::Attribute",,0x0062d220,0x005842b0,0x0062d220
-12189,function,ECBase::ECDynArray<?>::ECDynArray(unsigned int),,0x0062d2a0,0x00584330,0x0062d2a0
+12189,function,ECBase::ECDynArray<QueuedAbility>::ECDynArray(unsigned int),"Byte for byte ECDynArray<?>::ECDynArray(unsigned int) 0x005E36C0 (the std::pair<unsigned int,unsigned int> one of CClientOptions and ScriptVariableTable) but for the default element it resizes with, 0x0062D2DF or ecx,-1 for {0,-1} where 0x005E36FF xor ecx,ecx gives {0,0}: a distinct 8-byte element, QueuedAbility, whose default is ECDynArray<QueuedAbility>::s_default (0x00BFF9E4). Built at CreatureAbilities+0x13C (0x0062E61F) and in CollectEntriesNotIn and CCCreatureStats::RefreshQueuedAbilities (2026-12-05)",0x0062d2a0,0x00584330,0x0062d2a0
 12190,function,"SmartData::Attribute<ECBase::ECDynArray<SmartData::Attribute<AbilityInstance*,SmartData::PointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>,SmartData::IndexedMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::Set",,0x0062d310,0x005843a0,0x0062d310
 12191,function,"Map<int,QuickslotEntry*>::Map",,0x0062d350,0x005843e0,0x0062d350
 12192,function,CreatureAbilities::~CreatureAbilities,,0x0062d380,0x00584410,0x0062d380
@@ -23836,8 +23836,8 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 23835,function,std::vector<D3DDriver::ShaderConstant>::_Ufill,,0x008726a0,0x00479120,0x008726a0
 23836,function,"stdext::_Unchecked_move_backward<D3DDriver::ShaderConstant*,D3DDriver::ShaderConstant*>","Its bytes are stdext::_Unchecked_move_backward's (and std::_Move_backward's, the same code) as VC8 compiles them for an element with an out-of-line copy; std::copy_backward's are other code of the same length. Compiled and compared 2026-11-20 (decomp-agent asked: every model's copy_backward was 2 bytes off). Was named std::copy_backward<D3DDriver::ShaderConstant*,D3DDriver::ShaderConstant*>.",0x008726e0,0x00479160,0x008726e0
 23837,function,"std::_Destroy_range<D3DDriver::ShaderParameter,std::allocator<D3DDriver::ShaderParameter>>",,0x00872710,0x00479190,0x00872710
-23838,function,ECBase::ECDynArray<unsigned char>::operator=,"Exe-proven 19-byte ECDynArray::operator= wrapper: calls std::vector<unsigned char>::operator= (0x006807E0) and returns this; called by D3DDriver::ShaderParameter::ShaderParameter(const ShaderParameter&) (0x00872DD0).",0x00872760,0x00479290,0x00872760
-23839,function,ECBase::ECDynArray<D3DDriver::ShaderMember>::operator=,"Exe-proven 19-byte ECDynArray::operator= wrapper: calls std::vector<D3DDriver::ShaderMember>::operator= (0x00872380) and returns this; called by D3DDriver::ShaderParameter::ShaderParameter(const ShaderParameter&) (0x00872DD0).",0x00872780,0x004792b0,0x00872780
+23838,function,ECBase::ECDynArray<unsigned char>::operator=,Exe-proven 19-byte ECDynArray::operator= wrapper: calls std::vector<unsigned char>::operator= (0x006807E0) and returns this; called by D3DDriver::ShaderParameter::ShaderParameter(const ShaderParameter&) (0x00872DD0).,0x00872760,0x00479290,0x00872760
+23839,function,ECBase::ECDynArray<D3DDriver::ShaderMember>::operator=,Exe-proven 19-byte ECDynArray::operator= wrapper: calls std::vector<D3DDriver::ShaderMember>::operator= (0x00872380) and returns this; called by D3DDriver::ShaderParameter::ShaderParameter(const ShaderParameter&) (0x00872DD0).,0x00872780,0x004792b0,0x00872780
 23840,function,std::vector<D3DDriver::ShaderMember>::resize,,0x008727a0,0x004792d0,0x008727a0
 23841,function,std::vector<D3DDriver::ShaderConstant>::_Ucopy,,0x008727f0,0x00479320,0x008727f0
 23842,function,D3DDriver::D3DPixelShader::GetMemoryFootprint,,0x00872820,0x0047b020,0x00872820
@@ -24158,7 +24158,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 24157,function,,,0x0087e891,0x004747a1,0x0087e891
 24158,function,std::vector<?>::resize,,0x0087e8b0,0x00454ea0,0x0087e8b0
 24159,function,std::vector<?>::insert,,0x0087e960,0x00454f50,0x0087e960
-24160,function,ECBase::ECDynArray<unsigned short>::ReserveIfAboveSize,"Exe-proven 38-byte ECDynArray::ReserveIfAboveSize wrapper: compares arg against InlineSize() (2-byte elements) and tail-jumps to std::vector<unsigned short>::reserve (0x0087E690); called by ECInput::RawInputWin32::RawInputWin32 (0x0087F890).",0x0087e9f0,0x00455240,0x0087e9f0
+24160,function,ECBase::ECDynArray<unsigned short>::ReserveIfAboveSize,Exe-proven 38-byte ECDynArray::ReserveIfAboveSize wrapper: compares arg against InlineSize() (2-byte elements) and tail-jumps to std::vector<unsigned short>::reserve (0x0087E690); called by ECInput::RawInputWin32::RawInputWin32 (0x0087F890).,0x0087e9f0,0x00455240,0x0087e9f0
 24161,function,ECBase::ECDynArray<D3DDriver::D3DStateChange>::ReserveIfAboveSize,"INFERRED name: __thiscall, ret 4: when the argument is greater than the size (16-byte elements), tail-jumps to the vector'""'""'s reserve (0x0087E7A0) with it; otherwise does nothing (decomp-agent, read 2026-11-24)",0x0087ea20,0x004747c0,0x0087ea20
 24162,function,std::vector<unsigned short>::push_back,,0x0087ea50,0x00455270,0x0087ea50
 24163,function,std::vector<?>::insert,,0x0087ead0,0x004ef930,0x0087ead0
@@ -96951,7 +96951,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 96950,data,"SmartData::IndexedMemberLookup<ECBase::ECDynArray<SmartData::Attribute<AbilityInstance*,SmartData::PointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>>::typeinfo",,0x00bff7a0,0x00bf4e30,0x00bff7a0
 96951,data,"SmartData::InternalStorage<ECBase::ECDynArray<SmartData::Attribute<AbilityInstance*,SmartData::PointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>>::typeinfo",,0x00bff860,0x00bf4ef0,0x00bff860
 96952,data,"SmartData::ArrayMemberIteratorImpl<ECBase::ECDynArray<SmartData::Attribute<AbilityInstance*,SmartData::PointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>>::typeinfo",,0x00bff920,0x00bf4fb0,0x00bff920
-96953,data,AbilityChains::s_outOfRangeEntry,"8-byte entry {int abilityId = 0, uint creatureId = -1} in the file, no immediate writer found: the ECDynArray out-of-range cell of the chain list (this+4 begin, +8 end, 8-byte elements); AbilityChains::RefreshReadyFlags (0x0062E7D0) and CollectEntriesNotIn (0x0062E2C0) fall back to it when an index is past the end, the ability id goes to CreatureAbilities::FindInstance (0x0062AF90) and the creature id to GetCreatureById, -1 is skipped; the rest of the listed size is RTTI.",0x00bff9e4,0x00bf5074,0x00bff9e4
+96953,data,ECBase::ECDynArray<QueuedAbility>::s_default,"ECDynArray<QueuedAbility>'s out-of-range element, {abilityId 0, itemId -1}, static data with no writer (VC8 folds the default ctor into a .data COMDAT). Its readers inline ECDynArray::operator[]'s fallback past the end: AbilityChains::CollectEntriesNotIn (0x0062E35B, 0x0062E386, before Contains and IndexOf) and CreatureAbilities::RefreshReadyFlags (0x0062E828, 0x0062E847, 0x0062E946); the ability id goes to CreatureAbilities::FindInstance (0x0062AF90), the item id, -1 skipped, to CClientExoApp::GetItemById (0x0062E85D). The rest of the listed size is RTTI. Was AbilityChains::s_outOfRangeEntry (decomp-agent, 2026-12-05).",0x00bff9e4,0x00bf5074,0x00bff9e4
 96954,data,ToggleRunWalkMessage::s_classInfo,,0x00bff9f0,0x00bf1bc0,0x00bff9f0
 96955,data,ToggleRunWalkMessage::s_classInfo.parent,,0x00bff9f4,0x00bf1bc4,0x00bff9f4
 96956,data,FocusCameraOnObject::typeinfo,,0x00bff9f8,0x00bf1c28,0x00bff9f8
