@@ -154,7 +154,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 153,function,"std::_Copy_backward_opt<std::wstring*,std::wstring*>",,0x00403ce0,0x00403e50,0x00403ce0
 154,function,"std::_Mismatch<std::_List_const_iterator<?>,std::_List_const_iterator<?>>",,0x00403d40,0x00403eb0,0x00403d40
 155,function,"std::basic_ostream<wchar_t,std::char_traits<wchar_t>>::_Sentry_base::~_Sentry_base",,0x00403db0,0x00477150,0x00403db0
-156,function,std::wstring::operator[],,0x00403dd0,0x00403f20,0x00403dd0
+156,function,ECBase::ECString::GetAt,"__thiscall, ret 4: the character at an index BY VALUE (ax), 0 when the index is past the length (+0x14, 0x00403DD7 ja to 0x00403DF3 xor ax,ax); the buffer is +4, or the pointer there when capacity +0x18 >= 8. Not VC8's basic_string::operator[], which returns a reference. One caller, Conversation::ResolveObjectTag (0x007F2E44, the char at 5 compared with ':'). The method name is DAODecomp's (no string or RTTI names it). Was std::wstring::operator[] (decomp-agent, 2026-12-05)",0x00403dd0,0x00403f20,0x00403dd0
 157,function,std::wstring::_Ptr_at_clamped,,0x00403e00,0x00403f50,0x00403e00
 158,function,EclipseGame::Restart,,0x00403e30,0x00403f80,0x00403e30
 159,function,EclipseGame::ShutdownResourceManager,,0x00403e70,0x00403fc0,0x00403e70
@@ -4133,7 +4133,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 4132,function,PRCGUIShared::HandleMessage_UpdateGameMessage,,0x004b2980,0x00865f90,0x004b2980
 4133,function,PRCGUIShared::HandleMessage_InstallContentMessage,,0x004b2a10,0x00866020,0x004b2a10
 4134,function,PRCGUIShared::HandleMessage_OpenTechnicalHelpMessage,,0x004b2ad0,0x008660e0,0x004b2ad0
-4135,function,GUI::ShowDialogBoxOk,,0x004b2c00,0x00866210,0x004b2c00
+4135,function,PRCGUIShared::ShowDialogBoxOk,"__thiscall, ret 4: shows an OK dialog for a TLK string id (0x004B2C57 LocString::SetStringId on the argument). It never reads ecx, but every caller passes a PRCGUIShared: OnlineFeatures+0x6D24 (built by PRCGUIShared::PRCGUIShared at 0x0048B11F), loaded and null-checked by DADM::ApplyInstalledContent (0x004A77EC), RetryInstall and RetryDownload (tail jumps 0x004A8600, 0x004A8680), CClientExoApp::LoadModule (0x005D965E) and OfferManager::HandlePurchaseResponse (0x004A1BDF); PRCGUIShared's own HandleMessage_BuyDownloadMessage and HandleMessage_DisplayInformationDialogMessage pass their this. Was GUI::ShowDialogBoxOk, __stdcall (decomp-agent, 2026-12-05)",0x004b2c00,0x00866210,0x004b2c00
 4136,function,PRCGUIShared::ShowInstallContentPopup,,0x004b2ce0,0x008662f0,0x004b2ce0
 4137,function,DADM::ShowDownloadFailedPopup,,0x004b2df0,0x00866400,0x004b2df0
 4138,function,RefreshBalanceAndEntitlementsMessage::Create,,0x004b2ef0,0x00866500,0x004b2ef0

@@ -5009,7 +5009,7 @@ address,what,value,why
 0x00403C70,signature,void * __thiscall f(void *this),"lea eax,[ecx+0xC]"
 0x00403C80,signature,"void __cdecl f(void *dest, void *src)","caller 0x0040610E pushes two args and add esp,8, 0x00403C80-0x00403CDC"
 0x00403CE0,signature,"void * __cdecl f(void *first, void *last, void *destEnd)","plain ret, caller 0x00406177 add esp,0x1c, 0x00403CE0-0x00403D36"
-0x00403DD0,signature,"unsigned short __thiscall f(void *this, unsigned int index)","ret 4 at 0x00403DF6, ecx read first"
+0x00403DD0,signature,"wchar_t __thiscall f(void *this, unsigned int index)","ret 4 at 0x00403DF6, ecx read first"
 0x00403E00,signature,"unsigned short * __thiscall f(void *this, unsigned int offset)","ret 4 at 0x00403E21, ecx read first"
 0x00403E30,signature,"void __thiscall f(void *this, bool restart)","ret 4, movzx byte arg, 0x00403E30-0x00403E69"
 0x00404B10,signature,"void __thiscall f(void *this, ECBase::ECString *key, std::wstring *value, bool applyDirs)","ret 0xC at 0x00404F83, ecx to esi at 0x00404B59; the third argument gates cwd and writedir (0x00404B70, 0x00404BB2); the ini passes 0 (0x00405D5F); a void * here is the class DAODecomp's matching definition gives"
@@ -20695,7 +20695,7 @@ address,what,value,why
 0x0049B870,signature,void __thiscall f(void *this),proven by DAODecomp: its definition `void OfferManager::ClearContentLists()` (member) compiles to this function's bytes; ret plain read in the code
 0x004B2A10,signature,"bool __thiscall f(void *this, void *message)",proven by DAODecomp: its definition `bool PRCGUIShared::HandleMessage_InstallContentMessage(void* message)` (member) compiles to this function's bytes; ret 0x4 read in the code
 0x004B2AD0,signature,"bool __thiscall f(void *this, void *message)",proven by DAODecomp: its definition `bool PRCGUIShared::HandleMessage_OpenTechnicalHelpMessage(void* message)` (member) compiles to this function's bytes; ret 0x4 read in the code
-0x004B2C00,signature,void __stdcall f(unsigned int param_1),proven by DAODecomp: its definition `void __stdcall ShowDialogBoxOk(unsigned int param_1)` (free) compiles to this function's bytes; ret 0x4 read in the code
+0x004B2C00,signature,"void __thiscall f(void *this, unsigned int stringId)","ret 4, ecx never read but every caller passes a PRCGUIShared (OnlineFeatures+0x6D24, or a PRCGUIShared handler's this; ID 4135); the argument goes to LocString::SetStringId at 0x004B2C57. Was __stdcall from a free definition that compiles to the same bytes (DAODecomp, corrected 2026-12-05)"
 0x004B2CE0,signature,bool __thiscall f(void *this),proven by DAODecomp: its definition `bool ContentManager::ShowInstallContentPopup()` (member) compiles to this function's bytes; ret plain read in the code
 0x004B2DF0,signature,void __cdecl f(void),proven by DAODecomp: its definition `void DADM::ShowDownloadFailedPopup()` (member) compiles to this function's bytes; ret plain read in the code
 0x004B9220,signature,void __cdecl f(unsigned int id),proven by DAODecomp: its definition `void __cdecl ECMemory::FreeSubPool(unsigned int id)` (static) compiles to this function's bytes; ret plain read in the code
