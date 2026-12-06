@@ -33021,35 +33021,35 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 33020,function,Pathfinding::World::Step,,0x00a473f0,0x007d0c50,0x00a473f0
 33021,function,Pathfinding::PathFollower::Reset,,0x00a474a0,0x007d0d00,0x00a474a0
 33022,function,std::allocator<?>::allocate,,0x00a474c0,0x0068fa10,0x00a474c0
-33023,function,ECBase::ECDynArray<?>::At,,0x00a47520,0x007d0d20,0x00a47520
-33024,function,"std::_Copy_opt<?*,?*>",,0x00a47560,0x007d0d60,0x00a47560
-33025,function,"std::_Copy_backward_opt<?*,?*>",,0x00a475c0,0x007d0dc0,0x00a475c0
+33023,function,ECBase::ECDynArray<Pathfinding::Waypoint>::At,,0x00a47520,0x007d0d20,0x00a47520
+33024,function,"std::_Copy_opt<Pathfinding::Waypoint *,Pathfinding::Waypoint *>",,0x00a47560,0x007d0d60,0x00a47560
+33025,function,"std::_Copy_backward_opt<Pathfinding::Waypoint *,Pathfinding::Waypoint *>",,0x00a475c0,0x007d0dc0,0x00a475c0
 33026,function,Pathfinding::Path::GetWaypoint,,0x00a47620,0x007d0e20,0x00a47620
 33027,function,Pathfinding::Path::SetWaypoint,,0x00a47660,0x007d0e60,0x00a47660
 33028,function,Pathfinding::Path::GetBarredPosition,,0x00a476b0,0x007d0eb0,0x00a476b0
-33029,function,"std::_Fill<?*,?>",,0x00a476f0,0x007d0ef0,0x00a476f0
-33030,function,"std::_Uninit_copy<?*,?*>",,0x00a47720,0x007d0f20,0x00a47720
-33031,function,"stdext::_Unchecked_move_backward<?*,?*>","Its bytes are stdext::_Unchecked_move_backward's (and std::_Move_backward's, the same code) as VC8 compiles them for an element with an out-of-line copy; std::copy_backward's are other code of the same length. Compiled and compared 2026-11-20 (decomp-agent asked: every model's copy_backward was 2 bytes off). Was named std::copy_backward<?*,?*>.",0x00a47750,0x007d0f50,0x00a47750
-33032,function,"std::_Uninit_fill_n<?*,unsigned int,?,std::allocator<?>>",,0x00a47780,0x007d0f80,0x00a47780
+33029,function,"std::_Fill<Pathfinding::Waypoint *,Pathfinding::Waypoint>","The only 12-byte fill in the exe that copies with x87 fld/fstp (0x00A47700..0x00A47713): Pathfinding::Waypoint's member-wise operator=, against ::Vector3's integer-move _Fill at 0x0066CA50 (2026-12-05)",0x00a476f0,0x007d0ef0,0x00a476f0
+33030,function,"std::_Uninit_copy<Pathfinding::Waypoint *,Pathfinding::Waypoint *>",,0x00a47720,0x007d0f20,0x00a47720
+33031,function,"stdext::_Unchecked_move_backward<Pathfinding::Waypoint *,Pathfinding::Waypoint *>","Its bytes are stdext::_Unchecked_move_backward's (and std::_Move_backward's, the same code) as VC8 compiles them for an element with an out-of-line copy; std::copy_backward's are other code of the same length. Compiled and compared 2026-11-20 (decomp-agent asked: every model's copy_backward was 2 bytes off). Was named std::copy_backward<?*,?*>.",0x00a47750,0x007d0f50,0x00a47750
+33032,function,"std::_Uninit_fill_n<Pathfinding::Waypoint *,unsigned int,Pathfinding::Waypoint,std::allocator<Pathfinding::Waypoint>>",,0x00a47780,0x007d0f80,0x00a47780
 33033,function,Pathfinding::PathBase::~PathBase,,0x00a477b0,0x007d0fb0,0x00a477b0
 33034,function,Pathfinding::PathFollower::~PathFollower,,0x00a477f0,0x007d0ff0,0x00a477f0
-33035,function,std::vector<?>::erase,,0x00a47810,0x007d1010,0x00a47810
-33036,function,std::vector<?>::_Ufill,,0x00a47870,0x007d1070,0x00a47870
-33037,function,"std::uninitialized_copy<?*,?*>",,0x00a478b0,0x007d10b0,0x00a478b0
-33038,function,ECBase::ECDynArray<?>::RemoveAt,,0x00a478e0,0x007d10e0,0x00a478e0
-33039,function,ECBase::ECDynArray<?>::RemoveRange,,0x00a479a0,0x007d11a0,0x00a479a0
+33035,function,std::vector<Pathfinding::Waypoint>::erase,,0x00a47810,0x007d1010,0x00a47810
+33036,function,std::vector<Pathfinding::Waypoint>::_Ufill,,0x00a47870,0x007d1070,0x00a47870
+33037,function,"std::uninitialized_copy<Pathfinding::Waypoint *,Pathfinding::Waypoint *>",,0x00a478b0,0x007d10b0,0x00a478b0
+33038,function,ECBase::ECDynArray<Pathfinding::Waypoint>::RemoveAt,,0x00a478e0,0x007d10e0,0x00a478e0
+33039,function,ECBase::ECDynArray<Pathfinding::Waypoint>::RemoveRange,,0x00a479a0,0x007d11a0,0x00a479a0
 33040,function,Pathfinding::Path::RemoveWaypoint,,0x00a47ac0,0x007d12c0,0x00a47ac0
 33041,function,Pathfinding::Path::RemoveWaypoints,,0x00a47ad0,0x007d12d0,0x00a47ad0
-33042,function,,,0x00a47ae0,0x007d12e0,0x00a47ae0
+33042,function,std::vector<Pathfinding::Waypoint>::_Insert_n,,0x00a47ae0,0x007d12e0,0x00a47ae0
 33043,function,,,0x00a47c99,0x007d1499,0x00a47c99
 33044,function,,,0x00a47ca5,0x007d14a5,0x00a47ca5
-33045,function,std::vector<?>::insert,,0x00a47d90,0x007d1590,0x00a47d90
-33046,function,std::vector<?>::resize,,0x00a47e40,0x007d1640,0x00a47e40
-33047,function,std::vector<?>::push_back,,0x00a47f20,0x007d1720,0x00a47f20
+33045,function,std::vector<Pathfinding::Waypoint>::insert,,0x00a47d90,0x007d1590,0x00a47d90
+33046,function,std::vector<Pathfinding::Waypoint>::resize,,0x00a47e40,0x007d1640,0x00a47e40
+33047,function,std::vector<Pathfinding::Waypoint>::push_back,,0x00a47f20,0x007d1720,0x00a47f20
 33048,function,Pathfinding::PathFollower::PathFollower,,0x00a47fc0,0x007d17c0,0x00a47fc0
-33049,function,ECBase::ECDynArray<?>::ECDynArray(unsigned int),,0x00a48030,0x007d1830,0x00a48030
-33050,function,ECBase::ECDynArray<?>::InsertAt,,0x00a480a0,0x007d18a0,0x00a480a0
-33051,function,ECBase::ECDynArray<Vector3>::Clear(bool),"ret 4 with a bool tested at entry (0x00A48158), where VC8's vector::_Tidy takes nothing: the engine array's Clear(bool). Pathfinding::Path::ClearWaypoints (push 0, ecx = path+0x70, 0x00A4844D..0x00A48452) and Path::Free call it on the waypoint array. It was named std::vector<?>::_Tidy (decomp-agent, read 2026-11-24)",0x00a48130,0x007d1930,0x00a48130
+33049,function,ECBase::ECDynArray<Pathfinding::Waypoint>::ECDynArray(unsigned int),,0x00a48030,0x007d1830,0x00a48030
+33050,function,ECBase::ECDynArray<Pathfinding::Waypoint>::InsertAt,,0x00a480a0,0x007d18a0,0x00a480a0
+33051,function,ECBase::ECDynArray<Pathfinding::Waypoint>::Clear(bool),"ret 4 with a bool tested at entry (0x00A48158), where VC8's vector::_Tidy takes nothing: the engine array's Clear(bool). Pathfinding::Path::ClearWaypoints (push 0, ecx = path+0x70, 0x00A4844D..0x00A48452) and Path::Free call it on the waypoint array. Its element is not ::Vector3: this instantiation's _Fill (0x00A476F0) copies the 12 bytes with x87 fld/fstp, a member-wise operator=, where ::Vector3's (0x0066CA50) moves integers; the element is named Pathfinding::Waypoint (DAODecomp's name, no string or RTTI). It was std::vector<?>::_Tidy (2026-11-24), then ECDynArray<Vector3>::Clear(bool) (decomp-agent, 2026-12-05)",0x00a48130,0x007d1930,0x00a48130
 33052,function,Pathfinding::PathBase::PathBase,,0x00a48220,0x007d1a20,0x00a48220
 33053,function,Pathfinding::Path::Path,,0x00a482d0,0x007d1ad0,0x00a482d0
 33054,function,Pathfinding::Path::AddWaypoint,,0x00a48380,0x007d1b80,0x00a48380
@@ -103162,7 +103162,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 103161,data,,,0x00c4c0b4,,0x00c4c0b4
 103162,data,,,0x00c4c0b8,,0x00c4c0b8
 103163,data,Pathfinding::Grid::s_infinityClear,"float +infinity copied from 0x00C14FC8 by the startup initialiser 0x00AD48A0; Grid::CircleClear and TriangleClear (0x00A47044, 0x00A47280) compare against it as an unbounded start value.",0x00c4c0c0,0x00c23c88,0x00c4c0c0
-103164,data,,,0x00c4c0c4,0x00c23c60,0x00c4c0c4
+103164,data,ECBase::ECDynArray<Pathfinding::Waypoint>::s_default,"ECDynArray<Pathfinding::Waypoint>'s out-of-range element: its one reader is ECDynArray<Pathfinding::Waypoint>::At (0x00A47557 mov eax,0x00C4C0C4 when the index is past the end). In .data's zero-filled tail, no writer (2026-12-05)",0x00c4c0c4,0x00c23c60,0x00c4c0c4
 103165,data,Pathfinding::Grid::CellHeightDifference::s_infinityCellHeight,,0x00c4c0d0,0x00c23c6c,0x00c4c0d0
 103166,data,Pathfinding::Distance2D::s_sqrt2,"float sqrt(2) = 1.41421 computed on first call (0x00A4BF0E..0x00A4BF25, sqrt of the double 2.0 at 0x00AE7108); Distance2D multiplies by it (0x00A4BF97) for the diagonal case, when |dx| and |dy| agree within the epsilon at 0x00AE09B0. INFERRED for the exact use",0x00c4c0d4,0x00c23c8c,0x00c4c0d4
 103167,data,Pathfinding::Distance2D::s_guard,init guard dword of 103166,0x00c4c0d8,0x00c23c90,0x00c4c0d8
