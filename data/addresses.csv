@@ -27742,7 +27742,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 27741,function,,,0x0092b6a0,0x00902d80,0x0092b6a0
 27742,function,,,0x0092b6f0,0x00902dd0,0x0092b6f0
 27743,function,,,0x0092b740,0x00902e20,0x0092b740
-27744,function,GWeakPtr<GFxASCharacter>::operator GPtr<GFxASCharacter>,,0x0092b7c0,0x00902ea0,0x0092b7c0
+27744,function,GFxMouseState::GetTopmostEntity,"__thiscall, ret 4 (the GPtr result by hidden pointer): GFxMouseState::GetActiveEntity (0x0096EF20) byte for byte but for the weak pointer read, +0 here and +0x10 there; the GWeakPtr-to-GPtr conversion is inlined in both, as in 0x00966F30 (+0x30). Callers pass a GFxMouseState: GFxEditTextCharacter::PropagateMouseEvent an element of the movie root's 0x30-byte array at +0x8F8 (0x0092D8F4), GFx_GenerateMouseEvents the state it gave GetActiveEntity (0x0096EFAC). The constructor (0x00951670) zeroes three such pairs, +0, +8, +0x10. Was GWeakPtr<GFxASCharacter>::operator GPtr<GFxASCharacter> (decomp-agent, 2026-12-05)",0x0092b7c0,0x00902ea0,0x0092b7c0
 27745,function,,,0x0092b830,0x00902f10,0x0092b830
 27746,function,,,0x0092b8c0,0x00902fa0,0x0092b8c0
 27747,function,GFxEditTextCharacter::SetFilters,"Scaleform 2.1.57 anchored vftable (GFxEditTextCharacter slots 0..10 [~..GetBounds] == sdk 0..10, slot 8)",0x0092b8f0,0x00902fd0,0x0092b8f0
