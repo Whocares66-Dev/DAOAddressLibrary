@@ -13625,7 +13625,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 13624,function,"std::_Push_heap_0<KDCreatureNode**,int,KDCreatureNode*,KDCompareX>",,0x0067bed0,0x00568000,0x0067bed0
 13625,function,"std::_Push_heap_0<KDCreatureNode**,int,KDCreatureNode*,KDCompareY>",,0x0067bf40,0x00568070,0x0067bf40
 13626,function,CCArea::RunEventScript,,0x0067bfb0,0x005680e0,0x0067bfb0
-13627,function,CCArea::FindEventListenerEntry,,0x0067c010,0x00568140,0x0067c010
+13627,function,CCArea::FindEventListener,,0x0067c010,0x00568140,0x0067c010
 13628,function,CCArea::CreateVisual,,0x0067c070,0x005681a0,0x0067c070
 13629,function,CCArea::RestoreStateOnObjects,,0x0067c0d0,0x00568200,0x0067c0d0
 13630,function,CCArea::UnregisterFromWorld,,0x0067c130,0x00568260,0x0067c130
@@ -14147,7 +14147,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 14146,function,AttackRecordList::Get,,0x00697220,0x005882a0,0x00697220
 14147,function,AttackRecordList::GetCastRecord,"INFERRED name: an AttackRecordList member (it sits among AttackRecordList'""'""'s functions, 0x006970C0..0x00697284); CProjectile forwards to it through its AttackRecordList at +0x488 (0x007E68B0). It was named CastRecordHolder::Get, a class nothing else has (decomp-agent, read 2026-11-24)",0x006972a0,0x00588320,0x006972a0
 14148,function,CCObject::RunScriptWithEvent,,0x00697310,0x00588390,0x00697310
-14149,function,CCObject::FindEventEntry,,0x00697350,0x005883d0,0x00697350
+14149,function,CCObject::FindEventListener,,0x00697350,0x005883d0,0x00697350
 14150,function,CCObject::FindNearestByTag,,0x006973b0,0x00588430,0x006973b0
 14151,function,CCObject::BeginConversation,,0x006976b0,0x00588730,0x006976b0
 14152,function,CCObject::QueueEffectAnimation,,0x006977c0,0x00588840,0x006977c0
@@ -19734,7 +19734,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 19733,function,SEffectsHolder::HasTopDeathEffect,"True when the holder's top animation effect is valid (+0x48 == 0) with duration type 6 (+0x28, 0x0079F4B6); with its flag argument it also needs the effect's data flag 3 (CDataArrays::GetFlag); ret 4",0x0079f4a0,0x00670a00,0x0079f4a0
 19734,function,SEffectsHolder::IsHolderCreator,"this is the effects holder: CSSubActionHandler::SyncEffectPlacement passes an object's +0x70 (0x007A6DBC), where CCObject holds its SEffectsHolder; it compares the effect argument's creator id (+0x40) with the holder's slot 8 (an id); ret 4. It was CGameEffect::IsHolderCreator, but the effect is the argument (decomp-agent, read 2026-11-24)",0x0079f4f0,0x00670a50,0x0079f4f0
 19735,function,SEffectsHolder::SyncPartner,"The same this as IsHolderCreator (0x0079F4F0), passed straight to it with the effect; returns the effect's +0x40, or the holder's GetObject(1) when the holder created it; ret 4. It was CGameEffect::SyncPartner (decomp-agent, read 2026-11-24)",0x0079f510,0x00670a70,0x0079f510
-19736,function,CGameObject::GetVisualParams,"ret 0xC (effect, params, out) and never reads ecx. CCObject::CreateVisualForEffect and CCArea::CreateVisualForEffect call it with their own this unadjusted, and the base the two share at offset 0 is CGameObject; their SEffectsHolders sit at +0x70 and +0xCC, so it is not that class's. The class is INFERRED from the offsets. It was CGameEffect::GetVisualParams (decomp-agent, read 2026-11-24)",0x0079f540,0x00670aa0,0x0079f540
+19736,function,SEffectsHolder::GetVisualParams,"ret 0xC (effect, params, out); reads the effect's +0x54 parameter lists, never this. Its three callers all load ecx with an SEffectsHolder: CCObject::CreateVisualForEffect (0x00695EC4) and CCArea::CreateVisualForEffect (0x0067AB94) are slot 15 of the SEffectsHolder table in their classes, so their this is the holder view (+0x70, +0xCC), and each calls the holder's slot 16 on the same register next; EffectsManager::RemoveAlpha passes its holder argument (0x0079FC8C). Was CGameObject::GetVisualParams, read from an offset-0 base that these callers do not have (decomp-agent, 2026-12-07)",0x0079f540,0x00670aa0,0x0079f540
 19737,function,EffectsManager::ForEachMatchingEffect,,0x0079f5d0,0x00670b30,0x0079f5d0
 19738,function,SEffectsHolder::HasEffectOfType,,0x0079f6c0,0x00670c20,0x0079f6c0
 19739,function,EffectsManager::SelectTopEffectVisual,,0x0079f7a0,0x00670d00,0x0079f7a0
@@ -100891,7 +100891,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 100890,data,g_addInsManager,,0x00c32dc0,0x00c1b858,0x00c32dc0
 100891,data,ModuleResourceManager::LoadModuleResources::s_mutex,,0x00c330bc,0x00c1bb54,0x00c330bc
 100892,data,ModuleResourceManager::LoadModuleResources::s_guard,"LoadModuleResources tests and sets bit 0; the atexit function at 0xa93a16 clears it, as a function-local static's guard.",0x00c330dc,0x00c1bb74,0x00c330dc
-100893,data,ECBase::ECDynArray<EventListenerEntry*>::s_default,"null slot for an out-of-range index of the event listener vectors of module, area and object (entry first dword is the event id); element type name (inferred) . Real size 4",0x00c330e0,0x00c1bb78,0x00c330e0
+100893,data,ECBase::ECDynArray<EventListener*>::s_default,"The null slot for an out-of-range index of the EventListener* vectors of module (+0x184), area (+0x3B4) and object (+0x298): the six functions reading it are the three FindEventListener and three RegisterEventListener (4 bytes; was ECDynArray<EventListenerEntry*>, decomp-agent 2026-12-07)",0x00c330e0,0x00c1bb78,0x00c330e0
 100894,data,ECBase::ECDynArray<Resources>::s_default,,0x00c330e4,0x00c1bb7c,0x00c330e4
 100895,data,ECBase::ECDynArray<Gff4::ListReader>::s_default,"The out-of-range element of CCModule's +0x32C array (ReadCifAreaLists, GetAreaRowByTag): the element, or this, is the this of Gff4::ListReader::GetStructElement (0x00604C7F..0x00604C8A, 0x00600DB2..0x00600DBD), so the elements are ListReaders. It was named ECDynArray<Gff4::StructReader>::s_default, an inferred type that the StructReader array's own default (0x00C30240) contradicts (2026-11-24)",0x00c330e8,0x00c1bb80,0x00c330e8
 100896,data,ECBase::ECDynArray<CCModule::AreaRow>::s_default,"0x2c-byte out-of-range element of the module area rows (stride 0x2c, holding strings), constructed by a dynamic initializer; real size 0x2c; element type name (inferred)",0x00c330f8,0x00c1bb90,0x00c330f8
