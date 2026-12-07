@@ -952,16 +952,16 @@ address,what,value,why
 0x004B95F0,signature,float __thiscall f(void* this),slot 12 result in st0 0x004B96AA
 0x004B96B0,signature,unsigned int __thiscall f(void* this),slot 14 plain ret 0x004B973B
 0x004B9740,signature,"bool __thiscall f(void* this, void* ptr)",slot 15 ret 4 0x004B9763
-0x004B97F0,signature,void* __stdcall f(void* block),ret 4 ecx unread 0x004B97FE
+0x004B97F0,signature,"void* __thiscall f(void* this, void* block)","ret 4, this unread 0x004B97FE; callers set ecx to the Pool just before the call (0x004BA967 mov ecx,edi), decomp-agent 2026-12-07"
 0x004B9810,signature,"int __thiscall f(void* this, int a, int b, int c, int d)",slot 19 ret 0x10 at 0x004B9813
 0x004B9820,signature,"unsigned int __stdcall f(unsigned int size, unsigned int shift)",ret 8 ecx unread 0x004B9847
 0x004B9850,signature,void* __thiscall f(void* this),returns esi plain ret 0x004B9872
-0x004B9880,signature,unsigned int __stdcall f(void* block),ret 4 0x004B9891
+0x004B9880,signature,"unsigned int __thiscall f(void* this, void* block)","ret 4 0x004B9891; this passed on to 0x004B97F0 untouched; callers set ecx to the Pool (0x004B9ED9 mov ecx,esi)"
 0x004B98A0,signature,"unsigned int __thiscall f(void* this, void* ptr)",ret 4 with ecx read 0x004B98CC
 0x004B9940,signature,"void* __thiscall f(void* this, int size, unsigned int align)",ret 8 ecx read 0x004B9946
 0x004B99A0,signature,"void* __thiscall f(void* this, int size)",slot 7 ret 4 0x004B99F7
-0x004B9A00,signature,"bool __stdcall f(void* a, void* b)",ret 8 ecx unread 0x004B9A39
-0x004B9A50,signature,"void __stdcall f(void* block, unsigned int size, unsigned int tag)",ret 0xC ecx unread 0x004B9A67
+0x004B9A00,signature,"bool __thiscall f(void* this, void* a, void* b)","ret 8, this unread but passed on to 0x004B97F0 0x004B9A2F; callers set ecx to the Pool (0x004B9E18 mov ecx,esi)"
+0x004B9A50,signature,"void __thiscall f(void* this, void* block, unsigned int size, unsigned int tag)","ret 0xC 0x004B9A67, this passed on to 0x004B97F0; callers set ecx to the Pool (0x004BA091 mov ecx,esi, 0x004BA7F8 mov ecx,ebx)"
 0x00468250,signature,"void __thiscall f(void* this, void* sound)","slot 3, ret 4, one stack arg 0x00468265"
 0x00468270,signature,void __thiscall f(void* this),"slot 15, plain ret 0x004682C3"
 0x004682D0,signature,"void __thiscall f(void* this, bool cover)","slot 12, ret 4, byte arg 0x004682E5"
@@ -998,7 +998,7 @@ address,what,value,why
 0x004B9B20,signature,"void __thiscall f(void* this, void* block)","0x004B9B20: list index = bit length of [block] capped at 0x13, head at [this+idx*4+4], used byte [block+7]=0, doubly linked by +8/+0xC"
 0x004B9B60,signature,"void __thiscall f(void* this, void* block)","0x004B9B60: fixes [prev+8]/[next+0xC], head [this+idx*4+4]"
 0x004B9BD0,signature,"void __thiscall f(void* this, unsigned int* totals)","0x004B9BD0: locks [this+0x100] (0x004C4D00/0x004C4D50/0x004C4D30), loop NextBlock"
-0x004B9C80,signature,"bool __stdcall f(void* block, void* out, int maxChars)","0x004B9C80: scans words 0x21-0x7E from block+0x10 over the block's requested size (0x004B9880), memcpy 0x008E24A0"
+0x004B9C80,signature,"bool __thiscall f(void* this, void* block, void* out, int maxChars)","0x004B9C80: scans words 0x21-0x7E from block+0x10 over the block's requested size (0x004B9880), memcpy 0x008E24A0; its one caller 0x004BA122 has ecx the Pool, passed on to 0x004B9880"
 0x004B9D90,signature,"void __thiscall f(void* this, void* ptr)","0x004B9D90: block=ptr-0x10, used byte [blk+7]"
 0x004B9E80,signature,"unsigned int __thiscall f(void* this, void* ptr)",0x004B9E80: ptr-0x10 -> 0x004B9880 (footer +4)
 0x004B9F30,signature,unsigned int __thiscall f(void* this),0x004B9F30: walks NextBlock
