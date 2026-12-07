@@ -5467,7 +5467,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 5466,function,RandomGenerator::AddTimingEntropy,,0x004e7380,0x008345b0,0x004e7380
 5467,function,RandomGenerator::AddSystemEntropy,"Seeds the pool from the machine: 0x20 dwords of the (uninitialised) stack copied into the pool, QueryPerformanceCounter (8 bytes) and a GetSystemInfo record (0x24 bytes) added through AddEntropy; called by the constructor.",0x004e7490,0x008346c0,0x004e7490
 5468,function,RandomGenerator::RandomGenerator,"Constructor: allocates the 0x80-byte pool, stores the Tausworthe degrees 31/29/28/25, shifts 6/2/13/3 and 20/12/7/15 at +0x30..+0x5C, adds system entropy, takes a 16-byte entropy string, reads four seed words from it and calls Seed, then stamps QueryPerformanceCounter four times at +0x70..+0x8C and GetTickCount at +0x90 for AddTimingEntropy; called by EngineServices::EngineServices.",0x004e7510,0x00834740,0x004e7510
-5469,function,ScriptVariableNames::Entry::NameEquals_wcharptr,Compares the entry's name (wstring at entry+0xC) with a wide C string through the std::operator== overload 0x004C0E10; ScriptVariableKey::ScriptVariableKey 0x004E8750 uses it to walk a hash bucket's chain (class INFERRED from the +0xC name and +0x28 chain link read there).,0x004e7740,0x00834970,0x004e7740
+5469,function,ScriptVariableNames::Entry::NameEquals_wcharptr,Compares the entry's name (wstring at entry+0xC) with a wide C string through the std::operator== overload 0x004C0E10; ScriptVariableKey::Init 0x004E8750 uses it to walk a hash bucket's chain (class INFERRED from the +0xC name and +0x28 chain link read there).,0x004e7740,0x00834970,0x004e7740
 5470,function,ScriptVariableNames::Entry::NameEquals_wstring,Same against a std::wstring (operator== 0x004C0DE0); only 0x004E77E0 calls it.,0x004e7750,0x00834980,0x004e7750
 5471,function,"std::_Tree<std::_Tmap_traits<unsigned int,?>>::_Max",,0x004e7760,0x0072e8e0,0x004e7760
 5472,function,std::_Tree::_Rrotate,"Right rotation of the node argument (ret 4, the tree in ecx), folded across the trees whose node has isnil at +0x21; 28 call sites",0x004e7780,0x00834990,0x004e7780
@@ -5502,10 +5502,10 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 5501,function,std::vector<Elem14>::~vector,,0x004e8550,0x008355f0,0x004e8550
 5502,function,ScriptVariableNames::CreateEntry,,0x004e8560,0x00835600,0x004e8560
 5503,function,ScriptVariableNames::RegisterWellKnown,,0x004e85c0,0x00835660,0x004e85c0
-5504,function,ScriptVariableKey::ScriptVariableKey,,0x004e8750,0x008357f0,0x004e8750
+5504,function,ScriptVariableKey::Init,"Fills the key (+0 the names table, or ScriptVariableNames::s_instance when null; +4 the index) from a wide C string: hashes the name (0x004CA9A0, & 0xfff), walks that bucket's chain, and by mode adds the name when absent or refreshes its hash. Not a constructor: it returns no this, and its one caller is the constructor 0x004E8960 (decomp-agent, 2026-12-07)",0x004e8750,0x008357f0,0x004e8750
 5505,function,std::vector<Elem14>::erase,,0x004e88c0,0x00835960,0x004e88c0
 5506,function,"stdext::_Unchecked_move_backward<Elem14*,Elem14*>","Its bytes are stdext::_Unchecked_move_backward's (and std::_Move_backward's, the same code) as VC8 compiles them for an element with an out-of-line copy; std::copy_backward's are other code of the same length. Compiled and compared 2026-11-20 (decomp-agent asked: every model's copy_backward was 2 bytes off). Was named std::copy_backward<Elem14*>.",0x004e8930,0x008359d0,0x004e8930
-5507,function,ScriptVariableKey::ScriptVariableKey_wstring,,0x004e8960,0x00835a00,0x004e8960
+5507,function,ScriptVariableKey::ScriptVariableKey,"The constructor from an ECString name: passes its c_str to ScriptVariableKey::Init 0x004E8750 and returns this; 30 callers construct a stack local with it (decomp-agent, 2026-12-07)",0x004e8960,0x00835a00,0x004e8960
 5508,function,std::vector<Elem14>::clear,,0x004e8990,0x00835a30,0x004e8990
 5509,function,std::vector<Elem14>::_Ufill,,0x004e89d0,0x00835a70,0x004e89d0
 5510,function,std::vector<Elem14>::_Ucopy,,0x004e8a10,0x00835ab0,0x004e8a10
@@ -100260,7 +100260,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 100259,data,,,0x00c2c108,0x00c2598c,0x00c2c108
 100260,data,ECBase::ECDynArray<void*>::s_default,,0x00c2c10c,0x00c1a5ac,0x00c2c10c
 100261,data,,,0x00c2c114,0x00c25994,0x00c2c114
-100262,data,ScriptVariableNames::s_instance,"Singleton ScriptVariableNames (>= 0x4014 bytes): +4/+8/+0xC vector of entries (begin/end/capacity at 0x00C2C12C-0x00C2C134), +0x10 a 4096-bucket chain table (0x00C2C138, hash & 0xfff of the name's CRC 0x004ca9a0; ScriptVariableNames::RegisterEntry 0x004e7ef0 links each entry at its bucket and into the vector by id); constructor 0x004e9520 (memset 0x4000), constructed by the dynamic initialiser 0x00aced90, atexit stub 0x00ad58b0; ScriptVariableKey::ScriptVariableKey (0x004e8750) falls back to this object when its own table pointer is null.",0x00c2c128,0x00c259a8,0x00c2c128
+100262,data,ScriptVariableNames::s_instance,"Singleton ScriptVariableNames (>= 0x4014 bytes): +4/+8/+0xC vector of entries (begin/end/capacity at 0x00C2C12C-0x00C2C134), +0x10 a 4096-bucket chain table (0x00C2C138, hash & 0xfff of the name's CRC 0x004ca9a0; ScriptVariableNames::RegisterEntry 0x004e7ef0 links each entry at its bucket and into the vector by id); constructor 0x004e9520 (memset 0x4000), constructed by the dynamic initialiser 0x00aced90, atexit stub 0x00ad58b0; ScriptVariableKey::Init (0x004e8750) falls back to this object when its own table pointer is null.",0x00c2c128,0x00c259a8,0x00c2c128
 100263,data,,,0x00c2c12c,0x00c259ac,0x00c2c12c
 100264,data,,,0x00c2c130,0x00c259b0,0x00c2c130
 100265,data,,,0x00c2c134,0x00c259b4,0x00c2c134

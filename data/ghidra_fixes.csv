@@ -6334,10 +6334,10 @@ address,what,value,why
 0x004E8550,signature,void __thiscall f(void *this),0x004E8550: jmp 0x004E8010
 0x004E8560,signature,"void * __cdecl f(void *table, wchar_t *name, unsigned int id, void *next)","0x004E8560: mov ecx,0x00C30178"
 0x004E85C0,signature,void __cdecl f(void),"0x004E85C0: memset 0x00C2C138 0x4000, 16 x CreateEntry+RegisterEntry"
-0x004E8750,signature,"void * __thiscall f(void *this, void *table, wchar_t *name, int mode)",0x004E8750: [edi]=arg1
+0x004E8750,signature,"void __thiscall f(void *this, void *table, wchar_t *name, int mode)","0x004E8750: [edi]=arg1; eax at its rets is the length, 0 or a hash, not this"
 0x004E88C0,signature,"void __thiscall f(void *this, int *out_iter, int container_a, int first, int container_b, int last)",0x004E88C0: ret 0x14
 0x004E8930,signature,"void * __cdecl f(void *first, void *last, void *dest)",0x004E8930: call 0x004E82F0
-0x004E8960,signature,"void * __thiscall f(void *this, void *table, std::wstring *name_wstring, int mode)","0x004E8960: cmp [name+0x18],8; a void * here is the class DAODecomp's matching definition gives"
+0x004E8960,signature,"void * __thiscall f(void *this, void *table, ECBase::ECString *name, int mode)","0x004E8960: cmp [name+0x18],8; a void * here is the class DAODecomp's matching definition gives"
 0x004E8990,signature,void __thiscall f(void *this),0x004E8990: call 0x004E88C0
 0x004E89D0,signature,"void * __thiscall f(void *this, void *dest, int n, void *value)",0x004E89D0: call 0x004E84A0
 0x004E8A10,signature,"void * __thiscall f(void *this, void *first, void *last, void *dest)",0x004E8A10: call 0x004E8240
