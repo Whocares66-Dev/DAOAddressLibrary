@@ -11524,7 +11524,7 @@ address,what,value,why
 0x0046BD80,signature,"void * __cdecl f(void *first, void *last, void *dest)","plain ret; caller 0x0046C03A add esp,0xC; returns the end of dest in eax"
 0x0046BDC0,signature,"void __cdecl f(void *first, void *last, void *val)",plain ret; caller 0x0046C211 cdecl
 0x0046BDF0,signature,"void __cdecl f(void *dest, unsigned int count, void *val, int a4, int a5, int a6)","plain ret; wrapper 0x0046BFD0 add esp,0x18 after six pushes"
-0x0046BE70,signature,"void __thiscall f(void *this, void *booleans, bool asFloat)","ret 8; ecx = the state at 0x0046BE74, [esp+0x18] is the target of 0x004F2550"
+0x0046BE70,signature,"void __thiscall f(void *this, void *materialInstance, bool asFloat)","ret 8; ecx = the state at 0x0046BE74, [esp+0x18] is the Graphics::MaterialObjectInstance whose SetBoolean 0x004F2550 it calls"
 0x0046BF90,signature,"void * __cdecl f(void *first, void *last, void *destEnd)",plain ret; returns the destination start in eax (0x0046BFC6)
 0x0046BFD0,signature,"void * __thiscall f(void *this, void *dest, unsigned int count, void *val)","a std::vector member, the vector in ecx at every caller (decomp-agent, 2026-11-22); ret 0xC with ecx never read as this (it is saved only as scratch)"
 0x0046C010,signature,"void * __thiscall f(void *this, void *result, void *firstContainer, void *firstPtr, void *lastContainer, void *lastPtr)",ret 0x14; ecx = vector (edi = ecx at 0x0046C019); eax = result slot
