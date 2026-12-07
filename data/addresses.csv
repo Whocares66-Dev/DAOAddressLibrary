@@ -4580,7 +4580,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 4579,function,std::wstring::replace,,0x004c4090,0x008055c0,0x004c4090
 4580,function,ECBase::ECString::ECString(const char*),"__thiscall, ret 4: an empty string, a null or empty argument left so; otherwise the narrow text into a pool char string (assign 0x004C1750) widened into this through 0x004C4090. std::basic_string<wchar_t> has no constructor from const char*: ECString's own",0x004c4140,0x00805670,0x004c4140
 4581,function,ECBase::ECString::ECString,Widens a counted narrow string: builds a temporary std::string (0x004C1750) and replaces this with it through 0x004C4090. INFERRED name from shape; callers read files and responses.,0x004c42b0,0x008057e0,0x004c42b0
-4582,function,ECBase::ECString::Assign(const char*),"Clears this if the pointer is null or empty, else widens the NUL-terminated narrow string like the counted form; callers include ResRef::ToString.",0x004c4430,0x00805960,0x004c4430
+4582,function,ECBase::ECString::Assign(const char*),"Clears this if the pointer is null or empty, else widens the NUL-terminated narrow string like the counted form; callers include CResRef::ToString.",0x004c4430,0x00805960,0x004c4430
 4583,function,"std::operator<<(std::wostream&,const std::basic_string<wchar_t,std::char_traits<wchar_t>,ECMemory::StringAllocator<wchar_t>>&)","cdecl (stream, string): the ostream sentry (0x0040A6C0), the stream'""'""'s width and adjustfield, padding, then the string written: VC8 <string>'""'""'s operator<< for basic_string, instantiated for the pool string (decomp-agent, read 2026-11-24)",0x004c45a0,0x00805ad0,0x004c45a0
 4584,retired,,,,,
 4585,function,,,0x004c47e9,0x00805d19,0x004c47e9
@@ -32398,11 +32398,11 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 32397,function,EC::ModelPlacement::ReadLightmapAtlases,,0x00a29690,0x00838990,0x00a29690
 32398,function,"stdext::hash_map<std::wstring,Math::Vector4f>::operator[]",,0x00a299b0,0x00838cb0,0x00a299b0
 32399,function,EC::ReadModelPlacement,,0x00a29a80,0x00838d80,0x00a29a80
-32400,function,ResRef::ResRef,,0x00a29e50,0x00821060,0x00a29e50
-32401,function,ResRef::Set,,0x00a29e70,0x00821080,0x00a29e70
-32402,function,ResRef::ToString,,0x00a29ee0,0x008210f0,0x00a29ee0
-32403,function,ResRef::GetBuffer,,0x00a29f30,0x00821140,0x00a29f30
-32404,function,ResRef::ToCString,,0x00a29f40,0x00821150,0x00a29f40
+32400,function,CResRef::CResRef,,0x00a29e50,0x00821060,0x00a29e50
+32401,function,CResRef::Set,,0x00a29e70,0x00821080,0x00a29e70
+32402,function,CResRef::ToString,,0x00a29ee0,0x008210f0,0x00a29ee0
+32403,function,CResRef::GetBuffer,,0x00a29f30,0x00821140,0x00a29f30
+32404,function,CResRef::ToCString,,0x00a29f40,0x00821150,0x00a29f40
 32405,function,CResRef::IsNotEmpty,,0x00a29f60,0x00821170,0x00a29f60
 32406,function,CResRef::GetLength,,0x00a29f70,0x00821180,0x00a29f70
 32407,function,CResRef::IsNotEqualNoCase,,0x00a29f90,0x008211a0,0x00a29f90

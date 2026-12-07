@@ -14880,7 +14880,7 @@ address,what,value,why
 0x004B1D60,signature,"void __thiscall f(void *this, void *out)","ecx = HttpRequest kept in ebx, ret 4"
 0x004B1E30,signature,void __thiscall f(void *this),"ecx = HttpRequest kept in edi, plain ret"
 0x00A36FE0,signature,"unsigned int __thiscall f(void *this, void *structRef, char *label, int *success, unsigned int defaultValue)",ret and ecx use read in daoexe --disasm at 0x00A36FE0
-0x00A37130,signature,"ResRef * __thiscall f(void *this, ResRef *result, void *structRef, char *label, int *success, void *defaultValue)",ret and ecx use read in daoexe --disasm at 0x00A37130; a void * here is the class DAODecomp's matching definition gives
+0x00A37130,signature,"CResRef * __thiscall f(void *this, CResRef *result, void *structRef, char *label, int *success, void *defaultValue)",ret and ecx use read in daoexe --disasm at 0x00A37130; a void * here is the class DAODecomp's matching definition gives
 0x00A371F0,signature,"void * __thiscall f(void *this, void *result, void *structRef, char *label, int *success, void *defaultValue)",ret and ecx use read in daoexe --disasm at 0x00A371F0
 0x00A37300,signature,"void * __thiscall f(void *this, void *result, void *structRef, char *label, int *success, void *defaultValue)",ret and ecx use read in daoexe --disasm at 0x00A37300
 0x00A374F0,signature,"void * __thiscall f(void *this, void *structRef, void *buffer, unsigned int bufferSize, char *label, int *success, void *defaultValue)",ret and ecx use read in daoexe --disasm at 0x00A374F0
@@ -21715,7 +21715,7 @@ address,what,value,why
 0x00743DD0,signature,"void __thiscall f(void *this, CScriptEvent *param_1, CCObject *param_2)","proven by DAODecomp: its definition `void Commands::SendCommandComplete(CScriptEvent* param_1, CCObject* param_2)` (member) compiles to this function's bytes; ret 0x8 read in the code"
 0x00745630,signature,"int __thiscall f(void *this, CCommand *command, CCObject *object)","proven by DAODecomp: its definition `int Commands::MoveToLocationStart(CCommand* command, CCObject* object)` (member) compiles to this function's bytes; ret 0x8 read in the code"
 0x00749020,signature,wchar_t __stdcall f(unsigned char param_1),proven by DAODecomp: its definition `wchar_t __stdcall CAppearance::GenderLetter(unsigned char param_1)` (static) compiles to this function's bytes; ret 0x4 read in the code
-0x0074BFB0,signature,"int __thiscall f(void *this, ResRef *resref, bool flag, void *tag)","proven by DAODecomp: its definition `int CCPlaceable::LoadTemplate(ResRef* resref, bool flag, void* tag)` (virtual) compiles to this function's bytes; ret 0xC read in the code"
+0x0074BFB0,signature,"int __thiscall f(void *this, CResRef *resref, bool flag, void *tag)","proven by DAODecomp: its definition `int CCPlaceable::LoadTemplate(ResRef* resref, bool flag, void* tag)` (virtual) compiles to this function's bytes; ret 0xC read in the code"
 0x0074D250,signature,bool __thiscall f(void *this),proven by DAODecomp: its definition `bool CCPlaceable::HasLosMask()` (member) compiles to this function's bytes; ret plain read in the code
 0x0074E710,signature,void __thiscall f(void *this),proven by DAODecomp: its definition `void CCPlaceable::HandleEmptiedContainer()` (member) compiles to this function's bytes; ret plain read in the code
 0x0074FCC0,signature,"bool __thiscall f(void *this, AcquireItemMessage *msg)",proven by DAODecomp: its definition `bool CCPlaceable::HandleMessage_AcquireItemMessage(AcquireItemMessage* msg)` (member) compiles to this function's bytes; ret 0x4 read in the code
