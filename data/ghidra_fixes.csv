@@ -14114,10 +14114,10 @@ address,what,value,why
 0x004EB570,signature,"bool __cdecl Geometry::ClipSegmentToAABB(float* from, float* to, float* min, float* max, float* hitOut, float* normalOut)","plain ret 0x004EB5CB / 0x004EB9EB, bool in AL"
 0x004F2620,signature,void __thiscall std::_Tree_const_iterator<?>::operator--(void* this),"ecx = iterator {+0 container, +4 node}; plain ret"
 0x004F26B0,signature,void* __thiscall WStringPair::WStringPair(void* this),returns this
-0x004F2750,signature,"bool __thiscall MaterialObjectRef::SelectSemantic(void* this, void* name)",ret 4 at 0x004F2781
-0x004F27B0,signature,"void* __thiscall MaterialObjectRef::FindSemantic(void* this, void* name)",tail jump to the shader's vslot 6 with the caller's pushed name
-0x004F27D0,signature,"void* __thiscall MaterialObjectRef::FindMaterialById(void* this, int id)",ret 4 at 0x004F27F2
-0x004F2800,signature,bool __thiscall MaterialObjectRef::IsValid(void* this),reads ecx+4; Ghidra shows __fastcall
+0x004F2750,signature,"bool __thiscall Graphics::MaterialObjectInstance::SelectSemantic(void* this, void* name)",ret 4 at 0x004F2781
+0x004F27B0,signature,"void* __thiscall Graphics::MaterialObjectInstance::FindSemantic(void* this, void* name)",tail jump to the shader's vslot 6 with the caller's pushed name
+0x004F27D0,signature,"void* __thiscall Graphics::MaterialObjectInstance::FindMaterialById(void* this, int id)",ret 4 at 0x004F27F2
+0x004F2800,signature,bool __thiscall Graphics::MaterialObjectInstance::IsValid(void* this),reads ecx+4; Ghidra shows __fastcall
 0x004F9390,clear,GStandardBlockAllocator::vfunction5,"folded `lea eax,[ecx+8]; ret` getter; used as the material object's shader-pointer field by 0x004F2720/0x004F2730"
 0x004FE8F0,clear,CLCDBase::vfunction18,"folded `lea eax,[ecx+0x1C]; ret` getter; used as the material object's name field by 0x004F2710"
 0x004F2810,signature,"void __thiscall MaterialObjectInstance_SetSemanticOverride(void* this, void* material, int clearAfterRender)",ret 8 (0x004F2820); writes +0x3C/+0x40
@@ -18688,7 +18688,7 @@ address,what,value,why
 0x0053C280,signature,"void * __thiscall Graphics::Texture::`scalar deleting destructor'`adjustor{52}'(void *this, unsigned int flags)","sub ecx,0x34; jmp; the target returns ret 4"
 0x0053C290,signature,void __thiscall Graphics::Texture::~Texture(void *this),plain ret at 0x0053C310
 0x0053C350,signature,"void * __thiscall Graphics::Texture::`scalar deleting destructor'(void *this, unsigned int flags)",ret 4 at 0x0053C373
-0x0053C380,signature,"void __thiscall GraphicsStructures::Font::CreateMaterialInstance(void *this, void *materialName)",ret 4 at 0x0053C3C0 and by the tail jump 0x0053C3BB to MaterialObjectRef::SelectSemantic
+0x0053C380,signature,"void __thiscall GraphicsStructures::Font::CreateMaterialInstance(void *this, void *materialName)",ret 4 at 0x0053C3C0 and by the tail jump 0x0053C3BB to Graphics::MaterialObjectInstance::SelectSemantic
 0x0053C3D0,signature,void __thiscall GraphicsStructures::Font::LockVertexBuffer(void *this),jmp to 0x0055CB60 whose ret is plain at 0x0055CB95; vftable slot 2
 0x0053C3E0,signature,"bool __thiscall GraphicsStructures::Font::SetSizeA(void *this, int value)",ret 4 at 0x0053C3F0 and 0x0053C3F5; vftable 0x00AF7904 slot 6
 0x0053C400,signature,"void __thiscall GraphicsStructures::Font::SetGlyphRects(void *this, float *rects)",jmp to 0x0055CBF0 which is ret 4 at 0x0055CC22; vftable slot 4

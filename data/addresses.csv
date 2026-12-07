@@ -5745,14 +5745,14 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 5744,function,Graphics::MaterialObjectInstance::IParameterValueProvider<ECBase::ECDynArray<Math::VectorUA4f>>::`scalar deleting destructor',,0x004f2600,0x007df780,0x004f2600
 5745,function,std::_Tree<?>::const_iterator::_Dec,,0x004f2620,0x007df7a0,0x004f2620
 5746,function,WStringPair::WStringPair,,0x004f26b0,0x007df830,0x004f26b0
-5747,function,MaterialObjectRef::GetName,,0x004f2710,0x007df890,0x004f2710
-5748,function,MaterialObjectRef::GetShaderPointer,,0x004f2720,0x007df8a0,0x004f2720
-5749,function,MaterialObjectRef::CallShaderSlot3,,0x004f2730,0x007df8b0,0x004f2730
-5750,function,MaterialObjectRef::SelectSemantic,,0x004f2750,0x007df8d0,0x004f2750
-5751,function,MaterialObjectRef::CallShaderSlot4,,0x004f2790,0x007df910,0x004f2790
-5752,function,MaterialObjectRef::FindSemantic,,0x004f27b0,0x007df930,0x004f27b0
-5753,function,MaterialObjectRef::FindMaterialById,,0x004f27d0,0x007df950,0x004f27d0
-5754,function,MaterialObjectRef::IsValid,,0x004f2800,0x007df980,0x004f2800
+5747,function,Graphics::MaterialObjectInstance::GetName,,0x004f2710,0x007df890,0x004f2710
+5748,function,Graphics::MaterialObjectInstance::GetShaderPointer,,0x004f2720,0x007df8a0,0x004f2720
+5749,function,Graphics::MaterialObjectInstance::GetMaterialSerial,"Returns the Material's serial (+0x3C, slot 3 0x004F6A90): a number each Material takes from the counter at 0x00C310EC when it is made (0x00503822..0x0050382B). ADIncludesSemanticAffinity::Matches (0x0046E39A) caches it and checks the affinity again when it differs, i.e. when the instance's material is a different one (decomp-agent, 2026-12-07)",0x004f2730,0x007df8b0,0x004f2730
+5750,function,Graphics::MaterialObjectInstance::SelectSemantic,,0x004f2750,0x007df8d0,0x004f2750
+5751,function,Graphics::MaterialObjectInstance::GetSemantics,"Returns the address of the Material's semantics array (+8, slot 4 0x004F9390): instance+4 to the MaterialObject, its +8 to the Material (decomp-agent, 2026-12-07)",0x004f2790,0x007df910,0x004f2790
+5752,function,Graphics::MaterialObjectInstance::FindSemantic,,0x004f27b0,0x007df930,0x004f27b0
+5753,function,Graphics::MaterialObjectInstance::FindMaterialById,,0x004f27d0,0x007df950,0x004f27d0
+5754,function,Graphics::MaterialObjectInstance::IsValid,,0x004f2800,0x007df980,0x004f2800
 5755,function,Graphics::MaterialObjectInstance::SetSemanticOverride,,0x004f2810,0x007df990,0x004f2810
 5756,function,Graphics::MaterialObjectInstance::SetInstanceOverride,,0x004f2830,0x007df9b0,0x004f2830
 5757,function,std::_Tree<unsigned int>::_Lrotate,,0x004f2850,0x00718e80,0x004f2850
@@ -5916,7 +5916,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 5915,function,Graphics::ProvideRemoteMaterialParams,,0x004f8f50,0x007efd60,0x004f8f50
 5916,function,Graphics::ProvideShaderParameter,,0x004f9250,0x007f0060,0x004f9250
 5917,retired,,,,,
-5918,function,Stub::GetAddress_0x8,"Returns this+8; the linker folded it for MaterialObjectRef's target (shader pointer at +8), Material, GStandardBlockAllocator and MaterialSemanticTemp slot 4.",0x004f9390,0x007e6c80,0x004f9390
+5918,function,Stub::GetAddress_0x8,"Returns this+8; the linker folded it for Graphics::MaterialObjectInstance's MaterialObject (shader pointer at +8), Material, GStandardBlockAllocator and MaterialSemanticTemp slot 4.",0x004f9390,0x007e6c80,0x004f9390
 5919,function,Graphics::MaterialState::IsValid,,0x004f93a0,0x007f7ce0,0x004f93a0
 5920,function,Graphics::MaterialState::ParseDeviceStateName,,0x004f93b0,0x007f7cf0,0x004f93b0
 5921,function,Graphics::MaterialState::ParseDeviceStateValue,,0x004f98b0,0x007f81f0,0x004f98b0
@@ -6062,7 +6062,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 6061,function,Graphics::MaterialShaderManager::ReloadVertexShaders,,0x004fe600,0x007ec4c0,0x004fe600
 6062,function,Graphics::MaterialShaderManager::GetPixelShader,,0x004fe680,0x007ec540,0x004fe680
 6063,function,Graphics::MaterialShaderManager::GetVertexShader,,0x004fe7f0,0x007ec6b0,0x004fe7f0
-6064,function,Stub::GetAddress_0x1C,"Returns this+0x1C; folded for Material, MaterialObjectRef::GetName's target and the Logitech LCD classes' slot; for materials it is the address of the name.",0x004fe8f0,0x007e6c70,0x004fe8f0
+6064,function,Stub::GetAddress_0x1C,"Returns this+0x1C; folded for Material, Graphics::MaterialObjectInstance::GetName's target and the Logitech LCD classes' slot; for materials it is the address of the name.",0x004fe8f0,0x007e6c70,0x004fe8f0
 6065,function,Graphics::MaterialObject::GetResourceContext,,0x004fe900,0x007e6c90,0x004fe900
 6066,function,Graphics::MaterialObject::GetDeclaredTextures,,0x004fe910,0x007e6ca0,0x004fe910
 6067,function,Stub::GetByte_0x10,"Two-instruction body (mov al,[ecx+0x10]; ret) shared by unrelated classes: Graphics::MaterialObject::IsValid and slot 3 (IsValid) of MapItemIteratorImpl 0x00B1CF1C (so also SlotItemIteratorImpl), where it is the valid byte at +0x10.",0x004fe920,0x00661070,0x004fe920

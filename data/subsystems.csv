@@ -153,7 +153,7 @@ id,subsystem,class,how
 153,ThirdParty:STL,std,name
 154,ThirdParty:STL,std,name
 155,ThirdParty:STL,"std::basic_ostream<wchar_t,std::char_traits<wchar_t>>::_Sentry_base",name
-156,ThirdParty:STL,std::wstring,name
+156,Core,ECBase::ECString,name
 157,ThirdParty:STL,std::wstring,name
 158,App,EclipseGame,name
 159,App,EclipseGame,name
@@ -316,8 +316,8 @@ id,subsystem,class,how
 320,ThirdParty:STL,std,name
 321,ThirdParty:STL,std,name
 322,ThirdParty:STL,std::vector<ECBase::ECString>,name
-323,Core,"ECBase::ECHashMap<unsigned int,SmartData::IAttribute*,ECBase::ECHashParams<unsigned int>>",name
-324,Core,"ECBase::ECHashMap<unsigned int,SmartData::IAttribute*,ECBase::ECHashParams<unsigned int>>",owner
+323,ThirdParty:STL,"stdext::_Hash<stdext::_Hmap_traits<unsigned int,SmartData::IAttribute*>>",name
+324,ThirdParty:STL,"stdext::_Hash<stdext::_Hmap_traits<unsigned int,SmartData::IAttribute*>>",owner
 325,ThirdParty:STL,,range
 326,App,EclipseGame,name
 327,App,EclipseGame,name
@@ -435,7 +435,7 @@ id,subsystem,class,how
 441,App,Eclipse::PlatformWin32,name
 442,App,Eclipse::PlatformWin32,name
 443,App,Eclipse::PlatformWin32,name
-444,ThirdParty:STL,std,name
+444,ThirdParty:STL,std::less<std::wstring>,name
 445,App,Eclipse::PlatformWin32,name
 446,ThirdParty:STL,std::_Tree<std::wstring>,name
 447,App,Eclipse::PlatformWin32,name
@@ -4097,7 +4097,7 @@ id,subsystem,class,how
 4132,Online,PRCGUIShared,name
 4133,Online,PRCGUIShared,name
 4134,Online,PRCGUIShared,name
-4135,GUI,GUI,name
+4135,Online,PRCGUIShared,name
 4136,Online,PRCGUIShared,name
 4137,Online,DADM,name
 4138,Messaging,RefreshBalanceAndEntitlementsMessage,name
@@ -4285,16 +4285,16 @@ id,subsystem,class,how
 4320,Core,ECPrivate::Pool,name
 4321,Core,ECPrivate::Pool,name
 4322,Core,ECPrivate::Pool,name
-4323,Core,ECPrivate::Block,name
+4323,Core,ECPrivate::Pool,name
 4324,Core,ECPrivate::Pool,name
 4325,Core,ECPrivate,name
 4326,Core,ECPrivate::Pool,name
-4327,Core,ECPrivate::Block,name
+4327,Core,ECPrivate::Pool,name
 4328,Core,ECPrivate::Pool,name
 4329,Core,ECPrivate::Pool,name
 4330,Core,ECPrivate::Pool,name
-4331,Core,ECPrivate::Block,name
-4332,Core,ECPrivate::Block,name
+4331,Core,ECPrivate::Pool,name
+4332,Core,ECPrivate::Pool,name
 4333,Core,ECPrivate::Pool,name
 4334,Core,ECPrivate::Pool,name
 4335,Core,ECPrivate::Pool,name
@@ -5690,14 +5690,14 @@ id,subsystem,class,how
 5744,Rendering,Graphics::MaterialObjectInstance::IParameterValueProvider<ECBase::ECDynArray<Math::VectorUA4f>>,name
 5745,ThirdParty:STL,std::_Tree<?>::const_iterator,name
 5746,Core,WStringPair,name
-5747,Rendering,MaterialObjectRef,name
-5748,Rendering,MaterialObjectRef,name
-5749,Rendering,MaterialObjectRef,name
-5750,Rendering,MaterialObjectRef,name
-5751,Rendering,MaterialObjectRef,name
-5752,Rendering,MaterialObjectRef,name
-5753,Rendering,MaterialObjectRef,name
-5754,Rendering,MaterialObjectRef,name
+5747,Rendering,Graphics::MaterialObjectInstance,name
+5748,Rendering,Graphics::MaterialObjectInstance,name
+5749,Rendering,Graphics::MaterialObjectInstance,name
+5750,Rendering,Graphics::MaterialObjectInstance,name
+5751,Rendering,Graphics::MaterialObjectInstance,name
+5752,Rendering,Graphics::MaterialObjectInstance,name
+5753,Rendering,Graphics::MaterialObjectInstance,name
+5754,Rendering,Graphics::MaterialObjectInstance,name
 5755,Rendering,Graphics::MaterialObjectInstance,name
 5756,Rendering,Graphics::MaterialObjectInstance,name
 5757,ThirdParty:STL,std::_Tree<unsigned int>,name
@@ -8554,7 +8554,7 @@ id,subsystem,class,how
 8620,Animation,,callers
 8621,Resources,Gff4::FlatRef,name
 8622,Rendering,Graphics::IMemoryFootprint,name
-8623,Rendering,GraphicsStructures::Morph::NodeInfo,name
+8623,ThirdParty:STL,"std::pair<const ECBase::ECString,GraphicsStructures::Morph::NodeInfo>",name
 8624,Rendering,GraphicsStructures::Morph::NodeInfo,name
 8625,ThirdParty:STL,std::list<?>,name
 8626,ThirdParty:STL,std::list<?>,name
@@ -8583,8 +8583,8 @@ id,subsystem,class,how
 8649,ThirdParty:STL,"std::pair<Multithreading::SynchSafePointer<?>,Core::IndexedList<std::pair<unsigned int,std::wstring>>>",name
 8650,ThirdParty:STL,"std::pair<std::wstring const,std::pair<Multithreading::SynchSafePointer<?>,Core::IndexedList<std::pair<unsigned int,std::wstring>>>>",name
 8651,ThirdParty:STL,stdext::hash_map<?>,name
-8652,ThirdParty:STL,"Core::IndexedList<std::pair<unsigned int,std::wstring>>",between
-8653,ThirdParty:STL,"Core::IndexedList<std::pair<unsigned int,std::wstring>>",owner
+8652,unknown,"Core::IndexedList<std::pair<unsigned int,std::wstring>>",
+8653,unknown,,
 8654,Core,ECBase::ECDynArray<Math::VectorUA4f>,name
 8655,ThirdParty:STL,"std::pair<std::wstring,std::vector<?>>",name
 8656,ThirdParty:STL,,string
@@ -10160,7 +10160,7 @@ id,subsystem,class,how
 10231,World,EC::ChunkManager,name
 10232,World,EC::ChunkManager,name
 10233,ThirdParty:STL,"std::_Tree<std::map<?,std::wstring>>",name
-10234,ThirdParty:STL,std::vector<?>,name
+10234,Core,ECBase::ECDynArray<void*>,name
 10235,ThirdParty:STL,std::vector<?>,name
 10236,ThirdParty:STL,"std::_Tree<std::map<?,std::wstring>>",name
 10237,World,EC::ChunkManager,name
@@ -12059,8 +12059,8 @@ id,subsystem,class,how
 12131,Game,CreatureAbilities,name
 12132,Game,CreatureAbilities,name
 12133,Game,CreatureAbilities,name
-12134,Core,"ECBase::ECDynArray<std::pair<unsigned int,unsigned int>>",name
-12135,Core,"ECBase::ECDynArray<std::pair<unsigned int,unsigned int>>",name
+12134,Core,ECBase::ECDynArray<QueuedAbility>,name
+12135,Core,ECBase::ECDynArray<QueuedAbility>,name
 12136,Game,CreatureAbilities,name
 12137,Core,DeletingMap,name
 12138,ThirdParty:STL,"std::vector<SmartData::Attribute<AbilityInstance*,SmartData::PointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>",name
@@ -12114,7 +12114,7 @@ id,subsystem,class,how
 12186,Core,"ECBase::ECDynArray<SmartData::Attribute<AbilityInstance*,SmartData::PointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>",name
 12187,Data,"SmartData::Attribute<ECBase::ECDynArray<AbilityInstance*>,SmartData::IndexedPointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>",name
 12188,Data,"SmartData::Attribute<ECBase::ECDynArray<AbilityGUIInfo*>,SmartData::IndexedPointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>",name
-12189,Core,ECBase::ECDynArray<?>,name
+12189,Core,ECBase::ECDynArray<QueuedAbility>,name
 12190,Data,"SmartData::Attribute<ECBase::ECDynArray<SmartData::Attribute<AbilityInstance*,SmartData::PointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>,SmartData::IndexedMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>",name
 12191,Core,"Map<int,QuickslotEntry*>",name
 12192,Game,CreatureAbilities,name
@@ -24091,10 +24091,10 @@ id,subsystem,class,how
 24238,Input,InputModeGroup,name
 24239,ThirdParty:STL,"std::map<std::wstring,InputModeGroup>",name
 24240,ThirdParty:STL,"std::map<std::wstring,InputModeGroup>",name
-24241,ThirdParty:STL,"std::map<std::wstring,InputModeGroup>::iterator",name
+24241,ThirdParty:STL,"std::_Tree<std::_Tmap_traits<ECBase::ECString,InputModeGroup>>::const_iterator",name
 24242,ThirdParty:STL,"std::map<std::wstring,InputModeGroup>",name
 24243,ThirdParty:STL,"std::map<std::wstring,InputModeGroup>",name
-24244,ThirdParty:STL,"std::map<std::wstring,InputModeGroup>::iterator",name
+24244,ThirdParty:STL,"std::_Tree<std::_Tmap_traits<ECBase::ECString,InputModeGroup>>::const_iterator",name
 24245,ThirdParty:STL,"std::map<unsigned int,unsigned int>",name
 24246,ThirdParty:STL,"std::map<std::wstring,bool>",name
 24247,ThirdParty:STL,"std::map<std::wstring,bool>",owner
@@ -27545,7 +27545,7 @@ id,subsystem,class,how
 27741,ThirdParty:Scaleform,,range
 27742,ThirdParty:Scaleform,,range
 27743,ThirdParty:Scaleform,,range
-27744,ThirdParty:Scaleform,GWeakPtr<GFxASCharacter>,range
+27744,ThirdParty:Scaleform,GFxMouseState,name
 27745,ThirdParty:Scaleform,,range
 27746,ThirdParty:Scaleform,,range
 27747,ThirdParty:Scaleform,GFxEditTextCharacter,name
@@ -29191,9 +29191,9 @@ id,subsystem,class,how
 29403,ThirdParty:Scaleform,,range
 29404,ThirdParty:Scaleform,,range
 29405,ThirdParty:Scaleform,,range
-29406,ThirdParty:Scaleform,GRangeDataArray,range
+29406,ThirdParty:Scaleform,"GRangeDataArray<GPtr<GFxTextFormat>,std::garray<GRangeData<GPtr<GFxTextFormat> > > >",range
 29407,ThirdParty:Scaleform,,range
-29408,ThirdParty:Scaleform,GFxSGMLParser,name
+29408,ThirdParty:Scaleform,GFxSGMLCharIter<char>,name
 29409,ThirdParty:Scaleform,,range
 29410,ThirdParty:Scaleform,,range
 29411,ThirdParty:Scaleform,GFxSGMLCharIter<wchar_t>,name
@@ -29214,7 +29214,7 @@ id,subsystem,class,how
 29426,ThirdParty:Scaleform,,range
 29427,ThirdParty:Scaleform,,range
 29428,ThirdParty:Scaleform,,range
-29429,ThirdParty:Scaleform,GFxSGMLParser,name
+29429,ThirdParty:Scaleform,GFxSGMLParser<char>,name
 29430,ThirdParty:Scaleform,,range
 29431,ThirdParty:Scaleform,,range
 29432,ThirdParty:Scaleform,,range
@@ -29264,7 +29264,7 @@ id,subsystem,class,how
 29476,ThirdParty:Scaleform,,range
 29477,ThirdParty:Scaleform,,range
 29478,ThirdParty:Scaleform,,range
-29479,ThirdParty:Scaleform,GFxTextParagraphFormat,name
+29479,ThirdParty:Scaleform,GFxSGMLStackElemDesc<wchar_t>,name
 29480,ThirdParty:Scaleform,,range
 29481,ThirdParty:Scaleform,,range
 29482,ThirdParty:Scaleform,GFxStyledText,name
@@ -31231,7 +31231,7 @@ id,subsystem,class,how
 31464,ThirdParty:FaceFX,OC3Ent::Face::FxArrayBase<char>,name
 31465,ThirdParty:FaceFX,OC3Ent::Face::FxString,name
 31466,ThirdParty:FaceFX,,range
-31467,ThirdParty:FaceFX,OC3Ent::Face::FxString,name
+31467,ThirdParty:FaceFX,OC3Ent::Face,name
 31468,ThirdParty:FaceFX,OC3Ent::Face::FxString,name
 31469,ThirdParty:FaceFX,OC3Ent::Face::FxName,name
 31470,ThirdParty:FaceFX,,range
@@ -31765,7 +31765,7 @@ id,subsystem,class,how
 31998,ThirdParty:FaceFX,,range
 31999,ThirdParty:FaceFX,,range
 32000,ThirdParty:FaceFX,OC3Ent::Face::FxArray<FxString>,name
-32001,ThirdParty:FaceFX,OC3Ent::Face::FxFaceGraph,name
+32001,ThirdParty:FaceFX,OC3Ent::Face::FxCompiledFaceGraph,name
 32002,ThirdParty:FaceFX,OC3Ent::Face::FxArray<FxArray<uint>>,name
 32003,ThirdParty:FaceFX,,range
 32004,ThirdParty:FaceFX,,range
@@ -32785,7 +32785,7 @@ id,subsystem,class,how
 33020,AI,Pathfinding::World,name
 33021,AI,Pathfinding::PathFollower,name
 33022,ThirdParty:STL,std::allocator<?>,name
-33023,Core,ECBase::ECDynArray<?>,name
+33023,Core,ECBase::ECDynArray<Pathfinding::Waypoint>,name
 33024,ThirdParty:STL,std,name
 33025,ThirdParty:STL,std,name
 33026,AI,Pathfinding::Path,name
@@ -32797,23 +32797,23 @@ id,subsystem,class,how
 33032,ThirdParty:STL,std,name
 33033,AI,Pathfinding::PathBase,name
 33034,AI,Pathfinding::PathFollower,name
-33035,ThirdParty:STL,std::vector<?>,name
-33036,ThirdParty:STL,std::vector<?>,name
+33035,ThirdParty:STL,std::vector<Pathfinding::Waypoint>,name
+33036,ThirdParty:STL,std::vector<Pathfinding::Waypoint>,name
 33037,ThirdParty:STL,std,name
-33038,Core,ECBase::ECDynArray<?>,name
-33039,Core,ECBase::ECDynArray<?>,name
+33038,Core,ECBase::ECDynArray<Pathfinding::Waypoint>,name
+33039,Core,ECBase::ECDynArray<Pathfinding::Waypoint>,name
 33040,AI,Pathfinding::Path,name
 33041,AI,Pathfinding::Path,name
-33042,ThirdParty:STL,,string
-33043,ThirdParty:STL,,owner
-33044,ThirdParty:STL,,owner
-33045,ThirdParty:STL,std::vector<?>,name
-33046,ThirdParty:STL,std::vector<?>,name
-33047,ThirdParty:STL,std::vector<?>,name
+33042,ThirdParty:STL,std::vector<Pathfinding::Waypoint>,name
+33043,ThirdParty:STL,std::vector<Pathfinding::Waypoint>,owner
+33044,ThirdParty:STL,std::vector<Pathfinding::Waypoint>,owner
+33045,ThirdParty:STL,std::vector<Pathfinding::Waypoint>,name
+33046,ThirdParty:STL,std::vector<Pathfinding::Waypoint>,name
+33047,ThirdParty:STL,std::vector<Pathfinding::Waypoint>,name
 33048,AI,Pathfinding::PathFollower,name
-33049,Core,ECBase::ECDynArray<?>,name
-33050,Core,ECBase::ECDynArray<?>,name
-33051,Core,ECBase::ECDynArray<Vector3>,name
+33049,Core,ECBase::ECDynArray<Pathfinding::Waypoint>,name
+33050,Core,ECBase::ECDynArray<Pathfinding::Waypoint>,name
+33051,Core,ECBase::ECDynArray<Pathfinding::Waypoint>,name
 33052,AI,Pathfinding::PathBase,name
 33053,AI,Pathfinding::Path,name
 33054,AI,Pathfinding::Path,name
@@ -33784,7 +33784,7 @@ id,subsystem,class,how
 34026,ThirdParty:STL,"std::basic_ostream<wchar_t,std::char_traits<wchar_t>>::sentry",owner
 34027,ThirdParty:STL,"std::basic_ostream<wchar_t,std::char_traits<wchar_t>>::sentry",owner
 34028,ThirdParty:STL,"std::basic_ostream<wchar_t,std::char_traits<wchar_t>>",owner
-34029,Core,"ECBase::ECHashMap<unsigned int,SmartData::IAttribute*,ECBase::ECHashParams<unsigned int>>",owner
+34029,ThirdParty:STL,"stdext::_Hash<stdext::_Hmap_traits<unsigned int,SmartData::IAttribute*>>",owner
 34030,App,EclipseGame,owner
 34031,App,EclipseGame,owner
 34032,App,EclipseGame,owner
@@ -36500,8 +36500,8 @@ id,subsystem,class,how
 36742,Online,PRCGUIShared,owner
 36743,Online,PRCGUIShared,owner
 36744,Online,PRCGUIShared,owner
-36745,GUI,GUI,owner
-36746,GUI,GUI,owner
+36745,Online,PRCGUIShared,owner
+36746,Online,PRCGUIShared,owner
 36747,GUI,GUI::DialogBoxClosedMessage,owner
 36748,GUI,GUI::DialogBoxClosedMessage,owner
 36749,Messaging,RefreshBalanceAndEntitlementsMessage,owner
@@ -39362,7 +39362,7 @@ id,subsystem,class,how
 39604,ThirdParty:STL,"std::pair<Multithreading::SynchSafePointer<?>,Core::IndexedList<std::pair<unsigned int,std::wstring>>>",owner
 39605,ThirdParty:STL,stdext::hash_map<?>,owner
 39606,ThirdParty:STL,stdext::hash_map<?>,owner
-39607,ThirdParty:STL,"Core::IndexedList<std::pair<unsigned int,std::wstring>>",owner
+39607,Compiler:EHFunclets,,range
 39608,ThirdParty:STL,"stdext::hash_map<std::wstring,GraphicsStructures::Morph::NodeInfo>",owner
 39609,ThirdParty:STL,"stdext::hash_map<std::wstring,GraphicsStructures::Morph::NodeInfo>",owner
 39610,ThirdParty:STL,"stdext::hash_map<std::wstring,GraphicsStructures::Morph::NodeInfo>",owner
@@ -39893,14 +39893,14 @@ id,subsystem,class,how
 40135,Rendering,GraphicsStructures::TransformBuilder,owner
 40136,Rendering,GraphicsStructures::TransformBuilder,owner
 40137,Rendering,GraphicsStructures::TransformBuilder,owner
-40138,Rendering,GraphicsStructures::Morph,owner
-40139,Rendering,GraphicsStructures::Morph,owner
-40140,Rendering,GraphicsStructures::Morph,owner
-40141,Rendering,GraphicsStructures::Morph,owner
-40142,Rendering,GraphicsStructures::Morph,owner
-40143,Rendering,GraphicsStructures::Morph,owner
-40144,Rendering,GraphicsStructures::Morph,owner
-40145,Rendering,GraphicsStructures::Morph,owner
+40138,Rendering,GraphicsStructures::MorphNodeXMLBuilder,owner
+40139,Rendering,GraphicsStructures::MorphNodeXMLBuilder,owner
+40140,Rendering,GraphicsStructures::MorphNodeXMLBuilder,owner
+40141,Rendering,GraphicsStructures::MorphNodeXMLBuilder,owner
+40142,Rendering,GraphicsStructures::MorphNodeXMLBuilder,owner
+40143,Rendering,GraphicsStructures::MorphNodeXMLBuilder,owner
+40144,Rendering,GraphicsStructures::MorphNodeXMLBuilder,owner
+40145,Rendering,GraphicsStructures::MorphNodeXMLBuilder,owner
 40146,Rendering,GraphicsStructures::MorphBuilderXML,owner
 40147,Rendering,GraphicsStructures::MorphBuilderXML,owner
 40148,Rendering,GraphicsStructures::MorphBuilderXML,owner
@@ -39911,12 +39911,12 @@ id,subsystem,class,how
 40153,Rendering,GraphicsStructures::MorphNodeXMLBuilder,owner
 40154,Rendering,GraphicsStructures,owner
 40155,Rendering,GraphicsStructures,owner
-40156,Rendering,GraphicsStructures::Morph,owner
-40157,Rendering,GraphicsStructures::Morph,owner
-40158,Rendering,GraphicsStructures::Morph,owner
-40159,Rendering,GraphicsStructures::Morph,owner
-40160,Rendering,GraphicsStructures::Morph,owner
-40161,Rendering,GraphicsStructures::Morph,owner
+40156,Rendering,GraphicsStructures::MorphBuilderXML,owner
+40157,Rendering,GraphicsStructures::MorphBuilderXML,owner
+40158,Rendering,GraphicsStructures::MorphBuilderXML,owner
+40159,Rendering,GraphicsStructures::MorphBuilderXML,owner
+40160,Rendering,GraphicsStructures::MorphBuilderXML,owner
+40161,Rendering,GraphicsStructures::MorphBuilderXML,owner
 40162,Rendering,GraphicsStructures::MorphBuilderXML,owner
 40163,Rendering,GraphicsStructures::MorphBuilderXML,owner
 40164,Rendering,GraphicsStructures::MorphBuilderXML,owner
@@ -57359,7 +57359,7 @@ id,subsystem,class,how
 57601,AI,Pathfinding::World,owner
 57602,AI,Pathfinding::World,owner
 57603,AI,Pathfinding::World,owner
-57604,ThirdParty:STL,,owner
+57604,ThirdParty:STL,std::vector<Pathfinding::Waypoint>,owner
 57605,AI,Pathfinding::PathFollower,owner
 57606,AI,Pathfinding::PathFollower,owner
 57607,AI,Pathfinding::PathBase,owner
