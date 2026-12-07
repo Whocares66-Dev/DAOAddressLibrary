@@ -101,7 +101,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 100,function,Input::DeviceStates::Get,,0x00402c30,0x00402db0,0x00402c30
 101,function,GetEclipseGame,"A second accessor of the game object: its whole body is a jmp to EclipseGame::Get 0x00401F30 (ID 55), and 163 calls reach it directly, so it is a function of the source, not the code generator's. INFERRED name: the exe does not hold one; DAODecomp builds it byte-identical as GetEclipseGame() in src/App/EclipseGame.cpp (2026-12-02).",0x00402ca0,0x00402e20,0x00402ca0
 102,function,EclipseGame::ShutdownUtilities,,0x00402cb0,0x00402e30,0x00402cb0
-103,function,AddInsManager::LoadAddInsXml,,0x00402ce0,0x00402e60,0x00402ce0
+103,function,EclipseGame::LoadAddInsXml,"Reads OPTIONS\AddIns.xml (0x00ADE328, 0x00ADE310) and hands it to the add-in manager (g_addInsManager 0x00C32DC0, from GetAddInManager 0x004028F0): CreateDefaultAddInsXml when it is missing, else LoadAddIns and, unless its argument is set, 0x005F4610. Its this is the game: both callers load ecx from EclipseGame::Get (0x005DBCD0 in CClientExoApp::Initialize, 0x006032B9 through GetEclipseGame in ECResMan::ReloadChangedResources) (decomp-agent, 2026-12-07)",0x00402ce0,0x00402e60,0x00402ce0
 104,function,EclipseGame::InitializeInput,,0x00402e10,0x00402f90,0x00402e10
 105,function,EclipseGame::InitializeConsole,,0x00402e20,0x00402fa0,0x00402e20
 106,function,EclipseGame::SetTextureQuality,,0x00402e30,0x00402fb0,0x00402e30
