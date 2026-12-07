@@ -5607,8 +5607,8 @@ address,what,value,why
 0x00478AA0,convention,__fastcall,"this in ecx only, plain ret (Ghidra already shows __fastcall(int)); keep"
 0x0047A260,signature,"void __thiscall OnlineFeatures_ClearAchievementStatus(void * this, int index)",ret 4
 0x0047A700,signature,"void * __thiscall OnlineFeatures_GetAchievement(void * this, void * out, int index)","ret 8 at 0x0047A7EC, returns out (mov eax,edi at 0x0047A7C4); decompiler shows param_2 unused"
-0x004A9570,signature,bool __cdecl GUIContentManager_OpenRedeemCodePage(void),"no stack arguments, ecx not read, plain ret, mov al,1"
-0x004AAA40,signature,"unsigned int __thiscall GUIContentManager_ContentIdAt(void * this, unsigned int index)",ret 4 on every path
+0x004A9570,signature,bool __thiscall f(void *this),"no stack arguments, ecx not read, plain ret, mov al,1; its one caller 0x00723B05 loads ecx = OnlineFeatures+0x6D20 (the ContentManager) and calls only when it is not null (decomp-agent, 2026-12-07)"
+0x004AAA40,signature,"unsigned int __thiscall f(void *this, unsigned int index)","ret 4 on every path; this+0x88 the array indexed (0x004AAA42); callers pass ecx = OnlineFeatures+0x6D20 (0x0072362F, 0x0072382F, 0x00723A48)"
 0x004B0690,signature,bool __thiscall GUIPurchaseConfirm_ConfirmPurchase(void * this),"mov esi,ecx at 0x004B06B2 read at 0x004B06F4; plain ret"
 0x004D20E0,signature,"void __cdecl Messages_Post(void * message, void * receiver)",plain ret 0x004D2154; arguments at [esp+0x1c]/[esp+0x20] after a 0x18-byte frame
 0x004D7F20,signature,"void __thiscall MessageRegistry_AssignClassId(void * this, int * classId)",reads [ecx+0x10]; ret 4
