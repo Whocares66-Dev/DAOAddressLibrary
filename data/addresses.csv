@@ -13720,7 +13720,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 13719,function,"std::map<?,?>::erase",,0x00680220,0x00582550,0x00680220
 13720,function,"std::map<?,?>::erase",,0x006804e0,0x00582cd0,0x006804e0
 13721,function,"std::map<?,?>::_Insert",,0x006805b0,0x0056c310,0x006805b0
-13722,function,Core::VectorReserveIfLarger<unsigned char>,,0x006807b0,0x0056c510,0x006807b0
+13722,function,ECBase::ECDynArray<?>::ReserveIfAboveSize,"ECDynArray's ReserveIfAboveSize for a 1-byte element (no division), tail-jumping to reserve 0x00680150; CCArea::ReadSavedAreaMap passes its byte array in ecx (0x00681FD5). 32529 (0x00A2E3B0) is the same template for another, unfolded 1-byte instantiation already named <unsigned char>, so this one's element is left <?> (decomp-agent batch 16, 2026-12-08).",0x006807b0,0x0056c510,0x006807b0
 13723,function,std::vector<unsigned char>::operator=,,0x006807e0,0x00478c30,0x006807e0
 13724,function,std::vector<?>::_Insert_n,,0x00680900,0x0056c5d0,0x00680900
 13725,function,,,0x00680acb,0x0056c79b,0x00680acb
@@ -21949,7 +21949,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 21948,function,Animation::AnimationTree::Load,,0x00813140,0x004bb8d0,0x00813140
 21949,function,Animation::AnimationTree::AnimationTree,,0x00813300,0x004bba90,0x00813300
 21950,function,Animation::AnimationTree::AnimationTree,,0x008133e0,0x004bbb70,0x008133e0
-21951,function,Animation::ModelAnimationTree::ResizeEntries,,0x008134b0,0x004bbc40,0x008134b0
+21951,function,ECBase::ECDynArray<Animation::ModelAnimationTree::Entry>::Resize,,0x008134b0,0x004bbc40,0x008134b0
 21952,function,Animation::AnimationTree::`scalar deleting destructor',,0x008134e0,0x004bbc70,0x008134e0
 21953,function,Animation::AnimationTree::CreateInstance,,0x00813510,0x004bbca0,0x00813510
 21954,function,Animation::ModelAnimationTree::GetWeightByName,,0x00813630,0x004bbe00,0x00813630
@@ -21981,10 +21981,10 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 21980,function,Animation::ModelAnimationTree::GetEntry,,0x00814080,0x004bcaa0,0x00814080
 21981,function,Animation::ModelAnimationTree::ClearClipIds,,0x008140e0,0x004bcb00,0x008140e0
 21982,function,Animation::ModelAnimationTree::GetMemoryFootprint,,0x00814160,0x004bcb80,0x00814160
-21983,function,Animation::ModelAnimationTree::EntryVector::EntryRange,,0x008141b0,0x004bcc60,0x008141b0
+21983,function,ECBase::ECDynArray<Animation::ModelAnimationTree::Entry>::GetRange,,0x008141b0,0x004bcc60,0x008141b0
 21984,function,Animation::ModelAnimationTree::Advance,,0x00814260,0x004bcd50,0x00814260
 21985,function,Animation::ModelAnimationTree::UpdateWeights,,0x00814340,0x004bce30,0x00814340
-21986,function,Animation::ModelAnimationTree::EntryVector::Back,,0x008143f0,0x004bcee0,0x008143f0
+21986,function,ECBase::ECDynArray<Animation::ModelAnimationTree::Entry>::Back,,0x008143f0,0x004bcee0,0x008143f0
 21987,function,ECBase::ECDynArray<Animation::ClipContribution>::Back,,0x00814460,0x004bcfc0,0x00814460
 21988,function,std::vector<Animation::ModelAnimationTree::Entry>::_Tidy,,0x008144d0,0x004bd090,0x008144d0
 21989,function,std::vector<Animation::ModelAnimationTree::Entry>::_Tidy,"No code of its own: one jmp to the function of the same name at 0x008144D0 (ID 21988), whose callers pass their arguments the same way. Whether the source has it as a function of its own is not known: many such forwarders are (2026-12-02) (decomp-agent, 2026-11-20)",0x00814520,0x004bd0e0,0x00814520
@@ -21996,7 +21996,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 21995,function,Animation::ModelAnimationTree::CollectActiveClips,,0x008149d0,0x004bddc0,0x008149d0
 21996,function,Animation::ModelAnimationTree::AppendCachedRoot,,0x00814fa0,0x004be390,0x00814fa0
 21997,function,Animation::ModelAnimationTree::GetTreeHandle,,0x00814fd0,0x004be3c0,0x00814fd0
-21998,function,Animation::ModelAnimationTree::EntryVector::EntryVector,,0x00814ff0,0x004be3e0,0x00814ff0
+21998,function,ECBase::ECDynArray<Animation::ModelAnimationTree::Entry>::ECDynArray(unsigned int),,0x00814ff0,0x004be3e0,0x00814ff0
 21999,function,Animation::ModelAnimationTree::ModelAnimationTree,,0x00815070,0x004be460,0x00815070
 22000,function,Animation::WeightTween::WeightTween,,0x008150f0,0x004b9bf0,0x008150f0
 22001,function,Animation::WeightTween::SetImmediate,,0x00815100,0x004b9c00,0x00815100
@@ -101902,7 +101902,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 101901,data,,,0x00c36e6c,0x00c2079c,0x00c36e6c
 101902,data,InventoryClosedMessage::GetType::s_guard,"Bit 0 guard of GetType's one-time write of InventoryClosedMessage::s_classInfo.parent; the same bit is tested by InitType, RegisterHandler_InventoryClosedMessage, which inline the same link. It is also the outer guard of the nested GameMessage link (Messages::GameMessage::s_classInfoParentSet).",0x00c36e88,0x00c1c6b0,0x00c36e88
 101903,data,CCPlaceable::StaticClassInfo::s_guard,function-static guard word for CCPlaceable's class-info build,0x00c36e8c,0x00c207b8,0x00c36e8c
-101904,data,,,0x00c36e90,0x00c207bc,0x00c36e90
+101904,data,FixedArray<Pathfinding::AreaGridEntry*>::s_default,,0x00c36e90,0x00c207bc,0x00c36e90
 101905,data,SmartData::IndexedPointerMemberLookup<ItemRepository>::GetMemberName::s_name,"std::wstring (0x1c) function static: the decimal string of the index, built by ScriptBackend::ForScript_IntToString 0x004c2b10 at 0x0074d44f and returned by SmartData::IndexedPointerMemberLookup<ItemRepository>::GetMemberName (ID 17878) as the member's name; constructed on first call by std::wstring::wstring at 0x0074d423 (under the guard dword of the row beside), destroyed at exit by the atexit stub 0x00ad7a30.",0x00c36e94,0x00c207c0,0x00c36e94
 101906,data,SmartData::IndexedPointerMemberLookup<ItemRepository>::GetMemberName::s_guard,"4-byte (a dword whose bit 0 is the flag) MSVC guard for the function static s_name (ID 101905) of SmartData::IndexedPointerMemberLookup<ItemRepository>::GetMemberName: tested at 0x0074d415, set at 0x0074d41d on the first call, cleared by the exception funclet 0x00ab0950 if the constructor throws.",0x00c36eb0,0x00c207dc,0x00c36eb0
 101907,data,ECBase::ECDynArray<Math::Vector4f*>::s_default,null element for a vector of pointers to 16-byte points; element type (inferred),0x00c36eb4,0x00c207e0,0x00c36eb4
