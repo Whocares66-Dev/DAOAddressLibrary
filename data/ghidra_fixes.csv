@@ -16072,9 +16072,9 @@ address,what,value,why
 0x00811270,signature,float * __cdecl f(void),returns the static at 0xC396F0 (lazy init)
 0x008112A0,signature,float * __cdecl f(void),returns the static at 0xC39704 (lazy init)
 0x008112E0,signature,float * __cdecl f(void),returns the static at 0xC39718 (lazy init)
-0x00811330,signature,"float __stdcall f(unsigned int time, unsigned short *cache, void *entry)","ret 0xC; ecx never read (0x00811330-0x0081134A), float in ST0"
-0x00811A60,signature,"void * __stdcall f(void *out, unsigned int time, unsigned short *cache, void *entry)","ret 0x10; ecx unread, out in [ebp+8], entry [ebp+0x14] scales the result, returns out"
-0x00811B20,signature,"void * __stdcall f(void *out, unsigned int time, unsigned short *cache, void *entry)",ret 0x10; ecx unread before the call to 0x00818490
+0x00811330,signature,"float __thiscall f(void *this, unsigned int time, unsigned short *cache, void *entry)","ret 0xC, float in ST0; this = the KeyTrack: ecx is not written before it goes to Animation::KeyTrack::FindKeyPair (0x0081134A), and callers null-test ecx before the call (0x00544318)"
+0x00811A60,signature,"void * __thiscall f(void *this, void *out, unsigned int time, unsigned short *cache, void *entry)","ret 0x10; out in [ebp+8], entry [ebp+0x14] scales the result, returns out; this = the KeyTrack, passed unwritten to FindKeyPair (0x00811A84)"
+0x00811B20,signature,"void * __thiscall f(void *this, void *out, unsigned int time, unsigned short *cache, void *entry)","ret 0x10; this = the KeyTrack, passed unwritten to FindKeyPair 0x00818490 (0x00811B3D)"
 0x00811BD0,signature,unsigned short __thiscall f(void *this),word [ecx+0x2e] in ax
 0x00811CE0,signature,float __thiscall f(void *this),"float in ST0, ecx read"
 0x00811E30,convention,__thiscall,"mov esi,ecx; plain ret"
@@ -21764,7 +21764,7 @@ address,what,value,why
 0x007F2460,signature,void __cdecl f(CCObject *object),proven by DAODecomp: its definition `void Conversation::BindObjectForScene(CCObject* object)` (static) compiles to this function's bytes; ret plain read in the code
 0x007F6550,signature,"void __stdcall f(int a, int b, unsigned short c)","proven by DAODecomp: its definition `void __stdcall Orders::UseObject(int a, int b, unsigned short c)` (static) compiles to this function's bytes; ret 0xC read in the code"
 0x007F6690,signature,"void __stdcall f(unsigned int row, unsigned int creatureId, unsigned int itemId, void *target, Math::Vector4f *vec)","proven by DAODecomp: its definition `void __stdcall Orders::UseAbility(unsigned int row, unsigned int creatureId, unsigned int itemId, void* target, Math::Vector4f* vec)` (static) compiles to this function's bytes; ret 0x14 read in the code"
-0x008118D0,signature,"void * __thiscall f(void *this, void *out, unsigned short time, unsigned short *cache, int unk4)","proven by DAODecomp: its definition `void* Animation::ModelAnimationNode::SampleRotation(void* out, unsigned short time, unsigned short* cache, int unk4)` (member) compiles to this function's bytes; ret 0x10 read in the code"
+0x008118D0,signature,"void * __thiscall f(void *this, void *out, unsigned short time, unsigned short *cache, int unk4)","proven by DAODecomp: its definition (since moved to Animation::KeyTrack) `void* Animation::ModelAnimationNode::SampleRotation(void* out, unsigned short time, unsigned short* cache, int unk4)` (member) compiles to this function's bytes; ret 0x10 read in the code"
 0x008143F0,signature,Animation::ModelAnimationTree::Entry * __thiscall f(void *this),proven by DAODecomp: its definition `Entry* EntryVector::Back()` (member) compiles to this function's bytes; ret plain read in the code
 0x00814460,signature,Animation::ClipContribution * __thiscall f(void *this),proven by DAODecomp: explicit instantiation `template Animation::ClipContribution& ECBase::ECDynArray<Animation::ClipContribution>::Back()` compiles to this function's bytes; called by Animation::ModelAnimationTree::CollectActiveClips (0x008149D0)
 0x00815070,signature,void * __thiscall f(void *this),proven by DAODecomp: its definition `ModelAnimationTree::ModelAnimationTree()` (member) compiles to this function's bytes; ret plain read in the code
