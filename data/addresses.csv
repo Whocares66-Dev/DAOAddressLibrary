@@ -13798,7 +13798,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 13797,function,CCArea::RemoveObjectFromTeam,,0x00687a50,0x005738a0,0x00687a50
 13798,function,CCArea::ReadTriggerList,,0x00687ac0,0x00573910,0x00687ac0
 13799,function,CCArea::RoomsConnectedForSight,,0x00687ec0,0x00573d10,0x00687ec0
-13800,function,NamedHashMap::ClearAndDeleteValues,,0x00687f20,0x00573d70,0x00687f20
+13800,function,"ECBase::ECHashMap<ECBase::ECString,ECBase::ECDynArray<unsigned int>*>::ClearAndDeleteValues","Deletes each value and empties the map: walks the list, destroys the value pointer at node+0x24 (0x00687F58, after the ECString key at +8) with 0x0046C760 and frees it (0x00687F67), then list clear 0x00406880, _Assign_n(9, end()) 0x005CACE0 and mask/max index 1; its only caller is CCArea::~CCArea on the creature-pools map (0x0068AB24 lea ecx,[esi+0x1D0]) (decomp-agent batch 21, re-read 2026-12-08)",0x00687f20,0x00573d70,0x00687f20
 13801,function,,,0x00687fc0,0x00573e10,0x00687fc0
 13802,function,"std::map<unsigned long long,std::vector<unsigned int>>::_Tidy",,0x006880a0,0x00571ee0,0x006880a0
 13803,function,CCArea::SetCurrent,"SetCurrent(flag): walks the area vector of object ids at +0x694/+0x698 (0x0068814D to 0x00688190), looks each up (0x005D5BE0) and calls its vtable slot 41 (+0xA4, RequestAILevelUpdate) with the flag (0x00688184), then the area-wide steps; called by CCArea::AddObject, RemoveObject and CCPlayer::SetControlled.",0x006880e0,0x00573ef0,0x006880e0
@@ -14821,7 +14821,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 14820,function,"std::vector<SmartData::Attribute<short,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>::insert",,0x006b0cd0,0x005a26b0,0x006b0cd0
 14821,function,std::vector<TintBlock>::resize,,0x006b0d60,0x005a2740,0x006b0d60
 14822,function,CCCreature::RegisterHandler_ShowAbilityHeaderMessage,,0x006b0e90,0x005a2870,0x006b0e90
-14823,function,CCCreatureMember9A4::~CCCreatureMember9A4,,0x006b0f10,0x005a28f0,0x006b0f10
+14823,function,"ECBase::ECHashMap<ECBase::ECString,Resources>::~ECHashMap","The map destructor: the default Resources at +0x44 (0x006B0F39, 0x006B0F44), the default key at +0x28 (0x006B0F4B), then the table; CCCreature::~CCCreature calls it on this+0x9A4 (0x006BB5CF), and so do three constructor unwind funclets (0x00AA2729, 0x00AA2B09, 0x00AA2E74) (decomp-agent batch 21, re-read 2026-12-08)",0x006b0f10,0x005a28f0,0x006b0f10
 14824,function,"stdext::_Hash<stdext::_Hmap_traits<ECBase::ECString,Resources>>::_Hash",,0x006b0fb0,0x005a2990,0x006b0fb0
 14825,function,"ECBase::ECDynArray<SmartData::Attribute<short,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>::ECDynArray",,0x006b1030,0x005a2a10,0x006b1030
 14826,function,"ECBase::ECDynArray<SmartData::Attribute<short,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>::operator=",,0x006b1090,0x005a2a70,0x006b1090
