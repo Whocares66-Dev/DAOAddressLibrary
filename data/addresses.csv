@@ -13891,7 +13891,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 13890,function,Response::`scalar deleting destructor',,0x0068d490,0x00579240,0x0068d490
 13891,function,GameModeDialog::PlaceDialogueCamera,"The no-cut dialogue camera: placed from the speaker's eyes 0.9 m toward the partner, turned, looking back at the eyes; sets the FOV and starts the look-at",0x0068d4b0,0x00579260,0x0068d4b0
 13892,function,GameModeDialog::MarkFinished,,0x0068d810,0x005795c0,0x0068d810
-13893,function,Conversation::GetLine,,0x0068d840,0x00579660,0x0068d840
+13893,function,ConversationFile::GetLine,"this = Conversation+0x20, the file view: Conversation's callers add 0x20 first (IsLineNoVOIngame 0x0068D8AE, GetAnimation 0x007F005E), ConversationFile's (LineChildCount 0x007EF5BE, LineChildren 0x007EF61E) pass their own this. ret 8, out returned.",0x0068d840,0x00579660,0x0068d840
 13894,function,Conversation::IsLineNoVOIngame,,0x0068d8a0,0x005796c0,0x0068d8a0
 13895,function,GameModeDialog::TakeReply,"Takes the player's reply: stops the previous speaker's voice (and plays its pause row with blend -2.0 when asked), journals the line when it has text, Conversation::Advance, MarkFinished when that returns false",0x0068d8f0,0x00579710,0x0068d8f0
 13896,function,GameModeDialog::HandleMessage_SkipDialogMessage,"Skip: ignored while finished or the lockout (+0x258) runs; seeks the cutscene's next skip marker, else offers the replies, and takes a lone empty reply",0x0068dc10,0x00579a30,0x0068dc10
@@ -21266,7 +21266,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 21265,function,Conversation::Open,,0x007ef310,0x006d8a00,0x007ef310
 21266,function,Conversation::FindParticipant,,0x007ef400,0x006d8af0,0x007ef400
 21267,function,Conversation::GetStartingListCount,,0x007ef4c0,0x006d8bb0,0x007ef4c0
-21268,function,Conversation::GetLineText,,0x007ef520,0x006d8c10,0x007ef520
+21268,function,ConversationFile::GetLineText,"this = Conversation+0x20, the file view: every caller passes it (GetLineLocString 0x007F00FC add ecx,0x20; MakeLineCutscene 0x007F0A71; WasLineSeenInGame 0x007F0C8A; MarkLineSeenInGame 0x007F172A; PlayLine 0x007F1F3E; Start 0x007F221B), and it calls GetLine with that this (0x007EF56D mov ecx,esi).",0x007ef520,0x006d8c10,0x007ef520
 21269,function,ConversationFile::LineChildCount,,0x007ef5b0,0x006d8ca0,0x007ef5b0
 21270,function,ConversationFile::LineChildren,,0x007ef610,0x006d8d00,0x007ef610
 21271,function,Conversation::IsLineAmbient,,0x007ef660,0x006d8d50,0x007ef660
@@ -21289,8 +21289,8 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 21288,function,Conversation::GetLineActiveKeyTag,,0x007efef0,0x006d95e0,0x007efef0
 21289,function,Conversation::GetLineActiveValueTag,,0x007eff80,0x006d9670,0x007eff80
 21290,function,Conversation::GetLineCount,,0x007f0010,0x006d9700,0x007f0010
-21291,function,ConversationLine::GetAnimation,,0x007f0050,0x006d9740,0x007f0050
-21292,function,ConversationLine::GetRevertAnim,,0x007f00a0,0x006d9790,0x007f00a0
+21291,function,Conversation::GetAnimation,"this = the Conversation (GameModeDialog::ShowLine 0x0068E967 mov ecx,[esi+0x1C8]; CAmbientDialogManager::PlayLine ecx = AmbientDialogEntry+0xC); reads the line's field 0x2FB5 through ConversationFile::GetLine on this+0x20 (0x007F005E add ecx,0x20).",0x007f0050,0x006d9740,0x007f0050
+21292,function,Conversation::GetRevertAnim,"this = the Conversation, as for GetAnimation (callers 0x0068E9A0, 0x006FE7C3); reads the line through ConversationFile::GetLine on this+0x20.",0x007f00a0,0x006d9790,0x007f00a0
 21293,function,Conversation::GetLineLocString,,0x007f00f0,0x006d97e0,0x007f00f0
 21294,function,Conversation::GetLineIcon,,0x007f0120,0x006d9810,0x007f0120
 21295,function,Conversation::GetLineStageName,,0x007f0170,0x006d9860,0x007f0170
