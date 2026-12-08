@@ -5110,7 +5110,7 @@ address,what,value,why
 0x006A0910,signature,"void __thiscall f(void *this, bool keepFootstepAndSize)","ret 4 at the end, esi = ecx at 0x006A0953, byte arg tested at 0x006A094B"
 0x006A0CE0,signature,"void __thiscall f(void *this, int a, int b)","ret 8 at 0x006A0D2F, esi = ecx at 0x006A0CE1"
 0x006A0D40,signature,void __thiscall f(void *this),"plain ret at 0x006A0D92, esi = ecx"
-0x006A0DA0,signature,"bool __stdcall f(void *data, int ability, int objectId, int index)","ret 0x10 at 0x006A0DC9, ecx unused"
+0x006A0DA0,signature,"bool __thiscall f(void *this, void *data, int ability, int objectId, int index)","ret 0x10 at 0x006A0DC9, ecx unused; thiscall: the body does not read ecx, but callers load it right before the call (0x006AF4F3 mov ecx,ebx in CCCreature::RaiseAbilityImpact, 0x0071A4DA mov ecx,[ebx+0x5c] (CCCreatureStats' creature))"
 0x006A0E70,signature,bool __thiscall f(void *this),"plain ret, vftable slot 78, esi = ecx"
 0x006A0EA0,signature,"void __thiscall f(void *this, bool shown)","ret 4 at 0x006A0EC8, vftable slot 77"
 0x006A0ED0,signature,"void __thiscall f(void *this, void *callback)","ret 4 at 0x006A0F0C, ebx = ecx + 0xBE0 at 0x006A0ED8; the callback is __cdecl(item)"
@@ -6440,15 +6440,15 @@ address,what,value,why
 0x00702E30,signature,"void * __thiscall f(void *this, void *outWString)","0x00702E30: GFF4Field::GetDataString, arguments and convention read at the entry and the ret"
 0x00702E60,signature,"void * __cdecl f(void *first, void *last, void *destEnd)","0x00702E60: std::copy_backward<ScriptVariable*>, arguments and convention read at the entry and the ret"
 0x0075BC10,signature,"void * __thiscall f(void *this, void *outWString)","0x0075BC10: Journal::GetStoryPlotResRef, arguments and convention read at the entry and the ret"
-0x0075BC40,signature,"void __stdcall f(unsigned int *words, unsigned int flag, bool value)","0x0075BC40: Plots::SetStoredFlag, arguments and convention read at the entry and the ret"
-0x0075BC70,signature,"bool __stdcall f(const unsigned int *words, unsigned int flag)","0x0075BC70: Plots::GetStoredFlag, arguments and convention read at the entry and the ret"
-0x0075BCA0,signature,bool __stdcall f(int entryType),"0x0075BCA0: Plots::IsPlotGroupType, arguments and convention read at the entry and the ret"
-0x0075BCB0,signature,bool __stdcall f(int entryType),"0x0075BCB0: Plots::IsCodexType, arguments and convention read at the entry and the ret"
-0x0075BCF0,signature,bool __stdcall f(int entryType),"0x0075BCF0: Plots::IsTutorialType, arguments and convention read at the entry and the ret"
+0x0075BC40,signature,"void __thiscall f(void *this, unsigned int *words, unsigned int flag, bool value)","0x0075BC40: was Plots::SetStoredFlag, arguments and convention read at the entry and the ret; thiscall: the body does not read ecx, but callers load it right before the call (0x0075FB96 in PlotManager::SetPlotFlag)"
+0x0075BC70,signature,"bool __thiscall f(void *this, const unsigned int *words, unsigned int flag)","0x0075BC70: was Plots::GetStoredFlag, arguments and convention read at the entry and the ret; thiscall: the body does not read ecx, but callers load it right before the call (0x0075EAB9 mov ecx,ebp in PlotManager::GetPlotFlag)"
+0x0075BCA0,signature,"bool __thiscall f(void *this, int entryType)","0x0075BCA0: was Plots::IsPlotGroupType, arguments and convention read at the entry and the ret; thiscall: the body does not read ecx, but callers load it right before the call (0x0075E128 in PlotManager::LoadPlotResources)"
+0x0075BCB0,signature,"bool __thiscall f(void *this, int entryType)","0x0075BCB0: was Plots::IsCodexType, arguments and convention read at the entry and the ret; thiscall: the body does not read ecx, but callers load it right before the call (0x0075FDAF mov ecx,esi in PlotManager::SetPlotFlag)"
+0x0075BCF0,signature,"bool __thiscall f(void *this, int entryType)","0x0075BCF0: was Plots::IsTutorialType, arguments and convention read at the entry and the ret; thiscall: the body does not read ecx, but callers load it right before the call (0x0075FDD3 mov ecx,esi in PlotManager::SetPlotFlag)"
 0x0075BD30,signature,"void * __cdecl f(void *out, const void *base, int offset)","0x0075BD30: LocalisedString::ReadGFF4, arguments and convention read at the entry and the ret"
 0x0075BDE0,signature,"void __cdecl f(void *dest, const void *src)","0x0075BDE0: PlotElem52::PlotElem52, arguments and convention read at the entry and the ret"
 0x0075BE70,signature,"void * __cdecl f(void *out, const void *base, int offset)","0x0075BE70: LocalisedString::ReadGFF4_2, arguments and convention read at the entry and the ret"
-0x0075BEA0,signature,"bool __stdcall f(int eventType, int creatorId, const void *templateResRef, const void *plotGuid, int entryType, int flag, int ownerId, int newValue, int oldValue)","0x0075BEA0: Plots::RunPlotScript, arguments and convention read at the entry and the ret"
+0x0075BEA0,signature,"bool __thiscall f(void *this, int eventType, int creatorId, const void *templateResRef, const void *plotGuid, int entryType, int flag, int ownerId, int newValue, int oldValue)","0x0075BEA0: was Plots::RunPlotScript, arguments and convention read at the entry and the ret; thiscall: the body does not read ecx, but callers load it right before the call (0x0075EBD8 mov ecx,ebp in PlotManager::GetPlotFlag)"
 0x0075C010,signature,void * __cdecl f(void),"0x0075C010: std::list<PlotElem52>::_Buynode, arguments and convention read at the entry and the ret"
 0x0075C030,signature,"void * __thiscall f(void *this, void *out, const void *descriptor, const void *defaultValue)","0x0075C030: GFF4Struct::ReadLocalisedString, arguments and convention read at the entry and the ret"
 0x0075C0C0,signature,"void * __stdcall f(void *next, void *prev, const void *value)","0x0075C0C0: std::list<PlotElem52>::_Buynode_3, arguments and convention read at the entry and the ret"
@@ -6753,17 +6753,17 @@ address,what,value,why
 0x008192C0,signature,"void* __thiscall realloc(void* this, void* memory, unsigned int size)",0x008192C0
 0x008197B0,signature,"void* __thiscall GetNxActor(void* this, unsigned int index)",0x008197B0 slot 28 of vtable 0x00B26C2C
 0x0062F680,signature,"void* __thiscall ECBase::ECDynArray<?>::At(void* this, unsigned int index)",0x0062F680-0x0062F6AC; callers 0x00673630 0x007AF6C0
-0x0064A580,signature,"void* __thiscall AIEventList::PushFront(void* this, void* event)",0x0064A580 -> 0x00A38430; caller AIMaster::AddEventLater 0x0064A740
-0x0064A590,signature,"void* __thiscall AIEventList::PushBack(void* this, void* event)","0x0064A590 -> 0x00A38470; callers AIMaster::AddEventNow 0x0064A630, 0x0064AAD0"
-0x0064A5A0,signature,"void* __thiscall AIEventList::InsertAfter(void* this, void* node, void* event)",0x0064A5A0 -> 0x00A384B0; caller AIMaster::AddEventLater 0x0064A740
-0x0064A5B0,signature,"void* __thiscall AIEventList::InsertBefore(void* this, void* node, void* event)",0x0064A5B0 -> 0x00A38500; caller AIMaster::AddEventNow 0x0064A630
-0x0064A5C0,signature,unsigned int __thiscall AIEventList::GetCount(void* this),"0x0064A5C0: mov eax,[ecx]; mov eax,[eax+8]; 0x00A38470 increments +8"
-0x0064A5D0,signature,"void* __thiscall AIEventList::GetNodeValue(void* this, void* node)",0x0064A5D0 -> 0x00A37E40; callers AddEventNow/AddEventLater
-0x0064A5E0,signature,void* __thiscall AIEventList::GetFrontValue(void* this),0x0064A5E0-0x0064A5EC (bytes 8b098b0185c07501c38b4008c3); caller AIMaster::EventPending 0x0064A850
-0x0064A5F0,signature,"void* __thiscall AIEventList::StepBack(void* this, void** iterator)",0x0064A5F0 -> 0x00A37E80; caller AIMaster::AddEventLater 0x0064A740
-0x0064A600,signature,void* __thiscall AIEventList::GetBackNode(void* this),0x0064A600-0x0064A605; caller AIMaster::AddEventLater 0x0064A740
-0x0064A610,signature,bool __thiscall AIEventList::IsEmpty(void* this),"0x0064A610-0x0064A61B; callers AIMaster::EventPending, ClearEvents, 0x0064A8A0"
-0x0064A620,signature,void* __thiscall AIEventList::PopFront(void* this),"0x0064A620 -> 0x00A380E0; callers AIMaster::ClearEvents 0x0064AC80, 0x0064A8A0"
+0x0064A580,signature,"void* __thiscall Container12::PushFront(void* this, void* event)",0x0064A580 -> 0x00A38430; caller AIMaster::AddEventLater 0x0064A740
+0x0064A590,signature,"void* __thiscall Container12::PushBack(void* this, void* event)","0x0064A590 -> 0x00A38470; callers AIMaster::AddEventNow 0x0064A630, 0x0064AAD0"
+0x0064A5A0,signature,"void* __thiscall Container12::InsertAfter(void* this, void* node, void* event)",0x0064A5A0 -> 0x00A384B0; caller AIMaster::AddEventLater 0x0064A740
+0x0064A5B0,signature,"void* __thiscall Container12::InsertBefore(void* this, void* node, void* event)",0x0064A5B0 -> 0x00A38500; caller AIMaster::AddEventNow 0x0064A630
+0x0064A5C0,signature,unsigned int __thiscall Container12::GetCount(void* this),"0x0064A5C0: mov eax,[ecx]; mov eax,[eax+8]; 0x00A38470 increments +8"
+0x0064A5D0,signature,"void* __thiscall Container12::GetNodeValue(void* this, void* node)",0x0064A5D0 -> 0x00A37E40; callers AddEventNow/AddEventLater
+0x0064A5E0,signature,void* __thiscall Container12::GetFrontValue(void* this),0x0064A5E0-0x0064A5EC (bytes 8b098b0185c07501c38b4008c3); caller AIMaster::EventPending 0x0064A850
+0x0064A5F0,signature,"void* __thiscall Container12::StepBack(void* this, void** iterator)",0x0064A5F0 -> 0x00A37E80; caller AIMaster::AddEventLater 0x0064A740
+0x0064A600,signature,void* __thiscall Container12::GetBackNode(void* this),0x0064A600-0x0064A605; caller AIMaster::AddEventLater 0x0064A740
+0x0064A610,signature,bool __thiscall Container12::IsEmpty(void* this),"0x0064A610-0x0064A61B; callers AIMaster::EventPending, ClearEvents, 0x0064A8A0"
+0x0064A620,signature,void* __thiscall Container12::PopFront(void* this),"0x0064A620 -> 0x00A380E0; callers AIMaster::ClearEvents 0x0064AC80, 0x0064A8A0"
 0x0064A8A0,signature,void* __thiscall AIMaster::PopEvent(void* this),0x0064A8A0-0x0064A8B7; caller AIMaster::UpdateState 0x0064AE30
 0x0064AAD0,signature,"bool __thiscall AIMaster::Load(void* this, void* save)",0x0064AAD0-0x0064AC02; 16630 SavegameEventQueue in dev/gff4_fields.csv; caller 0x006C76F0 (client load)
 0x0067A5C0,signature,"void* __thiscall IKDNode::`scalar deleting destructor'(void* this, unsigned int flags)",0x0067A5C0-0x0067A5DC; vftable 0x00B0D9B4 slots 0x0067A5C0 and 0x004CCAE0 (returns 2)

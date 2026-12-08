@@ -10888,7 +10888,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 10887,function,AddInsManager::IsEnabled,,0x005ef260,0x004dc770,0x005ef260
 10888,function,AddInsManager::Find,,0x005ef3a0,0x004dc8b0,0x005ef3a0
 10889,function,AddInsManager::MountResources,,0x005ef460,0x004dc970,0x005ef460
-10890,function,AddInList::WriteToSave,,0x005f03d0,0x004dd8e0,0x005f03d0
+10890,function,AddInsManager::WriteToSave,,0x005f03d0,0x004dd8e0,0x005f03d0
 10891,function,AddInsManager::HasPrerequisites,,0x005f0950,0x004dde60,0x005f0950
 10892,function,AddInsManager::FindAddInFolder,,0x005f0a90,0x004ddfa0,0x005f0a90
 10893,function,AddInsManager::MarkAddInSeen,,0x005f10b0,0x004de5c0,0x005f10b0
@@ -12732,17 +12732,17 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 12731,function,AIMaster::Start,"ecx = CClientExoApp+0x1AC (the AIMaster) at the only caller (0x0073C7FD CCObject::StartNextCommand); body: mov ecx,[ecx+0x6C] (AIMaster::commandHandler) and a tail jump through slot 2 of the CSCommandHandler; inside AIMaster's range 0x0064A500..0x0064B7xx. It was named Commands::Start (DAODecomp VM agents via decomp-agent; ecx use, callers and handler-table stores read again here, 2026-11-25)",0x0064a500,0x00532e60,0x0064a500
 12732,function,AIMaster::End,"ecx = CClientExoApp+0x1AC (the AIMaster) at the only caller (0x0073C7A0 CCObject::ClearCurrentCommand); body: mov ecx,[ecx+0x6C] (AIMaster::commandHandler) and a tail jump through slot 3 of the CSCommandHandler; inside AIMaster's range 0x0064A500..0x0064B7xx. It was named Commands::End (DAODecomp VM agents via decomp-agent; ecx use, callers and handler-table stores read again here, 2026-11-25)",0x0064a510,0x00532e70,0x0064a510
 12733,function,AIMaster::DeleteEventData,,0x0064a520,0x00532e80,0x0064a520
-12734,function,AIEventList::PushFront,,0x0064a580,0x00532f10,0x0064a580
-12735,function,AIEventList::PushBack,,0x0064a590,0x0083c4b0,0x0064a590
-12736,function,AIEventList::InsertAfter,,0x0064a5a0,0x00532f20,0x0064a5a0
-12737,function,AIEventList::InsertBefore,,0x0064a5b0,0x00532f30,0x0064a5b0
-12738,function,AIEventList::GetCount,,0x0064a5c0,0x00532f40,0x0064a5c0
-12739,function,AIEventList::GetNodeValue,,0x0064a5d0,0x00532f50,0x0064a5d0
-12740,function,AIEventList::GetFrontValue,,0x0064a5e0,0x00532f60,0x0064a5e0
-12741,function,AIEventList::StepBack,,0x0064a5f0,0x00532f90,0x0064a5f0
-12742,function,AIEventList::GetBackNode,,0x0064a600,0x00532fa0,0x0064a600
-12743,function,AIEventList::IsEmpty,,0x0064a610,0x00532fb0,0x0064a610
-12744,function,AIEventList::PopFront,,0x0064a620,0x00532fc0,0x0064a620
+12734,function,Container12::PushFront,,0x0064a580,0x00532f10,0x0064a580
+12735,function,Container12::PushBack,,0x0064a590,0x0083c4b0,0x0064a590
+12736,function,Container12::InsertAfter,,0x0064a5a0,0x00532f20,0x0064a5a0
+12737,function,Container12::InsertBefore,,0x0064a5b0,0x00532f30,0x0064a5b0
+12738,function,Container12::GetCount,,0x0064a5c0,0x00532f40,0x0064a5c0
+12739,function,Container12::GetNodeValue,,0x0064a5d0,0x00532f50,0x0064a5d0
+12740,function,Container12::GetFrontValue,,0x0064a5e0,0x00532f60,0x0064a5e0
+12741,function,Container12::StepBack,,0x0064a5f0,0x00532f90,0x0064a5f0
+12742,function,Container12::GetBackNode,,0x0064a600,0x00532fa0,0x0064a600
+12743,function,Container12::IsEmpty,,0x0064a610,0x00532fb0,0x0064a610
+12744,function,Container12::PopFront,,0x0064a620,0x00532fc0,0x0064a620
 12745,function,AIMaster::AddEventNow,,0x0064a630,0x00532fd0,0x0064a630
 12746,function,AIMaster::AddEventLater,,0x0064a740,0x005330e0,0x0064a740
 12747,function,AIMaster::EventPending,,0x0064a850,0x005331f0,0x0064a850
@@ -14424,7 +14424,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 14423,function,CCCreature::SetSoundMaterials,,0x006a0910,0x00591a10,0x006a0910
 14424,function,CCCreature::ReserveAreaSlot,,0x006a0ce0,0x00591de0,0x006a0ce0
 14425,function,CCCreature::ReleaseAreaSlot,,0x006a0d40,0x00591e40,0x006a0d40
-14426,function,Abilities::SetItemObjectForAbility,,0x006a0da0,0x00591ea0,0x006a0da0
+14426,function,CCCreature::SetItemObjectForAbility,,0x006a0da0,0x00591ea0,0x006a0da0
 14427,function,CCCreature::DisableControllerCollision,,0x006a0df0,0x00591ef0,0x006a0df0
 14428,function,CCCreature::EnableControllerCollision,,0x006a0e10,0x00591f10,0x006a0e10
 14429,function,CCCreature::AdjustControllerInteractionCount,,0x006a0e30,0x00591f30,0x006a0e30
@@ -18082,15 +18082,15 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 18081,function,AbilityGUIInfo::AbilityGUIInfo,,0x0075b940,0x006de0b0,0x0075b940
 18082,function,AbilityGUIInfo::`scalar deleting destructor',,0x0075bbf0,0x006de360,0x0075bbf0
 18083,function,Journal::GetStoryPlotResRef,,0x0075bc10,0x006a6e30,0x0075bc10
-18084,function,Plots::SetStoredFlag,,0x0075bc40,0x006a6e60,0x0075bc40
-18085,function,Plots::GetStoredFlag,,0x0075bc70,0x006a6e90,0x0075bc70
-18086,function,Plots::IsPlotGroupType,,0x0075bca0,0x006a6ec0,0x0075bca0
-18087,function,Plots::IsCodexType,,0x0075bcb0,0x006a6f10,0x0075bcb0
-18088,function,Plots::IsTutorialType,,0x0075bcf0,0x006a6f50,0x0075bcf0
+18084,function,PlotManager::SetStoredFlag,,0x0075bc40,0x006a6e60,0x0075bc40
+18085,function,PlotManager::GetStoredFlag,,0x0075bc70,0x006a6e90,0x0075bc70
+18086,function,PlotManager::IsPlotGroupType,,0x0075bca0,0x006a6ec0,0x0075bca0
+18087,function,PlotManager::IsCodexType,,0x0075bcb0,0x006a6f10,0x0075bcb0
+18088,function,PlotManager::IsTutorialType,,0x0075bcf0,0x006a6f50,0x0075bcf0
 18089,function,LocalisedString::ReadGFF4,,0x0075bd30,0x006a6f90,0x0075bd30
 18090,function,"std::pair<std::wstring const,PlotManager::PlotEntry>::pair",,0x0075bde0,0x006a7040,0x0075bde0
 18091,function,LocalisedString::ReadGFF4,,0x0075be70,0x006a70d0,0x0075be70
-18092,function,Plots::RunPlotScript,,0x0075bea0,0x006a7100,0x0075bea0
+18092,function,PlotManager::RunPlotScript,,0x0075bea0,0x006a7100,0x0075bea0
 18093,function,"std::list<std::pair<std::wstring const,PlotManager::PlotEntry>>::_Buynode",,0x0075c010,0x006a7270,0x0075c010
 18094,function,Gff4::StructReader::ReadLocalisedString,,0x0075c030,0x006a7290,0x0075c030
 18095,function,"std::list<std::pair<std::wstring const,PlotManager::PlotEntry>>::_Buynode",,0x0075c0c0,0x006a7320,0x0075c0c0
@@ -32475,7 +32475,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 32474,function,CRules::GetBool,,0x00a2cd00,0x0082c800,0x00a2cd00
 32475,function,CRules::FindRow,,0x00a2cd40,0x0082c840,0x00a2cd40
 32476,function,CRules::GetGlobalFloat,,0x00a2cd70,0x0082c870,0x00a2cd70
-32477,function,PooledList::~PooledList,,0x00a2cda0,0x00567d20,0x00a2cda0
+32477,function,Container12::~Container12,,0x00a2cda0,0x00567d20,0x00a2cda0
 32478,function,CRules::CRules,,0x00a2cdc0,0x0082c8a0,0x00a2cdc0
 32479,function,CRules::`scalar deleting destructor',,0x00a2ce50,0x0082c930,0x00a2ce50
 32480,function,CRules::Reload,"A function of its own whose whole body is a jmp to CRules::Load 0x00A2CBC0 (ID 32470); 2 calls reach it directly. INFERRED name: the exe holds none, and DAODecomp builds it byte-identical as this (2026-12-02); it had its target's name.",0x00a2ce70,0x0082c950,0x00a2ce70
@@ -32833,9 +32833,9 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 32832,function,PlaceableStateTable::GetBlockVis,,0x00a3bac0,0x0083c3f0,0x00a3bac0
 32833,function,PlaceableStateTable::GetAction,,0x00a3bae0,0x0083c410,0x00a3bae0
 32834,function,PlaceableStateTable::GetActionResult,,0x00a3bb10,0x0083c440,0x00a3bb10
-32835,function,AIEventList::GetFrontNode,,0x00a3bb80,0x00532f70,0x00a3bb80
-32836,function,AIEventList::StepForward,,0x00a3bb90,0x00532f80,0x00a3bb90
-32837,function,AIEventList::RemoveNode,,0x00a3bba0,0x0083c4c0,0x00a3bba0
+32835,function,Container12::GetFrontNode,,0x00a3bb80,0x00532f70,0x00a3bb80
+32836,function,Container12::StepForward,,0x00a3bb90,0x00532f80,0x00a3bb90
+32837,function,Container12::RemoveNode,,0x00a3bba0,0x0083c4c0,0x00a3bba0
 32838,function,PlaceableStateTable::PlaceableStateTable,,0x00a3bbb0,0x0083c4d0,0x00a3bbb0
 32839,function,PlaceableStateTableCache::Acquire,,0x00a3be40,0x0083c760,0x00a3be40
 32840,function,PlaceableStateTableCache::PurgeUnused,,0x00a3bf20,0x0083c840,0x00a3bf20
