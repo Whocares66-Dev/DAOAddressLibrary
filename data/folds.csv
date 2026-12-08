@@ -138,7 +138,6 @@ id,name,evidence
 23670,ECBase::ECDynArray<Graphics::MaterialParameterBlock::Range>::Clear,0x0086CF70 is __thiscall ECBase::ECDynArray<T>::Clear(bool releaseMemory) called by Graphics::MaterialParameterBlock::Reset 0x00504E10 (2026-11-27)
 5934,"ECBase::ECDynArray<std::pair<int,int>>::operator=","0x004FA330 is ECBase::ECDynArray<std::pair<int,int>>::operator= called by Graphics::MaterialState::Clone 0x004FBA20 (2026-11-27)"
 5971,ECBase::ECDynArray<Graphics::MaterialSamplerState>::operator=,0x004FB580 is ECBase::ECDynArray<Graphics::MaterialSamplerState>::operator= called by Graphics::MaterialState::Clone 0x004FBA20 (2026-11-27)
-6259,IdMap<ECBase::ECString>::~IdMap,0x00506970 is IdMap<ECBase::ECString>::~IdMap called by Graphics::MaterialParameterNames::~MaterialParameterNames 0x00506A00 (2026-11-27)
 33375,WStringMap<RIMTree*>::DeleteAllValues,0x00A58D90 is WStringMap<RIMTree*>::DeleteAllValues called by RIMTree::~RIMTree 0x00A59520 (2026-11-27)
 13755,ECBase::ECDynArray<float>::InsertAt,0x00682610 is ECBase::ECDynArray<float>::InsertAt called by CCArea::GetNearestObjects (2026-11-27)
 30368,GASObjectInterface::MemberVisitor::MemberVisitor,0x009BC4E0 is COMDAT-folded vftable-only constructor shared by GASObjectInterface::MemberVisitor in GASLoadVarsProto::toString 0x009BCA80 (2026-11-27)
@@ -177,7 +176,6 @@ id,name,evidence
 3116,OnlineFeatures::MapTelemetryCategory,"0x00474710 called as __thiscall const member of OnlineFeatures (this kept in ecx across call at +0x28F) in OnlineFeatures::SendOnlineTelemetry 0x0047D4D0 (745/745B) (2026-11-28)"
 32383,IRoomLayout::ReadScatterObject,"0x00A288E0 called with IRoomLayout* this in ecx (ret 8) at 0x005CF4B8 (CExteriorChunk::LoadTileLevel 1182/1182B) and 0x005CECBD (2026-11-28)"
 32399,IRoomLayout::ReadModelPlacement,"0x00A29A80 called with IRoomLayout* this in ecx (ret 8) at 0x005CF343 (CExteriorChunk::LoadTileLevel 1182/1182B), 0x005CEC98, 0x005D3AE2 (2026-11-28)"
-10281,NamedHashMap::NamedHashMap,"0x005CB3F0 NamedHashMap constructor (subclass of StringMap) called from CCArea::CCArea 0x00688CB0 (2026-11-28)"
 13806,RoomDoorMap::RoomDoorMap,"0x006889D0 RoomDoorMap constructor (Map<RoomDoorKey, ECDynArray<unsigned int>>) called from CCArea::CCArea 0x00688CB0 (2026-11-28)"
 22361,std::_Vb_reference::operator,"daodb demangles ??B conversion operator as operator; alias for std::_Vb_reference::operator bool (decomp-agent, 2026-11-29)"
 16060,ECBase::ECDynArray<?>::GetRange,"0x007065D0 writes [ecx] and [ecx+4] (first/last pointers) into its two output args (ret 8); folded between KeyedEntryList::GetFirstAndLast and ECDynArray<EmitterAttachmentShape>::GetRange in ObjectNodeEmitterSprite<PhysicsSpriteParticle>::Update 0x005534C0 (1997/1997B) (2026-11-29)"
@@ -235,7 +233,6 @@ id,name,evidence
 24480,Gff4::FileHeader::SetFileTypeAndVersion,"0x004D9820 Gff4::File::SetFileTypeAndVersion is jmp 0x00899700; the body writes +0xC/+0x10, ret 8; EA keeps the copy beside the Gff4 code (0x0082CD30) (decomp-agent batch 5, 2026-12-08)"
 27895,Math::Float4::operator=(const Math::Float4&),"the same 31-byte four-dword copy returning this; DAODecomp's out-of-line Float4::operator= compiles to it and five matched units call it here (decomp-agent batch 8, 2026-12-08)"
 24233,Input::InputNameTable::~InputNameTable,"both singletons' atexit stubs jump here: 0x00AD5C90 mov ecx,0xC31448 (InputNameTable::Get::s_instance) and 0x00AD8E80 mov ecx,0xC3B5F8 (InputNames::Get::s_instance) (decomp-agent batch 8, 2026-12-08)"
-18121,StringMap<?>::~StringMap,"one body for both: DAODecomp's StringMap<int,ECBase::ECString>::~StringMap and DefaultHashMap<ECBase::ECString,ECBase::ECDynArray<unsigned int>*>::~DefaultHashMap compile to its 131 bytes (decomp-agent batch 8, 2026-12-08)"
 23649,ECBase::ECDynArray<Physics::PhysicsActor*>::IsEmpty,"PhysicsObject::SetPosition 0x008393B9 and SetOrientation 0x00839479 call it out of line while keeping ECDynArray::Begin's inline !empty(); DAODecomp's out-of-line ECDynArray<PhysicsActor*>::IsEmpty compiles to this body and all 26 PhysicsObject functions then match (decomp-agent, 2026-12-08)"
 7605,GraphicsStructures::ObjectNodeAmbientLight::Color,"ObjectNodeAmbientLight::Score 0x0053D040 calls it with its own this (0x0053D057 mov esi,ecx; 0x0053D059 call); Steam keeps AmbientLight's copy apart at 0x0076BFF0 (decomp-agent batch 13, 2026-12-08)"
 7420,GameModeLoadingState::SetGameLoadStep,"25 calls from GameModeLoading (0x006C6425, 0x006C789B..0x006C82D3) with ecx = the GameModeLoadingState, whose gameLoadStep is at +0x64 too; identical code (decomp-agent batch 13, 2026-12-08)"
