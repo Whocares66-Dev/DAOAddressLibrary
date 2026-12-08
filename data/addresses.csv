@@ -3134,8 +3134,8 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 3133,function,ECBase::ECDynArray<unsigned char>::GetCount,,0x00474f20,0x00477120,0x00474f20
 3134,function,std::vector<OnlineRec84>::size,,0x00474f30,0x0084fdd0,0x00474f30
 3135,function,std::vector<Online::DatedRecord>::size,,0x00474f50,0x0084fdf0,0x00474f50
-3136,function,std::vector<OnlineFeatures::Achievement>::size,,0x00474f80,0x00853db0,0x00474f80
-3137,function,std::vector<AddInRecord>::size,,0x00474fb0,0x004bf380,0x00474fb0
+3136,function,ECBase::ECDynArray<OnlineFeatures::Achievement>::GetCount,"ECDynArray's own out-of-line GetCount, not std::vector::size: the body is vector::size's form (mov eax,[ecx+4]; test eax,eax; ...), but the exe calls it out of line at some sites while other sites in the same unit compute the size inline, which an inline vector::size cannot give in one VC8 unit; DAODecomp's matches reproduce every site only with an out-of-line ECDynArray<T>::GetCount (PROVEN by codegen for 0x00474FB0 and 0x00479930, the others by the same pattern; decomp-agent, 2026-12-08, reversing batch 8).",0x00474f80,0x00853db0,0x00474f80
+3137,function,ECBase::ECDynArray<AddInRecord>::GetCount,"ECDynArray's own out-of-line GetCount, not std::vector::size: the body is vector::size's form (mov eax,[ecx+4]; test eax,eax; ...), but the exe calls it out of line at some sites while other sites in the same unit compute the size inline, which an inline vector::size cannot give in one VC8 unit; DAODecomp's matches reproduce every site only with an out-of-line ECDynArray<T>::GetCount (PROVEN by codegen for 0x00474FB0 and 0x00479930, the others by the same pattern; decomp-agent, 2026-12-08, reversing batch 8).",0x00474fb0,0x004bf380,0x00474fb0
 3138,function,Messages::MessageFactoryEntry::~MessageFactoryEntry,,0x00474fd0,0x004bf3a0,0x00474fd0
 3139,function,ReConnectMessage::Create,,0x00475040,0x0084fe20,0x00475040
 3140,function,Online::HttpRecord::~HttpRecord,,0x004750a0,0x0084fe80,0x004750a0
@@ -3229,8 +3229,8 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 3228,function,"std::list<std::pair<std::wstring,std::wstring>>::_Buynode",,0x00479850,0x00853d90,0x00479850
 3229,function,"std::list<std::pair<std::wstring,std::wstring>>::_Buynode",,0x00479870,0x00769170,0x00479870
 3230,function,Catch_All@004798ec,,0x004798ec,0x007691ec,0x004798ec
-3231,function,std::vector<OnlineRec24>::size,,0x00479910,0x00744350,0x00479910
-3232,function,std::vector<AddInItem>::size,,0x00479930,0x00552d80,0x00479930
+3231,function,ECBase::ECDynArray<OnlineRec24>::GetCount,"ECDynArray's own out-of-line GetCount, not std::vector::size: the body is vector::size's form (mov eax,[ecx+4]; test eax,eax; ...), but the exe calls it out of line at some sites while other sites in the same unit compute the size inline, which an inline vector::size cannot give in one VC8 unit; DAODecomp's matches reproduce every site only with an out-of-line ECDynArray<T>::GetCount (PROVEN by codegen for 0x00474FB0 and 0x00479930, the others by the same pattern; decomp-agent, 2026-12-08, reversing batch 8).",0x00479910,0x00744350,0x00479910
+3232,function,ECBase::ECDynArray<AddInItem>::GetCount,"ECDynArray's own out-of-line GetCount, not std::vector::size: the body is vector::size's form (mov eax,[ecx+4]; test eax,eax; ...), but the exe calls it out of line at some sites while other sites in the same unit compute the size inline, which an inline vector::size cannot give in one VC8 unit; DAODecomp's matches reproduce every site only with an out-of-line ECDynArray<T>::GetCount (PROVEN by codegen for 0x00474FB0 and 0x00479930, the others by the same pattern; decomp-agent, 2026-12-08, reversing batch 8).",0x00479930,0x00552d80,0x00479930
 3233,function,Gff4::BlockRef::GetStringById,,0x00479960,0x004ec2e0,0x00479960
 3234,function,Gff4::BlockRef::SetStringById,,0x004799e0,0x004db5b0,0x004799e0
 3235,function,std::list<std::wstring>::_Buynode,,0x00479a50,0x004cae10,0x00479a50
@@ -9757,7 +9757,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 9756,function,"std::uninitialized_fill_n<std::pair<std::wstring,std::wstring>*,unsigned int,std::pair<std::wstring,std::wstring>>",,0x005b53d0,0x004ed9c0,0x005b53d0
 9757,function,"std::vector<std::pair<std::wstring,std::wstring>>::_Destroy",,0x005b5410,0x004edb70,0x005b5410
 9758,function,XML_Document_Node::~XML_Document_Node,,0x005b5430,0x007b49f0,0x005b5430
-9759,function,std::vector<GraphicsStructures::ModelNodeRecord>::_Buy,,0x005b5550,0x004ef320,0x005b5550
+9759,function,"std::vector<std::pair<std::wstring,std::wstring>>::_Buy",,0x005b5550,0x004ef320,0x005b5550
 9760,function,,,0x005b55b0,0x004ee3e0,0x005b55b0
 9761,function,,,0x005b57a0,0x004ee5d0,0x005b57a0
 9762,function,,,0x005b585c,0x004ee68c,0x005b585c
