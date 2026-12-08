@@ -100546,7 +100546,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 100545,data,,,0x00c31874,0x00c22f84,0x00c31874
 100546,data,SpeedTree::GetInstanceWindMatrices::s_guard,Init guard of s_windMatrices,0x00c3187c,0x00c22f8c,0x00c3187c
 100547,data,Graphics::ISceneInstance::UpdateSky::s_skyHold,,0x00c31880,0x00c22f90,0x00c31880
-100548,data,Graphics::ISceneInstance::UpdateSky::s_skyHoldCapture,,0x00c31881,0x00c22f91,0x00c31881
+100548,data,Graphics::s_skyHoldCapture,"Byte: UpdateSky's (0x00538FA0) capture flag, read at 0x005390BB (when 1 with 0x00C31880 also 1, the sky block's fields are saved to 0x00BF77C0..) and cleared at 0x00539251. It was Graphics::ISceneInstance::UpdateSky::s_skyHoldCapture: a namespace-scope global, not a function-local static. The clear stays in place behind fld [eax+0x7C] at the end of its block, where VC8 hoists the store for a function-local static and keeps it only for a variable with external linkage (decomp-agent's test units; DAODecomp's UpdateSky matches byte for byte with it at namespace scope). The exe holds no name, so the Graphics qualifier is INFERRED, after its neighbour Graphics::g_fogOverrideEnabled (0x00C31882) and the ShadowMaps precedent (ID 95712) (decomp-agent, 2026-12-08)",0x00c31881,0x00c22f91,0x00c31881
 100549,data,Graphics::g_fogOverrideEnabled,,0x00c31882,0x00c22f92,0x00c31882
 100550,data,Graphics::ISceneInstance::UpdateSky::s_savedFogIntensity,,0x00c31884,0x00c22f94,0x00c31884
 100551,data,Graphics::ISceneInstance::UpdateSky::s_savedFogZenith,,0x00c31888,0x00c22f98,0x00c31888
