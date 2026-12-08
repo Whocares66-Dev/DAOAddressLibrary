@@ -11731,7 +11731,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 11730,function,AcceptTOSMessage::Create,,0x006199c0,0x0062bb10,0x006199c0
 11731,function,HandleOptionChangesMessage::Create,,0x00619a20,0x0062bb70,0x00619a20
 11732,function,SetForwardingIdMessage::Create,,0x00619a80,0x0062bbd0,0x00619a80
-11733,function,GUI::GUIScene::GetClassInfo,,0x00619af0,0x005f8eb0,0x00619af0
+11733,function,GUI::GUIScene::StaticClassInfo,"The out-of-line copy of GUIScene's inline static class-info accessor: under its guard 0x00C33C90 (StaticClassInfo::s_guard) it links SmartObject's and MessageObserver's class nodes, sets GUIScene::s_classInfo.parent (0x00BFD6A0) := SmartObject 0x00BF047C, and returns &s_classInfo 0x00BFD69C. Same shape as CClientExoApp::StaticClassInfo 0x005D4A50. The virtual GetClassInfo (ID 11842, 0x0061CAE0) is a jmp here. It was GUI::GUIScene::GetClassInfo until 2026-12-08 (decomp-agent)",0x00619af0,0x005f8eb0,0x00619af0
 11734,function,DoLoginMessage::GetType,,0x00619b50,0x0062bc40,0x00619b50
 11735,function,DoLoginMessage::Clone,,0x00619b80,0x0062bc70,0x00619b80
 11736,function,DoLoginMessage::InitType,,0x00619bf0,0x0062bce0,0x00619bf0
@@ -11840,7 +11840,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 11839,function,GUI::GUIScene::RegisterClass,,0x0061c9b0,0x005f8f40,0x0061c9b0
 11840,function,GUI::GUIScene::GUIScene,,0x0061c9d0,0x005f8f60,0x0061c9d0
 11841,function,GUI::GUIScene::`scalar deleting destructor'`adjustor{8}',,0x0061cad0,0x005f9070,0x0061cad0
-11842,function,GUI::GUIScene::GetClassInfo,"No code of its own: one jmp to the function of the same name at 0x00619AF0 (ID 11733), whose callers pass their arguments the same way. Whether the source has it as a function of its own is not known: many such forwarders are (2026-12-02) (decomp-agent, 2026-11-20)",0x0061cae0,0x005f9080,0x0061cae0
+11842,function,GUI::GUIScene::GetClassInfo,"The virtual: no code of its own, one jmp to GUI::GUIScene::StaticClassInfo at 0x00619AF0 (ID 11733), the out-of-line copy of the inline static accessor, which 204 callers call directly (decomp-agent, 2026-11-20; 2026-12-08)",0x0061cae0,0x005f9080,0x0061cae0
 11843,function,GUI::GUIScene::Clone,,0x0061caf0,0x005f9260,0x0061caf0
 11844,function,"SmartData::Attribute<ECBase::ECDynArray<GUIISOEntry*>,SmartData::IndexedPointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::Attribute",,0x0061cb60,0x0062eaa0,0x0061cb60
 11845,function,GUI::GUILogin::GUILogin,,0x0061cbe0,0x0062eb20,0x0061cbe0
@@ -101075,7 +101075,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 101074,data,,,0x00c33c6c,0x00c21c1c,0x00c33c6c
 101075,data,g_lodManager.updatePending,,0x00c33c7c,0x00c21c2c,0x00c33c7c
 101076,data,,,0x00c33c80,0x00c21c30,0x00c33c80
-101077,data,GUI::GUIScene::StaticClassInfo::s_guard,"Guard word (4 bytes, bit 0) of GUIScene's class node: GetClassInfo 0x00619AF0 tests it at 0x00619AF5 and on the first call links the base chain and stores GUIScene::s_classInfo.parent (0x00BFD6A0) := SmartObject 0x00BF047C; returns 0x00BFD69C [C].",0x00c33c90,0x00c1f284,0x00c33c90
+101077,data,GUI::GUIScene::StaticClassInfo::s_guard,"Guard word (4 bytes, bit 0) of GUIScene's class node: StaticClassInfo 0x00619AF0 tests it at 0x00619AF5 and on the first call links the base chain and stores GUIScene::s_classInfo.parent (0x00BFD6A0) := SmartObject 0x00BF047C; returns 0x00BFD69C [C].",0x00c33c90,0x00c1f284,0x00c33c90
 101078,data,DoLoginMessage::GetType::s_guard,"Bit 0 guard of GetType's one-time write of DoLoginMessage::s_classInfo.parent; the same bit is tested by InitType, RegisterHandler_DoLoginMessage, which inline the same link.",0x00c33c94,0x00c1fd90,0x00c33c94
 101079,data,DoLoginMessage::GetName::s_name,"The function-static string (0x1c bytes, an ECString) GetName builds once from its literal and returns by address; an atexit destructor frees it",0x00c33c98,0x00c1fd94,0x00c33c98
 101080,data,DoLoginMessage::GetName::s_guard,Bit 0 guard of GetName's function-static string DoLoginMessage::GetName::s_name; the atexit destructor clears it,0x00c33cb4,0x00c1fdb0,0x00c33cb4
