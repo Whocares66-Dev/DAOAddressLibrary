@@ -515,7 +515,6 @@ SoundProjectMap,Audio,"0x005b8b40 SoundProjectMap::SoundProjectMap: the engine s
 SpeedTree::FartherFromPoint,Rendering,"0x0052d530 SpeedTree::FartherFromPoint::operator(): model LOD slots and budget, effect pool, materials, trees, placed models with lightmaps"
 Stage,Conversation,0x007d18a0 Stage::GetPlaceCount: a cutscene .stg stage: places and cameras (Stage::GetPlacePose is Conversation; CUTSCENES.md)
 String,Core,"0x00413170 String::TextToInt: engine base library: containers, strings, math, name hashing, cpu detection, locale formatting (generic code with users in many subsystems)"
-StringHandlePair,Core,0x0069f780 StringHandlePair::~StringHandlePair: callers are CCCreature::SoundSetData::InsertName: a generic name and handle pair
 StringMap<?>,Core,"0x00569ba0 StringMap<?>::GetValueOrDefault: engine base library: containers, strings, math, name hashing, cpu detection, locale formatting (generic code with users in many subsystems)"
 StringMap<std::vector<Math::Vector4f>>,Core,"0x0056de80 StringMap<std::vector<Math::Vector4f>>::~StringMap: engine base library: containers, strings, math, name hashing, cpu detection, locale formatting (generic code with users in many subsystems)"
 SwapRemoveList,Core,"0x006aec30 SwapRemoveList::Remove: engine base library: containers, strings, math, name hashing, cpu detection, locale formatting (generic code with users in many subsystems)"
@@ -563,7 +562,7 @@ MapExploredGrid,World,"0x007C9690 IsCellInGrid: the explored-cell grid; its othe
 MapPathSearch,World,0x007C57E0 PopLowestCost: the world map's path search; its constructor 0x007C70B0 and the other two are already World
 SpellRimSlots,Resources,"0x00706EF0 ReleaseById: nine slots of RIM resource packages: WaitUntilLoaded 0x00706390 polls ECResMan::ResMan::GetRimLoadState, ReleaseById calls RimRefCount::Release (Resources); OnScriptEvent 0x00707000 releases one on event 0x3F0"
 TreeInstance,World,"0x00A28620: a tree placed in a level's layout, beside TreeInstanceArray (World) and IRoomLayout::ReadTreeInstances 0x00A28D50 (World)"
-World::HitResult,World,"0x00648B10: the result of the World class's ray casts (World::Raycast 0x006497A0, RaycastClosest 0x00648C60), which the World rule places"
+World::RaycastHit,World,"0x00648B10: the result of the World class's ray casts (World::Raycast 0x006497A0, RaycastClosest 0x00648C60), which the World rule places"
 Gff4,Resources,"0x004753C0 Gff4::ReadChildString: the engine's GFF4 reader and writer, beside CExoGFF (both readings); the save-profile schema definitions (Gff4::DefineSaveprofile*, IDs 3460-3464, 3483, 3485) are Online's use of it"
 WideStringStream,Core,"the engine's wrapper around a std::wstringstream (an inferred class name, 2026-11-24): its members sit with CpuFeatures, not in the library; decomp-agent's translation-unit mapper reads this column"
 WStringMap<*,Core,"the engine's keyed map template (a std::map<ECString, T>, a key string and a default value; 2026-11-24): engine base library, as ECBase::*"

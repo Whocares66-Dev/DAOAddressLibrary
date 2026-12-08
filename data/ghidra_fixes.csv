@@ -4768,7 +4768,7 @@ address,what,value,why
 0x0063BA50,signature,void __thiscall f(void *this),"destructor body called by 0x0063BF43, plain ret"
 0x0063BF40,signature,"void * __thiscall f(void *this, unsigned char flags)","scalar deleting destructor, ret 4, flag tested at 0x0063BF48"
 0x0063DD70,signature,"void __thiscall f(void *this, void *owner)","ret 4, ecx = container head, compares node value +0x10 with the argument 0x0063DE2A"
-0x00648C60,signature,"bool __thiscall f(void *this, HitResult *record, float *p0, float *p1, unsigned int mask)","ret 0x10, ecx passed on to World::ClassifyHit 0x00648D46; a void * here is the class DAODecomp's matching definition gives"
+0x00648C60,signature,"bool __thiscall f(void *this, World::RaycastHit *record, float *p0, float *p1, unsigned int mask)","ret 0x10, ecx passed on to World::ClassifyHit 0x00648D46; a void * here is the class DAODecomp's matching definition gives"
 0x00648FC0,signature,"void __stdcall f(void *ids, void *p0, void *p1, unsigned int mask)","ret 0x10, ecx written (0x00648FF7) before read"
 0x00649BE0,signature,"bool __thiscall f(void *this, void *object)","ret 4, ecx = set object, returns 1/0 (0x00649C17)"
 0x0064B2E0,signature,void * __thiscall f(void *this),"constructor, plain ret, returns this (0x0064B3E3)"
@@ -6653,7 +6653,7 @@ address,what,value,why
 0x00601E40,signature,void __thiscall f(void *this),prototype from ret N and the reads of ecx/stack at 0x00601E40 (ID 11098)
 0x00602650,signature,"void __thiscall f(void *this, int a, int b)",prototype from ret N and the reads of ecx/stack at 0x00602650 (ID 11099)
 0x00602780,signature,void __stdcall f(void *name),prototype from ret N and the reads of ecx/stack at 0x00602780 (ID 11100)
-0x00602B70,signature,unsigned char __stdcall f(void *resource),prototype from ret N and the reads of ecx/stack at 0x00602B70 (ID 11102)
+0x00602B70,signature,"unsigned char __thiscall f(void *this, void *resource)","ret 4; ecx is not read, but its one caller loads it (0x006034DC mov ecx,eax, the CCModule from CClientExoApp::GetModule): thiscall (ID 11102)"
 0x00602DC0,signature,"void * __thiscall f(void *this, AreaListEntry *other)",prototype from ret N and the reads of ecx/stack at 0x00602DC0 (ID 11103); a void * here is the class DAODecomp's matching definition gives
 0x00602E30,signature,"void __cdecl f(int first, int last, int val)",prototype from ret N and the reads of ecx/stack at 0x00602E30 (ID 11104)
 0x00602E90,signature,"int __cdecl f(int first, int last, int destEnd)",prototype from ret N and the reads of ecx/stack at 0x00602E90 (ID 11105)
@@ -6874,7 +6874,7 @@ address,what,value,why
 0x0062A150,signature,bool __thiscall f(void *this),prototype from ret N and the reads of ecx/stack at 0x0062A150 (ID 12110)
 0x0062A180,signature,"void * __thiscall f(void *this, unsigned int offset, unsigned int unused)",prototype from ret N and the reads of ecx/stack at 0x0062A180 (ID 12111)
 0x0062A1A0,signature,"unsigned char __cdecl f(void *file, unsigned int offset)",prototype from ret N and the reads of ecx/stack at 0x0062A1A0 (ID 12112)
-0x0062A1B0,signature,"void __stdcall f(void *abilityInstance, void *itemTemplate)",prototype from ret N and the reads of ecx/stack at 0x0062A1B0 (ID 12113)
+0x0062A1B0,signature,"void __thiscall f(void *this, void *abilityInstance, void *itemTemplate)","ret 8; ecx is not read, but its one caller sets it (0x0062DA31 mov ecx,ebx, the CreatureAbilities): thiscall (ID 12113)"
 0x0062A260,signature,"void * __thiscall f(void *this, unsigned int fieldId, void *defaultValue)",prototype from ret N and the reads of ecx/stack at 0x0062A260 (ID 12114)
 0x0062A2C0,signature,"void * __cdecl f(void *first, void *last, void *dest)",prototype from ret N and the reads of ecx/stack at 0x0062A2C0 (ID 12115)
 0x0062A300,signature,"void * __stdcall f(int abilityId, void *instanceList, void *itemTag)",prototype from ret N and the reads of ecx/stack at 0x0062A300 (ID 12116)
@@ -6991,7 +6991,7 @@ address,what,value,why
 0x006486E0,signature,bool __thiscall f(void *this),SaveGame::PrepareTemplates: ecx read as this
 0x006488A0,signature,char __thiscall f(void *this),SaveGame::ParseData: ecx read as this
 0x006489A0,signature,void __thiscall f(void *this),SaveGame::CreateFile: ecx read as this
-0x00648B10,signature,void __thiscall f(void *this),World::HitResult::HitResult: ecx read as this
+0x00648B10,signature,void __thiscall f(void *this),World::RaycastHit::RaycastHit: ecx read as this
 0x00648BD0,signature,"void __stdcall f(void *outHits, void *from, void *to, unsigned int mask, unsigned int flag)",World::CollectRayHits: see proto
 0x00648C00,signature,"void __stdcall f(void *outHits, void *centre, float radius, unsigned int mask)",World::OverlapSphere: see proto
 0x00648C30,signature,bool __thiscall f(void *this),std::vector<Math::CollisionOutputParameter>::empty: ecx read as this
@@ -7229,7 +7229,7 @@ address,what,value,why
 0x006ACBC0,signature,bool __thiscall CCCreature::CanLevelUp(void* this),ecx read at 0x006ACBF2; al returned at 0x006ACE86/0x006ACE8A; Ghidra shows void __fastcall(int)
 0x006ACF60,signature,"bool __thiscall CCCreature::MeetsItemPropertyCondition(void* this, void* item, uint propertyIndex)","ret 8; setz bl / mov al,bl at 0x006AD0F1-0x006AD101; Ghidra shows void return"
 0x006AD360,convention,__stdcall,"ret 0xC, ecx not read; Ghidra shows a plain cdecl-like prototype"
-0x006AD360,signature,"void* __stdcall std::list<std::pair<std::wstring,Resources>>::_Buynode(void* next, void* prev, void* value)",ret 0xC; returns the node in eax at 0x006AD3C6
+0x006AD360,signature,"void* __stdcall std::list<std::pair<const ECBase::ECString,Resources>>::_Buynode(void* next, void* prev, void* value)",ret 0xC; returns the node in eax at 0x006AD3C6
 0x006AD400,signature,"void* __thiscall ECBase::ECList<?>::GetPrev(void* this, void* cursor)",ret 4; returns node+8 or this+0xC
 0x006D1850,signature,"bool __thiscall SaveLoadProxy::ImportHeroFromSave(void* this, uint heroIndex, uint saveIndex, bool appearanceOnly, bool refreshSaves)",ret 0x10; args at [esp+0x14..0x20] after four pushes; Ghidra drops saveIndex's role (reuses param_2) and names the 4th param_4
 0x006EBC70,convention,__thiscall,"ecx read at 0x006EBC74 (this = Journal), ret 4; Ghidra shows no this"
@@ -8554,10 +8554,10 @@ address,what,value,why
 0x00747BA0,signature,"void __thiscall f(void *this, const void *name)","0x00747BA0: ecx to edi, ret 4"
 0x00747C40,signature,"void __thiscall f(void *this, float gore)","0x00747C40: fst [ecx+0x180], ret 4"
 0x007494D0,signature,"void __stdcall f(int a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12, int a13, int a14, int a15, int a16, int a17, int a18, int a19, int a20, int a21, int a22, int a23, int a24, int a25, int a26, int a27, int a28, int a29, int a30, int a31, int a32, int a33, int a34, int a35, int a36, int a37, int a38, int a39, int a40, int a41, int a42, int a43, int a44, int a45, int a46, void *parts)","0x007494D0-0x00749590: ret0xc0, ecx not read as this"
-0x007498F0,signature,"bool __stdcall f(void *out, int row, int tableId)","0x007498F0-0x007499B0: ret0xc, ecx not read as this"
-0x007499B0,signature,"bool __stdcall f(void *out, int row, int tableId, void *mergeFn)","0x007499B0-0x00749AE0: ret0x10, ecx not read as this"
-0x00749AE0,signature,"bool __stdcall f(void *out, int row)","0x00749AE0-0x00749B10: ret8, ecx not read as this"
-0x00749B10,signature,"bool __stdcall f(void *out, int row)","0x00749B10-0x00749B40: ret8, ecx not read as this"
+0x007498F0,signature,"bool __thiscall f(void *this, void *out, int row, int tableId)","0x007498F0-0x007499B0: ret0xc; ecx is kept and passed on to 0x00749600 (0x00749921 mov esi,ecx, 0x00749953 mov ecx,esi), the CAppearance its callers pass"
+0x007499B0,signature,"bool __thiscall f(void *this, void *out, int row, int tableId, void *mergeFn)","0x007499B0-0x00749AE0: ret0x10; ecx is kept and passed on (0x007499FF mov esi,ecx), the CAppearance its callers pass"
+0x00749AE0,signature,"bool __thiscall f(void *this, void *out, int row)","0x00749AE0-0x00749B10: ret8; ecx passed through untouched, the CAppearance (CAppearance::LoadSlotTints 0x00749BE9)"
+0x00749B10,signature,"bool __thiscall f(void *this, void *out, int row)","0x00749B10-0x00749B40: ret8; ecx passed through untouched, the CAppearance (CAppearance::LoadSlotTints)"
 0x00749B40,signature,"bool __thiscall f(void *this, void *dest)","0x00749B40-0x00749B60: ret4, ecx read as this"
 0x00749B60,signature,"bool __thiscall f(void *this, void *dest)","0x00749B60-0x00749B80: ret4, ecx read as this"
 0x00749B80,signature,"bool __thiscall f(void *this, void *dest)","0x00749B80-0x00749BA0: ret4, ecx read as this"
@@ -11405,7 +11405,7 @@ address,what,value,why
 0x006F6B20,signature,"void * __thiscall f(void *this, unsigned int flags)","deleting destructor or its adjustor thunk (vftable slot 4): this in ecx, the flag on the stack, ret 4 (the thunks tail-jump with ecx adjusted)"
 0x006F6B30,signature,void * __thiscall f(void *this),"vftable slot 0: a tail jmp to the cdecl static class info getter 0x006EAEE0, ecx unused"
 0x006F7070,signature,void __thiscall f(void *this),"this in ecx, no stack arguments, plain ret (or a tail jmp)"
-0x006F82B0,signature,"void * __thiscall f(void *this, PlotDestinationMap *source)",ret 4; a void * here is the class DAODecomp's matching definition gives
+0x006F82B0,signature,"void * __thiscall f(void *this, Map<ECBase::ECString,ECBase::ECDynArray<ECBase::ECString>> *source)",ret 4; a void * here is the class DAODecomp's matching definition gives
 0x006F8320,signature,"void * __thiscall f(void *this, Journal *source)",ret 4; a void * here is the class DAODecomp's matching definition gives
 0x006F8510,signature,"void * __thiscall f(void *this, unsigned int flags)","deleting destructor or its adjustor thunk (vftable slot 4): this in ecx, the flag on the stack, ret 4 (the thunks tail-jump with ecx adjusted)"
 0x006F8530,signature,void * __thiscall f(void *this),"vftable slot 1: ecx = this, plain ret"
@@ -18604,7 +18604,7 @@ address,what,value,why
 0x004F3050,convention,__thiscall,reads ecx as this; ret 8
 0x004F2F60,convention,__stdcall,ecx is not read before it is pushed and overwritten; ret 0xC
 0x004D4F80,signature,"void __thiscall Math::Sphere::SetCenterRadius(void* this, const void* centerRadius)",ret 4 at 0x004D4F9B
-0x004D5120,signature,"void* __thiscall Gff4::ListReader::GetStructReader(void* this, void* out, unsigned int index)",ret 8 at 0x004D5144; the caller at 0x0057F0FA pushes one more word than this pops (not explained)
+0x004D5120,signature,"void* __thiscall Gff4::ListReader::GetGenericRef(void* this, void* out, unsigned int index)",ret 8 at 0x004D5144; the caller at 0x0057F0FA pushes one more word than this pops (not explained)
 0x004E6FC0,signature,"void __cdecl Resource::RegisterProcessor(const void* extension, void* processor)",plain ret 0x004E7021
 0x004F2EC0,signature,void* __thiscall ECBase::ECDynArray<Math::VectorUA4f>::DataOrNull(void* this),plain ret 0x004F2EF0
 0x004F2F00,signature,"void* __thiscall Core::MapTryFind<unsigned int,?>(void* this, void* out, const unsigned int* key)",ret 8 at 0x004F2F5D

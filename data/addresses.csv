@@ -4993,7 +4993,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 4992,function,TransformPositionInPlace,,0x004d4ff0,0x0081cf10,0x004d4ff0
 4993,function,,,0x004d5070,0x0081b050,0x004d5070
 4994,function,Gff4::StructReader::StructReader,,0x004d50e0,0x006a6ed0,0x004d50e0
-4995,function,Gff4::ListReader::GetStructReader,,0x004d5120,0x0081b0c0,0x004d5120
+4995,function,Gff4::ListReader::GetGenericRef,,0x004d5120,0x0081b0c0,0x004d5120
 4996,function,,,0x004d5150,0x0081b0f0,0x004d5150
 4997,function,,,0x004d5190,0x0081b130,0x004d5190
 4998,function,Gff4::TemplateView::GetLabel,Returns the struct label (dword 0 of the 16-byte template record at +8) or -1 when there is no record.,0x004d51d0,0x0081b170,0x004d51d0
@@ -11100,7 +11100,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 11099,function,CCModule::SetNamedSlot,,0x00602650,0x004f0be0,0x00602650
 11100,function,CCModule::PreloadCifResources,"Finds ""<uid>.cif"" (Resources::FindNoWait) for each enabled add-in extending the module (CollectEnabledAddInNames, decorated) and, when online features' +0x6D1C is set, each offer's (GetAddInUidsForModule), and keeps those found in +0x470 for ReadCifAreaLists",0x00602780,0x004f0d10,0x00602780
 11101,function,CCModule::ForScript_LinkAreaMiniMaps,,0x00602af0,0x004f1080,0x00602af0
-11102,function,ECResMan::ReloadModelInstances,,0x00602b70,0x004f1100,0x00602b70
+11102,function,CCModule::ReloadModelInstances,,0x00602b70,0x004f1100,0x00602b70
 11103,function,CCModule::AreaListEntry::AreaListEntry,,0x00602dc0,0x004f1350,0x00602dc0
 11104,function,"std::fill<CCModule::AreaListEntry*,CCModule::AreaListEntry>",,0x00602e30,0x004f13c0,0x00602e30
 11105,function,"std::_Copy_backward<CCModule::AreaListEntry*,CCModule::AreaListEntry*>",,0x00602e90,0x004f1420,0x00602e90
@@ -12111,7 +12111,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 12110,function,"ECBase::ECDynArray<std::pair<unsigned int,unsigned int>>::IsEmpty",,0x0062a150,0x00580e30,0x0062a150
 12111,function,Gff4::Block::GetBlockDataChecked,,0x0062a180,0x0052b750,0x0062a180
 12112,function,Gff4::Block::ReadByte,,0x0062a1a0,0x00580e60,0x0062a1a0
-12113,function,AbilityInstance::ReadItemDisplay,,0x0062a1b0,0x00580e70,0x0062a1b0
+12113,function,CreatureAbilities::ReadItemDisplay,,0x0062a1b0,0x00580e70,0x0062a1b0
 12114,function,Gff4::BlockRef::GetWideStringPointer,,0x0062a260,0x0052b990,0x0062a260
 12115,function,"std::_Uninit_copy<SmartData::Attribute<AbilityInstance*,SmartData::PointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>*,SmartData::Attribute<AbilityInstance*,SmartData::PointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>*>",,0x0062a2c0,0x00580f50,0x0062a2c0
 12116,function,CreatureAbilities::FindInList,"Static (stdcall, ret 0xC; ecx is never read, set from the list argument at 0x0062A308): walks an instance list for the ability id. Its six callers are all CreatureAbilities members (HasItemAbilitySource, CanUseItem, DetachInstanceCooldown, FindInstance, RemoveAbility, AddOrUpdateInstance).",0x0062a300,0x00580f90,0x0062a300
@@ -12194,7 +12194,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 12193,function,CCCreatureStats::DefineCPS1Schema,,0x0062d550,0x005845e0,0x0062d550
 12194,function,CCCreatureStats::BuildCPS1Template,,0x0062d6d0,0x00584760,0x0062d6d0
 12195,function,CreatureAbilities::AddOrUpdateInstance,,0x0062d760,0x005847f0,0x0062d760
-12196,function,AbilityChains::CreateAbilityInstance,,0x0062d960,0x005849f0,0x0062d960
+12196,function,CreatureAbilities::CreateAbilityInstance,,0x0062d960,0x005849f0,0x0062d960
 12197,function,AbilityChains::Clear,,0x0062da80,0x00584b10,0x0062da80
 12198,function,AbilityChains::CreateNode,,0x0062dab0,0x00584b40,0x0062dab0
 12199,function,AbilityChains::AddNodeRecursive,,0x0062db40,0x00584bd0,0x0062db40
@@ -12696,7 +12696,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 12695,function,SaveGame::ParseData,,0x006488a0,0x00530df0,0x006488a0
 12696,function,SaveGame::CreateFile,,0x006489a0,0x00530ef0,0x006489a0
 12697,retired,,,,,
-12698,function,World::HitResult::HitResult,,0x00648b10,0x00531060,0x00648b10
+12698,function,World::RaycastHit::RaycastHit,,0x00648b10,0x00531060,0x00648b10
 12699,function,World::CurrentScene,,0x00648b30,0x00531170,0x00648b30
 12700,function,World::ClassifyHit,,0x00648b70,0x005311b0,0x00648b70
 12701,function,World::CollectRayHits,,0x00648bd0,0x00531210,0x00648bd0
@@ -14375,17 +14375,17 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 14374,function,TintBlock::operator=,,0x0069f6a0,0x00590810,0x0069f6a0
 14375,function,Math::CollisionOutputParameter::~CollisionOutputParameter,,0x0069f740,0x005908b0,0x0069f740
 14376,function,MoveUpdateFrame::MoveUpdateFrame,,0x0069f750,0x005908c0,0x0069f750
-14377,function,StringHandlePair::~StringHandlePair,,0x0069f780,0x005908f0,0x0069f780
+14377,function,"std::pair<const ECBase::ECString,Resources>::~pair",,0x0069f780,0x005908f0,0x0069f780
 14378,function,StringPairEntry::operator=,,0x0069f7e0,0x00590950,0x0069f7e0
 14379,function,SyncAlign::IsRatePositive,,0x0069f810,0x00590980,0x0069f810
 14380,function,SyncAlign::IsRateNegative,,0x0069f840,0x005909b0,0x0069f840
 14381,function,CreaturePool::CreaturePool(const std::wstring&),,0x0069f870,0x005909e0,0x0069f870
 14382,function,ClampedUnitFloat::SetValue,,0x0069f8d0,0x00590a40,0x0069f8d0
 14383,function,CCCreature::StaticClassInfo,,0x0069f930,0x00590aa0,0x0069f930
-14384,function,"StringHandlePair::StringHandlePair(const std::wstring&,const void*)",,0x0069f990,0x00590b00,0x0069f990
+14384,function,"std::pair<const ECBase::ECString,Resources>::pair",,0x0069f990,0x00590b00,0x0069f990
 14385,function,Gff4::BlockRef::SetReferenceNull,,0x0069f9f0,0x00590b60,0x0069f9f0
 14386,function,ItemRepository::CountItemsIf,,0x0069fa00,0x00590b70,0x0069fa00
-14387,function,StringHandlePair::StringHandlePair(const StringHandlePair&),,0x0069fab0,0x00590c20,0x0069fab0
+14387,function,"std::pair<const ECBase::ECString,Resources>::pair(const std::pair<const ECBase::ECString,Resources>&)",,0x0069fab0,0x00590c20,0x0069fab0
 14388,function,std::vector<TintBlock>::size,,0x0069fb10,0x00590c80,0x0069fb10
 14389,function,"SmartData::Attribute<short,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::Attribute",,0x0069fb40,0x00590cb0,0x0069fb40
 14390,function,std::_Allocate<TintBlock>,,0x0069fb80,0x00590d10,0x0069fb80
@@ -14711,7 +14711,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 14710,function,FindInListByAttribute0x58,,0x006ad2a0,0x0059e4d0,0x006ad2a0
 14711,function,ClassRank::`scalar deleting destructor',,0x006ad320,0x0059e550,0x006ad320
 14712,function,PortraitProperties::`scalar deleting destructor',,0x006ad340,0x0059e570,0x006ad340
-14713,function,"std::list<std::pair<std::wstring,Resources>>::_Buynode",,0x006ad360,0x0059e590,0x006ad360
+14713,function,"std::list<std::pair<const ECBase::ECString,Resources>>::_Buynode",,0x006ad360,0x0059e590,0x006ad360
 14714,function,,,0x006ad3dc,0x0059e60c,0x006ad3dc
 14715,function,ECBase::ECList<?>::GetPrev,,0x006ad400,0x0059e630,0x006ad400
 14716,function,DefaultSet<?>::Begin,,0x006ad480,0x007b9870,0x006ad480
@@ -15161,14 +15161,14 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 15160,function,Catch_All@006cbed9,,0x006cbed9,0x005bd919,0x006cbed9
 15161,function,SaveLoadProxy::ChooseHero,,0x006cbf10,0x005bd950,0x006cbf10
 15162,function,SaveLoadProxy::ReadMetaTimePlayed,,0x006cc040,0x005bda80,0x006cc040
-15163,function,HeroInfo::ReadMetaName,,0x006cc090,0x005bdad0,0x006cc090
+15163,function,SaveLoadProxy::ReadMetaName,,0x006cc090,0x005bdad0,0x006cc090
 15164,function,SaveLoadProxy::ReadMetaAreaName,,0x006cc130,0x005bdb70,0x006cc130
 15165,function,SaveLoadProxy::ReadMetaSaveName,,0x006cc1d0,0x005bdc10,0x006cc1d0
 15166,function,SaveLoadProxy::ReadMetaStoryText,,0x006cc270,0x005bdcb0,0x006cc270
 15167,function,SaveLoadProxy::ReadMetaClass,,0x006cc300,0x005bdd40,0x006cc300
-15168,function,HeroInfo::ReadMetaRace,,0x006cc440,0x005bde80,0x006cc440
-15169,function,HeroInfo::ReadMetaGender,,0x006cc570,0x005bdfb0,0x006cc570
-15170,function,HeroInfo::ReadMetaBackground,,0x006cc6a0,0x005be0e0,0x006cc6a0
+15168,function,SaveLoadProxy::ReadMetaRace,,0x006cc440,0x005bde80,0x006cc440
+15169,function,SaveLoadProxy::ReadMetaGender,,0x006cc570,0x005bdfb0,0x006cc570
+15170,function,SaveLoadProxy::ReadMetaBackground,,0x006cc6a0,0x005be0e0,0x006cc6a0
 15171,function,SaveLoadProxy::FindResumePath,,0x006cc8c0,0x005be300,0x006cc8c0
 15172,function,SaveFileInfo::SaveFileInfo,,0x006cca00,0x005be440,0x006cca00
 15173,function,SaveFileInfo::`scalar deleting destructor',,0x006ccf10,0x005be950,0x006ccf10
@@ -15640,7 +15640,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 15639,function,"std::vector<SmartData::Attribute<TlkString,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>::clear",,0x006f0030,0x005e1ab0,0x006f0030
 15640,function,"std::_Unguarded_partition<CodexEntry**,CodexEntryNameLess>",,0x006f0070,0x005e1af0,0x006f0070
 15641,function,"std::_Make_heap<CodexEntry**,int,CodexEntry*,CodexEntryNameLess>",,0x006f0640,0x005e20c0,0x006f0640
-15642,function,"Journal::MapTryFind<ECBase::ECString,ECBase::ECDynArray<ECBase::ECString>>",,0x006f0680,0x005e2100,0x006f0680
+15642,function,"Map<ECBase::ECString,ECBase::ECDynArray<ECBase::ECString>>::TryFind",,0x006f0680,0x005e2100,0x006f0680
 15643,function,"std::pair<ECBase::ECString const,ECBase::ECDynArray<ECBase::ECString>>::~pair",,0x006f06e0,0x005e2160,0x006f06e0
 15644,function,"std::vector<SmartData::Attribute<TlkString,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>::_Tidy","No code of its own: one jmp to the function of the same name at 0x006EF2B0 (ID 15593), whose callers pass their arguments the same way. Whether the source has it as a function of its own is not known: many such forwarders are (2026-12-02) (decomp-agent, 2026-11-20)",0x006f0740,0x005e21c0,0x006f0740
 15645,function,"std::vector<SmartData::Attribute<TlkString,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>::_Tidy","No code of its own: one jmp to the function of the same name at 0x006F0740 (ID 15644), whose callers pass their arguments the same way. Whether the source has it as a function of its own is not known: many such forwarders are (2026-12-02) (decomp-agent, 2026-11-20)",0x006f0750,0x005e21d0,0x006f0750
@@ -15763,8 +15763,8 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 15762,function,PlotDestinationMap::Insert,,0x006f6090,0x005e7d20,0x006f6090
 15763,function,Journal::RegisterClass,,0x006f6110,0x005e7de0,0x006f6110
 15764,function,Journal::AddPlotDestination,,0x006f6130,0x005e7e00,0x006f6130
-15765,function,PlotDestinationMap::PlotDestinationMap,,0x006f6210,0x005e7ee0,0x006f6210
-15766,function,PlotDestinationMap::~PlotDestinationMap,,0x006f62c0,0x005e7f90,0x006f62c0
+15765,function,"Map<ECBase::ECString,ECBase::ECDynArray<ECBase::ECString>>::Map",,0x006f6210,0x005e7ee0,0x006f6210
+15766,function,"Map<ECBase::ECString,ECBase::ECDynArray<ECBase::ECString>>::~Map",,0x006f62c0,0x005e7f90,0x006f62c0
 15767,function,Journal::Journal,,0x006f6350,0x005e8020,0x006f6350
 15768,function,Journal::`scalar deleting destructor'`adjustor{28}',,0x006f6b00,0x005e87d0,0x006f6b00
 15769,function,Journal::`scalar deleting destructor'`adjustor{32}',,0x006f6b10,0x005e87e0,0x006f6b10
@@ -15785,7 +15785,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 15784,function,Catch_All@006f705c,,0x006f705c,0x005e8d2c,0x006f705c
 15785,function,Journal::~Journal,"Deletes the codex groups, plot tips, both quest lists, plot groups and conversation records, clears the giver list and the token; the orphans vector at +0x90 is only freed (the _Tidy call on ECX=this+0x90 at 0x006F7242), its entries are not deleted.",0x006f7070,0x005e8d40,0x006f7070
 15786,function,Journal::ReadFromSave,,0x006f7290,0x005e8f60,0x006f7290
-15787,function,PlotDestinationMap::PlotDestinationMap(const PlotDestinationMap&),,0x006f82b0,0x005e9f80,0x006f82b0
+15787,function,"Map<ECBase::ECString,ECBase::ECDynArray<ECBase::ECString>>::Map(const Map<ECBase::ECString,ECBase::ECDynArray<ECBase::ECString>>&)",,0x006f82b0,0x005e9f80,0x006f82b0
 15788,function,Journal::Journal(const Journal&),,0x006f8320,0x005e9ff0,0x006f8320
 15789,function,Journal::`scalar deleting destructor',,0x006f8510,0x005ea1e0,0x006f8510
 15790,function,Journal::Clone,,0x006f8530,0x005ea200,0x006f8530
@@ -17571,7 +17571,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 17570,function,CCArea::FanSearch,"The random angle J (0x00C36C10 generator, a whole number -45 to 14) is added to the angle in radians without conversion: only a (the loop angle in degrees) is multiplied by 0.01745328 (0x0073E13A fmul), J is added after (0x0073E147 fadd [esp+0x24]), so the fan's centre is the direction turned by J radians.",0x0073df70,0x00649b10,0x0073df70
 17571,function,CCArea::GetSafeLocation,,0x0073e370,0x00649f10,0x0073e370
 17572,function,CCArea::NearestFree,,0x0073e7f0,0x0064a390,0x0073e7f0
-17573,function,CCObject::RequestPath,,0x0073ea80,0x0064a620,0x0073ea80
+17573,function,CCArea::RequestPath,,0x0073ea80,0x0064a620,0x0073ea80
 17574,function,CCArea::GetAreasOfEffectAffecting,,0x0073efe0,0x0064ab80,0x0073efe0
 17575,function,CCArea::ObjectsNearCreature,,0x0073f0e0,0x0064ac80,0x0073f0e0
 17576,function,CCArea::CreaturesInTheWay,,0x0073f230,0x0064add0,0x0073f230
@@ -17795,12 +17795,12 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 17794,function,CAppearance::GetModelKind,,0x007490d0,0x00655050,0x007490d0
 17795,function,CAppearance::VariationModelName,,0x00749200,0x00655180,0x00749200
 17796,function,CAppearance::ApplySkinTintToParts,,0x007494d0,0x00655450,0x007494d0
-17797,function,TwoDimArrayCache::DeleteEntries,,0x00749590,0x00655510,0x00749590
-17798,function,TintFile::Load,,0x00749600,0x00655580,0x00749600
-17799,function,TintFile::LoadFromGdaRow,,0x007498f0,0x00655870,0x007498f0
-17800,function,TintFile::LoadFromGdaRowAndMerge,,0x007499b0,0x00655930,0x007499b0
-17801,function,TintFile::LoadMaterialTypeTint,,0x00749ae0,0x00655a60,0x00749ae0
-17802,function,TintFile::LoadTintOverride,,0x00749b10,0x00655a90,0x00749b10
+17797,function,Core::ListQueue<TwoDimArrayCache::Entry*>::DeleteEntries,,0x00749590,0x00655510,0x00749590
+17798,function,CAppearance::LoadTint,,0x00749600,0x00655580,0x00749600
+17799,function,CAppearance::LoadTintFromGdaRow,,0x007498f0,0x00655870,0x007498f0
+17800,function,CAppearance::LoadTintFromGdaRowAndMerge,,0x007499b0,0x00655930,0x007499b0
+17801,function,CAppearance::LoadMaterialTypeTint,,0x00749ae0,0x00655a60,0x00749ae0
+17802,function,CAppearance::LoadTintOverride,,0x00749b10,0x00655a90,0x00749b10
 17803,function,CAppearance::LoadSkinTint,,0x00749b40,0x00655ac0,0x00749b40
 17804,function,CAppearance::LoadTattooTint,,0x00749b60,0x00655ae0,0x00749b60
 17805,function,CAppearance::LoadBodyTint,,0x00749b80,0x00655b00,0x00749b80
@@ -32788,7 +32788,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 32787,function,AnimClip::InterpolateVectorKeys,,0x00a38c60,0x00839390,0x00a38c60
 32788,function,AnimClip::SampleRotationKeys,,0x00a38d20,0x00839450,0x00a38d20
 32789,function,AnimClip::SampleVectorKeys,,0x00a38de0,0x00839510,0x00a38de0
-32790,function,Gff4::StructReader::HasGff4Header,,0x00a38ea0,0x008395d0,0x00a38ea0
+32790,function,Gff4::ImageView::HasGff4Header,,0x00a38ea0,0x008395d0,0x00a38ea0
 32791,function,AnimClip::GetLengthMs,,0x00a38ed0,0x00839600,0x00a38ed0
 32792,function,AnimClip::HasGobAnim,,0x00a38f20,0x00839650,0x00a38f20
 32793,function,AnimClip::GetGobRotation,,0x00a38f70,0x008396a0,0x00a38f70

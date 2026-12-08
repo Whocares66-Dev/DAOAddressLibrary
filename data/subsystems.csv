@@ -11027,7 +11027,7 @@ id,subsystem,class,how
 11099,World,CCModule,name
 11100,World,CCModule,name
 11101,World,CCModule,name
-11102,Resources,ECResMan,name
+11102,World,CCModule,name
 11103,World,CCModule::AreaListEntry,name
 11104,ThirdParty:STL,std,name
 11105,ThirdParty:STL,std,name
@@ -12038,7 +12038,7 @@ id,subsystem,class,how
 12110,Core,"ECBase::ECDynArray<std::pair<unsigned int,unsigned int>>",name
 12111,Resources,Gff4::Block,name
 12112,Resources,Gff4::Block,name
-12113,Game,AbilityInstance,name
+12113,Game,CreatureAbilities,name
 12114,Resources,Gff4::BlockRef,name
 12115,ThirdParty:STL,std,name
 12116,Game,CreatureAbilities,name
@@ -12121,7 +12121,7 @@ id,subsystem,class,how
 12193,Game,CCCreatureStats,name
 12194,Game,CCCreatureStats,name
 12195,Game,CreatureAbilities,name
-12196,Game,AbilityChains,name
+12196,Game,CreatureAbilities,name
 12197,Game,AbilityChains,name
 12198,Game,AbilityChains,name
 12199,Game,AbilityChains,name
@@ -12621,7 +12621,7 @@ id,subsystem,class,how
 12694,Save,SaveGame,name
 12695,Save,SaveGame,name
 12696,Save,SaveGame,name
-12698,World,World::HitResult,name
+12698,World,World::RaycastHit,name
 12699,World,World,name
 12700,World,World,name
 12701,World,World,name
@@ -14298,17 +14298,17 @@ id,subsystem,class,how
 14374,Game,TintBlock,callers
 14375,Core,Math::CollisionOutputParameter,name
 14376,Game,MoveUpdateFrame,callers
-14377,Core,StringHandlePair,name
+14377,ThirdParty:STL,"std::pair<const ECBase::ECString,Resources>",name
 14378,Game,StringPairEntry,callers
 14379,Animation,SyncAlign,name
 14380,Animation,SyncAlign,name
 14381,World,CreaturePool,name
 14382,Core,ClampedUnitFloat,name
 14383,Game,CCCreature,name
-14384,Core,StringHandlePair,name
+14384,ThirdParty:STL,"std::pair<const ECBase::ECString,Resources>",name
 14385,Resources,Gff4::BlockRef,name
 14386,Game,ItemRepository,name
-14387,Core,StringHandlePair,name
+14387,ThirdParty:STL,"std::pair<const ECBase::ECString,Resources>",name
 14388,ThirdParty:STL,std::vector<TintBlock>,name
 14389,Data,"SmartData::Attribute<short,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>",name
 14390,ThirdParty:STL,std,name
@@ -14632,8 +14632,8 @@ id,subsystem,class,how
 14710,Game,,callers
 14711,Online,ClassRank,name
 14712,GUI,PortraitProperties,name
-14713,ThirdParty:STL,"std::list<std::pair<std::wstring,Resources>>",name
-14714,ThirdParty:STL,"std::list<std::pair<std::wstring,Resources>>",owner
+14713,ThirdParty:STL,"std::list<std::pair<const ECBase::ECString,Resources>>",name
+14714,ThirdParty:STL,"std::list<std::pair<const ECBase::ECString,Resources>>",owner
 14715,Core,ECBase::ECList<?>,name
 14716,Core,DefaultSet<?>,name
 14717,Core,DefaultSet<?>,name
@@ -15080,14 +15080,14 @@ id,subsystem,class,how
 15160,ThirdParty:STL,std,owner
 15161,Save,SaveLoadProxy,name
 15162,Save,SaveLoadProxy,name
-15163,Online,HeroInfo,name
+15163,Save,SaveLoadProxy,name
 15164,Save,SaveLoadProxy,name
 15165,Save,SaveLoadProxy,name
 15166,Save,SaveLoadProxy,name
 15167,Save,SaveLoadProxy,name
-15168,Online,HeroInfo,name
-15169,Online,HeroInfo,name
-15170,Online,HeroInfo,name
+15168,Save,SaveLoadProxy,name
+15169,Save,SaveLoadProxy,name
+15170,Save,SaveLoadProxy,name
 15171,Save,SaveLoadProxy,name
 15172,Save,SaveFileInfo,name
 15173,Save,SaveFileInfo,name
@@ -15559,7 +15559,7 @@ id,subsystem,class,how
 15639,ThirdParty:STL,"std::vector<SmartData::Attribute<TlkString,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>",name
 15640,ThirdParty:STL,std,name
 15641,ThirdParty:STL,std,name
-15642,Game,Journal,name
+15642,Core,"Map<ECBase::ECString,ECBase::ECDynArray<ECBase::ECString>>",name
 15643,ThirdParty:STL,"std::pair<ECBase::ECString const,ECBase::ECDynArray<ECBase::ECString>>",name
 15644,ThirdParty:STL,"std::vector<SmartData::Attribute<TlkString,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>",name
 15645,ThirdParty:STL,"std::vector<SmartData::Attribute<TlkString,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>",name
@@ -15681,8 +15681,8 @@ id,subsystem,class,how
 15762,Game,PlotDestinationMap,callers
 15763,Game,Journal,name
 15764,Game,Journal,name
-15765,Game,PlotDestinationMap,callers
-15766,Game,PlotDestinationMap,callers
+15765,Core,"Map<ECBase::ECString,ECBase::ECDynArray<ECBase::ECString>>",name
+15766,Core,"Map<ECBase::ECString,ECBase::ECDynArray<ECBase::ECString>>",name
 15767,Game,Journal,name
 15768,Game,Journal,name
 15769,Game,Journal,name
@@ -15703,7 +15703,7 @@ id,subsystem,class,how
 15784,ThirdParty:STL,"std::_Tree<std::map<ECBase::ECString,ECBase::ECDynArray<ECBase::ECString>>>",owner
 15785,Game,Journal,name
 15786,Game,Journal,name
-15787,Game,PlotDestinationMap,callers
+15787,Core,"Map<ECBase::ECString,ECBase::ECDynArray<ECBase::ECString>>",name
 15788,Game,Journal,name
 15789,Game,Journal,name
 15790,Game,Journal,name
@@ -16090,7 +16090,7 @@ id,subsystem,class,how
 16174,GameModes,GameModeExplore,name
 16175,GameModes,GameModeExplore,name
 16176,GameModes,GameModeExplore,name
-16177,GameModes,World::RaycastHit,pointer
+16177,World,World::RaycastHit,name
 16178,GameModes,GameModeExplore,name
 16179,GameModes,GameModeExplore,name
 16180,GameModes,GameModeExplore,name
@@ -17484,7 +17484,7 @@ id,subsystem,class,how
 17570,World,CCArea,name
 17571,World,CCArea,name
 17572,World,CCArea,name
-17573,Game,CCObject,name
+17573,World,CCArea,name
 17574,World,CCArea,name
 17575,World,CCArea,name
 17576,World,CCArea,name
@@ -17682,7 +17682,7 @@ id,subsystem,class,how
 17769,Game,CAppearance,name
 17770,Game,CAppearance,name
 17771,Game,CAppearance,name
-17772,Game,TintBlock,between
+17772,Game,TintBlock,pointer
 17773,Game,CAppearance,name
 17774,Game,TintBlock,between
 17775,Game,AppearanceCache::AppearanceEntry,name
@@ -17707,12 +17707,12 @@ id,subsystem,class,how
 17794,Game,CAppearance,name
 17795,Game,CAppearance,name
 17796,Game,CAppearance,name
-17797,Resources,TwoDimArrayCache,name
-17798,Rendering,TintFile,name
-17799,Rendering,TintFile,name
-17800,Rendering,TintFile,name
-17801,Rendering,TintFile,name
-17802,Rendering,TintFile,name
+17797,Core,Core::ListQueue<TwoDimArrayCache::Entry*>,name
+17798,Game,CAppearance,name
+17799,Game,CAppearance,name
+17800,Game,CAppearance,name
+17801,Game,CAppearance,name
+17802,Game,CAppearance,name
 17803,Game,CAppearance,name
 17804,Game,CAppearance,name
 17805,Game,CAppearance,name
@@ -32552,7 +32552,7 @@ id,subsystem,class,how
 32787,Animation,AnimClip,name
 32788,Animation,AnimClip,name
 32789,Animation,AnimClip,name
-32790,Resources,Gff4::StructReader,name
+32790,Resources,Gff4::ImageView,name
 32791,Animation,AnimClip,name
 32792,Animation,AnimClip,name
 32793,Animation,AnimClip,name
@@ -43051,9 +43051,9 @@ id,subsystem,class,how
 43293,World,CCModule,owner
 43294,Resources,XML_Document_Node,owner
 43295,Resources,XML_Document_Node,owner
-43296,Resources,ECResMan,owner
-43297,Resources,ECResMan,owner
-43298,Resources,ECResMan,owner
+43296,World,CCModule,owner
+43297,World,CCModule,owner
+43298,World,CCModule,owner
 43299,World,CCModule::AreaListEntry,owner
 43300,World,CCModule::AreaListEntry,owner
 43301,World,CCModule,owner
@@ -46388,7 +46388,7 @@ id,subsystem,class,how
 46630,Game,CCCreature,owner
 46631,Game,CCCreature,owner
 46632,Game,CCCreature,owner
-46633,ThirdParty:STL,"std::list<std::pair<std::wstring,Resources>>",owner
+46633,ThirdParty:STL,"std::list<std::pair<const ECBase::ECString,Resources>>",owner
 46634,ThirdParty:STL,std,owner
 46635,ThirdParty:STL,std,owner
 46636,ThirdParty:STL,"std::list<std::pair<std::wstring,std::wstring>>",owner
@@ -47024,20 +47024,20 @@ id,subsystem,class,how
 47266,Online,HeroInfo,owner
 47267,ThirdParty:STL,std,owner
 47268,ThirdParty:STL,std,owner
-47269,Online,HeroInfo,owner
-47270,Online,HeroInfo,owner
-47271,Online,HeroInfo,owner
+47269,Save,SaveLoadProxy,owner
+47270,Save,SaveLoadProxy,owner
+47271,Save,SaveLoadProxy,owner
 47272,Save,SaveLoadProxy,owner
 47273,Save,SaveLoadProxy,owner
 47274,Save,SaveLoadProxy,owner
-47275,Online,HeroInfo,owner
-47276,Online,HeroInfo,owner
-47277,Online,HeroInfo,owner
-47278,Online,HeroInfo,owner
-47279,Online,HeroInfo,owner
-47280,Online,HeroInfo,owner
-47281,Online,HeroInfo,owner
-47282,Online,HeroInfo,owner
+47275,Save,SaveLoadProxy,owner
+47276,Save,SaveLoadProxy,owner
+47277,Save,SaveLoadProxy,owner
+47278,Save,SaveLoadProxy,owner
+47279,Save,SaveLoadProxy,owner
+47280,Save,SaveLoadProxy,owner
+47281,Save,SaveLoadProxy,owner
+47282,Save,SaveLoadProxy,owner
 47283,Save,SaveFileInfo,owner
 47284,Save,SaveFileInfo,owner
 47285,Save,SaveFileInfo,owner
@@ -48343,14 +48343,14 @@ id,subsystem,class,how
 48585,Game,PlotDestinationMap,owner
 48586,Game,Journal,owner
 48587,Game,Journal,owner
-48588,Game,PlotDestinationMap,owner
-48589,Game,PlotDestinationMap,owner
-48590,Game,PlotDestinationMap,owner
-48591,Game,PlotDestinationMap,owner
-48592,Game,PlotDestinationMap,owner
-48593,Game,PlotDestinationMap,owner
-48594,Game,PlotDestinationMap,owner
-48595,Game,PlotDestinationMap,owner
+48588,Core,"Map<ECBase::ECString,ECBase::ECDynArray<ECBase::ECString>>",owner
+48589,Core,"Map<ECBase::ECString,ECBase::ECDynArray<ECBase::ECString>>",owner
+48590,Core,"Map<ECBase::ECString,ECBase::ECDynArray<ECBase::ECString>>",owner
+48591,Core,"Map<ECBase::ECString,ECBase::ECDynArray<ECBase::ECString>>",owner
+48592,Core,"Map<ECBase::ECString,ECBase::ECDynArray<ECBase::ECString>>",owner
+48593,Core,"Map<ECBase::ECString,ECBase::ECDynArray<ECBase::ECString>>",owner
+48594,Core,"Map<ECBase::ECString,ECBase::ECDynArray<ECBase::ECString>>",owner
+48595,Core,"Map<ECBase::ECString,ECBase::ECDynArray<ECBase::ECString>>",owner
 48596,Game,Journal,owner
 48597,Game,Journal,owner
 48598,Game,Journal,owner
@@ -48445,9 +48445,9 @@ id,subsystem,class,how
 48687,Game,Journal,owner
 48688,Game,Journal,owner
 48689,Game,Journal,owner
-48690,Game,PlotDestinationMap,owner
-48691,Game,PlotDestinationMap,owner
-48692,Game,PlotDestinationMap,owner
+48690,Core,"Map<ECBase::ECString,ECBase::ECDynArray<ECBase::ECString>>",owner
+48691,Core,"Map<ECBase::ECString,ECBase::ECDynArray<ECBase::ECString>>",owner
+48692,Core,"Map<ECBase::ECString,ECBase::ECDynArray<ECBase::ECString>>",owner
 48693,Game,Journal,owner
 48694,Game,Journal,owner
 48695,Game,Journal,owner
@@ -50324,8 +50324,8 @@ id,subsystem,class,how
 50566,Game,CCObject,owner
 50567,Game,CCObject,owner
 50568,Game,CCObject,owner
-50569,Game,CCObject,owner
-50570,Game,CCObject,owner
+50569,World,CCArea,owner
+50570,World,CCArea,owner
 50571,World,CCArea,owner
 50572,World,CCArea,owner
 50573,Data,SmartData::IndexedPointerMemberLookup<Backpack>,owner
@@ -50480,11 +50480,11 @@ id,subsystem,class,how
 50722,Game,CAppearance,owner
 50723,Game,CAppearance,owner
 50724,Game,CAppearance,owner
-50725,Rendering,TintFile,owner
-50726,Rendering,TintFile,owner
-50727,Rendering,TintFile,owner
-50728,Rendering,TintFile,owner
-50729,Rendering,TintFile,owner
+50725,Game,CAppearance,owner
+50726,Game,CAppearance,owner
+50727,Game,CAppearance,owner
+50728,Game,CAppearance,owner
+50729,Game,CAppearance,owner
 50730,Game,CAppearance,owner
 50731,Game,CAppearance,owner
 50732,Game,CAppearance,owner
