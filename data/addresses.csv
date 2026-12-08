@@ -2805,7 +2805,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 2804,function,Renderer::SubmissionQueueNULL::SubmissionQueueNULL,,0x004697d0,0x008a5e70,0x004697d0
 2805,function,Renderer::SubmissionQueueNULL::Submit,,0x00469850,0x008a5ef0,0x00469850
 2806,function,Renderer::SubmissionQueueNULL::Clear,,0x00469860,0x008a5f00,0x00469860
-2807,function,ECStack<int>::Top,,0x00469870,0x008b4ae0,0x00469870
+2807,function,Core::ListQueue<?>::Top,,0x00469870,0x008b4ae0,0x00469870
 2808,function,Renderer::FBEffectBuilderXML2::~FBEffectBuilderXML2,,0x004698e0,0x008b2090,0x004698e0
 2809,function,Renderer::FBEffectBuilderXML2::PopState,,0x004698f0,0x008b20a0,0x004698f0
 2810,function,Renderer::FBEffectBuilderXML2::`scalar deleting destructor',,0x00469940,0x008b20f0,0x00469940
@@ -7418,7 +7418,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 7417,function,Graphics::ISceneInstance::IsActive,,0x00537f40,0x0073f870,0x00537f40
 7418,function,Graphics::ISceneInstance::ClearDrawFlag,,0x00537f60,0x0073f890,0x00537f60
 7419,function,Graphics::ISceneInstance::SetFocusObject,,0x00537f70,0x0073f8a0,0x00537f70
-7420,function,Stub::SetDword_0x64,,0x00537f80,0x005b6bc0,0x00537f80
+7420,function,Graphics::ISceneInstance::SetLayout,,0x00537f80,0x005b6bc0,0x00537f80
 7421,function,Graphics::ISceneInstance::ObjectLacksFlag0x100,,0x00537f90,0x0073f8b0,0x00537f90
 7422,function,Graphics::ISceneInstance::SetObjectDetached,,0x00537fb0,0x0073f8d0,0x00537fb0
 7423,function,Graphics::ISceneInstance::SetCutoff,,0x00538060,0x0073f980,0x00538060
@@ -12722,7 +12722,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 12721,function,ClientAIMaster::AddObject,"Inserts the object's ID (its attribute at +4; none for -1) into the AI master's object list; called only by CCObject::SetVisible, when the object becomes visible and its byte +0x431 is clear",0x00649be0,0x00532540,0x00649be0
 12722,function,ClientAIMaster::UnregisterObject,,0x00649c30,0x00532590,0x00649c30
 12723,function,ClientAIMaster::FlushDeferredRemovals,,0x00649c80,0x005325e0,0x00649c80
-12724,function,ClientAIMaster::InsertListElementAfter<void *>,,0x00649cf0,0x00532650,0x00649cf0
+12724,function,Core::ListQueue<?>::InsertListElementAfter,,0x00649cf0,0x00532650,0x00649cf0
 12725,function,ECBase::ECList<?>::Insert,,0x00649db0,0x00532710,0x00649db0
 12726,function,ClientAIMaster::AddEventNow,,0x00649e40,0x005327a0,0x00649e40
 12727,function,ClientAIMaster::AddEventLater,,0x00649fa0,0x00532900,0x00649fa0
@@ -12952,7 +12952,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 12951,function,ScriptCommand::GETSTAT,,0x00652050,0x0053dd50,0x00652050
 12952,function,ScriptCommand::SENDTELEMTRY,,0x00652170,0x0053de70,0x00652170
 12953,function,ScriptCommand::ISPRC,,0x00652260,0x0053df60,0x00652260
-12954,function,EquipSlotKey::EquipSlotKey,,0x00652340,0x0053e040,0x00652340
+12954,function,ItemLocationKey::ItemLocationKey,,0x00652340,0x0053e040,0x00652340
 12955,function,CCModule::SetSharedCharAreaName,,0x00652370,0x0053e070,0x00652370
 12956,function,CCModule::SetSharedChar2DAName,,0x006523d0,0x0053e0d0,0x006523d0
 12957,function,FixedArray<float>::Resize,"this is a {T* data, unsigned count} pair: allocates count*4, zero-fills, stores data and count. VisualEffectEntry::Load resizes its +0xBC array to 3 with it (0x007EA010) and reads the elements as floats (0x007EA065 fcomp dword ptr [eax]), with FixedArray<float>'s s_default (0x00C34AA4) when empty. FixedArray<unsigned int>::Resize (0x007CB2F0) is the same code for another element type. It was named ECBase::ECDynArray<?>::Resize (decomp-agent, read 2026-11-24)",0x00652430,0x0053e420,0x00652430
@@ -13455,7 +13455,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 13454,function,ScriptCommand::IsPerceivingOrInAOE,,0x0066e040,0x00559f00,0x0066e040
 13455,function,ScriptCommand::ADDCOMMAND,,0x0066e0e0,0x00559fa0,0x0066e0e0
 13456,function,ScriptCommand::COMMANDSTARTCONVERSATION,,0x0066e1f0,0x0055a0b0,0x0066e1f0
-13457,function,CommandPool::ReleaseCommand,,0x0066e3a0,0x005cbdd0,0x0066e3a0
+13457,function,CVirtualMachineCmdImplementer::ReleaseCommand,"Never reads ecx: the pool comes from the globals (g_clientExoApp->aiMaster->commandHandler +4, 0x0066E3AD..0x0066E3BE, jmp CommandPool::Release 0x0066DE30); yet all 30 callers, ScriptCommand and ClientScriptCommand handlers, pass their own this (COMMANDMOVETOMULTILOCATIONS reloads it from a spill slot only for this call, 0x00673486), so a member of their common base (decomp-agent batch 13, checked 2026-12-08).",0x0066e3a0,0x005cbdd0,0x0066e3a0
 13458,function,CCArea::GetTeam,,0x0066e3d0,0x0055a260,0x0066e3d0
 13459,function,ScriptCommand::SETLOCALCOMMAND,,0x0066e3f0,0x0055a280,0x0066e3f0
 13460,function,ScriptCommand::GETTEAM,,0x0066e570,0x0055a400,0x0066e570
@@ -23066,7 +23066,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 23065,function,OC3Ent::Face::FxString::ToWide,,0x0084ca90,0x00482ce0,0x0084ca90
 23066,function,FacialAnimation::FacialAnimationManager::UpdatePlayers,,0x0084caf0,0x00482d40,0x0084caf0
 23067,function,FacialAnimation::FacialAnimationManager::Update,,0x0084cb60,0x00482e50,0x0084cb60
-23068,function,ECBase::ECList<?>::Advance,,0x0084cbf0,0x00482f10,0x0084cbf0
+23068,function,ECBase::ECHashMap<?>::Advance,,0x0084cbf0,0x00482f10,0x0084cbf0
 23069,function,FacialAnimation::FacialAnimationManager::UnloadBlueprintsOf,,0x0084cc50,0x00482fa0,0x0084cc50
 23070,function,FacialAnimation::FacialAnimationManager::GetMemoryFootprint,,0x0084cd70,0x004830c0,0x0084cd70
 23071,function,stdext::_Hash<...>::erase(const_iterator),,0x0084cf30,0x00483280,0x0084cf30
