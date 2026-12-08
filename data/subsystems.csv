@@ -78,7 +78,7 @@ id,subsystem,class,how
 78,App,Eclipse::ShutdownTask,name
 79,App,EclipseGame,name
 80,App,EclipseGame,name
-81,Scripting,ScriptDebugger,name
+81,App,EclipseGame,name
 82,App,EclipseGame,name
 83,App,EclipseGame,name
 84,App,EclipseGame,name
@@ -3388,7 +3388,7 @@ id,subsystem,class,how
 3417,ThirdParty:STL,std::list<?>,owner
 3418,Online,AddInItem,name
 3419,Resources,AddInRecord,name
-3420,Resources,XMLParser2::XMLAttributes,name
+3420,Online,Online::NameValueMap,name
 3421,ThirdParty:STL,"std::map<std::wstring,std::wstring>",name
 3422,ThirdParty:STL,"std::map<int,std::wstring>",name
 3423,ThirdParty:STL,std::vector<OnlineRec84>,name
@@ -4498,7 +4498,7 @@ id,subsystem,class,how
 4534,Core,ECBase::ECString,name
 4535,ThirdParty:STL,"std::basic_string<wchar_t,std::char_traits<wchar_t>,ECMemory::StringAllocator<wchar_t>>",name
 4536,Core,ECBase::ECString,name
-4537,ThirdParty:STL,"std::basic_string<wchar_t,std::char_traits<wchar_t>,ECMemory::StringAllocator<wchar_t>>",name
+4537,Core,ECBase::ECString,name
 4538,Core,ECBase::ECString,name
 4539,ThirdParty:STL,"std::basic_string<wchar_t,std::char_traits<wchar_t>,ECMemory::StringAllocator<wchar_t>>",name
 4540,ThirdParty:STL,"std::basic_string<wchar_t,std::char_traits<wchar_t>,ECMemory::StringAllocator<wchar_t>>",name
@@ -5058,7 +5058,7 @@ id,subsystem,class,how
 5105,ThirdParty:STL,,range
 5106,ThirdParty:STL,std::vector<?>,name
 5107,ThirdParty:STL,std::vector<ECBase::ECDynArray<?>>,name
-5108,ThirdParty:STL,std::vector<ECBase::ECDynArray<void*>>,name
+5108,Core,ECBase::ECDynArray<ECBase::ECDynArray<PartyTacticEntry*>>,name
 5109,ThirdParty:STL,,range
 5110,Messaging,MessageRegistry,name
 5111,Resources,Gff4,name
@@ -10301,7 +10301,7 @@ id,subsystem,class,how
 10373,World,EC::ChunkManager,name
 10374,World,EC::ChunkManager,name
 10375,ThirdParty:STL,"std::_Tree<std::map<?,std::wstring>>::const_iterator",name
-10376,ThirdParty:STL,std::vector<Math::CollisionOutputParameter>,name
+10376,Core,ECBase::ECDynArray<Math::CollisionOutputParameter>,name
 10377,World,EC::RoomBounds,callers
 10378,ThirdParty:STL,std::vector<Math::CollisionOutputParameter>,name
 10379,ThirdParty:STL,std,name
@@ -13417,7 +13417,7 @@ id,subsystem,class,how
 13492,Scripting,CVirtualMachineCommands,name
 13493,unknown,EffectMatcherVector,
 13494,unknown,EffectMatcherVector,
-13495,unknown,EffectMatcherVector,
+13495,Core,ECBase::ECDynArray<EffectMatcher>,name
 13496,AI,ThreatTable,name
 13497,Scripting,ScriptCommand,name
 13498,Scripting,ScriptCommand,name
@@ -13664,7 +13664,7 @@ id,subsystem,class,how
 13740,ThirdParty:STL,,between
 13741,ThirdParty:STL,"std::vector<std::pair<std::wstring,std::wstring>>",name
 13742,ThirdParty:STL,std::vector<?>,name
-13743,ThirdParty:STL,std::vector<?>,name
+13743,ThirdParty:STL,std::vector<PooledVfx>,name
 13744,ThirdParty:STL,"std::map<std::wstring,?>",name
 13745,ThirdParty:STL,std::vector<unk_8byte>,name
 13746,ThirdParty:STL,std::vector<CCArea::StageEntry>,name
@@ -13679,7 +13679,7 @@ id,subsystem,class,how
 13755,ThirdParty:STL,std::vector<float>,name
 13756,Core,ECBase::ECDynArray<CreatureTreeEntry>,name
 13757,Core,ECBase::ECDynArray<CCArea::StageEntry>,name
-13758,Core,ECBase::ECDynArray<unk_12byte>,name
+13758,Core,ECBase::ECDynArray<PooledVfx>,name
 13759,ThirdParty:STL,"std::map<unsigned long long,std::vector<unsigned int>>",name
 13760,ThirdParty:STL,std::vector<unk_4byte>,name
 13761,World,CCArea,name
@@ -13759,16 +13759,16 @@ id,subsystem,class,how
 13835,ThirdParty:STL,std::vector<?>,name
 13836,ThirdParty:STL,std::list<?>,name
 13837,ThirdParty:STL,std::list<?>,owner
-13838,ThirdParty:STL,std::vector<unk_20byte>,name
+13838,ThirdParty:STL,std::vector<ScriptVariable>,name
 13839,ThirdParty:STL,std::vector<CCArea::StageEntry>,name
 13840,ThirdParty:STL,std::set<unsigned int>,name
 13841,ThirdParty:STL,std::set<unsigned int>,owner
 13842,ThirdParty:STL,"stdext::hash_map<unk_key,?>",name
 13843,ThirdParty:STL,"stdext::hash_map<unk_key,?>",owner
-13844,ThirdParty:STL,std::vector<unk_20byte>,name
+13844,Core,ECBase::ECDynArray<ScriptVariable>,name
 13845,Core,"ECBase::ECDynArray<std::pair<int,int>>",name
 13846,ThirdParty:STL,std::vector<CCArea::StageEntry>,name
-13847,ThirdParty:STL,std::vector<?>,name
+13847,Core,ECBase::ECDynArray<PooledVfx>,name
 13848,ThirdParty:STL,"stdext::hash_map<unk_key,?>",name
 13849,World,NamedHashMap,callers
 13850,ThirdParty:STL,"std::map<unsigned long long,std::vector<unsigned int>>",name
@@ -32276,8 +32276,8 @@ id,subsystem,class,how
 32511,Scripting,CVirtualMachine,name
 32512,Scripting,CVirtualMachine,name
 32513,Core,ECBase::ECDynArray<char>,name
-32514,Core,ECBase::ECDynArray<std::wstring*>,name
-32515,Core,ECBase::ECDynArray<std::wstring*>,name
+32514,Core,"ECBase::ECDynArray<std::basic_string<wchar_t,std::char_traits<wchar_t>,ECMemory::StringAllocator<wchar_t>>*>",name
+32515,Core,ECBase::ECDynArray<ECBase::ECString*>,name
 32516,Scripting,ScriptStackValue,name
 32517,ThirdParty:STL,std,name
 32518,ThirdParty:STL,std,name
@@ -33634,9 +33634,9 @@ id,subsystem,class,how
 33876,App,EclipseGame,owner
 33877,App,EclipseGame,owner
 33878,App,EclipseGame,owner
-33879,Scripting,ScriptDebugger,owner
-33880,Scripting,ScriptDebugger,owner
-33881,Scripting,ScriptDebugger,owner
+33879,App,EclipseGame,owner
+33880,App,EclipseGame,owner
+33881,App,EclipseGame,owner
 33882,Input,Input::DeviceStates,owner
 33883,Input,Input::DeviceStates,owner
 33884,App,EclipseGame,owner
@@ -34966,9 +34966,9 @@ id,subsystem,class,how
 35208,Resources,AddInRecord,owner
 35209,Resources,AddInRecord,owner
 35210,Resources,AddInRecord,owner
-35211,Resources,XMLParser2::XMLAttributes,owner
-35212,Resources,XMLParser2::XMLAttributes,owner
-35213,Resources,XMLParser2::XMLAttributes,owner
+35211,Online,Online::NameValueMap,owner
+35212,Online,Online::NameValueMap,owner
+35213,Online,Online::NameValueMap,owner
 35214,Resources,ECFileAccess::ImageTextInfo,owner
 35215,Resources,ECFileAccess::ImageTextInfo,owner
 35216,Resources,ECFileAccess::ImageTextInfo,owner
@@ -38806,8 +38806,8 @@ id,subsystem,class,how
 39048,ThirdParty:STL,std::vector<std::vector<?>>,owner
 39049,ThirdParty:STL,,owner
 39050,ThirdParty:STL,,owner
-39051,ThirdParty:STL,std::vector<ECBase::ECDynArray<void*>>,owner
-39052,ThirdParty:STL,std::vector<ECBase::ECDynArray<void*>>,owner
+39051,Core,ECBase::ECDynArray<ECBase::ECDynArray<PartyTacticEntry*>>,owner
+39052,Core,ECBase::ECDynArray<ECBase::ECDynArray<PartyTacticEntry*>>,owner
 39053,Rendering,GraphicsStructures,owner
 39054,Rendering,GraphicsStructures,owner
 39055,Rendering,GraphicsStructures,owner
@@ -58194,7 +58194,7 @@ id,subsystem,class,how
 58436,Compiler:DynamicInit,,range
 58437,Compiler:DynamicInit,,range
 58438,Compiler:DynamicInit,,range
-58439,Compiler:DynamicInit,,range
+58439,Compiler:DynamicInit,`dynamic initializer for 'ECBase::ECDynArray<PooledVfx>,range
 58440,Compiler:DynamicInit,,range
 58441,Compiler:DynamicInit,,range
 58442,Compiler:DynamicInit,,range
@@ -58367,8 +58367,8 @@ id,subsystem,class,how
 58609,Compiler:DynamicInit,,range
 58610,Compiler:DynamicInit,,range
 58611,Compiler:DynamicInit,,range
-58612,Compiler:DynamicInit,,range
-58613,Compiler:DynamicInit,,range
+58612,Compiler:DynamicInit,`dynamic initializer for 'ECBase::ECDynArray<EC::Cutscene::Actor::ActionFrameBufferEffect::Key>,range
+58613,Compiler:DynamicInit,`dynamic initializer for 'ECBase::ECDynArray<EC::Cutscene::Actor::ActionFrameBufferEffect::ParameterValue>,range
 58614,Compiler:DynamicInit,,range
 58615,Game,ProjectileCache,builds
 58616,Rendering,VisualEffectCache,builds
@@ -58830,7 +58830,7 @@ id,subsystem,class,how
 59072,Compiler:AtexitDtors,,range
 59073,Compiler:AtexitDtors,,range
 59074,Compiler:AtexitDtors,,range
-59075,Core,Math::CollisionOutputParameter,builds
+59075,Core,`dynamic initializer for 'ECBase::ECDynArray<Math::CollisionOutputParameter>,builds
 59076,Compiler:AtexitDtors,,range
 59077,Compiler:AtexitDtors,,range
 59078,Compiler:AtexitDtors,,range

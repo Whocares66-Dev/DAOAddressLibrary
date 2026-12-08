@@ -4982,7 +4982,7 @@ address,what,value,why
 0x00401E90,signature,"LocString * __thiscall f(void *this, LocString *other)","ret 4 at 0x00401EC6, ecx to esi; a void * here is the class DAODecomp's matching definition gives"
 0x004027C0,signature,"void * __thiscall f(void *this, void *out)","ret 4 at 0x004027D6, returns the argument"
 0x004027E0,signature,"void __thiscall f(void *this, int width, int height, bool fullscreen)","tail-jumps to a slot that returns with ret 0xC, 0x004027E0"
-0x004027F0,signature,bool __cdecl f(void),"no arguments, returns al=1, 0x004027F0-0x00402895"
+0x004027F0,signature,bool __thiscall f(void *this),"returns al=1, 0x004027F0-0x00402895; thiscall: the body never reads ecx, but its one caller loads it with EclipseGame::Get's result (0x006534AF mov ecx,eax)"
 0x004028A0,signature,bool __thiscall f(void *this),"callers set ecx=this (EclipseGame::Update 0x00412F3B) though it is unread, returns al"
 0x004028C0,signature,"void __thiscall f(void *this, void *scene)","ret 4 through tail jumps, ecx read at 0x004028CD"
 0x004028F0,signature,void * __thiscall f(void *this),callers set ecx = the game (0x005DACAD); returns an address
@@ -12378,7 +12378,7 @@ address,what,value,why
 0x00471830,signature,"void __thiscall Renderer::SOFBEffectStage::Execute(void* this, void* objects)",vtable slot 1; ret 4.
 0x00471850,signature,void __thiscall Renderer::SOFBEffectStage::~SOFBEffectStage(void* this),plain ret.
 0x004718E0,signature,"void* __cdecl Renderer::ISubmissionOperation::Create(int type, void* a, void* b, void* c)","plain ret, callers pop; Ghidra's return SOFBEffectStage* and undefined4 type are wrong."
-0x00471F20,signature,"void __cdecl std::_Sort<Renderer::SQObject**,int,Renderer::SOMaterialSort::Less>(void** first, void** last, int ideal, int pred)","plain ret; the empty predicate is passed as a dword; caller 0x00472266 add esp,0x10."
+0x00471F20,signature,"void __cdecl std::_Sort<Graphics::IRenderableNode **,int,Renderer::SOMaterialSort::Less>(void** first, void** last, int ideal, int pred)","plain ret; the empty predicate is passed as a dword; caller 0x00472266 add esp,0x10."
 0x00472010,signature,"void __thiscall Renderer::SQObjectVector::SortNearestFirst(void* this, Renderer::CameraDistanceLess *pred)","ECX = the vector (begin +4, end +8); ret 4.; a void * here is the class DAODecomp's matching definition gives"
 0x004F77C0,clear,_AfxAygshellState,"A function-local static getter returning the Graphics::MaterialObjectManager singleton 0x00C308C0, not MFC's _AfxAygshellState."
 0x0052D530,signature,"bool __thiscall f(void* point, void* a, void* b)","ecx read as the point, ret 8 at 0x0052D5D3"
