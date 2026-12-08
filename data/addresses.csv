@@ -8984,7 +8984,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 8983,function,GraphicsStructures::SpriteParticle::UpdateOrientation,,0x0057c7b0,0x007aa4a0,0x0057c7b0
 8984,function,GraphicsStructures::ObjectNodeMesh::Construct,,0x0057cb20,0x007a6240,0x0057cb20
 8985,function,GraphicsStructures::ObjectNodeVFXMesh::Construct,,0x0057cb80,0x007a62a0,0x0057cb80
-8986,function,GraphicsStructures::ByteBuffer::ByteBuffer,,0x0057cbe0,0x0053e560,0x0057cbe0
+8986,function,FixedArray<unsigned char>::FixedArray,,0x0057cbe0,0x0053e560,0x0057cbe0
 8987,function,GraphicsStructures::ObjectNodeMeshBlueprint::AttachToObject,,0x0057cc30,0x007a6300,0x0057cc30
 8988,function,GraphicsStructures::ObjectNodeMeshBlueprint::CollectResourceFootprint,,0x0057cc70,0x007a6340,0x0057cc70
 8989,function,GraphicsStructures::ObjectNodeMeshBlueprint::GetMemoryFootprint,,0x0057cd50,0x007a6420,0x0057cd50
@@ -10224,7 +10224,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 10223,function,EC::ChunkManager::LoadSkydome,,0x005c88e0,0x006fb520,0x005c88e0
 10224,function,EC::ChunkManager::LoadTrees,,0x005c89b0,0x006fb5f0,0x005c89b0
 10225,function,IAreaLayout::FindRoomById,,0x005c8c50,0x006fb890,0x005c8c50
-10226,function,Core::PointerArray::Free,"No code of its own: one jmp to the function of the same name at 0x005C8650 (ID 10219), whose callers pass their arguments the same way. Whether the source has it as a function of its own is not known: many such forwarders are (2026-12-02) (decomp-agent, 2026-11-20)",0x005c8ca0,0x006fb8e0,0x005c8ca0
+10226,function,FixedArray<?>::~FixedArray,"FixedArray's out-of-line destructor: one jmp to Free 0x005C8650 (ID 10219), every element type's copy folded here. Its 54 references are all destruction (owner destructors, locals leaving scope, 24 unwind funclets, the atexit thunk 0x00AD5400 mov ecx,0xC1E8D0); explicit frees (Resize's count-0 branches, SetMatrixAndLeafAngleCounts) call 0x005C8650 directly (decomp-agent batch 6, checked 2026-12-08).",0x005c8ca0,0x006fb8e0,0x005c8ca0
 10227,function,ECBase::ECDynArray<EC::ChunkViewer*>::At,,0x005c8cb0,0x006fb8f0,0x005c8cb0
 10228,function,EC::RoomBounds::RoomBounds,,0x005c8ce0,0x006fb920,0x005c8ce0
 10229,function,EC::ChunkManager::NewRoom,,0x005c8d10,0x006fb9a0,0x005c8d10
@@ -13357,7 +13357,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 13356,function,ScriptCommand::BUYDOWNLOAD,,0x00666b80,0x005528e0,0x00666b80
 13357,function,ScriptCommand::OPENJOURNALPRCTAB,,0x00666cb0,0x00552a10,0x00666cb0
 13358,function,ScriptCommand::LOGSTORYEVENT,,0x00666da0,0x00552b00,0x00666da0
-13359,function,ByteArray::Resize,,0x00666e70,0x00552ce0,0x00666e70
+13359,function,FixedArray<unsigned char>::Resize,,0x00666e70,0x00552ce0,0x00666e70
 13360,function,ECBase::ECDynArray<Command*>::At,,0x00666ee0,0x00552db0,0x00666ee0
 13361,function,CVirtualMachineCommands::DescribeGameDefinedStructure,,0x00666f10,0x00552de0,0x00666f10
 13362,function,ScriptCommand::PRINTTOLOG,,0x00668820,0x005546f0,0x00668820
