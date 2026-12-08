@@ -101326,7 +101326,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 101325,data,OnMinimapScaleChangedMessage::GetName::s_name,"The function-static string (0x1c bytes, an ECString) GetName builds once from its literal and returns by address; an atexit destructor frees it",0x00c34d10,0x00c1e160,0x00c34d10
 101326,data,OnMinimapScaleChangedMessage::GetName::s_guard,Bit 0 guard of GetName's function-static string OnMinimapScaleChangedMessage::GetName::s_name; the atexit destructor clears it,0x00c34d2c,0x00c1e17c,0x00c34d2c
 101327,data,ECBase::ECDynArray<CCPlaceable*>::s_default,,0x00c34d30,0x00c1e180,0x00c34d30
-101328,data,ECBase::ECDynArray<KDCreatureNode*>::s_default,"null node slot of the creature tree node pool (KDCreatureNode, 0x14 bytes)",0x00c34d34,0x00c1e184,0x00c34d34
+101328,data,ECBase::ECDynArray<IKDNode*>::s_default,"The null node of CCArea's creature tree pools and leaf lists (ECDynArray<IKDNode*>): AllocCreatureTreeNode 0x00685A60 pushes both KDCreatureBranch (0x38 bytes) and KDCreatureNode (0x14 bytes) through the one push_back 0x006F1340, so the element is their base IKDNode; RebuildCreatureTree 0x00686E69..0x00686F1C falls back to it (decomp-agent batch 28, re-read 2026-12-08)",0x00c34d34,0x00c1e184,0x00c34d34
 101329,data,,,0x00c34d38,0x00c1e188,0x00c34d38
 101330,data,ECBase::ECDynArray<CCTrigger*>::s_default,,0x00c34d3c,0x00c1e18c,0x00c34d3c
 101331,data,ECBase::ECDynArray<CCAreaOfEffectObject*>::s_default,,0x00c34d40,0x00c1e190,0x00c34d40
