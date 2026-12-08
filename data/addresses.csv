@@ -2359,7 +2359,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 2358,function,Renderer::FBEclipseResource::IsRegistered,,0x00457150,0x00891940,0x00457150
 2359,function,std::vector<unsigned int>::reserve,,0x004571a0,0x004baad0,0x004571a0
 2360,function,Renderer::FrameBufferEffects::Sort,,0x00457250,0x00891990,0x00457250
-2361,function,Core::VectorReserveIfLarger<unsigned int>,,0x004572a0,0x004bae70,0x004572a0
+2361,function,ECBase::ECDynArray<?>::ReserveIfAboveSize,,0x004572a0,0x004bae70,0x004572a0
 2362,function,Renderer::FrameBufferEffects::FrameBufferEffects,,0x004572d0,0x008919e0,0x004572d0
 2363,function,Renderer::FrameBufferEffects::LoadAndAdd,,0x00457330,0x00891a40,0x00457330
 2364,function,Renderer::FrameBufferEffects::Add,,0x00457400,0x00891b10,0x00457400
@@ -2927,7 +2927,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 2926,function,std::vector<Physics::Contact>::resize,,0x0046dab0,0x0049cbd0,0x0046dab0
 2927,function,ECBase::ECDynArray<Physics::Contact>::ECDynArray(unsigned int),,0x0046db60,0x004affa0,0x0046db60
 2928,function,Core::VectorClear<Physics::Contact>,,0x0046dbd0,0x0049fe10,0x0046dbd0
-2929,function,Core::VectorRemoveValueUnordered<unsigned int>,,0x0046dcb0,0x008b4100,0x0046dcb0
+2929,function,ECBase::ECDynArray<?>::RemoveValueUnordered,,0x0046dcb0,0x008b4100,0x0046dcb0
 2930,function,Renderer::EmitterManager::EmitterManager,,0x0046dd80,0x008b41d0,0x0046dd80
 2931,function,Renderer::EmitterManager::AddObject,"Named from Engine.dll, the toolset's own link of the engine (2009-11-20): the function tools/exemap.py pairs with this one there logs ""EmitterManager::AddObject called from the wrong thread"". Was Renderer::EmitterManager::OnObjectAdded.",0x0046de10,0x008b4260,0x0046de10
 2932,function,Renderer::EmitterManager::RemoveObject,"Named from Engine.dll, the toolset's own link of the engine (2009-11-20): the function tools/exemap.py pairs with this one there logs ""EmitterManager::RemoveObject called from the wrong thread"". Was Renderer::EmitterManager::OnObjectRemoved.",0x0046df50,0x008b43a0,0x0046df50
@@ -20870,7 +20870,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 20869,function,EC::Cutscene::Actor::RemoveAnimationsNotCovering,,0x007d6080,0x006bd380,0x007d6080
 20870,function,EC::Cutscene::Actor::UpdatePose,"Plays the actor's pose, previous-pose and transition clips (poses 450/454/458, clip names 478/494/4B0, delay 4D8, transition length 4D0); runs only for an actor with a pose (+0x450). The follower rule is one branch near its end (+0x4E0 gates SetRootWeightById at 0x007D652C). Called by UpdateBetweenCategories at 0x007D863B with ECX the actor.",0x007d6140,0x006bd440,0x007d6140
 20871,function,"std::map<std::wstring,?>::insert",,0x007d6630,0x006bd930,0x007d6630
-20872,function,Core::VectorReserveIfLarger<EC::Cutscene::Actor::ClipRecord>,,0x007d67e0,0x006bdae0,0x007d67e0
+20872,function,ECBase::ECDynArray<EC::Cutscene::Actor::ClipRecord>::ReserveIfAboveSize,,0x007d67e0,0x006bdae0,0x007d67e0
 20873,function,std::vector<EC::Cutscene::Actor::ActionFrameBufferEffect::ParameterValue>::resize,"resize(n, value) of 0x18-byte ParameterValues",0x007d6820,0x006bdb20,0x007d6820
 20874,function,std::vector<EC::Cutscene::Actor::ActionFrameBufferEffect::ParameterValue>::insert,"insert(where, value) of one ParameterValue through _Insert_n",0x007d6960,0x006bdc60,0x007d6960
 20875,function,std::vector<EC::Cutscene::Actor::BlendGadRecord>::resize,"resize(n, value) of 0x24-byte BlendGadRecords",0x007d6a10,0x006bdd10,0x007d6a10
