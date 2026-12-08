@@ -2645,7 +2645,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 2644,function,ECBase::ECDynArray<General::SafePointer<Renderer::ObjectNodeLightReference>*>::Back,"Back or default: an empty array returns its s_default (0x0046288F mov eax,0x00C1EF2C), not the stock vector::back; the body of ECDynArray<?>::Back (0x00401740) for another 4-byte T. Its one caller is SafePointerList<Renderer::ObjectNodeLightReference>::~SafePointerList. It was std::vector<...>::back (decomp-agent, read 2026-12-02)",0x00462840,0x0089cad0,0x00462840
 2645,function,General::SafePointerList<Renderer::ObjectNodeLightReference>::RemoveReference,,0x004628a0,0x0089cb30,0x004628a0
 2646,function,General::SafePointer<Renderer::ObjectNodeLightReference>::Reset,,0x00462920,0x0089cbb0,0x00462920
-2647,function,std::_Destroy_range<General::SafePointer<Renderer::ObjectNodeLightReference> *>,,0x00462940,0x0089cbd0,0x00462940
+2647,function,std::vector<General::SafePointer<Renderer::ObjectNodeLightReference>>::_Destroy,,0x00462940,0x0089cbd0,0x00462940
 2648,function,std::vector<General::SafePointer<Renderer::ObjectNodeLightReference>>::_Tidy,,0x00462970,0x0089cc00,0x00462970
 2649,function,General::SafePointerList<Renderer::ObjectNodeLightReference>::AddReference,,0x004629c0,0x0089cc50,0x004629c0
 2650,function,General::SafePointer<Renderer::ObjectNodeLightReference>::SafePointer(const General::SafePointer<Renderer::ObjectNodeLightReference>&),,0x004629e0,0x0089cc70,0x004629e0
@@ -2679,7 +2679,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 2678,function,std::_Insertion_sort<General::SafePointer<Renderer::ObjectNodeLightReference> *>,,0x004636b0,0x0089d940,0x004636b0
 2679,function,Renderer::ObjectNodeLightReference::`scalar deleting destructor',,0x00463790,0x0089da20,0x00463790
 2680,function,Renderer::LightManagerDefault::`scalar deleting destructor',,0x004637b0,0x0089da40,0x004637b0
-2681,function,"std::uninitialized_fill_n<General::SafePointer<Renderer::ObjectNodeLightReference> *,unsigned int,General::SafePointer<Renderer::ObjectNodeLightReference>>",,0x004637d0,0x0089da60,0x004637d0
+2681,function,std::vector<General::SafePointer<Renderer::ObjectNodeLightReference>>::_Ufill,,0x004637d0,0x0089da60,0x004637d0
 2682,function,std::_Sort_heap<General::SafePointer<Renderer::ObjectNodeLightReference> *>,,0x00463810,0x0089daa0,0x00463810
 2683,function,"std::uninitialized_copy<General::SafePointer<Renderer::ObjectNodeLightReference> *,General::SafePointer<Renderer::ObjectNodeLightReference> *>",,0x00463870,0x0089db00,0x00463870
 2684,function,std::vector<General::SafePointer<Renderer::ObjectNodeLightReference>>::_Insert_n,,0x004638a0,0x0089db30,0x004638a0
@@ -3132,10 +3132,10 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 3131,function,ATL::AtlConvAllocMemory<char>,,0x00474e30,0x0084fd40,0x00474e30
 3132,function,"std::_Construct<std::pair<std::wstring,std::wstring>,std::pair<std::wstring,std::wstring>>",,0x00474ec0,0x00768db0,0x00474ec0
 3133,function,ECBase::ECDynArray<unsigned char>::GetCount,,0x00474f20,0x00477120,0x00474f20
-3134,function,ECBase::ECDynArray<OnlineRec84>::GetCount,,0x00474f30,0x0084fdd0,0x00474f30
+3134,function,std::vector<OnlineRec84>::size,,0x00474f30,0x0084fdd0,0x00474f30
 3135,function,std::vector<Online::DatedRecord>::size,,0x00474f50,0x0084fdf0,0x00474f50
-3136,function,ECBase::ECDynArray<Achievement>::GetCount,,0x00474f80,0x00853db0,0x00474f80
-3137,function,ECBase::ECDynArray<AddInRecord>::GetCount,,0x00474fb0,0x004bf380,0x00474fb0
+3136,function,std::vector<OnlineFeatures::Achievement>::size,,0x00474f80,0x00853db0,0x00474f80
+3137,function,std::vector<AddInRecord>::size,,0x00474fb0,0x004bf380,0x00474fb0
 3138,function,Messages::MessageFactoryEntry::~MessageFactoryEntry,,0x00474fd0,0x004bf3a0,0x00474fd0
 3139,function,ReConnectMessage::Create,,0x00475040,0x0084fe20,0x00475040
 3140,function,Online::HttpRecord::~HttpRecord,,0x004750a0,0x0084fe80,0x004750a0
@@ -3229,8 +3229,8 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 3228,function,"std::list<std::pair<std::wstring,std::wstring>>::_Buynode",,0x00479850,0x00853d90,0x00479850
 3229,function,"std::list<std::pair<std::wstring,std::wstring>>::_Buynode",,0x00479870,0x00769170,0x00479870
 3230,function,Catch_All@004798ec,,0x004798ec,0x007691ec,0x004798ec
-3231,function,ECBase::ECDynArray<OnlineRec24>::GetCount,,0x00479910,0x00744350,0x00479910
-3232,function,ECBase::ECDynArray<AddInItem>::GetCount,,0x00479930,0x00552d80,0x00479930
+3231,function,std::vector<OnlineRec24>::size,,0x00479910,0x00744350,0x00479910
+3232,function,std::vector<AddInItem>::size,,0x00479930,0x00552d80,0x00479930
 3233,function,Gff4::BlockRef::GetStringById,,0x00479960,0x004ec2e0,0x00479960
 3234,function,Gff4::BlockRef::SetStringById,,0x004799e0,0x004db5b0,0x004799e0
 3235,function,std::list<std::wstring>::_Buynode,,0x00479a50,0x004cae10,0x00479a50
@@ -5149,7 +5149,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 5148,function,Gff4::File::GetTypeSize,,0x004da630,0x0081e2e0,0x004da630
 5149,function,Gff4::File::FindTemplateByLabel,,0x004da6b0,0x0082d700,0x004da6b0
 5150,function,"std::operator==<Gff4::Field,std::allocator<Gff4::Field> >",,0x004da7a0,0x004b7800,0x004da7a0
-5151,function,std::vector<Gff4::Field>::operator==,,0x004da850,0x004b7980,0x004da850
+5151,function,ECBase::ECDynArray<Gff4::Field>::operator==,,0x004da850,0x004b7980,0x004da850
 5152,function,Gff4::File::TranslateStructType,,0x004da870,0x0082d7f0,0x004da870
 5153,function,Gff4::File::GetTypeLayout,,0x004da8e0,0x0082d860,0x004da8e0
 5154,function,Gff4::File::NewBlock,,0x004da9b0,0x0082d930,0x004da9b0
@@ -5481,7 +5481,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 5480,function,,,0x004e7c4a,0x0050622a,0x004e7c4a
 5481,function,,,0x004e7c56,0x00506236,0x004e7c56
 5482,function,std::vector<Elem8>::resize,,0x004e7d30,0x005064c0,0x004e7d30
-5483,function,std::vector<Elem8>::operator=,,0x004e7de0,0x00834e80,0x004e7de0
+5483,function,ECBase::ECDynArray<ScriptVariableNames::Member>::operator=,"ECDynArray's operator=: calls the vector's operator= 0x00681930 and returns this, ret 4. The 8-byte element is DAODecomp's ScriptVariableNames::Member, INFERRED; it was std::vector<Elem8>::operator= (decomp-agent batch 8, 2026-12-08).",0x004e7de0,0x00834e80,0x004e7de0
 5484,function,std::_Copy_opt<Elem14*>,,0x004e7e00,0x00834ea0,0x004e7e00
 5485,function,std::_Copy_backward_opt<Elem14*>,,0x004e7e40,0x00834ee0,0x004e7e40
 5486,function,ECBase::ECDynArray<Elem8>::ECDynArray(unsigned int),,0x004e7e80,0x00834f20,0x004e7e80
@@ -5775,14 +5775,14 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 5774,function,ECBase::ECDynArray<Math::VectorUA4f>::DataOrNull,,0x004f2ec0,0x0073ff20,0x004f2ec0
 5775,function,"Map<unsigned int,?>::TryFind",,0x004f2f00,0x007f5c30,0x004f2f00
 5776,function,"std::uninitialized_copy<?*,?*>",,0x004f2f60,0x00452160,0x004f2f60
-5777,function,ECBase::ECDynArray<Math::VectorUA4f>::clear,,0x004f2f90,0x005a05c0,0x004f2f90
+5777,function,std::vector<Math::VectorUA4f>::clear,,0x004f2f90,0x005a05c0,0x004f2f90
 5778,function,Graphics::MaterialObjectInstance::GetFloatParameter,,0x004f2fd0,0x007e0320,0x004f2fd0
 5779,function,Graphics::MaterialObjectInstance::ProvideParameter,,0x004f3050,0x007e03a0,0x004f3050
 5780,function,Graphics::MaterialStateOverride::End,,0x004f3200,0x007e0550,0x004f3200
 5781,function,Graphics::MaterialStateOverride::ApplyToPass,,0x004f32a0,0x007e05f0,0x004f32a0
 5782,function,Graphics::MaterialPassStateArray::PassBinding::~PassBinding,"The 0xC-byte element of Graphics::MaterialPassStateArray's data: the array's constructor (0x004F4C20) and Resize (0x004F4F70) pass it and its constructor 0x004F4BC0 to the vector constructor iterator, and Clear (0x004F3500) to the destructor one. It releases the SynchSafePointer at +4 (add ecx,4; jmp 0x00538F30); nesting it in the array is inferred (decomp-agent, read 2026-11-25)",0x004f3330,0x007e0880,0x004f3330
 5783,function,Graphics::MaterialObjectInstance::ApplyPassParameters,,0x004f3340,0x007e0890,0x004f3340
-5784,function,ECBase::ECDynArray<Math::VectorUA4f>::Assign,,0x004f33d0,0x005a2490,0x004f33d0
+5784,function,std::vector<Math::VectorUA4f>::operator=,,0x004f33d0,0x005a2490,0x004f33d0
 5785,function,Graphics::MaterialPassStateArray::Clear,,0x004f3500,0x007e0c40,0x004f3500
 5786,function,"std::vector<std::pair<int,int>>::operator=",,0x004f3540,0x007e0c80,0x004f3540
 5787,function,"std::vector<std::pair<int,int>>::resize",,0x004f3670,0x0040a7b0,0x004f3670
@@ -6075,7 +6075,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 6074,function,"std::_Copy_backward_opt<Graphics::MaterialTextureDeclaration*,Graphics::MaterialTextureDeclaration*>",,0x004feac0,0x007e6da0,0x004feac0
 6075,function,"std::fill<Graphics::MaterialTextureDeclaration*,Graphics::MaterialTextureDeclaration>",,0x004feb10,0x007e6e40,0x004feb10
 6076,function,"std::_Tree<std::_Tmap_traits<unsigned int,Math::Float4>>::_Buynode",,0x004feb60,0x007e6e90,0x004feb60
-6077,function,"std::_Tree<std::_Tmap_traits<unsigned int,Math::Float4>>::_Buynode_value",,0x004feba0,0x007e6ed0,0x004feba0
+6077,function,"std::_Tree<std::_Tmap_traits<unsigned int,Math::Float4>>::_Buynode",,0x004feba0,0x007e6ed0,0x004feba0
 6078,function,,,0x004fec31,0x007e6f61,0x004fec31
 6079,function,"std::copy<Graphics::MaterialTextureDeclaration*,Graphics::MaterialTextureDeclaration*>",,0x004fec50,0x007e6f80,0x004fec50
 6080,function,"std::_Uninit_copy<Graphics::MaterialTextureDeclaration*,Graphics::MaterialTextureDeclaration*>",,0x004feca0,0x007e6fd0,0x004feca0
@@ -8650,13 +8650,13 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 8649,function,"std::pair<Multithreading::SynchSafePointer<?>,Core::IndexedList<std::pair<unsigned int,std::wstring>>>::~pair",,0x0056a330,0x00761c90,0x0056a330
 8650,function,"std::pair<std::wstring const,std::pair<Multithreading::SynchSafePointer<?>,Core::IndexedList<std::pair<unsigned int,std::wstring>>>>::~pair",,0x0056a390,0x00761cf0,0x0056a390
 8651,function,stdext::hash_map<?>::hash_map,,0x0056a3f0,0x00761d50,0x0056a3f0
-8652,function,"Core::IndexedList<std::pair<unsigned int,std::wstring>>::CopyFrom",,0x0056a470,0x00761dd0,0x0056a470
+8652,function,"stdext::_Hash<stdext::_Hmap_traits<ECBase::ECString,GraphicsStructures::Morph::TargetNode>>::_Copy","VC8's _Hash::_Copy (no self test; operator= is the inline `if (this != &right) _Copy(right)`): copies the list at +4, then resizes the bucket vector at +0x10 (0x004F3670) to the source's count. The same code as 8697 for another element. Key and value types INFERRED from DAODecomp's Morph code, which calls it from matched functions; it was named Core::IndexedList<...>::CopyFrom, a type the exe does not show (decomp-agent batch 8, 2026-12-08).",0x0056a470,0x00761dd0,0x0056a470
 8653,function,Catch_All@0056A5C9,,0x0056a5c9,0x00761f29,0x0056a5c9
 8654,function,ECBase::ECDynArray<Math::VectorUA4f>::Resize,"Exe-proven 34-byte ECDynArray::Resize(unsigned int, Math::VectorUA4f) wrapper: copy-constructs the value argument via 0x00933D70 and forwards to std::vector<Math::Float4>::resize(unsigned int, Math::Float4) (0x0046C2F0); called only by Morph::ApplyMaterialParameters (0x00570DF2, 0x005711F6) and FacialAnimationPlayer::ApplyPose (0x0084F5C9).",0x0056a640,0x00485f50,0x0056a640
 8655,function,"std::pair<std::wstring,std::vector<?>>::pair",,0x0056a670,0x00762000,0x0056a670
 8656,function,,,0x0056a6d0,0x00762060,0x0056a6d0
 8657,function,"std::pair<std::wstring,std::vector<?>>::pair",,0x0056ac80,0x00762610,0x0056ac80
-8658,function,"Core::IndexedList<std::pair<unsigned int,std::wstring>>::IndexedList",,0x0056ace0,0x007626f0,0x0056ace0
+8658,function,"stdext::_Hash<stdext::_Hmap_traits<ECBase::ECString,GraphicsStructures::Morph::TargetNode>>::_Hash(const stdext::_Hash<stdext::_Hmap_traits<ECBase::ECString,GraphicsStructures::Morph::TargetNode>>&)","_Hash's copy constructor: builds the list head (0x004C5510), zeroes the bucket vector (+0x14..+0x1C), then _Copy 0x0056A470. Key and value types INFERRED as for 8652 (decomp-agent batch 8, 2026-12-08).",0x0056ace0,0x007626f0,0x0056ace0
 8659,function,"std::list<std::pair<std::wstring,std::vector<?>>>::clear",,0x0056ad50,0x00762760,0x0056ad50
 8660,function,"std::list<std::pair<std::wstring,std::vector<Math::Vector4f>>>::erase",,0x0056ada0,0x007627b0,0x0056ada0
 8661,function,"std::_Construct<std::pair<std::wstring,std::vector<Math::Vector4f>>,std::pair<std::wstring,std::vector<Math::Vector4f>>>",,0x0056ae20,0x00762830,0x0056ae20
@@ -8695,7 +8695,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 8694,function,"std::list<std::pair<std::wstring,std::pair<Multithreading::SynchSafePointer<?>,StringMap<?>>>>::~list",,0x0056df70,0x00765660,0x0056df70
 8695,function,"std::_Construct<std::pair<std::wstring,std::pair<Multithreading::SynchSafePointer<?>,StringMap<?>>>,std::pair<std::wstring,std::pair<Multithreading::SynchSafePointer<?>,StringMap<?>>>>",,0x0056df90,0x00765680,0x0056df90
 8696,function,"stdext::hash_map<std::wstring,std::pair<Multithreading::SynchSafePointer<?>,StringMap<?>>>::hash_map",,0x0056dff0,0x007656e0,0x0056dff0
-8697,function,"stdext::hash_map<std::wstring,std::vector<Math::Vector4f>>::operator=",,0x0056e070,0x00765760,0x0056e070
+8697,function,"stdext::_Hash<stdext::_Hmap_traits<ECBase::ECString,ECBase::ECDynArray<Math::VectorUA4f>>>::_Copy","VC8's _Hash::_Copy, as 8652 for another element (no self test, so not operator=). Value type INFERRED from DAODecomp's Morph code (decomp-agent batch 8, 2026-12-08).",0x0056e070,0x00765760,0x0056e070
 8698,function,Catch_All@0056e1c9,,0x0056e1c9,0x007658b9,0x0056e1c9
 8699,function,"stdext::hash_map<std::wstring,std::pair<Multithreading::SynchSafePointer<?>,StringMap<?>>>::~hash_map",,0x0056e240,0x00765930,0x0056e240
 8700,function,"stdext::hash_map<std::wstring,std::vector<Math::Vector4f>>::hash_map(const hash_map&)",,0x0056e280,0x00765970,0x0056e280
@@ -9238,11 +9238,11 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 9237,function,GraphicsStructures::ModelHierarchyReader::VisitChildNodeAndFinish,,0x0058c1a0,0x00786c40,0x0058c1a0
 9238,function,GraphicsStructures::ModelHierarchyReader::VisitChildNode,,0x0058c1c0,0x00786c60,0x0058c1c0
 9239,function,std::allocator<GraphicsStructures::TriangleIndices16>::allocate,,0x0058c1d0,0x00786c70,0x0058c1d0
-9240,function,GraphicsStructures::ModelNodeRecord::ModelNodeRecord(const GraphicsStructures::ModelNodeRecord&),,0x0058c230,0x00786cd0,0x0058c230
-9241,function,std::allocator<GraphicsStructures::ModelNodeRecord>::allocate,,0x0058c2b0,0x004ebaf0,0x0058c2b0
+9240,function,GraphicsStructures::ClothAttachment::ClothAttachment(const GraphicsStructures::ClothAttachment&),,0x0058c230,0x00786cd0,0x0058c230
+9241,function,std::allocator<GraphicsStructures::ClothAttachment>::allocate,,0x0058c2b0,0x004ebaf0,0x0058c2b0
 9242,function,GraphicsStructures::ReadMatrix4x4,,0x0058c320,0x00786d50,0x0058c320
-9243,function,"std::_Copy_opt<GraphicsStructures::ModelNodeRecord *,GraphicsStructures::ModelNodeRecord *>",,0x0058c3a0,0x00786dd0,0x0058c3a0
-9244,function,"std::copy_backward<GraphicsStructures::ModelNodeRecord *,GraphicsStructures::ModelNodeRecord *>",,0x0058c400,0x00786ef0,0x0058c400
+9243,function,"std::_Copy_opt<GraphicsStructures::ClothAttachment *,GraphicsStructures::ClothAttachment *>",,0x0058c3a0,0x00786dd0,0x0058c3a0
+9244,function,"std::copy_backward<GraphicsStructures::ClothAttachment *,GraphicsStructures::ClothAttachment *>",,0x0058c400,0x00786ef0,0x0058c400
 9245,function,GraphicsStructures::ObjectNodeTerrainBlueprint::ObjectNodeTerrainBlueprint,,0x0058c460,0x00786f50,0x0058c460
 9246,function,GraphicsStructures::ObjectNodeTerrainBlueprint::~ObjectNodeTerrainBlueprint,,0x0058c4e0,0x00786fd0,0x0058c4e0
 9247,function,GraphicsStructures::ObjectNodeTerrainBlueprint::`scalar deleting destructor',,0x0058c570,0x00787060,0x0058c570
@@ -10764,7 +10764,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 10763,function,"std::vector<SmartData::Attribute<ECBase::ECString,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>::operator=",,0x005e0d80,0x004cd690,0x005e0d80
 10764,function,"ECBase::ECDynArray<SmartData::Attribute<ECBase::ECString,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>::operator=",,0x005e0f00,0x004cd8b0,0x005e0f00
 10765,function,"std::vector<SmartData::Attribute<int,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>::operator=",,0x005e0f20,0x004cd8d0,0x005e0f20
-10766,function,ECBase::ECDynArray<SmartData::Attribute<ECBase::ECString>>::Resize,,0x005e1070,0x004cda20,0x005e1070
+10766,function,"std::vector<SmartData::Attribute<ECBase::ECString,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>::resize",,0x005e1070,0x004cda20,0x005e1070
 10767,function,"std::vector<SmartData::Attribute<ECBase::ECString,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>::push_back",,0x005e10f0,0x004cdaa0,0x005e10f0
 10768,function,"std::vector<SmartData::Attribute<int,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>::resize",,0x005e1190,0x004cdb40,0x005e1190
 10769,function,"std::vector<SmartData::Attribute<int,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>::insert",,0x005e1280,0x004cdc30,0x005e1280
@@ -11422,14 +11422,14 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 11421,function,"SmartData::Attribute<unsigned int,ObjectIDMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::FindMember",,0x0060c150,0x004fa870,0x0060c150
 11422,function,"SmartData::Attribute<unsigned int,ObjectIDMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::~Attribute",,0x0060c180,0x004fa8a0,0x0060c180
 11423,function,"SmartData::Attribute<unsigned int,ObjectIDMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::HasMember",,0x0060c1e0,0x004fa900,0x0060c1e0
-11424,function,"SmartData::Attribute<unsigned int,ObjectIDMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::NotifyIgnoringArgs",,0x0060c210,0x004fa930,0x0060c210
+11424,function,"SmartData::Attribute<unsigned int,ObjectIDMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::AddMember",,0x0060c210,0x004fa930,0x0060c210
 11425,function,"SmartData::Attribute<unsigned int,ObjectIDMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::RemoveMember",,0x0060c250,0x004fa970,0x0060c250
 11426,function,"SmartData::Attribute<unsigned int,ObjectIDMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::SetMemberName",,0x0060c290,0x004fa9b0,0x0060c290
 11427,function,"SmartData::Attribute<unsigned int,ObjectIDMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::GetMemberId",,0x0060c2c0,0x004fa9e0,0x0060c2c0
 11428,function,"SmartData::Attribute<unsigned int,ObjectIDMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::GetMemberName",,0x0060c2f0,0x004faa10,0x0060c2f0
 11429,function,"SmartData::Attribute<unsigned int,ObjectIDMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::GetMemberCount",,0x0060c320,0x004faa40,0x0060c320
 11430,function,"SmartData::Attribute<unsigned int,ObjectIDMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::CreateMemberIterator",,0x0060c340,0x004faa60,0x0060c340
-11431,function,"SmartData::Attribute<unsigned int,ObjectIDMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::vfunction20",,0x0060c360,0x004faa80,0x0060c360
+11431,function,"SmartData::Attribute<unsigned int,ObjectIDMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::GetOwner",,0x0060c360,0x004faa80,0x0060c360
 11432,function,GUI::InvokeCallbackMessage::Create,,0x0060c380,0x004faaa0,0x0060c380
 11433,function,"SmartData::Attribute<unsigned int,ObjectIDMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::`scalar deleting destructor'",,0x0060c3f0,0x004fab30,0x0060c3f0
 11434,function,"std::_Construct<GUI::SharedMapEntry,GUI::SharedMapEntry>",,0x0060c410,0x004c1380,0x0060c410
@@ -13491,8 +13491,8 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 13490,function,,,0x00670849,0x0055c6d9,0x00670849
 13491,function,,,0x00670855,0x0055c6e5,0x00670855
 13492,function,CVirtualMachineCommands::ReportMessage,,0x00670940,0x0055c7d0,0x00670940
-13493,function,EffectMatcherVector::Insert,,0x006709d0,0x0056d080,0x006709d0
-13494,function,EffectMatcherVector::PushBack,,0x00670a80,0x0056dac0,0x00670a80
+13493,function,std::vector<EffectMatcher>::insert,,0x006709d0,0x0056d080,0x006709d0
+13494,function,std::vector<EffectMatcher>::push_back,,0x00670a80,0x0056dac0,0x00670a80
 13495,function,ECBase::ECDynArray<EffectMatcher>::ECDynArray(unsigned int),"ECDynArray's count constructor for EffectMatcher (0xC-byte elements): zeroes +4/+8/+0xC, resizes to the count with a default element (0x00681360). EffectMatcherVector(Fn,int,bool) 0x006741E0 calls it on its own this first (0x0067420C), as a base constructor. It was named EffectMatcherVector::EffectMatcherVector (decomp-agent batch 5, 2026-12-08).",0x00670b20,0x0055ca70,0x00670b20
 13496,function,ThreatTable::Resize,,0x00670ba0,0x0055caf0,0x00670ba0
 13497,function,ScriptCommand::GETITEMSUBITEMS,,0x00670be0,0x0055cb30,0x00670be0
@@ -18386,7 +18386,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 18385,function,std::vector<GameModePartyPicker::StageEntry>::insert,,0x0076a580,0x00681d00,0x0076a580
 18386,function,"std::vector<SmartData::Attribute<unsigned int,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>::operator=",,0x0076a630,0x00681db0,0x0076a630
 18387,function,"std::vector<SmartData::Attribute<unsigned int,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>::resize",,0x0076a780,0x00681f00,0x0076a780
-18388,function,"std::vector<SmartData::Attribute<unsigned int,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>::vector",,0x0076a870,0x00681ff0,0x0076a870
+18388,function,"ECBase::ECDynArray<SmartData::Attribute<unsigned int,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>::ECDynArray(const ECBase::ECDynArray<SmartData::Attribute<unsigned int,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>&)",,0x0076a870,0x00681ff0,0x0076a870
 18389,function,"ECBase::ECDynArray<SmartData::Attribute<unsigned int,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>::operator=",,0x0076a8d0,0x00682050,0x0076a8d0
 18390,function,"std::vector<SmartData::Attribute<unsigned int,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>::push_back",,0x0076a8f0,0x00682070,0x0076a8f0
 18391,function,GameModePartyPicker::~GameModePartyPicker,,0x0076a980,0x00682100,0x0076a980
@@ -20033,17 +20033,17 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 20032,function,Gff4::FlatRef::GetFieldRefById,,0x007b1910,0x0068f600,0x007b1910
 20033,function,std::_Tree::_Max,,0x007b1950,0x0068f640,0x007b1950
 20034,function,SetCameraPresetMessage::Create,,0x007b1970,0x0068f710,0x007b1970
-20035,function,Rec40::Rec40(const Rec40&),,0x007b19f0,0x0068f860,0x007b19f0
-20036,function,Rec4C::Rec4C(const Rec4C&),,0x007b1a60,0x0068f8d0,0x007b1a60
-20037,function,Rec54::Rec54(const Rec54&),,0x007b1ae0,0x0068f950,0x007b1ae0
-20038,function,std::allocator<Rec54>::allocate,,0x007b1b50,0x0068fa70,0x007b1b50
-20039,function,std::_Copy_opt<Rec40>,,0x007b1bb0,0x0068fad0,0x007b1bb0
-20040,function,std::_Copy_opt<Rec4C>,,0x007b1c00,0x0068fb20,0x007b1c00
-20041,function,std::_Copy_opt<Rec54>,,0x007b1c50,0x0068fb70,0x007b1c50
+20035,function,GUI::HeadPreset::MaterialValue::MaterialValue(const GUI::HeadPreset::MaterialValue&),,0x007b19f0,0x0068f860,0x007b19f0
+20036,function,GUI::HeadPreset::MaterialVector::MaterialVector(const GUI::HeadPreset::MaterialVector&),,0x007b1a60,0x0068f8d0,0x007b1a60
+20037,function,GUI::HeadPreset::Texture::Texture(const GUI::HeadPreset::Texture&),,0x007b1ae0,0x0068f950,0x007b1ae0
+20038,function,std::allocator<GUI::HeadPreset::Texture>::allocate,,0x007b1b50,0x0068fa70,0x007b1b50
+20039,function,std::_Copy_opt<GUI::HeadPreset::MaterialValue>,,0x007b1bb0,0x0068fad0,0x007b1bb0
+20040,function,std::_Copy_opt<GUI::HeadPreset::MaterialVector>,,0x007b1c00,0x0068fb20,0x007b1c00
+20041,function,std::_Copy_opt<GUI::HeadPreset::Texture>,,0x007b1c50,0x0068fb70,0x007b1c50
 20042,function,Stub::FloatAtC_Equal,,0x007b1ca0,0x0068fbc0,0x007b1ca0
-20043,function,std::_Copy_backward_opt<Rec40>,,0x007b1ce0,0x0068fc00,0x007b1ce0
-20044,function,std::_Copy_backward_opt<Rec4C>,,0x007b1d30,0x0068fc50,0x007b1d30
-20045,function,std::_Copy_backward_opt<Rec54>,,0x007b1d80,0x0068fca0,0x007b1d80
+20043,function,std::_Copy_backward_opt<GUI::HeadPreset::MaterialValue>,,0x007b1ce0,0x0068fc00,0x007b1ce0
+20044,function,std::_Copy_backward_opt<GUI::HeadPreset::MaterialVector>,,0x007b1d30,0x0068fc50,0x007b1d30
+20045,function,std::_Copy_backward_opt<GUI::HeadPreset::Texture>,,0x007b1d80,0x0068fca0,0x007b1d80
 20046,function,"std::_Copy_backward_opt<std::pair<std::wstring,int>>",,0x007b1dd0,0x0068fcf0,0x007b1dd0
 20047,function,EquipmentChangedMessage::GetType,,0x007b1e10,0x0068fd30,0x007b1e10
 20048,function,EquipmentChangedMessage::Clone,,0x007b1e40,0x0068fd60,0x007b1e40
@@ -100525,16 +100525,16 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 100524,data,GraphicsStructures::SpeedTreeModel::UpdateAlphaMultiplier::s_guard,Init guard of the s_transparentCategory static (bit 0),0x00c31808,0x00c22f18,0x00c31808
 100525,data,GraphicsStructures::SpeedTreeModel::LodMeshArray::s_default,"Null pointer returned by LodMeshArray::GetAt 0x0052d100 for an index at or past the count (0x0052d109); also the fallback in DrawLeafInstance 0x0052de10, CreateLeafCardLodMeshes 0x00530960, CreateLeafMeshLodMeshes 0x00535a80 and BuildIndexBuffers 0x00536e80.",0x00c3180c,0x00c22f1c,0x00c3180c
 100526,data,ECBase::ECDynArray<GraphicsStructures::SpeedTreeWorld::WindProxy*>::s_default,Null pointer fallback for the world's wind-proxy array (world+0x10): SpeedTreeWorld::UpdateWindProxies 0x005324e0 (0x0053251a) then calls 0x0052d0e0 on each element; element type INFERRED from the function and class names.,0x00c31810,0x00c22f20,0x00c31810
-100527,data,Quaternion::FromYawPitchRoll::s_axisZ2,"Function-static unit axis Z (0,0,1) of the second Quaternion::FromYawPitchRoll (0x52e6d0); the first, 0x4ee200, has its own at 0xc30260 / 0xc1e870 / 0xc1eed0",0x00c31820,0x00c22f30,0x00c31820
+100527,data,SpeedTree::QuaternionFromAngles::s_axisZ2,"Function-static unit axis Z (0,0,1) of SpeedTree::QuaternionFromAngles (0x0052E6D0); Quaternion::FromYawPitchRoll (0x004EE200) has its own at 0xc30260 / 0xc1e870 / 0xc1eed0",0x00c31820,0x00c22f30,0x00c31820
 100528,data,,,0x00c31824,0x00c22f34,0x00c31824
 100529,data,,,0x00c31828,0x00c22f38,0x00c31828
-100530,data,Quaternion::FromYawPitchRoll::s_axisY2,"Function-static unit axis Y (0,1,0) of the second Quaternion::FromYawPitchRoll (0x52e6d0); the first, 0x4ee200, has its own at 0xc30260 / 0xc1e870 / 0xc1eed0",0x00c31830,0x00c22f40,0x00c31830
+100530,data,SpeedTree::QuaternionFromAngles::s_axisY2,"Function-static unit axis Y (0,1,0) of SpeedTree::QuaternionFromAngles (0x0052E6D0); Quaternion::FromYawPitchRoll (0x004EE200) has its own at 0xc30260 / 0xc1e870 / 0xc1eed0",0x00c31830,0x00c22f40,0x00c31830
 100531,data,,,0x00c31834,0x00c22f44,0x00c31834
 100532,data,,,0x00c31838,0x00c22f48,0x00c31838
-100533,data,Quaternion::FromYawPitchRoll::s_axisX2,"Function-static unit axis X (1,0,0) of the second Quaternion::FromYawPitchRoll (0x52e6d0); the first, 0x4ee200, has its own at 0xc30260 / 0xc1e870 / 0xc1eed0",0x00c31840,0x00c22f50,0x00c31840
+100533,data,SpeedTree::QuaternionFromAngles::s_axisX2,"Function-static unit axis X (1,0,0) of SpeedTree::QuaternionFromAngles (0x0052E6D0); Quaternion::FromYawPitchRoll (0x004EE200) has its own at 0xc30260 / 0xc1e870 / 0xc1eed0",0x00c31840,0x00c22f50,0x00c31840
 100534,data,,,0x00c31844,0x00c22f54,0x00c31844
 100535,data,,,0x00c31848,0x00c22f58,0x00c31848
-100536,data,Quaternion::FromYawPitchRoll::s_guard2,"Function-static guard word of the second Quaternion::FromYawPitchRoll (0x52e6d0); the first, 0x4ee200, has its own at 0xc30260 / 0xc1e870 / 0xc1eed0",0x00c31850,0x00c22f60,0x00c31850
+100536,data,SpeedTree::QuaternionFromAngles::s_guard2,Function-static guard word of SpeedTree::QuaternionFromAngles (0x0052E6D0); Quaternion::FromYawPitchRoll (0x004EE200) has its own at 0xc30260 / 0xc1e870 / 0xc1eed0,0x00c31850,0x00c22f60,0x00c31850
 100537,data,ECBase::ECDynArray<GraphicsStructures::SpeedTreeInstance*>::s_default,"The group's array elements go to GrowBoundsByInstance, which reads fields the SpeedTreeInstance ctor writes, and the object size 0x130 matches CreateInstance. Container kind: same begin+4/end+8 shape as the table's ECDynArray<ModelGroup*> (c31864) beside it; layout alone cannot tell ECDynArray from std::vector.",0x00c31854,0x00c22f64,0x00c31854
 100538,data,ECBase::ECDynArray<float>::s_default,"Float (4 bytes, zero in the file) returned for an out-of-range index of any ECDynArray<float>; shared by 45 functions across modules (SpeedTree::UpdateWinds 0x0052ed90, CDataArrays::SetFloat 0x00a5b7d0, cutscene curves, scripts, GUI map code).",0x00c31858,0x00c1bcb4,0x00c31858
 100539,data,,,0x00c3185c,0x00c22f68,0x00c3185c

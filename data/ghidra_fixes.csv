@@ -1894,7 +1894,7 @@ address,what,value,why
 0x004AA9F0,signature,"void* __thiscall FindMember(void* this, unsigned int token)","mov eax,0xBF99E0; ret 4 at 0x004AA9F5 (ecx unused, slot so thiscall)"
 0x004AB810,signature,void __thiscall ~Attribute(void* this),"0x004AB810-0x004AB874; vftables 0x00AEDADC/0x00AEDAC4, array dtor 0x0046C760 at +0xC; plain ret"
 0x004AB880,signature,"void* __thiscall ScalarDeletingDestructor(void* this, unsigned int flags)","0x004AB880 sub ecx,4; jmp 0x004ABD50"
-0x004AB890,signature,"void __thiscall NotifyIgnoringArgs(void* this, int a, int b)","0x004AB890-0x004AB897: call [vtbl+0x24], ret 8; 12 vftables incl. 0x00AEC43C"
+0x004AB890,signature,"void __thiscall f(void* this, int a, int b)","0x004AB890-0x004AB897: call [vtbl+0x24], ret 8; 12 vftables incl. 0x00AEC43C"
 0x004AB8A0,signature,void __thiscall ~Attribute(void* this),"0x004AB8A0-0x004AB904; vftables, array dtor 0x0046C760 at +0xC, subject dtor 0x004C4E40; plain ret"
 0x004AB910,signature,"void* __thiscall ScalarDeletingDestructor(void* this, unsigned int flags)","0x004AB910 sub ecx,4; jmp 0x004ABD70"
 0x004AB920,signature,"void* __stdcall GetMemberName(void* array, unsigned int index)","ret 8, ecx overwritten before any read at 0x004AB933"
@@ -2095,14 +2095,14 @@ address,what,value,why
 0x0060C150,signature,"void* __thiscall FindMember(void* this, unsigned int token)",0x0060C150-0x0060C174; ret 4
 0x0060C180,signature,void __thiscall ~Attribute(void* this),0x0060C180-0x0060C1DA; plain ret
 0x0060C1E0,signature,"bool __thiscall vfunction3(void* this, unsigned int a)",ret 4
-0x0060C210,signature,"void __thiscall NotifyIgnoringArgs(void* this, unsigned int a, unsigned int b)",ret 8
+0x0060C210,signature,"void __thiscall f(void* this, unsigned int a, unsigned int b)",ret 8
 0x0060C250,signature,"void __thiscall vfunction5(void* this, unsigned int a)",ret 4
 0x0060C290,signature,"void __thiscall vfunction6(void* this, unsigned int a, unsigned int b)",ret 8
 0x0060C2C0,signature,"int __thiscall vfunction7(void* this, unsigned int a)",ret 4
 0x0060C2F0,signature,"void* __thiscall GetMemberName(void* this, unsigned int key)",ret 4
 0x0060C320,signature,unsigned int __thiscall GetMemberCount(void* this),plain ret; id read from this+0xC
 0x0060C340,signature,void* __thiscall CreateMemberIterator(void* this),plain ret; id read from this+0xC
-0x0060C360,signature,int __thiscall vfunction20(void* this),plain ret; id read from this+0xC
+0x0060C360,signature,int __thiscall f(void* this),plain ret; id read from this+0xC
 0x0060C380,signature,void* __cdecl Create(void),"0x0060C380-0x0060C3EF; ecx and stack arguments unread, plain ret"
 0x0060C3F0,signature,"void* __thiscall ScalarDeletingDestructor(void* this, unsigned int flags)",0x0060C3F0-0x0060C40B; ret 4
 0x0060FC50,signature,void __thiscall ~Attribute(void* this),0x0060FC50-0x0060FCB4; plain ret
@@ -4644,9 +4644,9 @@ address,what,value,why
 0x007AE8D0,signature,void __thiscall f(void *this),"0x007AE8D0: ecx=owner passed on to MessageRegistry::Register, plain ret; lib-agent-2, 2026-10-31"
 0x007B0810,signature,void __thiscall f(void *this),"0x007B0810: ecx=owner passed on to MessageRegistry::Register, plain ret; lib-agent-2, 2026-10-31"
 0x007B1970,signature,void * __cdecl f(void),"0x007B1970: no this, no stack arguments, plain ret; lib-agent-2, 2026-10-31"
-0x007B19F0,signature,"void * __thiscall f(void *this, Rec40 *src)","0x007B19F0: Rec40::Rec40; lib-agent-2, 2026-10-31; a void * here is the class DAODecomp's matching definition gives"
-0x007B1A60,signature,"void * __thiscall f(void *this, Rec4C *src)","0x007B1A60: Rec4C::Rec4C; lib-agent-2, 2026-10-31; a void * here is the class DAODecomp's matching definition gives"
-0x007B1AE0,signature,"void * __thiscall f(void *this, Rec54 *src)","0x007B1AE0: Rec54::Rec54; lib-agent-2, 2026-10-31; a void * here is the class DAODecomp's matching definition gives"
+0x007B19F0,signature,"void * __thiscall f(void *this, GUI::HeadPreset::MaterialValue *src)","0x007B19F0: copy constructor; lib-agent-2, 2026-10-31; a void * here is the class DAODecomp's matching definition gives"
+0x007B1A60,signature,"void * __thiscall f(void *this, GUI::HeadPreset::MaterialVector *src)","0x007B1A60: copy constructor; lib-agent-2, 2026-10-31; a void * here is the class DAODecomp's matching definition gives"
+0x007B1AE0,signature,"void * __thiscall f(void *this, GUI::HeadPreset::Texture *src)","0x007B1AE0: copy constructor; lib-agent-2, 2026-10-31; a void * here is the class DAODecomp's matching definition gives"
 0x007B1B50,convention,__cdecl,"0x007B1B50: plain ret, callers clean the stack; lib-agent-2, 2026-10-31"
 0x007B1BB0,convention,__cdecl,"0x007B1BB0: plain ret, callers clean the stack; lib-agent-2, 2026-10-31"
 0x007B1C00,convention,__cdecl,"0x007B1C00: plain ret, callers clean the stack; lib-agent-2, 2026-10-31"
@@ -18634,7 +18634,7 @@ address,what,value,why
 0x004FEAC0,signature,"void* __cdecl std::_Copy_backward_opt<Graphics::MaterialTextureDeclaration*,Graphics::MaterialTextureDeclaration*>(void* first, void* last, void* destEnd)",plain ret
 0x004FEB10,signature,"void __cdecl std::fill<Graphics::MaterialTextureDeclaration*,Graphics::MaterialTextureDeclaration>(void* first, void* last, void* value)",plain ret
 0x004FEB60,signature,"void* __cdecl std::_Tree<std::_Tmap_traits<unsigned int,Math::VectorUA4f>>::_Buynode(void)",plain ret
-0x004FEBA0,signature,"void* __thiscall std::_Tree<std::_Tmap_traits<unsigned int,Math::VectorUA4f>>::_Buynode_value(void* this, void* left, void* parent, void* right, void* pair, unsigned char color)",ret 0x14 at 0x004FEC2E: a __stdcall; this unread (ecx is only a pass-through)
+0x004FEBA0,signature,"void* __thiscall f(void* this, void* left, void* parent, void* right, void* pair, unsigned char color)",ret 0x14 at 0x004FEC2E: a __stdcall; this unread (ecx is only a pass-through)
 0x004FEC50,signature,"void* __cdecl std::copy<Graphics::MaterialTextureDeclaration*,Graphics::MaterialTextureDeclaration*>(void* first, void* last, void* dest)",plain ret
 0x004FECA0,signature,"void* __cdecl std::_Uninit_copy<Graphics::MaterialTextureDeclaration*,Graphics::MaterialTextureDeclaration*>(void* first, void* last, void* dest)",plain ret
 0x004FEDB0,signature,"void* __thiscall std::_Tree<std::_Tmap_traits<unsigned int,Math::VectorUA4f>>::_Copy(void* this, void* node, void* parent)",ret 8
