@@ -5080,7 +5080,7 @@ address,what,value,why
 0x0069F1D0,convention,__thiscall,"vftable slot 82 forwarder, jmp 0x00695200 at 0x0069F1D0"
 0x0069F1E0,signature,"void __thiscall f(void *this, bool value)","ret 4 at 0x0069F1FC, vftable slot 97"
 0x0069F4A0,signature,"void __thiscall f(void *this, bool isStatue)","ret 4 at 0x0069F505, esi = ecx at 0x0069F4A7"
-0x0069F530,signature,"int __stdcall f(int a, int b)","ret 8, ecx not read"
+0x0069F530,signature,"int __thiscall f(void *this, int a, int b)","ret 8, ecx not read as this; thiscall: the one caller loads ecx with its own this right before (0x006A4175 mov ecx,ebp in CCCreature::GetSwingResults)"
 0x0069F650,signature,bool __thiscall f(void *this),"plain ret, reads [ecx+4] at 0x0069F652"
 0x0069F750,convention,__thiscall,"plain ret, eax = ecx at 0x0069F752"
 0x0069F810,signature,bool __thiscall f(void *this),"plain ret, reads [ecx+0xC] at 0x0069F810"
@@ -5097,7 +5097,7 @@ address,what,value,why
 0x006A0190,convention,__thiscall,"vftable slot 32 of CCCreature, esi = ecx at 0x006A0191"
 0x006A01E0,signature,int __cdecl f(void),"plain ret, no argument and ecx unused (the app comes from g_clientExoApp)"
 0x006A0220,signature,"void __thiscall f(void *this, int weaponMaterial, int eventId)","ret 8 at 0x006A046E, vftable slot 54; the arguments' meaning is INFERRED (ebp = [esp+0xA4] is the first)"
-0x006A0480,signature,void * __stdcall f(void *record),"ret 4 at 0x006A0488, ecx unused (jmp to GetObjectById with g_clientExoApp)"
+0x006A0480,signature,"void * __thiscall f(void *this, void *record)","ret 4 at 0x006A0488, ecx unused as this (jmp to GetObjectById with g_clientExoApp); thiscall: the one caller loads ecx with its own this right before (0x006A04F0 mov ecx,edi in CCCreature::BuildAttackImpactSoundKey)"
 0x006A04A0,signature,"bool __thiscall f(void *this, void *event, void *key)","ret 8, edi = ecx at 0x006A04AB, al = 1 at 0x006A057E"
 0x006A0590,signature,unsigned int __thiscall f(void *this),"plain ret, reads [ecx+0xB6C] at 0x006A0590"
 0x006A05A0,signature,unsigned int __thiscall f(void *this),"plain ret, reads [ecx+0xB6C] at 0x006A05A0"
@@ -15041,7 +15041,7 @@ address,what,value,why
 0x007A1920,signature,"int __thiscall f(void *this, void *holder, void *effectRef)",ret 8; 0x007A1920
 0x007A1A20,signature,"int __thiscall f(void *this, void *effect)",ret 4; 0x007A1A20
 0x007A1A40,signature,void __thiscall f(void *this),vftable slot 20; 0x007A1A40
-0x007A1B00,signature,"int __stdcall f(void *object, void *position, unsigned char flag, float value, int a, int b)","ret 0x18, ecx unread, first stack argument is the CCObject handed to AddSubAction; 0x007A1B00"
+0x007A1B00,signature,"int __thiscall f(void *this, void *object, void *position, unsigned char flag, float value, int a, int b)","ret 0x18, ecx unread as this, first stack argument is the CCObject handed to AddSubAction; 0x007A1B00; thiscall: the caller loads ecx with its own this right before (0x007A4B7E mov ecx,ebx in CSSubActionHandler::StayNearLocation)"
 0x00A4BB80,signature,"bool __thiscall f(void *this, const float *from, const float *to, char flagA, char ignoreCounter)","Pathfinding::Path::CanWalkStraight: ret 0x10; class from its two named callers (paragon-agent-2, two readings reconciled)"
 0x00A49240,signature,"unsigned char __thiscall f(void *this, int row, int col)","Pathfinding::Grid::CellRingCounter (paragon-agent-2, two readings reconciled)"
 0x00401341,nofunction,,"ID 16, retired: a place inside a function, reached only by a jump or as where a catch resumes"
@@ -15303,9 +15303,9 @@ address,what,value,why
 0x007A6EA0,signature,"int __thiscall f(void *this, void *subAction, void *owner)","sub-action handler, type 53: ecx is the handler, args (sub-action, owner), ret 8"
 0x007A83F0,signature,"int __thiscall f(void *this, void *subAction, void *owner)","sub-action handler, command-step entry 25: ecx is the handler, args (sub-action, owner), ret 8"
 0x007A8C20,signature,"int __thiscall f(void *this, void *subAction, void *owner)","sub-action handler, type 16, ret 8: ecx is the handler, args (sub-action, owner), ret 8"
-0x007A1BD0,signature,"int __stdcall f(void *owner, unsigned int targetId, int flag1, float f0, float f1, int unused, int front)","ret 0x1C, ecx not read (0x007A1BF2 loads arg 1)"
-0x007A1CC0,signature,"int __stdcall f(void *owner, int delayMs, int front)","ret 0xC, ecx not read"
-0x007A1D70,signature,"int __stdcall f(CCObject *owner, unsigned int targetId, float distance, int value, int front)","ret 0x14, ecx not read; a void * here is the class DAODecomp's matching definition gives"
+0x007A1BD0,signature,"int __thiscall f(void *this, void *owner, unsigned int targetId, int flag1, float f0, float f1, int unused, int front)","ret 0x1C, ecx not read as this (0x007A1BF2 loads arg 1); thiscall: its CSSubActionHandler callers load ecx right before (0x007A1F9C mov ecx,edi in ForceFollowObject)"
+0x007A1CC0,signature,"int __thiscall f(void *this, void *owner, int delayMs, int front)","ret 0xC, ecx not read as this; thiscall: its CSSubActionHandler callers load ecx with their own this right before (0x007A1F88, 0x007A4B8D)"
+0x007A1D70,signature,"int __thiscall f(void *this, CCObject *owner, unsigned int targetId, float distance, int value, int front)","ret 0x14, ecx not read as this; a void * here is the class DAODecomp's matching definition gives; thiscall: the caller loads ecx with its own this right before (0x007A1F79 mov ecx,edi in ForceFollowObject)"
 0x007A2210,signature,"bool __stdcall f(void *creature, void *data)","ret 8; ecx is written first (0x007A2210), arg 2 is the CDataArrays whose float 5 is read"
 0x007A2240,signature,"bool __stdcall f(void *creature, void *subAction)","ret 8, ecx unread; callers push the creature last"
 0x007A2260,signature,"bool __stdcall f(void *data, void *creature)","ret 8, ecx unread; arg 1 is tested"
@@ -19828,7 +19828,7 @@ address,what,value,why
 0x007A16F0,signature,void __thiscall f(void *this),proven by DAODecomp: its definition `void SEffectsHolder::RemoveAllEffectsAndDropQuiet()` (member) compiles to this function's bytes; ret plain read in the code
 0x007A1710,signature,void __thiscall f(void *this),proven by DAODecomp: its definition `void SEffectsHolder::RemoveAllEffects()` (member) compiles to this function's bytes; ret plain read in the code
 0x007A17D0,signature,"void __thiscall f(void *this, unsigned char param_1)",proven by DAODecomp: its definition `void SEffectsHolder::ApplyAllEffects(unsigned char param_1)` (member) compiles to this function's bytes; ret 0x4 read in the code
-0x007A1AE0,signature,int __stdcall f(SubAction *self),proven by DAODecomp: its definition `int __stdcall SubAction::RemainingMs(SubAction* self)` (static) compiles to this function's bytes; ret 0x4 read in the code
+0x007A1AE0,signature,"int __thiscall f(void *this, SubAction *subAction)","proven by DAODecomp: its definition `int __stdcall SubAction::RemainingMs(SubAction* self)` (static) compiles to this function's bytes; ret 0x4 read in the code; thiscall: its CSSubActionHandler callers load ecx with their own this right before (e.g. 0x007A20EE mov ecx,edi in Wait, 0x007A2464 in AimWait); DAODecomp's static definition compiles to the same bytes, as the body ignores ecx"
 0x007A23F0,signature,void * __thiscall f(void *this),proven by DAODecomp: its definition `AnimationPlacement::AnimationPlacement()` (member) compiles to this function's bytes; ret plain read in the code
 0x007A7290,signature,"void __cdecl f(CSSubActionHandler *self, int p2, Stub *p3)","proven by DAODecomp: its definition `void __cdecl CSSubActionHandler::PlayEffectOneShotPlaced(CSSubActionHandler* self, int p2, Stub* p3)` (static) compiles to this function's bytes; ret plain read in the code"
 0x007A83C0,signature,"void __thiscall f(void *this, unsigned int id)",proven by DAODecomp: its definition `void CCItem::AddReservationIfAbsent(unsigned int id)` (member) compiles to this function's bytes; ret 0x4 read in the code
