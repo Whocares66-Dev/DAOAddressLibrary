@@ -12189,7 +12189,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 12188,function,"SmartData::Attribute<ECBase::ECDynArray<AbilityGUIInfo*>,SmartData::IndexedPointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::Attribute",,0x0062d220,0x005842b0,0x0062d220
 12189,function,ECBase::ECDynArray<QueuedAbility>::ECDynArray(unsigned int),"Byte for byte ECDynArray<?>::ECDynArray(unsigned int) 0x005E36C0 (the std::pair<unsigned int,unsigned int> one of CClientOptions and ScriptVariableTable) but for the default element it resizes with, 0x0062D2DF or ecx,-1 for {0,-1} where 0x005E36FF xor ecx,ecx gives {0,0}: a distinct 8-byte element, QueuedAbility, whose default is ECDynArray<QueuedAbility>::s_default (0x00BFF9E4). Built at CreatureAbilities+0x13C (0x0062E61F) and in CollectEntriesNotIn and CCCreatureStats::RefreshQueuedAbilities (2026-12-05)",0x0062d2a0,0x00584330,0x0062d2a0
 12190,function,"SmartData::Attribute<ECBase::ECDynArray<SmartData::Attribute<AbilityInstance*,SmartData::PointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>,SmartData::IndexedMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::Set",,0x0062d310,0x005843a0,0x0062d310
-12191,function,"Map<int,QuickslotEntry*>::Map",,0x0062d350,0x005843e0,0x0062d350
+12191,function,"Map<int,QuickslotEntry*>::`default constructor closure'","Builds a default Map in place and returns nothing (eax 0, not this): the closure CreatureAbilities::CreatureAbilities passes by address (0x0062E629, its only reference) to the eh vector constructor iterator for the five quickbars at +0x14C.",0x0062d350,0x005843e0,0x0062d350
 12192,function,CreatureAbilities::~CreatureAbilities,,0x0062d380,0x00584410,0x0062d380
 12193,function,CCCreatureStats::DefineCPS1Schema,,0x0062d550,0x005845e0,0x0062d550
 12194,function,CCCreatureStats::BuildCPS1Template,,0x0062d6d0,0x00584760,0x0062d6d0
@@ -20898,7 +20898,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 20897,function,ECBase::ECDynArray<EC::Cutscene::Actor::BlendGadRecord>::ECDynArray(unsigned int),,0x007d7940,0x006bed90,0x007d7940
 20898,function,ECBase::ECDynArray<EC::Cutscene::Actor::BlendGadRecord>::Clear,"ECDynArray'""'""'s Clear(bool), as 0x007D7820, with the element erase inlined as std::_Copy<BlendGadRecord*> (0x007CFFF0); byte argument at 0x007D79E8, ret 4. It was named std::vector<BlendGadRecord>::_Tidy (decomp-agent, read 2026-11-24)",0x007d79c0,0x006bee10,0x007d79c0
 20899,function,ECBase::ECDynArray<Resources>::SwapRemoveAt,,0x007d7ac0,0x006bef10,0x007d7ac0
-20900,function,Elem16::Elem16,,0x007d7b80,0x00452e80,0x007d7b80
+20900,function,Core::ListQueue<unsigned int>::ListQueue,"Copy constructor (list copy 0x007D6FF0, then defaultValue +0xC; ret 4). GOG folds it with ID 103352, which EA keeps apart (0x006BEFD0, called by the cutscene ActorDependencyList map and CCObject's copy constructor); this one is EA's 0x00452E80, called by InputMapper's KeyWord maps, hash_map<int,Input::BindingList> and CCArea's copy constructor.",0x007d7b80,0x00452e80,0x007d7b80
 20901,function,"std::_Copy_opt<CutscenePlayer::BindRecord*,CutscenePlayer::BindRecord*>",,0x007d7ba0,0x006beff0,0x007d7ba0
 20902,function,"std::_Copy_backward_opt<CutscenePlayer::BindRecord*,CutscenePlayer::BindRecord*>",,0x007d7bf0,0x006bf040,0x007d7bf0
 20903,function,std::_Uninit_copy<CutscenePlayer::BindRecord*>,,0x007d7c40,0x006bf090,0x007d7c40
@@ -103305,7 +103305,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 103304,function,std::list<?>::_Assign,,0x007d6ba0,0x00452960,0x007d6ba0
 103305,function,std::list<?>::list,,0x007d6ff0,0x00452a60,0x007d6ff0
 103306,function,Catch_All@007d7067,,0x007d7067,0x00452ad7,0x007d7067
-103307,function,Elem16::operator=,,0x007d9ff0,0x004530e0,0x007d9ff0
+103307,function,Core::ListQueue<unsigned int>::operator=,"GOG folds it with ID 20935, which EA keeps apart (0x006C1440, called by std::map<unsigned int,CutscenePlayer::ActorDependencyList>::map); this one is EA's 0x004530E0, called by Map<InputMapper::KeyWord,Core::ListQueue<unsigned int>>::Map (0x00453632).",0x007d9ff0,0x004530e0,0x007d9ff0
 103308,function,"std::map<?,?>::insert",,0x005002a0,0x00455080,0x005002a0
 103309,function,IntegerToECString,,0x005c7350,0x0046a330,0x005c7350
 103310,function,"SmartData::Attribute<AbilityInstance*,SmartData::PointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::GetTextInto",,0x005c7450,0x0046a430,0x005c7450
