@@ -12114,7 +12114,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 12113,function,AbilityInstance::ReadItemDisplay,,0x0062a1b0,0x00580e70,0x0062a1b0
 12114,function,Gff4::BlockRef::GetWideStringPointer,,0x0062a260,0x0052b990,0x0062a260
 12115,function,"std::_Uninit_copy<SmartData::Attribute<AbilityInstance*,SmartData::PointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>*,SmartData::Attribute<AbilityInstance*,SmartData::PointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>*>",,0x0062a2c0,0x00580f50,0x0062a2c0
-12116,function,AbilityInstance::FindInList,,0x0062a300,0x00580f90,0x0062a300
+12116,function,CreatureAbilities::FindInList,"Static (stdcall, ret 0xC; ecx is never read, set from the list argument at 0x0062A308): walks an instance list for the ability id. Its six callers are all CreatureAbilities members (HasItemAbilitySource, CanUseItem, DetachInstanceCooldown, FindInstance, RemoveAbility, AddOrUpdateInstance).",0x0062a300,0x00580f90,0x0062a300
 12117,function,CreatureAbilities::GetModuleListWithCurrent,,0x0062a3b0,0x00581040,0x0062a3b0
 12118,function,CreatureAbilities::GetModuleOverrideListWithCurrent,,0x0062a560,0x005811f0,0x0062a560
 12119,function,CreatureAbilities::AddInstancesToStats,,0x0062a8a0,0x00581530,0x0062a8a0
@@ -14168,7 +14168,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 14167,function,CCObject::RemoveAttachedObject,,0x006983d0,0x00589700,0x006983d0
 14168,function,std::list<unsigned int>::pop_front,,0x00698400,0x00589730,0x00698400
 14169,function,CommandPool::ReleaseQueue,,0x00698420,0x00589750,0x00698420
-14170,function,CCObject::ListPopFront<unsigned int>,,0x00698460,0x00589790,0x00698460
+14170,function,Core::ListQueue<unsigned int>::PopFront,"Pops and returns the front id, or 0xFFFFFFFF when empty: size 0x007B51E0, front 0x00697BF0, pop 0x00698400, all on ecx. Its callers pass CCObject's projectile queue (GetProjectileQueue 0x006984F0, a ListQueue built by 0x004C5C60): RaiseProjectileLaunched 0x006985A8 and CSCommandHandler::ReleaseLookAtAndProjectiles 0x00745D97.",0x00698460,0x00589790,0x00698460
 14171,function,CCObject::IsEventEnabled,,0x00698490,0x005897c0,0x00698490
 14172,function,CCObject::GetProjectileQueue,,0x006984f0,0x00589820,0x006984f0
 14173,function,CCObject::RaiseProjectileLaunched,"Pops the front projectile id, marks it flying (+0x448 = 2) and, if its +0x4BA is set, calls this object's vftable slot 0xF4 (an empty function for CCObject; CCCreature::ConsumeAmmunition for a creature); returns 1",0x006985a0,0x005898d0,0x006985a0
