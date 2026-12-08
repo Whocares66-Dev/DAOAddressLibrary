@@ -784,9 +784,9 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 783,function,,,0x0041cde0,0x009dea70,0x0041cde0
 784,function,FESL::Alloc,"Allocates size bytes through the allocator object at 0x00C1D9E0 (virtual slot 7, called with size and 0), printing ""no FESL allocator defined"" and falling back to malloc when none is set. DirtySDK callers push a tag and a memory group after the size; they are not read.",0x0041cdf0,0x0041d0f0,0x0041cdf0
 785,function,FESL::Free,"Frees through the allocator object at 0x00C1D9E0 (virtual slot 8, called with the pointer and 0), or free() when none; the other arguments callers push (a size, or a tag and memory group) are not read.",0x0041ce30,0x0041d130,0x0041ce30
-786,function,,,0x0041ce70,0x004a8c60,0x0041ce70
-787,function,,,0x0041ce80,0x0041d170,0x0041ce80
-788,function,,,0x0041cec0,0x0041d1b0,0x0041cec0
+786,function,eastl::allocator::allocator,"mov eax,ecx; ret 4: takes the name argument and keeps nothing (EASTL_NAME_ENABLED 0), so the copy constructor and operator= fold into it. All 104 callers are FESL objects at 0x00433000 and up; the core object (0x0041CAD0..0x00431160) defines eastl::allocator's members and expands them in place (decomp-agent batch 22, re-read 2026-12-08)",0x0041ce70,0x004a8c60,0x0041ce70
+787,function,eastl::allocator::allocate,"Through FESL's global allocator [0x00C1D9E0]: when it is null, prints ""no FESL allocator defined"" (0x00AE19F0) and falls back to malloc (0x0041CEB5); else zeroes the flags and tail-jumps to its slot 7 (+0x1C, 0x0041CEAB). 46 callers, all FESL objects at 0x00433000 and up (decomp-agent batch 22, re-read 2026-12-08)",0x0041ce80,0x0041d170,0x0041ce80
+788,function,eastl::allocator::deallocate,"As allocate (0x0041CE80) through slot 8 (+0x20, 0x0041CEE3), falling back to free (0x0041CEF5). 94 callers, all FESL objects at 0x00433000 and up (decomp-agent batch 22, re-read 2026-12-08)",0x0041cec0,0x0041d1b0,0x0041cec0
 789,function,,,0x0041cf00,0x0041ce40,0x0041cf00
 790,function,,,0x0041cf20,0x0041d1f0,0x0041cf20
 791,function,,,0x0041d080,0x0041d350,0x0041d080
@@ -973,9 +973,9 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 972,function,,,0x004213e0,0x00421660,0x004213e0
 973,function,,,0x00421420,0x004216a0,0x00421420
 974,function,,,0x004214a0,0x00421720,0x004214a0
-975,function,,,0x00421500,0x00421780,0x00421500
-976,function,,,0x00421550,0x004217d0,0x00421550
-977,function,,,0x004215a0,0x00425e00,0x004215a0
+975,function,"eastl::fixed_node_pool<28,32,4,0,1,eastl::allocator>::fixed_node_pool(void*)",,0x00421500,0x00421780,0x00421500
+976,function,"eastl::basic_string<char,eastl::allocator>::DoAllocate",,0x00421550,0x004217d0,0x00421550
+977,function,"eastl::VectorBase<int,eastl::fixed_vector_allocator<4,32,4,0,1,eastl::allocator>>::DoFree","if (p && p != mpPoolBegin) deallocate: 0x004215A5 test esi,esi, 0x004215A9 cmp esi,[ecx+0x10], then the allocator expanded in place; one body for every FESL fixed container (the fixed string at 0x0042E792, the PendingTransaction vector at 0x0042EDF3 and 0x0042EF4E, the int vector at 0x0042FE5B) (decomp-agent batch 22, re-read 2026-12-08)",0x004215a0,0x00425e00,0x004215a0
 978,function,,,0x004215f0,0x00421820,0x004215f0
 979,function,,,0x00421600,0x00421830,0x00421600
 980,function,Fesl::RegisteredService::`scalar deleting destructor',"class RegisteredService: base of the registrar's entries (Initialize/Shutdown/Name, vftable 0x00AE1988); the registrar dump lists them by Name() (DAODecomp's Fesl class work, 2026-12-02; the function sits in or writes that vftable in the exe)",0x00421610,0x00424580,0x00421610
@@ -1128,11 +1128,11 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 1127,function,,,0x004255d0,0x00425810,0x004255d0
 1128,function,,,0x00425620,0x00425860,0x00425620
 1129,function,,,0x00425630,0x00425870,0x00425630
-1130,function,,,0x004258f0,0x00425b30,0x004258f0
-1131,function,,,0x00425940,0x00425b80,0x00425940
+1130,function,"eastl::fixed_node_pool<28,32,4,0,1,eastl::allocator>::fixed_node_pool(const eastl::fixed_node_pool<28,32,4,0,1,eastl::allocator>&)",,0x004258f0,0x00425b30,0x004258f0
+1131,function,"eastl::basic_string<char,eastl::allocator>::DeallocateSelf",,0x00425940,0x00425b80,0x00425940
 1132,function,,,0x00425990,0x00425bd0,0x00425990
 1133,function,,,0x004259f0,0x00425c30,0x004259f0
-1134,function,,,0x00425ab0,0x00425cf0,0x00425ab0
+1134,function,"eastl::basic_string<char,eastl::allocator>::append(const char*,const char*)",,0x00425ab0,0x00425cf0,0x00425ab0
 1135,function,,,0x00425bc0,0x00425e50,0x00425bc0
 1136,function,,,0x00425c00,0x00425e90,0x00425c00
 1137,function,,,0x00425c30,0x00425ec0,0x00425c30
@@ -1285,9 +1285,9 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 1284,function,,,0x0042a150,0x0042a3d0,0x0042a150
 1285,function,,,0x0042a1b0,0x0042a430,0x0042a1b0
 1286,function,,,0x0042a210,0x0042a490,0x0042a210
-1287,function,,,0x0042a250,0x0042a4d0,0x0042a250
-1288,function,,,0x0042a2d0,0x0042a550,0x0042a2d0
-1289,function,,,0x0042a320,0x0042a5a0,0x0042a320
+1287,function,"eastl::basic_string<char,eastl::allocator>::assign(const char*,const char*)",,0x0042a250,0x0042a4d0,0x0042a250
+1288,function,"eastl::VectorBase<Fesl::PendingTransaction,eastl::fixed_vector_allocator<92,128,4,0,1,eastl::allocator>>::DoAllocate",,0x0042a2d0,0x0042a550,0x0042a2d0
+1289,function,"eastl::VectorBase<int,eastl::fixed_vector_allocator<4,32,4,0,1,eastl::allocator>>::DoAllocate",,0x0042a320,0x0042a5a0,0x0042a320
 1290,function,,,0x0042a380,0x0042a600,0x0042a380
 1291,function,,,0x0042a3a0,0x0042a620,0x0042a3a0
 1292,function,,,0x0042a3b0,0x0042a630,0x0042a3b0
@@ -1387,8 +1387,8 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 1386,function,,,0x0042e400,0x0042e6a0,0x0042e400
 1387,function,,,0x0042e5a0,0x0042e840,0x0042e5a0
 1388,function,,,0x0042e620,0x0042e8c0,0x0042e620
-1389,function,,,0x0042e6e0,0x0042e980,0x0042e6e0
-1390,function,,,0x0042e7f0,0x0042ea90,0x0042e7f0
+1389,function,"eastl::basic_string<char,eastl::fixed_vector_allocator<1,256,1,0,1,eastl::allocator>>::append(const char*,const char*)","EASTL's append(pBegin, pEnd) on the eastl::fixed_string<char,256> local of 0x0042F070 (mpPoolBegin at esp+0x18, the buffer from esp+0x1C): DoAllocate 0x00421550, then DoFree 0x004215A0 for the old buffer (decomp-agent batch 22, 2026-12-08)",0x0042e6e0,0x0042e980,0x0042e6e0
+1390,function,"eastl::vector<Fesl::PendingTransaction,eastl::fixed_vector_allocator<92,128,4,0,1,eastl::allocator>>::DoDestroyValues",,0x0042e7f0,0x0042ea90,0x0042e7f0
 1391,function,,,0x0042e8d0,0x0042eb70,0x0042e8d0
 1392,function,,,0x0042e950,0x0042ebf0,0x0042e950
 1393,function,,,0x0042e9d0,0x0042ec70,0x0042e9d0
@@ -1397,10 +1397,10 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 1396,function,,,0x0042ebd0,0x0042ee70,0x0042ebd0
 1397,function,,,0x0042ec30,0x0042eed0,0x0042ec30
 1398,function,,,0x0042eca0,0x0042ef40,0x0042eca0
-1399,function,,,0x0042ece0,0x0042ef80,0x0042ece0
-1400,function,,,0x0042ed10,0x0042efb0,0x0042ed10
-1401,function,,,0x0042ed70,0x0042f010,0x0042ed70
-1402,function,,,0x0042ee30,0x0042f0d0,0x0042ee30
+1399,function,"eastl::basic_string<char,eastl::fixed_vector_allocator<1,256,1,0,1,eastl::allocator>>::append(const char*)",,0x0042ece0,0x0042ef80,0x0042ece0
+1400,function,"eastl::vector<Fesl::PendingTransaction,eastl::fixed_vector_allocator<92,128,4,0,1,eastl::allocator>>::~vector",,0x0042ed10,0x0042efb0,0x0042ed10
+1401,function,"eastl::vector<Fesl::PendingTransaction,eastl::fixed_vector_allocator<92,128,4,0,1,eastl::allocator>>::reserve",,0x0042ed70,0x0042f010,0x0042ed70
+1402,function,"eastl::vector<Fesl::PendingTransaction,eastl::fixed_vector_allocator<92,128,4,0,1,eastl::allocator>>::DoInsertValue",,0x0042ee30,0x0042f0d0,0x0042ee30
 1403,function,Fesl::StateMachine::StateMachine,"class StateMachine: the dispatcher base (vftable 0x00AE4580): its key table and active handler; 0x0042EFB0 registers a handler under a key, slot 1 enters a state (DAODecomp's Fesl class work, 2026-12-02; the function sits in or writes that vftable in the exe)",0x0042ef70,0x0042f210,0x0042ef70
 1404,function,,,0x0042efb0,0x0042f250,0x0042efb0
 1405,function,,,0x0042eff0,0x0042f290,0x0042eff0
@@ -1409,7 +1409,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 1408,function,,,0x0042f070,0x0042f310,0x0042f070
 1409,function,,,0x0042f420,0x0042f6c0,0x0042f420
 1410,function,TransactorImpl::Idle,"Vftable 0x00AE482C slot 1 (+0x08), called by ServiceHubImpl::Idle (0x0042D310); flushes queued packets and logs 'Queued packet missed from congestion, will try next idle.'",0x0042f4c0,0x0042f760,0x0042f4c0
-1411,function,,,0x0042f740,0x0042f9e0,0x0042f740
+1411,function,"eastl::vector<Fesl::PendingTransaction,eastl::fixed_vector_allocator<92,128,4,0,1,eastl::allocator>>::push_back",,0x0042f740,0x0042f9e0,0x0042f740
 1412,function,,,0x0042f830,0x0042fad0,0x0042f830
 1413,function,,,0x0042f920,0x0042fbc0,0x0042f920
 1414,function,Stub::GetDword_0x6C,"mov eax,[ecx+0x6c]; ret, in four tables; CLCDText's slot 38 (GetLeftMargin) among them, a fold (2026-11-24)",0x0042f930,0x0042fbd0,0x0042f930
@@ -1432,7 +1432,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 1431,function,,,0x0042fb40,0x0042fdf0,0x0042fb40
 1432,function,,,0x0042fb90,0x0042fe40,0x0042fb90
 1433,function,,,0x0042fc80,0x0042ff30,0x0042fc80
-1434,function,,,0x0042fd90,0x00430040,0x0042fd90
+1434,function,"eastl::vector<int,eastl::fixed_vector_allocator<4,32,4,0,1,eastl::allocator>>::DoInsertValue","EASTL's DoInsertValue for an int: one caller, ServiceHubImpl::RemoveRegistrations (0x00430BDA), whose 0x94-byte local is an eastl::fixed_vector<int,32> (begin/end/capacity, the allocator, mpPoolBegin at +0x10, 32 ints at +0x14) (decomp-agent batch 22, 2026-12-08)",0x0042fd90,0x00430040,0x0042fd90
 1435,function,,,0x0042fe80,0x00430130,0x0042fe80
 1436,function,,,0x0042ffb0,0x00430260,0x0042ffb0
 1437,function,,,0x00430000,0x004302b0,0x00430000
@@ -1616,8 +1616,8 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 1615,function,Fesl::DefaultConnectionManager::`scalar deleting destructor',"class DefaultConnectionManager: the concrete connection manager 0x00435AA0 creates (vftable 0x00AE53F0, 0xA8 bytes); slot 33 registers the states (DAODecomp's Fesl class work, 2026-12-02; the function sits in or writes that vftable in the exe)",0x00434d60,0x00434ff0,0x00434d60
 1616,function,Fesl::ConnectionState3::OnActivate,INFERRED from DAODecomp's Fesl class work: class ConnectionState3: the connection state registered under key 3 by 0x00432E20 (2026-12-02),0x00434d90,0x00435020,0x00434d90
 1617,function,,,0x00434de0,0x00435070,0x00434de0
-1618,function,,,0x00434e40,0x00435db0,0x00434e40
-1619,function,,,0x00434ed0,0x004350d0,0x00434ed0
+1618,function,"eastl::vector<Fesl::CountryTableInterface::Entry*,eastl::allocator>::reserve","EASTL reserve for a pointer vector; DAODecomp's vector<eastl::string*>::reserve compiles to the same body (decomp-agent batch 22, 2026-12-08)",0x00434e40,0x00435db0,0x00434e40
+1619,function,"eastl::vector<Fesl::CountryTableInterface::Entry*,eastl::allocator>::DoInsertValue","EASTL DoInsertValue for a pointer vector; DAODecomp's vector<eastl::string*>::DoInsertValue compiles to the same body (decomp-agent batch 22, 2026-12-08)",0x00434ed0,0x004350d0,0x00434ed0
 1620,function,,,0x00434fd0,0x004352e0,0x00434fd0
 1621,function,Fesl::ConnectionSession::ConnectionSession,"INFERRED from DAODecomp's Fesl class work: class ConnectionSession: the 0x930-byte session state the dispatcher keeps (country list, personas, account, settings, login text) (2026-12-02)",0x00435070,0x00435380,0x00435070
 1622,function,,,0x00435150,0x00435460,0x00435150
