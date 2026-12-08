@@ -3474,7 +3474,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 3473,function,Catch_All@004888e8,,0x004888e8,0x004c7038,0x004888e8
 3474,retired,,,,,
 3475,function,Online::TextTable::TextTable_name,,0x00488930,0x004949f0,0x00488930
-3476,function,"stdext::hash_map<std::wstring,std::wstring>::operator[]",,0x004889d0,0x0076aa40,0x004889d0
+3476,function,"stdext::hash_map<ECBase::ECString,ECBase::ECString>::operator[]",,0x004889d0,0x0076aa40,0x004889d0
 3477,function,"stdext::hash_map<unsigned int,Messages::MessageFactoryEntry>::operator[]",,0x00488ac0,0x004ffed0,0x00488ac0
 3478,function,"std::pair<std::list<std::wstring>,std::wstring>::pair(const std::pair<std::list<std::wstring>,std::wstring>&)",,0x00488bd0,0x004d08d0,0x00488bd0
 3479,function,"std::_Copy<Online::DatedRecord*,Online::DatedRecord*>",,0x00488c30,0x0085fb70,0x00488c30
@@ -4659,10 +4659,10 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 4658,function,std::list<std::wstring>::push_back,,0x004c68e0,0x00807ca0,0x004c68e0
 4659,function,ECResMan::ResMan::RescanDirectorySources,"Under the Mutex at +0x10c, walks the source list at +4 and rescans (DirectorySource::Rescan) each loose-file source whose name is in the given StringList, collecting into a list at +0x108 that it hands back; called by ReloadChangedResources and DADM::ApplyInstalledContent; what the returned list is used for is INFERRED.",0x004c6920,0x00807ce0,0x004c6920
 4660,function,,,0x004c6a50,0x00807e10,0x004c6a50
-4661,function,"stdext::hash_map<std::wstring,?>::hash_map",,0x004c7000,0x008083c0,0x004c7000
+4661,function,"stdext::_Hash<stdext::_Hmap_traits<ECBase::ECString,ECResMan::RimEntry>>::_Hash",,0x004c7000,0x008083c0,0x004c7000
 4662,function,,,0x004c7080,0x00808440,0x004c7080
-4663,function,"stdext::hash_map<std::wstring,void*>::operator[]",,0x004c7630,0x00808a30,0x004c7630
-4664,function,"stdext::hash_map<std::wstring,?>::operator[]",,0x004c7700,0x00808b00,0x004c7700
+4663,function,"stdext::hash_map<ECBase::ECString,Core::ListQueue<ECResMan::ResourceSource*>*>::operator[]",,0x004c7630,0x00808a30,0x004c7630
+4664,function,"stdext::hash_map<ECBase::ECString,ECResMan::RimEntry>::operator[]",,0x004c7700,0x00808b00,0x004c7700
 4665,function,ECResMan::RimMap::RimMap,,0x004c77f0,0x00808bf0,0x004c77f0
 4666,function,ECResMan::ResMan::ResMan,,0x004c7880,0x00808c80,0x004c7880
 4667,function,ECResMan::Manager,,0x004c7990,0x00808d90,0x004c7990
@@ -4789,11 +4789,11 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 4788,function,ECResMan::RIMSource::`scalar deleting destructor',,0x004ccee0,0x0080e230,0x004ccee0
 4789,function,,,0x004ccf00,0x0080e250,0x004ccf00
 4790,function,,,0x004cd100,0x0080e450,0x004cd100
-4791,function,"stdext::hash_map<std::wstring *,?>::erase",,0x004cd370,0x0080e6c0,0x004cd370
+4791,function,"stdext::_Hash<stdext::_Hmap_traits<ECBase::ECString*,Resource*>>::erase",,0x004cd370,0x0080e6c0,0x004cd370
 4792,function,,,0x004cd4a0,0x0080e7f0,0x004cd4a0
 4793,function,,,0x004cd4f0,0x0080e840,0x004cd4f0
 4794,function,,,0x004cd5a9,0x0080e8f9,0x004cd5a9
-4795,function,,,0x004cd5e0,0x00482ee0,0x004cd5e0
+4795,function,"ECBase::ECHashMap<?,?>::GetFirst",,0x004cd5e0,0x00482ee0,0x004cd5e0
 4796,function,Core::InsertedValue<?>,,0x004cd610,0x0080e930,0x004cd610
 4797,function,,,0x004cd650,0x0080e970,0x004cd650
 4798,function,std::vector<?>::_Ufill,,0x004cd680,0x0080e9a0,0x004cd680
@@ -4812,9 +4812,9 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 4811,function,ECResMan::ErfSource::`scalar deleting destructor',,0x004ce250,0x0080f560,0x004ce250
 4812,function,ECResMan::RIMSource::RIMSource,,0x004ce270,0x0080f580,0x004ce270
 4813,function,ECResMan::RIMSource::Create,,0x004ce370,0x0080f680,0x004ce370
-4814,function,"stdext::hash_map<std::wstring *,?>::operator[]",,0x004ce3f0,0x0080f700,0x004ce3f0
-4815,function,"stdext::hash_map<std::wstring *,?>::erase(first,last)",,0x004ce480,0x0080f790,0x004ce480
-4816,function,"stdext::hash_map<std::wstring *,?>::erase(key)",,0x004ce540,0x0080f850,0x004ce540
+4814,function,"stdext::hash_map<ECBase::ECString*,Resource*>::operator[]",,0x004ce3f0,0x0080f700,0x004ce3f0
+4815,function,"stdext::_Hash<stdext::_Hmap_traits<ECBase::ECString*,Resource*>>::erase(first,last)",,0x004ce480,0x0080f790,0x004ce480
+4816,function,"stdext::_Hash<stdext::_Hmap_traits<ECBase::ECString*,Resource*>>::erase(key)",,0x004ce540,0x0080f850,0x004ce540
 4817,function,ECResMan::RIMSource::ReadBlock,,0x004ce5b0,0x0080f8c0,0x004ce5b0
 4818,function,ECResMan::RIMSource::LoadTextures,,0x004ce760,0x0080fa70,0x004ce760
 4819,function,ECResMan::RIMSource::AttachBlock,,0x004ce8e0,0x0080fbf0,0x004ce8e0
@@ -4825,7 +4825,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 4824,function,ECResMan::DirectorySource::ReleaseChildren,,0x004cedf0,0x00810100,0x004cedf0
 4825,function,ECBase::ECList<ECFileAccess::DirectoryEntry>::ValueOrDefault,,0x004ceea0,0x005beff0,0x004ceea0
 4826,function,std::vector<ECBase::ECString>::_Destroy,,0x004ceee0,0x008101b0,0x004ceee0
-4827,function,ECResMan::ResourceMap::Find,,0x004cef10,0x008101e0,0x004cef10
+4827,function,"ECBase::ECHashMap<ECBase::ECString*,Resource*>::Find",,0x004cef10,0x008101e0,0x004cef10
 4828,function,ECResMan::ResourceMap::Remove,,0x004cef80,0x00810250,0x004cef80
 4829,function,ECResMan::DirectorySource::Find,,0x004cf010,0x008102e0,0x004cf010
 4830,function,ECResMan::DirectorySource::Remove,,0x004cf0c0,0x00810390,0x004cf0c0
@@ -4842,7 +4842,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 4841,function,ECResMan::DirectorySource::DirectorySource,,0x004cfc40,0x00810f10,0x004cfc40
 4842,function,ECResMan::DirectorySource::Reindex,,0x004cfd90,0x00811060,0x004cfd90
 4843,function,ECResMan::DirectorySource::Empty,,0x004cfdd0,0x008110a0,0x004cfdd0
-4844,function,ECResMan::ResourceMap::Add,,0x004d0030,0x00811300,0x004d0030
+4844,function,"ECBase::ECHashMap<ECBase::ECString*,Resource*>::Insert",,0x004d0030,0x00811300,0x004d0030
 4845,function,ECResMan::TypeList::AddUnique,,0x004d0060,0x00811330,0x004d0060
 4846,function,ECResMan::DirectorySource::CreateLoose,,0x004d00c0,0x00811390,0x004d00c0
 4847,function,ECResMan::DirectorySource::CreateTree,,0x004d0150,0x00811420,0x004d0150
@@ -6253,14 +6253,14 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 6252,function,Graphics::MaterialPass::Load,,0x00506520,0x007e6b10,0x00506520
 6253,function,Graphics::MaterialPass::Apply,,0x00506550,0x007e6b40,0x00506550
 6254,function,"std::_Construct<std::pair<std::wstring const,unsigned int>,std::pair<std::wstring const,unsigned int>>",,0x00506680,0x00482b10,0x00506680
-6255,function,"stdext::hash_map<std::wstring,?>::count",,0x005066e0,0x0061aa60,0x005066e0
+6255,function,"ECBase::ECHashMap<ECBase::ECString,?>::Contains","!empty() && lower_bound(key) != end() (0x00A28B50), ret 4, a bool: not hash_map::count, which VC8 builds on equal_range. The same 68 bytes as 0x005CAA60 (int keys) and 0x00631890 (unsigned keys) but the lower_bound (re-read 2026-12-08)",0x005066e0,0x0061aa60,0x005066e0
 6256,function,"ECBase::ECHashMap<unsigned int,ECBase::ECString>::FindCursor",,0x00506730,0x007f12d0,0x00506730
 6257,function,Graphics::MaterialParameterNames::FindId,,0x005067a0,0x007f1340,0x005067a0
 6258,function,Graphics::MaterialParameterNames::GetName,,0x00506870,0x007f1410,0x00506870
 6259,function,"ECBase::ECHashMap<unsigned int,ECBase::ECString>::~ECHashMap","The map's destructor: the default string at +0x2C, then the table. Graphics::MaterialParameterNames::~MaterialParameterNames calls it (0x00506A00), and SmartData's s_memberNames is destroyed with it through the atexit stub 0x00AD62C0 (mov ecx,0x00C32568; jmp 0x00506970) (2026-11-27, decomp-agent batch 18 2026-12-08).",0x00506970,0x00468b90,0x00506970
 6260,function,Graphics::MaterialParameterNames::~MaterialParameterNames,,0x00506a00,0x007f1510,0x00506a00
 6261,function,stdext::_Hash<?>::_Hash,,0x00506a60,0x00468c20,0x00506a60
-6262,function,"stdext::hash_map<unsigned int,std::wstring>::operator[]",,0x00506ae0,0x007f1570,0x00506ae0
+6262,function,"stdext::hash_map<unsigned int,ECBase::ECString>::operator[]",,0x00506ae0,0x007f1570,0x00506ae0
 6263,function,"ECBase::ECHashMap<unsigned int,ECBase::ECString>::ECHashMap",,0x00506bd0,0x00468ca0,0x00506bd0
 6264,function,Graphics::MaterialParameterNames::MaterialParameterNames,,0x00506c60,0x007f1660,0x00506c60
 6265,function,Graphics::MaterialParameterNames::Get,,0x00506cd0,0x007f16d0,0x00506cd0
@@ -6752,7 +6752,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 6751,function,std::fill<GFxValue>,,0x00518d90,0x007c1280,0x00518d90
 6752,function,std::_Uninit_fill_n<GFxValue>,,0x00518dc0,0x007c12b0,0x00518dc0
 6753,function,GuiMovie::Rewind,,0x00518e00,0x007c12f0,0x00518e00
-6754,function,"stdext::hash_map<std::wstring,?>::equal_range",,0x00518e40,0x007c1330,0x00518e40
+6754,function,"stdext::_Hash<stdext::_Hmap_traits<ECBase::ECString,?>>::equal_range",,0x00518e40,0x007c1330,0x00518e40
 6755,function,std::list<?>::_Buynode,,0x005190b0,0x00482db0,0x005190b0
 6756,function,Catch_All@0051912C,,0x0051912c,0x00482e2c,0x0051912c
 6757,function,"std::copy_backward<GFxValue*,GFxValue*>",,0x00519150,0x007c15a0,0x00519150
@@ -6934,7 +6934,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 6933,function,GUI::ScaleformAtlas::GetTextureNames,,0x00523570,0x00423f50,0x00523570
 6934,function,GUI::ScaleformAtlas::Find,,0x00523580,0x007cb710,0x00523580
 6935,function,GUI::ScaleformAtlas::~ScaleformAtlas,,0x00523630,0x00468690,0x00523630
-6936,function,"stdext::hash_map<std::wstring,GUI::AtlasEntry>::hash_map",,0x00523690,0x007cb820,0x00523690
+6936,function,"stdext::_Hash<stdext::_Hmap_traits<ECBase::ECString,GUI::AtlasEntry>>::_Hash",,0x00523690,0x007cb820,0x00523690
 6937,function,"ECBase::ECHashMap<ECBase::ECString,GUI::AtlasEntry>::ECHashMap","The hash_map (0x00523690), a key string at +0x28 and the default AtlasEntry at +0x44 by value (ret 0x14): the same template as PlotManager's base 0x0075DA30, so not GUI's own (read 2026-11-25)",0x00523710,0x007cb8a0,0x00523710
 6938,function,GUI::ScaleformAtlas::ScaleformAtlas,,0x005237a0,0x007cb930,0x005237a0
 6939,function,GUI::ScaleformAtlas::Clear,,0x00523830,0x007cb9c0,0x00523830
@@ -8649,7 +8649,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 8648,function,"ECBase::ECHashMap<ECBase::ECString,?>::~ECHashMap",,0x0056a2a0,0x00761c00,0x0056a2a0
 8649,function,"std::pair<Multithreading::SynchSafePointer<?>,Core::IndexedList<std::pair<unsigned int,std::wstring>>>::~pair",,0x0056a330,0x00761c90,0x0056a330
 8650,function,"std::pair<std::wstring const,std::pair<Multithreading::SynchSafePointer<?>,Core::IndexedList<std::pair<unsigned int,std::wstring>>>>::~pair",,0x0056a390,0x00761cf0,0x0056a390
-8651,function,stdext::hash_map<?>::hash_map,,0x0056a3f0,0x00761d50,0x0056a3f0
+8651,function,"stdext::_Hash<stdext::_Hmap_traits<ECBase::ECString,GraphicsStructures::Morph::NodeInfo>>::_Hash",,0x0056a3f0,0x00761d50,0x0056a3f0
 8652,function,"stdext::_Hash<stdext::_Hmap_traits<ECBase::ECString,GraphicsStructures::Morph::TargetNode>>::_Copy","VC8's _Hash::_Copy (no self test; operator= is the inline `if (this != &right) _Copy(right)`): copies the list at +4, then resizes the bucket vector at +0x10 (0x004F3670) to the source's count. The same code as 8697 for another element. Key and value types INFERRED from DAODecomp's Morph code, which calls it from matched functions; it was named Core::IndexedList<...>::CopyFrom, a type the exe does not show (decomp-agent batch 8, 2026-12-08).",0x0056a470,0x00761dd0,0x0056a470
 8653,function,Catch_All@0056A5C9,,0x0056a5c9,0x00761f29,0x0056a5c9
 8654,function,ECBase::ECDynArray<Math::VectorUA4f>::Resize,"Exe-proven 34-byte ECDynArray::Resize(unsigned int, Math::VectorUA4f) wrapper: copy-constructs the value argument via 0x00933D70 and forwards to std::vector<Math::Float4>::resize(unsigned int, Math::Float4) (0x0046C2F0); called only by Morph::ApplyMaterialParameters (0x00570DF2, 0x005711F6) and FacialAnimationPlayer::ApplyPose (0x0084F5C9).",0x0056a640,0x00485f50,0x0056a640
@@ -8661,7 +8661,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 8660,function,"std::list<std::pair<std::wstring,std::vector<Math::Vector4f>>>::erase",,0x0056ada0,0x007627b0,0x0056ada0
 8661,function,"std::_Construct<std::pair<std::wstring,std::vector<Math::Vector4f>>,std::pair<std::wstring,std::vector<Math::Vector4f>>>",,0x0056ae20,0x00762830,0x0056ae20
 8662,function,Gff4::FlatFile::SetRootTemplate,,0x0056ae80,0x004b8830,0x0056ae80
-8663,function,"stdext::hash_map<std::wstring,GraphicsStructures::Morph::NodeInfo>::operator[]",,0x0056af20,0x00762890,0x0056af20
+8663,function,"stdext::hash_map<ECBase::ECString,GraphicsStructures::Morph::NodeInfo>::operator[]",,0x0056af20,0x00762890,0x0056af20
 8664,function,"ECBase::ECHashMap<ECBase::ECString,GraphicsStructures::Morph::NodeInfo>::ECHashMap","The map's constructor that takes its default value: ecx is the map; hash_map's constructor 0x0056A3F0 on this (0x0056B07C), the key string at +0x28 (0x0056B089 call 0x004C0D90), then the by-value Morph::NodeInfo default at +0x44 (0x0056B09E mov [esi+0x44],0xAF9CF0, its vftable, then its fields to +0x64). It was named GraphicsStructures::Morph::NodeInfo::NodeInfo (decomp-agent, read 2026-11-24)",0x0056b040,0x007629b0,0x0056b040
 8665,function,"std::list<std::pair<std::wstring,std::vector<Math::Vector4f>>>::~list",,0x0056b0f0,0x00762a60,0x0056b0f0
 8666,function,Multithreading::SynchSafePointerList<GraphicsStructures::Morph>::SynchSafePointerList,,0x0056b110,0x00762a80,0x0056b110
@@ -8672,63 +8672,63 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 8671,function,GraphicsStructures::Morph::FindBlueprintNode,,0x0056b400,0x00762bf0,0x0056b400
 8672,function,GraphicsStructures::Morph::NodeInfo::WriteXML,,0x0056b500,0x00762cf0,0x0056b500
 8673,function,"ECBase::ECHashMap<ECBase::ECString,?>::ECHashMap(const ECBase::ECHashMap<ECBase::ECString,?>&)",,0x0056c470,0x00763cd0,0x0056c470
-8674,function,"stdext::hash_map<std::wstring,std::vector<Math::Vector4f>>::hash_map",,0x0056c4d0,0x00763d30,0x0056c4d0
+8674,function,"stdext::_Hash<stdext::_Hmap_traits<ECBase::ECString,ECBase::ECDynArray<Math::VectorUA4f>>>::_Hash",,0x0056c4d0,0x00763d30,0x0056c4d0
 8675,function,"std::list<std::pair<std::wstring,std::vector<Math::Vector4f>>>::_Buynode",,0x0056c550,0x00763db0,0x0056c550
 8676,function,Catch_All@0056c5cc,,0x0056c5cc,0x00763e2c,0x0056c5cc
 8677,function,Gff4::FlatRef::SetStringElement,,0x0056c5f0,0x0069a290,0x0056c5f0
 8678,function,Multithreading::SynchSafePointerList<GraphicsStructures::Morph>::`scalar deleting destructor',,0x0056c660,0x00763e50,0x0056c660
-8679,function,"std::pair<Multithreading::SynchSafePointer<?>,StringMap<?>>::pair",,0x0056c690,0x00763e80,0x0056c690
+8679,function,"std::pair<Multithreading::SynchSafePointer<GraphicsStructures::ObjectBlueprint>,ECBase::ECHashMap<ECBase::ECString,GraphicsStructures::Morph::TargetNode>>::pair","Builds the morph target table's entry: the SynchSafePointer (0x00534A70) and the inner map with the 4-byte-value constructor 0x0084A7D0. The pointee's +8 is the key FindBlueprintNode (0x0056B400) looks up; ObjectBlueprint as the pointee is DAODecomp's type (INFERRED, decomp-agent batch 20, 2026-12-08)",0x0056c690,0x00763e80,0x0056c690
 8680,function,GraphicsStructures::Morph::WriteXML,,0x0056c6f0,0x00763ee0,0x0056c6f0
-8681,function,"std::pair<Multithreading::SynchSafePointer<?>,StringMap<?>>::pair(const std::pair<Multithreading::SynchSafePointer<?>,StringMap<?>>&)",,0x0056cac0,0x007642b0,0x0056cac0
-8682,function,"stdext::hash_map<std::wstring,std::vector<Math::Vector4f>>::~hash_map",,0x0056cb20,0x00764310,0x0056cb20
-8683,function,"std::pair<std::wstring,std::pair<Multithreading::SynchSafePointer<?>,StringMap<?>>>::pair",,0x0056cb60,0x00764350,0x0056cb60
-8684,function,"std::list<std::pair<std::wstring,std::pair<Multithreading::SynchSafePointer<?>,StringMap<?>>>>::clear",,0x0056cbc0,0x007643b0,0x0056cbc0
+8681,function,"std::pair<Multithreading::SynchSafePointer<GraphicsStructures::ObjectBlueprint>,ECBase::ECHashMap<ECBase::ECString,GraphicsStructures::Morph::TargetNode>>::pair(const std::pair<Multithreading::SynchSafePointer<GraphicsStructures::ObjectBlueprint>,ECBase::ECHashMap<ECBase::ECString,GraphicsStructures::Morph::TargetNode>>&)",,0x0056cac0,0x007642b0,0x0056cac0
+8682,function,"stdext::_Hash<stdext::_Hmap_traits<ECBase::ECString,ECBase::ECDynArray<Math::VectorUA4f>>>::~_Hash",,0x0056cb20,0x00764310,0x0056cb20
+8683,function,"std::pair<const ECBase::ECString,std::pair<Multithreading::SynchSafePointer<GraphicsStructures::ObjectBlueprint>,ECBase::ECHashMap<ECBase::ECString,GraphicsStructures::Morph::TargetNode>>>::pair",,0x0056cb60,0x00764350,0x0056cb60
+8684,function,"std::list<std::pair<const ECBase::ECString,std::pair<Multithreading::SynchSafePointer<GraphicsStructures::ObjectBlueprint>,ECBase::ECHashMap<ECBase::ECString,GraphicsStructures::Morph::TargetNode>>>>::clear",,0x0056cbc0,0x007643b0,0x0056cbc0
 8685,function,Gff4::FlatRef::SetStringField,,0x0056cc70,0x004b9020,0x0056cc70
-8686,function,"std::pair<std::wstring,std::pair<Multithreading::SynchSafePointer<?>,StringMap<?>>>::pair(const std::pair<std::wstring,std::pair<Multithreading::SynchSafePointer<?>,StringMap<?>>>&)",,0x0056ccd0,0x00764460,0x0056ccd0
+8686,function,"std::pair<const ECBase::ECString,std::pair<Multithreading::SynchSafePointer<GraphicsStructures::ObjectBlueprint>,ECBase::ECHashMap<ECBase::ECString,GraphicsStructures::Morph::TargetNode>>>::pair(const std::pair<const ECBase::ECString,std::pair<Multithreading::SynchSafePointer<GraphicsStructures::ObjectBlueprint>,ECBase::ECHashMap<ECBase::ECString,GraphicsStructures::Morph::TargetNode>>>&)",,0x0056ccd0,0x00764460,0x0056ccd0
 8687,function,std::list<?>::_Insert,,0x0056cd30,0x007644c0,0x0056cd30
 8688,function,,,0x0056cdda,0x0076456a,0x0056cdda
 8689,function,Gff4::FlatFile::~FlatFile,,0x0056ce50,0x004b90c0,0x0056ce50
 8690,function,GraphicsStructures::Morph::NodeInfo::Write,,0x0056cef0,0x007645e0,0x0056cef0
-8691,function,"ECBase::ECHashMap<ECBase::ECString,std::vector<Math::Vector4f>>::ECHashMap",,0x0056de00,0x007654f0,0x0056de00
-8692,function,"ECBase::ECHashMap<ECBase::ECString,std::vector<Math::Vector4f>>::~ECHashMap",,0x0056de80,0x00765570,0x0056de80
-8693,function,"std::pair<std::wstring,StringMap<std::vector<Math::Vector4f>>>::~pair",,0x0056df10,0x00765600,0x0056df10
-8694,function,"std::list<std::pair<std::wstring,std::pair<Multithreading::SynchSafePointer<?>,StringMap<?>>>>::~list",,0x0056df70,0x00765660,0x0056df70
-8695,function,"std::_Construct<std::pair<std::wstring,std::pair<Multithreading::SynchSafePointer<?>,StringMap<?>>>,std::pair<std::wstring,std::pair<Multithreading::SynchSafePointer<?>,StringMap<?>>>>",,0x0056df90,0x00765680,0x0056df90
-8696,function,"stdext::hash_map<std::wstring,std::pair<Multithreading::SynchSafePointer<?>,StringMap<?>>>::hash_map",,0x0056dff0,0x007656e0,0x0056dff0
+8691,function,"ECBase::ECHashMap<ECBase::ECString,ECBase::ECDynArray<Math::VectorUA4f>>::ECHashMap",,0x0056de00,0x007654f0,0x0056de00
+8692,function,"ECBase::ECHashMap<ECBase::ECString,ECBase::ECDynArray<Math::VectorUA4f>>::~ECHashMap",,0x0056de80,0x00765570,0x0056de80
+8693,function,"std::pair<const ECBase::ECString,ECBase::ECHashMap<ECBase::ECString,ECBase::ECDynArray<Math::VectorUA4f>>>::~pair",,0x0056df10,0x00765600,0x0056df10
+8694,function,"std::list<std::pair<const ECBase::ECString,std::pair<Multithreading::SynchSafePointer<GraphicsStructures::ObjectBlueprint>,ECBase::ECHashMap<ECBase::ECString,GraphicsStructures::Morph::TargetNode>>>>::~list",,0x0056df70,0x00765660,0x0056df70
+8695,function,"std::_Construct<std::pair<const ECBase::ECString,std::pair<Multithreading::SynchSafePointer<GraphicsStructures::ObjectBlueprint>,ECBase::ECHashMap<ECBase::ECString,GraphicsStructures::Morph::TargetNode>>>,std::pair<const ECBase::ECString,std::pair<Multithreading::SynchSafePointer<GraphicsStructures::ObjectBlueprint>,ECBase::ECHashMap<ECBase::ECString,GraphicsStructures::Morph::TargetNode>>>>",,0x0056df90,0x00765680,0x0056df90
+8696,function,"stdext::_Hash<stdext::_Hmap_traits<ECBase::ECString,std::pair<Multithreading::SynchSafePointer<GraphicsStructures::ObjectBlueprint>,ECBase::ECHashMap<ECBase::ECString,GraphicsStructures::Morph::TargetNode>>>>::_Hash",,0x0056dff0,0x007656e0,0x0056dff0
 8697,function,"stdext::_Hash<stdext::_Hmap_traits<ECBase::ECString,ECBase::ECDynArray<Math::VectorUA4f>>>::_Copy","VC8's _Hash::_Copy, as 8652 for another element (no self test, so not operator=). Value type INFERRED from DAODecomp's Morph code (decomp-agent batch 8, 2026-12-08).",0x0056e070,0x00765760,0x0056e070
 8698,function,Catch_All@0056e1c9,,0x0056e1c9,0x007658b9,0x0056e1c9
-8699,function,"stdext::hash_map<std::wstring,std::pair<Multithreading::SynchSafePointer<?>,StringMap<?>>>::~hash_map",,0x0056e240,0x00765930,0x0056e240
-8700,function,"stdext::hash_map<std::wstring,std::vector<Math::Vector4f>>::hash_map(const hash_map&)",,0x0056e280,0x00765970,0x0056e280
+8699,function,"stdext::_Hash<stdext::_Hmap_traits<ECBase::ECString,std::pair<Multithreading::SynchSafePointer<GraphicsStructures::ObjectBlueprint>,ECBase::ECHashMap<ECBase::ECString,GraphicsStructures::Morph::TargetNode>>>>::~_Hash",,0x0056e240,0x00765930,0x0056e240
+8700,function,"stdext::_Hash<stdext::_Hmap_traits<ECBase::ECString,ECBase::ECDynArray<Math::VectorUA4f>>>::_Hash(const stdext::_Hash<stdext::_Hmap_traits<ECBase::ECString,ECBase::ECDynArray<Math::VectorUA4f>>>&)",,0x0056e280,0x00765970,0x0056e280
 8701,function,,,0x0056e2f0,0x007659e0,0x0056e2f0
-8702,function,"std::list<std::pair<std::wstring,std::pair<Multithreading::SynchSafePointer<?>,StringMap<?>>>>::_Buynode",,0x0056e8a0,0x00765f90,0x0056e8a0
+8702,function,"std::list<std::pair<const ECBase::ECString,std::pair<Multithreading::SynchSafePointer<GraphicsStructures::ObjectBlueprint>,ECBase::ECHashMap<ECBase::ECString,GraphicsStructures::Morph::TargetNode>>>>::_Buynode",,0x0056e8a0,0x00765f90,0x0056e8a0
 8703,function,Catch_All@0056e91c,,0x0056e91c,0x0076600c,0x0056e91c
-8704,function,"ECBase::ECHashMap<ECBase::ECString,std::pair<Multithreading::SynchSafePointer<?>,ECBase::ECHashMap<ECBase::ECString,?>>>::ECHashMap",,0x0056e940,0x00766030,0x0056e940
-8705,function,"ECBase::ECHashMap<ECBase::ECString,std::pair<Multithreading::SynchSafePointer<?>,ECBase::ECHashMap<ECBase::ECString,?>>>::~ECHashMap",,0x0056e9d0,0x007660c0,0x0056e9d0
-8706,function,"ECBase::ECHashMap<ECBase::ECString,std::vector<Math::Vector4f>>::Insert",,0x0056ea70,0x00766160,0x0056ea70
+8704,function,"ECBase::ECHashMap<ECBase::ECString,std::pair<Multithreading::SynchSafePointer<GraphicsStructures::ObjectBlueprint>,ECBase::ECHashMap<ECBase::ECString,GraphicsStructures::Morph::TargetNode>>>::ECHashMap",,0x0056e940,0x00766030,0x0056e940
+8705,function,"ECBase::ECHashMap<ECBase::ECString,std::pair<Multithreading::SynchSafePointer<GraphicsStructures::ObjectBlueprint>,ECBase::ECHashMap<ECBase::ECString,GraphicsStructures::Morph::TargetNode>>>::~ECHashMap",,0x0056e9d0,0x007660c0,0x0056e9d0
+8706,function,"ECBase::ECHashMap<ECBase::ECString,ECBase::ECDynArray<Math::VectorUA4f>>::Insert",,0x0056ea70,0x00766160,0x0056ea70
 8707,function,GraphicsStructures::Morph::Morph,,0x0056eb00,0x007661f0,0x0056eb00
 8708,function,GraphicsStructures::Morph::~Morph,,0x0056ec40,0x00766330,0x0056ec40
-8709,function,"ECBase::ECHashMap<ECBase::ECString,std::vector<Math::Vector4f>>::ECHashMap(const ECBase::ECHashMap<ECBase::ECString,std::vector<Math::Vector4f>>&)",,0x0056edf0,0x007664e0,0x0056edf0
-8710,function,"std::pair<std::wstring,StringMap<std::vector<Math::Vector4f>>>::pair",,0x0056ee60,0x00766550,0x0056ee60
-8711,function,"std::list<std::pair<std::wstring,StringMap<std::vector<Math::Vector4f>>>>::clear",,0x0056eec0,0x007665b0,0x0056eec0
-8712,function,"std::pair<std::wstring,StringMap<std::vector<Math::Vector4f>>>::pair(const std::pair<std::wstring,StringMap<std::vector<Math::Vector4f>>>&)",,0x0056ef50,0x00766640,0x0056ef50
-8713,function,"std::_Construct<std::pair<std::wstring,StringMap<std::vector<Math::Vector4f>>>>",,0x0056efb0,0x007666a0,0x0056efb0
+8709,function,"ECBase::ECHashMap<ECBase::ECString,ECBase::ECDynArray<Math::VectorUA4f>>::ECHashMap(const ECBase::ECHashMap<ECBase::ECString,ECBase::ECDynArray<Math::VectorUA4f>>&)",,0x0056edf0,0x007664e0,0x0056edf0
+8710,function,"std::pair<const ECBase::ECString,ECBase::ECHashMap<ECBase::ECString,ECBase::ECDynArray<Math::VectorUA4f>>>::pair",,0x0056ee60,0x00766550,0x0056ee60
+8711,function,"std::list<std::pair<const ECBase::ECString,ECBase::ECHashMap<ECBase::ECString,ECBase::ECDynArray<Math::VectorUA4f>>>>::clear",,0x0056eec0,0x007665b0,0x0056eec0
+8712,function,"std::pair<const ECBase::ECString,ECBase::ECHashMap<ECBase::ECString,ECBase::ECDynArray<Math::VectorUA4f>>>::pair(const std::pair<const ECBase::ECString,ECBase::ECHashMap<ECBase::ECString,ECBase::ECDynArray<Math::VectorUA4f>>>&)",,0x0056ef50,0x00766640,0x0056ef50
+8713,function,"std::_Construct<std::pair<const ECBase::ECString,ECBase::ECHashMap<ECBase::ECString,ECBase::ECDynArray<Math::VectorUA4f>>>>",,0x0056efb0,0x007666a0,0x0056efb0
 8714,function,Gff4::FlatFile::AddSortedTemplate,,0x0056f010,0x004b9550,0x0056f010
 8715,function,Gff4::FlatFile::AddAlignedTemplate,,0x0056f0d0,0x0069c790,0x0056f0d0
 8716,function,GraphicsStructures::Morph::`scalar deleting destructor'`adjustor{324}',,0x0056f170,0x00766700,0x0056f170
 8717,function,GraphicsStructures::Morph::AddNodeTemplates,,0x0056f1b0,0x00766740,0x0056f1b0
 8718,function,,,0x0056f450,0x007669e0,0x0056f450
-8719,function,"std::list<std::pair<std::wstring,StringMap<std::vector<Math::Vector4f>>>>::~list",,0x0056fa00,0x00766f90,0x0056fa00
+8719,function,"std::list<std::pair<const ECBase::ECString,ECBase::ECHashMap<ECBase::ECString,ECBase::ECDynArray<Math::VectorUA4f>>>>::~list",,0x0056fa00,0x00766f90,0x0056fa00
 8720,function,GraphicsStructures::Morph::Write,,0x0056fa20,0x00766fb0,0x0056fa20
-8721,function,"ECBase::ECHashMap<ECBase::ECString,std::pair<Multithreading::SynchSafePointer<?>,ECBase::ECHashMap<ECBase::ECString,?>>>::Insert",,0x0056fff0,0x00767580,0x0056fff0
-8722,function,"stdext::hash_map<std::wstring,StringMap<std::vector<Math::Vector4f>>>::hash_map",,0x00570080,0x00767610,0x00570080
-8723,function,"std::list<std::pair<std::wstring,StringMap<std::vector<Math::Vector4f>>>>::_Buynode",,0x00570100,0x00767690,0x00570100
+8721,function,"ECBase::ECHashMap<ECBase::ECString,std::pair<Multithreading::SynchSafePointer<GraphicsStructures::ObjectBlueprint>,ECBase::ECHashMap<ECBase::ECString,GraphicsStructures::Morph::TargetNode>>>::Insert",,0x0056fff0,0x00767580,0x0056fff0
+8722,function,"stdext::_Hash<stdext::_Hmap_traits<ECBase::ECString,ECBase::ECHashMap<ECBase::ECString,ECBase::ECDynArray<Math::VectorUA4f>>>>::_Hash",,0x00570080,0x00767610,0x00570080
+8723,function,"std::list<std::pair<const ECBase::ECString,ECBase::ECHashMap<ECBase::ECString,ECBase::ECDynArray<Math::VectorUA4f>>>>::_Buynode",,0x00570100,0x00767690,0x00570100
 8724,function,Catch_All@0057017c,,0x0057017c,0x0076770c,0x0057017c
 8725,function,GraphicsStructures::Morph::AddTargets,,0x005701a0,0x00767730,0x005701a0
 8726,function,stdext::_Hash<?>::~_Hash,,0x00570380,0x00767910,0x00570380
-8727,function,"ECBase::ECHashMap<ECBase::ECString,ECBase::ECHashMap<ECBase::ECString,std::vector<Math::Vector4f>>>::ECHashMap",,0x005703c0,0x00767950,0x005703c0
-8728,function,"ECBase::ECHashMap<ECBase::ECString,ECBase::ECHashMap<ECBase::ECString,std::vector<Math::Vector4f>>>::~ECHashMap",,0x00570450,0x007679e0,0x00570450
+8727,function,"ECBase::ECHashMap<ECBase::ECString,ECBase::ECHashMap<ECBase::ECString,ECBase::ECDynArray<Math::VectorUA4f>>>::ECHashMap",,0x005703c0,0x00767950,0x005703c0
+8728,function,"ECBase::ECHashMap<ECBase::ECString,ECBase::ECHashMap<ECBase::ECString,ECBase::ECDynArray<Math::VectorUA4f>>>::~ECHashMap",,0x00570450,0x007679e0,0x00570450
 8729,function,,,0x005704f0,0x00767a80,0x005704f0
-8730,function,"ECBase::ECHashMap<ECBase::ECString,ECBase::ECHashMap<ECBase::ECString,ECBase::ECDynArray<GraphicsStructures::MaterialParameterValue>>>::Insert",,0x00570aa0,0x00768030,0x00570aa0
+8730,function,"ECBase::ECHashMap<ECBase::ECString,ECBase::ECHashMap<ECBase::ECString,ECBase::ECDynArray<Math::VectorUA4f>>>::Insert","One instantiation with 8727/8728: it builds its pair with 0x0056EE60 and destroys it with 0x0056DF10, whose second member's copy is 0x0056EDF0 and destructor 0x0056DE80, the inner map 8727 copies into +0x44 (0x0057041D) and 8728 destroys (0x00570484). The inner value is ECDynArray<Math::VectorUA4f>: the inner constructor 0x0056DE00 copies its default with 0x004F3720 (re-read 2026-12-08)",0x00570aa0,0x00768030,0x00570aa0
 8731,function,GraphicsStructures::Morph::ApplyMaterialParameters,,0x00570b30,0x007680c0,0x00570b30
 8732,function,Stub::GetAddress_0x40,,0x00571500,0x00778d40,0x00571500
 8733,function,Stub::GetAddress_0xC0,,0x00571510,0x0073a5f0,0x00571510
@@ -10266,7 +10266,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 10265,function,"std::allocator<std::pair<unsigned int,std::wstring>>::construct",,0x005ca960,0x00505690,0x005ca960
 10266,function,"std::list<std::pair<unsigned int,std::wstring>>::_Buynode",,0x005ca9c0,0x005059a0,0x005ca9c0
 10267,function,,,0x005caa3c,0x00505a1c,0x005caa3c
-10268,function,"stdext::hash_map<unsigned int,?>::count",,0x005caa60,0x006fdcf0,0x005caa60
+10268,function,"ECBase::ECHashMap<int,?>::Contains",,0x005caa60,0x006fdcf0,0x005caa60
 10269,function,"std::list<std::pair<unsigned int,std::wstring>>::clear",,0x005caab0,0x00406ce0,0x005caab0
 10270,function,GdaTables::HasAnimName,,0x005caaf0,0x006fdd40,0x005caaf0
 10271,function,"std::list<std::pair<unsigned int,std::wstring>>::~list",,0x005cab50,0x00468b70,0x005cab50
@@ -10320,7 +10320,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 10319,function,EC::ChunkTile::ChooseDetail,,0x005ccfe0,0x00712540,0x005ccfe0
 10320,function,EC::ChunkTile::Update,,0x005cd180,0x007126e0,0x005cd180
 10321,function,EC::CExteriorChunk::IsLoadPending,,0x005cd2d0,0x00712830,0x005cd2d0
-10322,function,"stdext::hash_map<std::wstring,?>::lower_bound",,0x005cd320,0x00712880,0x005cd320
+10322,function,"stdext::_Hash<stdext::_Hmap_traits<RoomModelUse,int,RoomModelUseCompare>>::lower_bound","Not a string key: it hashes with ECBase::ECString::LowerCaseCrc32 0x005CC6F0 five times (0x005CD32D, 0x005CD3C3, 0x005CD3CE, 0x005CD402, 0x005CD40D), the fields of the room-model use key; the RoomModelUse and RoomModelUseCompare names and the int value are DAODecomp's (INFERRED, decomp-agent batch 20, 2026-12-08)",0x005cd320,0x00712880,0x005cd320
 10323,function,"std::vector<?>::erase(first,last)",,0x005cd480,0x00710730,0x005cd480
 10324,function,std::list<?>::_Insert,,0x005cd4f0,0x00713070,0x005cd4f0
 10325,function,,,0x005cd59a,0x0071311a,0x005cd59a
@@ -10350,7 +10350,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 10349,function,EC::CExteriorChunk::GetSceneObject,,0x005ce3d0,0x00714520,0x005ce3d0
 10350,function,EC::CExteriorChunk::Update,,0x005ce410,0x00714560,0x005ce410
 10351,function,EC::CExteriorChunk::Unload,,0x005ce4c0,0x00714610,0x005ce4c0
-10352,function,"stdext::hash_map<std::wstring,?>::operator[]",,0x005ce7c0,0x00714980,0x005ce7c0
+10352,function,"stdext::hash_map<RoomModelUse,int,RoomModelUseCompare>::operator[]",,0x005ce7c0,0x00714980,0x005ce7c0
 10353,function,EC::ModelPlacement::ModelPlacement,,0x005ce8a0,0x00714a60,0x005ce8a0
 10354,function,EC::ChunkTile::ChunkTile,,0x005ce950,0x00714b10,0x005ce950
 10355,function,EC::CExteriorChunk::`scalar deleting destructor',,0x005cea60,0x00714c20,0x005cea60
@@ -12322,7 +12322,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 12321,function,CCParty::IsInParty,,0x00631830,0x0060d3a0,0x00631830
 12322,function,CCParty::IndexOfActiveMember,,0x00631850,0x0060d3c0,0x00631850
 12323,function,CCParty::IsNonPartyFollower,,0x00631870,0x0060d3e0,0x00631870
-12324,function,"stdext::hash_map<unsigned int,FollowerInfo>::count",,0x00631890,0x0059fec0,0x00631890
+12324,function,"ECBase::ECHashMap<unsigned int,FollowerInfo>::Contains",,0x00631890,0x0059fec0,0x00631890
 12325,function,std::set<unsigned int>::clear,,0x006318e0,0x0059f5f0,0x006318e0
 12326,function,"SmartData::Attribute<ECBase::ECDynArray<unsigned int>,ObjectIDArrayMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::~Attribute",,0x00631910,0x0060d400,0x00631910
 12327,function,"SmartData::Attribute<ECBase::ECDynArray<unsigned int>,ObjectIDArrayMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::`scalar deleting destructor'",,0x00631980,0x0060d470,0x00631980
@@ -13840,13 +13840,13 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 13839,function,std::vector<CCArea::StageEntry>::operator=,,0x00689fd0,0x00575e90,0x00689fd0
 13840,function,std::set<unsigned int>::set,,0x0068a160,0x00576020,0x0068a160
 13841,function,Catch_All@0068a1dc,,0x0068a1dc,0x0057609c,0x0068a1dc
-13842,function,"stdext::hash_map<unk_key,?>::_Copy",,0x0068a1f0,0x005760b0,0x0068a1f0
+13842,function,"stdext::_Hash<stdext::_Hmap_traits<ECBase::ECString,ECBase::ECDynArray<unsigned int>*>>::_Copy",,0x0068a1f0,0x005760b0,0x0068a1f0
 13843,function,Catch_All@0068a349,,0x0068a349,0x00576209,0x0068a349
 13844,function,ECBase::ECDynArray<ScriptVariable>::ECDynArray(const ECBase::ECDynArray<ScriptVariable>&),,0x0068a3c0,0x00576280,0x0068a3c0
 13845,function,"ECBase::ECDynArray<std::pair<int,int>>::ECDynArray",,0x0068a420,0x00834e20,0x0068a420
 13846,function,std::vector<CCArea::StageEntry>::vector(const std::vector<CCArea::StageEntry>&),,0x0068a480,0x005762e0,0x0068a480
 13847,function,ECBase::ECDynArray<PooledVfx>::ECDynArray(const ECBase::ECDynArray<PooledVfx>&),,0x0068a4e0,0x00576340,0x0068a4e0
-13848,function,"stdext::hash_map<unk_key,?>::hash_map",,0x0068a540,0x005763a0,0x0068a540
+13848,function,"stdext::_Hash<stdext::_Hmap_traits<ECBase::ECString,ECBase::ECDynArray<unsigned int>*>>::_Hash(const stdext::_Hash<stdext::_Hmap_traits<ECBase::ECString,ECBase::ECDynArray<unsigned int>*>>&)",,0x0068a540,0x005763a0,0x0068a540
 13849,function,"ECBase::ECHashMap<ECBase::ECString,?>::ECHashMap(const ECBase::ECHashMap<ECBase::ECString,?>&)",,0x0068a5b0,0x00576410,0x0068a5b0
 13850,function,"std::map<unsigned long long,std::vector<unsigned int>>::_Copy",,0x0068a610,0x00576470,0x0068a610
 13851,function,Catch_All@0068a6ad,,0x0068a6ad,0x0057650d,0x0068a6ad
@@ -14814,7 +14814,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 14813,function,,,0x006b0828,0x005a20a8,0x006b0828
 14814,function,,,0x006b08e0,0x005a2160,0x006b08e0
 14815,function,CCCreature::HandleMessage_ShowAbilityHeaderMessage,,0x006b0980,0x005a2200,0x006b0980
-14816,function,"stdext::hash_map<std::wstring,Resources>::~hash_map",,0x006b0a40,0x005a22c0,0x006b0a40
+14816,function,"stdext::_Hash<stdext::_Hmap_traits<ECBase::ECString,Resources>>::~_Hash",,0x006b0a40,0x005a22c0,0x006b0a40
 14817,function,std::vector<TintBlock>::_Tidy,"No code of its own: one jmp to the function of the same name at 0x006AF8F0 (ID 14783), whose callers pass their arguments the same way. Whether the source has it as a function of its own is not known: many such forwarders are (2026-12-02) (decomp-agent, 2026-11-20)",0x006b0a80,0x005a1b80,0x006b0a80
 14818,function,"std::vector<SmartData::Attribute<short,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>::operator=",,0x006b0a90,0x005a2340,0x006b0a90
 14819,function,"std::vector<SmartData::Attribute<short,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>::resize",,0x006b0be0,0x005a25c0,0x006b0be0
@@ -14822,7 +14822,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 14821,function,std::vector<TintBlock>::resize,,0x006b0d60,0x005a2740,0x006b0d60
 14822,function,CCCreature::RegisterHandler_ShowAbilityHeaderMessage,,0x006b0e90,0x005a2870,0x006b0e90
 14823,function,CCCreatureMember9A4::~CCCreatureMember9A4,,0x006b0f10,0x005a28f0,0x006b0f10
-14824,function,"stdext::hash_map<std::wstring,Resources>::hash_map",,0x006b0fb0,0x005a2990,0x006b0fb0
+14824,function,"stdext::_Hash<stdext::_Hmap_traits<ECBase::ECString,Resources>>::_Hash",,0x006b0fb0,0x005a2990,0x006b0fb0
 14825,function,"ECBase::ECDynArray<SmartData::Attribute<short,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>::ECDynArray",,0x006b1030,0x005a2a10,0x006b1030
 14826,function,"ECBase::ECDynArray<SmartData::Attribute<short,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>::operator=",,0x006b1090,0x005a2a70,0x006b1090
 14827,function,DefaultSet<unsigned int>::operator=,,0x006b10b0,0x005a2b20,0x006b10b0
@@ -14901,8 +14901,8 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 14900,function,CCCreature::MoveLootToBag,,0x006b9620,0x005ab0b0,0x006b9620
 14901,function,CCCreature::DecayCorpse,,0x006b98e0,0x005ab370,0x006b98e0
 14902,function,CCCreature::SwitchModalAbilityOff,,0x006b9970,0x005ab400,0x006b9970
-14903,function,CCCreature::SoundSetData::SoundSetData,,0x006b9b30,0x005ab5c0,0x006b9b30
-14904,function,CCCreature::SoundSetData::InsertName,,0x006b9bc0,0x005ab650,0x006b9bc0
+14903,function,"ECBase::ECHashMap<ECBase::ECString,Resources>::ECHashMap",,0x006b9b30,0x005ab5c0,0x006b9b30
+14904,function,"ECBase::ECHashMap<ECBase::ECString,Resources>::Insert",,0x006b9bc0,0x005ab650,0x006b9bc0
 14905,function,"ECBase::ECDynArray<SmartData::Attribute<short,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>::Clear",,0x006b9c40,0x005ab6d0,0x006b9c40
 14906,function,CCCreature::LockedQueue::LockedQueue,,0x006b9cb0,0x005ab740,0x006b9cb0
 14907,function,"SmartData::Attribute<ECBase::ECDynArray<SmartData::Attribute<short,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>,SmartData::IndexedMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::SetFromText",,0x006b9d40,0x005ab7d0,0x006b9d40
@@ -18121,11 +18121,11 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 18120,function,std::list<?>::_Incsize,,0x0075ccd0,0x006a7f30,0x0075ccd0
 18121,function,"ECBase::ECHashMap<ECBase::ECString,?>::~ECHashMap","The map's destructor: the key string at +0x28, then the hash table's buckets (+0x14) and list (+4). Shared by instantiations with a 4-byte value: PlotManager::~PlotManager calls it last (0x0075EA3C), and so does CCArea::~CCArea (0x0068AE79) (vm-agent, read 2026-11-25); DAODecomp's <ECString,int> and <ECString,ECDynArray<unsigned int>*> destructors both compile to its 131 bytes (decomp-agent, 2026-12-08).",0x0075cd70,0x00807b50,0x0075cd70
 18122,function,PlotManager::WriteToSave,"Writes the plot map (0x4011; each name 0x4012, words 0x4013..0x4016) and, where the struct has field 0x4089, the unread codex entry names from Journal::GetUnreadCodexEntryNames (0x0075D006)",0x0075ce00,0x006a7fd0,0x0075ce00
-18123,function,"stdext::hash_map<std::wstring,PlotManager::PlotEntry>::hash_map","constructs the plot manager's hash_map: a list head, 9 buckets, load counters of 1",0x0075d0d0,0x006a82a0,0x0075d0d0
+18123,function,"stdext::_Hash<stdext::_Hmap_traits<ECBase::ECString,PlotManager::PlotEntry>>::_Hash","constructs the plot manager's hash_map: a list head, 9 buckets, load counters of 1",0x0075d0d0,0x006a82a0,0x0075d0d0
 18124,function,,,0x0075d150,0x006a8320,0x0075d150
 18125,function,ECBase::ECDynArray<Resources>::Clear,"The element is the 4-byte Resources class, with a destructor: it resizes with resize(n, Resources()) through 0x00576DA0 and destroys Resources elements, where unsigned int has none. It was named ECDynArray<unsigned int>::Clear (vm-agent, 2026-11-25)",0x0075d700,0x006a88d0,0x0075d700
 18126,function,PlotManager::BuildSaveTemplate,,0x0075d7f0,0x006a89c0,0x0075d7f0
-18127,function,"stdext::hash_map<std::wstring,PlotManager::PlotEntry>::operator[]",,0x0075d950,0x006a8b20,0x0075d950
+18127,function,"stdext::hash_map<ECBase::ECString,PlotManager::PlotEntry>::operator[]",,0x0075d950,0x006a8b20,0x0075d950
 18128,function,"ECBase::ECHashMap<ECBase::ECString,PlotManager::PlotEntry>::ECHashMap","The base of PlotManager's first 0x5C bytes: the hash_map (0x0075D0D0), a key string at +0x28 and the default PlotEntry at +0x44, taken by value (ret 0x18); PlotManager::PlotManager (0x0075DB02) calls it with a zeroed entry. The same template as 0x00523710 (GUI::AtlasEntry's), instruction for instruction; DefaultHashMap is the name that one had (vm-agent, read 2026-11-25)",0x0075da30,0x006a8c00,0x0075da30
 18129,function,PlotManager::PlotManager,,0x0075dac0,0x006a8c90,0x0075dac0
 18130,function,PlotManager::Clear,,0x0075db30,0x006a8d00,0x0075db30
@@ -23004,7 +23004,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 23003,function,,,0x00849f20,0x0048c840,0x00849f20
 23004,function,ChunkPool<TexManager::TextureLoadTask>::Grow,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C39ED0 ECDynArray<TexManager::TextureLoadTask*>::s_default; 176 bytes; same call sequence as ChunkPool<160>::Grow, element-size / register differences only. Was TexManager::TextureLoadTaskPool::AddBlock (decomp-agent, 2026-12-03; masked bytes checked here)",0x0084a4d0,0x0048cdf0,0x0084a4d0
 23005,function,ChunkPool<TexManager::TextureLoadTask>::Acquire,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C39ED0 ECDynArray<TexManager::TextureLoadTask*>::s_default; 240 bytes; masked bytes = ChunkPool<CameraRigBehaviour>::Acquire. Was TexManager::TextureLoadTaskPool::Alloc (decomp-agent, 2026-12-03; masked bytes checked here)",0x0084a580,0x0048cea0,0x0084a580
-23006,function,"stdext::hash_map<ECBase::ECString,void *>::operator[]","The key is an ECString (the pool string), not std::wstring: TexManager::PendingLoads (a StringMap<TextureLoadTask*, ECString>) calls it, and CCCreatureStats, MaterialParameterNames, GuiMovie and MoviePlayerInternal use it too, one body for 4-byte values (decomp-agent, read 2026-11-24)",0x0084a670,0x0061cad0,0x0084a670
+23006,function,"stdext::hash_map<ECBase::ECString,void *>::operator[]","The key is an ECString (the pool string), not std::wstring: TexManager::PendingLoads (an ECBase::ECHashMap<ECBase::ECString,TextureLoadTask*>) calls it, and CCCreatureStats, MaterialParameterNames, GuiMovie and MoviePlayerInternal use it too, one body for 4-byte values (decomp-agent, read 2026-11-24)",0x0084a670,0x0061cad0,0x0084a670
 23007,function,ChunkPool<TexManager::TextureLoadTask>::ChunkPool,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C39ED0 ECDynArray<TexManager::TextureLoadTask*>::s_default; 144 bytes; masked bytes = ChunkPool<CameraRigBehaviour>::ChunkPool. Was TexManager::TextureLoadTaskPool::TextureLoadTaskPool (decomp-agent, 2026-12-03; masked bytes checked here)",0x0084a740,0x0048d060,0x0084a740
 23008,function,"ECBase::ECHashMap<ECBase::ECString,?>::ECHashMap",,0x0084a7d0,0x00763c60,0x0084a7d0
 23009,function,TexManager::TextureLoadTask::TextureLoadTask,,0x0084a840,0x0048d0f0,0x0084a840
@@ -24328,7 +24328,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 24327,function,"stdext::hash_map<int,Input::BindingList>::~hash_map",,0x00891a60,0x00a3f260,0x00891a60
 24328,function,"std::list<std::pair<const int,Input::BindingList>>::_Buynode",,0x00891aa0,0x00a3f2a0,0x00891aa0
 24329,function,"std::list<std::pair<const int,Input::BindingList>>::_Buynode::Catch_All@00891B1C",,0x00891b1c,0x00a3f31c,0x00891b1c
-24330,function,"stdext::hash_map<int,Input::BindingList>::hash_map(stdext::hash_compare)",,0x00891b40,0x00a3f340,0x00891b40
+24330,function,"ECBase::ECHashMap<int,Input::BindingList>::ECHashMap",,0x00891b40,0x00a3f340,0x00891b40
 24331,function,Input::Input,,0x00891bc0,0x00a3f3c0,0x00891bc0
 24332,function,Input::Get,,0x00891c30,0x00a3f430,0x00891c30
 24333,function,,,0x00891cb0,0x00a3f4b0,0x00891cb0
@@ -32385,7 +32385,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 32384,function,TreeInstanceArray::Clear,"No code of its own: one jmp to the function of the same name at 0x00A28840 (ID 32381), whose callers pass their arguments the same way. Whether the source has it as a function of its own is not known: many such forwarders are (2026-12-02) (decomp-agent, 2026-11-20)",0x00a289b0,0x00837eb0,0x00a289b0
 32385,function,TreeInstanceArray::Resize,,0x00a289c0,0x00837ec0,0x00a289c0
 32386,function,IRoomLayout::GetSceneObjectCount,,0x00a28b30,0x00838030,0x00a28b30
-32387,function,"stdext::hash_map<std::wstring,?>::lower_bound",,0x00a28b50,0x00761220,0x00a28b50
+32387,function,"stdext::_Hash<stdext::_Hmap_traits<ECBase::ECString,?>>::lower_bound",,0x00a28b50,0x00761220,0x00a28b50
 32388,function,IRoomLayout::ReadTreeInstances,,0x00a28d50,0x00838050,0x00a28d50
 32389,function,IRoomLayout::BuildVisibilityMasks,,0x00a28fc0,0x008382c0,0x00a28fc0
 32390,function,IRoomLayout::~IRoomLayout,,0x00a290e0,0x008383e0,0x00a290e0
@@ -32396,7 +32396,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 32395,function,std::vector<EC::ModelPlacement::LightmapAtlas>::push_back,,0x00a29360,0x00838660,0x00a29360
 32396,function,IRoomLayout::IRoomLayout,,0x00a29400,0x00838700,0x00a29400
 32397,function,EC::ModelPlacement::ReadLightmapAtlases,,0x00a29690,0x00838990,0x00a29690
-32398,function,"stdext::hash_map<std::wstring,Math::Vector4f>::operator[]",,0x00a299b0,0x00838cb0,0x00a299b0
+32398,function,"stdext::hash_map<ECBase::ECString,Math::VectorUA4f>::operator[]",,0x00a299b0,0x00838cb0,0x00a299b0
 32399,function,EC::ReadModelPlacement,,0x00a29a80,0x00838d80,0x00a29a80
 32400,function,ResRef::ResRef,"Zeroes the name at +0x21..+0x40 and returns this. ResRef derives from CResRef and adds no data (DAODecomp, 2026-12-07: with the two classes all three VC8 tie-break functions 0x00A289C0, 0x007C0480 and 0x007ED830 match and 351 includer units are byte-identical, where one merged class flips them); so a ResRef calls CResRef members (0x00A29F60..0x00A2A3D0) with no conversion, as 0x006D4E70 does with CopyLowered.",0x00a29e50,0x00821060,0x00a29e50
 32401,function,ResRef::Set,,0x00a29e70,0x00821080,0x00a29e70
@@ -100790,7 +100790,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 100789,data,EclipsePrivate::s_reverbChannelGroups._Last,,0x00c32558,0x00c22d48,0x00c32558
 100790,data,,,0x00c32560,,0x00c32560
 100791,data,EclipsePrivate::g_nullReverbChannelGroup,,0x00c32564,0x00c22d54,0x00c32564
-100792,data,SmartData::NamedMemberLookup::s_memberNames,"Global IdMap<std::wstring> (hash map from a member-name id to its name, ~0x48 bytes: list sentinel +4, list head +8, count +0xC, bucket vector +0x14, mask +0x20, an ECString at +0x2c): built by the dynamic initialiser 0x00ad0010 (constructor 0x00506bd0), atexit stub 0x00ad62c0; filled by Attribute<ECHashMap<uint,IAttribute*>,NamedMemberLookup>::SetMemberName (0x004133a0, TryInsert 0x00412e20), read by NamedMemberLookup::GetMemberName (0x00407350), which answers g_emptyString when the map is empty or the id is absent.",0x00c32568,0x00c18f28,0x00c32568
+100792,data,SmartData::NamedMemberLookup::s_memberNames,"Global ECBase::ECHashMap<unsigned int,ECBase::ECString> (hash map from a member-name id to its name, 0x48 bytes: list sentinel +4, list head +8, count +0xC, bucket vector +0x14, mask +0x20, the default key +0x28, the default ECString at +0x2C): built by the dynamic initialiser 0x00ad0010 (constructor 0x00506bd0), atexit stub 0x00ad62c0; filled by Attribute<ECHashMap<uint,IAttribute*>,NamedMemberLookup>::SetMemberName (0x004133a0, Insert 0x00412e20), read by NamedMemberLookup::GetMemberName (0x00407350), which answers g_emptyString when the map is empty or the id is absent.",0x00c32568,0x00c18f28,0x00c32568
 100793,data,,,0x00c3256c,0x00c18f2c,0x00c3256c
 100794,data,,,0x00c32570,0x00c18f30,0x00c32570
 100795,data,,,0x00c32574,0x00c18f34,0x00c32574
@@ -103133,8 +103133,8 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 103132,data,,,0x00c4be8c,0x00c25894,0x00c4be8c
 103133,data,,,0x00c4be90,0x00c25898,0x00c4be90
 103134,data,,,0x00c4be94,0x00c2589c,0x00c4be94
-103135,data,g_messageNamesById,"An IdMap<std::wstring> (0x48 bytes) that Messages::RegisterMessageName fills through IdMap::Insert with the message id and its name; built by a dynamic initialiser at 0xad4810, destroyed at 0xad9350; direction INFERRED from RegisterMessageName's (id, name) arguments",0x00c4be98,0x00c258b0,0x00c4be98
-103136,data,g_messageIdsByName,"A StringMap (0x48 bytes) that Messages::RegisterMessageName fills through StringMap::Insert with the same id and name, the reverse lookup; built at 0xad4840, destroyed at 0xad9360; direction INFERRED",0x00c4bee0,0x00c258f8,0x00c4bee0
+103135,data,g_messageNamesById,"An ECBase::ECHashMap<int,ECBase::ECString> (0x48 bytes) that Messages::RegisterMessageName fills through its Insert (0x005CB360) with the message id and its name; built by a dynamic initialiser at 0xad4810, destroyed at 0xad9350; direction INFERRED from RegisterMessageName's (id, name) arguments",0x00c4be98,0x00c258b0,0x00c4be98
+103136,data,g_messageIdsByName,"An ECBase::ECHashMap<ECBase::ECString,int> (0x48 bytes) that Messages::RegisterMessageName fills through its Insert with the same id and name, the reverse lookup; built at 0xad4840, destroyed at 0xad9360; direction INFERRED",0x00c4bee0,0x00c258f8,0x00c4bee0
 103137,data,,,0x00c4bf28,0x00c25940,0x00c4bf28
 103138,data,PooledList::s_nodePool,the one shared PooledListNodePool all PooledLists draw their nodes from; up to 0x44 bytes,0x00c4bf30,0x00c25948,0x00c4bf30
 103139,data,GeodesicSphere::GetRandomVertex::s_randomSeed,"LCG seed, BSS 0",0x00c4bf74,0x00c256b8,0x00c4bf74

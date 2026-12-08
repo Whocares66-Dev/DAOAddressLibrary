@@ -3442,7 +3442,7 @@ id,subsystem,class,how
 3472,ThirdParty:STL,"std::basic_istream<wchar_t,std::char_traits<wchar_t>>",name
 3473,ThirdParty:STL,"std::basic_istream<wchar_t,std::char_traits<wchar_t>>",owner
 3475,Online,Online::TextTable,name
-3476,ThirdParty:STL,"stdext::hash_map<std::wstring,std::wstring>",name
+3476,ThirdParty:STL,"stdext::hash_map<ECBase::ECString,ECBase::ECString>",name
 3477,ThirdParty:STL,"stdext::hash_map<unsigned int,Messages::MessageFactoryEntry>",name
 3478,ThirdParty:STL,"std::pair<std::list<std::wstring>,std::wstring>",name
 3479,ThirdParty:STL,std,name
@@ -4618,10 +4618,10 @@ id,subsystem,class,how
 4658,ThirdParty:STL,std::list<std::wstring>,name
 4659,Resources,ECResMan::ResMan,name
 4660,ThirdParty:STL,,string
-4661,ThirdParty:STL,"stdext::hash_map<std::wstring,?>",name
+4661,ThirdParty:STL,"stdext::_Hash<stdext::_Hmap_traits<ECBase::ECString,ECResMan::RimEntry>>",name
 4662,ThirdParty:STL,,string
-4663,ThirdParty:STL,"stdext::hash_map<std::wstring,void*>",name
-4664,ThirdParty:STL,"stdext::hash_map<std::wstring,?>",name
+4663,ThirdParty:STL,"stdext::hash_map<ECBase::ECString,Core::ListQueue<ECResMan::ResourceSource*>*>",name
+4664,ThirdParty:STL,"stdext::hash_map<ECBase::ECString,ECResMan::RimEntry>",name
 4665,Resources,ECResMan::RimMap,name
 4666,Resources,ECResMan::ResMan,name
 4667,Resources,ECResMan,name
@@ -4748,11 +4748,11 @@ id,subsystem,class,how
 4788,Resources,ECResMan::RIMSource,name
 4789,ThirdParty:STL,,range
 4790,ThirdParty:STL,,range
-4791,ThirdParty:STL,"stdext::hash_map<std::wstring *,?>",name
+4791,ThirdParty:STL,"stdext::_Hash<stdext::_Hmap_traits<ECBase::ECString*,Resource*>>",name
 4792,ThirdParty:STL,,range
 4793,ThirdParty:STL,,range
 4794,ThirdParty:STL,,owner
-4795,ThirdParty:STL,,range
+4795,Core,"ECBase::ECHashMap<?,?>",name
 4796,Core,Core,name
 4797,ThirdParty:STL,,range
 4798,ThirdParty:STL,std::vector<?>,name
@@ -4771,9 +4771,9 @@ id,subsystem,class,how
 4811,Resources,ECResMan::ErfSource,name
 4812,Resources,ECResMan::RIMSource,name
 4813,Resources,ECResMan::RIMSource,name
-4814,ThirdParty:STL,"stdext::hash_map<std::wstring *,?>",name
-4815,ThirdParty:STL,"stdext::hash_map<std::wstring *,?>",name
-4816,ThirdParty:STL,"stdext::hash_map<std::wstring *,?>",name
+4814,ThirdParty:STL,"stdext::hash_map<ECBase::ECString*,Resource*>",name
+4815,ThirdParty:STL,"stdext::_Hash<stdext::_Hmap_traits<ECBase::ECString*,Resource*>>",name
+4816,ThirdParty:STL,"stdext::_Hash<stdext::_Hmap_traits<ECBase::ECString*,Resource*>>",name
 4817,Resources,ECResMan::RIMSource,name
 4818,Resources,ECResMan::RIMSource,name
 4819,Resources,ECResMan::RIMSource,name
@@ -4784,7 +4784,7 @@ id,subsystem,class,how
 4824,Resources,ECResMan::DirectorySource,name
 4825,Core,ECBase::ECList<ECFileAccess::DirectoryEntry>,name
 4826,ThirdParty:STL,std::vector<ECBase::ECString>,name
-4827,Resources,ECResMan::ResourceMap,name
+4827,Core,"ECBase::ECHashMap<ECBase::ECString*,Resource*>",name
 4828,Resources,ECResMan::ResourceMap,name
 4829,Resources,ECResMan::DirectorySource,name
 4830,Resources,ECResMan::DirectorySource,name
@@ -4801,7 +4801,7 @@ id,subsystem,class,how
 4841,Resources,ECResMan::DirectorySource,name
 4842,Resources,ECResMan::DirectorySource,name
 4843,Resources,ECResMan::DirectorySource,name
-4844,Resources,ECResMan::ResourceMap,name
+4844,Core,"ECBase::ECHashMap<ECBase::ECString*,Resource*>",name
 4845,Resources,ECResMan::TypeList,name
 4846,Resources,ECResMan::DirectorySource,name
 4847,Resources,ECResMan::DirectorySource,name
@@ -6192,14 +6192,14 @@ id,subsystem,class,how
 6252,Rendering,Graphics::MaterialPass,name
 6253,Rendering,Graphics::MaterialPass,name
 6254,ThirdParty:STL,std,name
-6255,ThirdParty:STL,"stdext::hash_map<std::wstring,?>",name
+6255,Core,"ECBase::ECHashMap<ECBase::ECString,?>",name
 6256,Core,"ECBase::ECHashMap<unsigned int,ECBase::ECString>",name
 6257,Rendering,Graphics::MaterialParameterNames,name
 6258,Rendering,Graphics::MaterialParameterNames,name
 6259,Core,"ECBase::ECHashMap<unsigned int,ECBase::ECString>",name
 6260,Rendering,Graphics::MaterialParameterNames,name
 6261,ThirdParty:STL,stdext::_Hash<?>,name
-6262,ThirdParty:STL,"stdext::hash_map<unsigned int,std::wstring>",name
+6262,ThirdParty:STL,"stdext::hash_map<unsigned int,ECBase::ECString>",name
 6263,Core,"ECBase::ECHashMap<unsigned int,ECBase::ECString>",name
 6264,Rendering,Graphics::MaterialParameterNames,name
 6265,Rendering,Graphics::MaterialParameterNames,name
@@ -6691,7 +6691,7 @@ id,subsystem,class,how
 6751,ThirdParty:STL,std,name
 6752,ThirdParty:STL,std,name
 6753,GUI,GuiMovie,name
-6754,ThirdParty:STL,"stdext::hash_map<std::wstring,?>",name
+6754,ThirdParty:STL,"stdext::_Hash<stdext::_Hmap_traits<ECBase::ECString,?>>",name
 6755,ThirdParty:STL,std::list<?>,name
 6756,ThirdParty:STL,std::list<?>,owner
 6757,ThirdParty:STL,std,name
@@ -6872,7 +6872,7 @@ id,subsystem,class,how
 6933,GUI,GUI::ScaleformAtlas,name
 6934,GUI,GUI::ScaleformAtlas,name
 6935,GUI,GUI::ScaleformAtlas,name
-6936,ThirdParty:STL,"stdext::hash_map<std::wstring,GUI::AtlasEntry>",name
+6936,ThirdParty:STL,"stdext::_Hash<stdext::_Hmap_traits<ECBase::ECString,GUI::AtlasEntry>>",name
 6937,Core,"ECBase::ECHashMap<ECBase::ECString,GUI::AtlasEntry>",name
 6938,GUI,GUI::ScaleformAtlas,name
 6939,GUI,GUI::ScaleformAtlas,name
@@ -8582,7 +8582,7 @@ id,subsystem,class,how
 8648,Core,"ECBase::ECHashMap<ECBase::ECString,?>",name
 8649,ThirdParty:STL,"std::pair<Multithreading::SynchSafePointer<?>,Core::IndexedList<std::pair<unsigned int,std::wstring>>>",name
 8650,ThirdParty:STL,"std::pair<std::wstring const,std::pair<Multithreading::SynchSafePointer<?>,Core::IndexedList<std::pair<unsigned int,std::wstring>>>>",name
-8651,ThirdParty:STL,stdext::hash_map<?>,name
+8651,ThirdParty:STL,"stdext::_Hash<stdext::_Hmap_traits<ECBase::ECString,GraphicsStructures::Morph::NodeInfo>>",name
 8652,ThirdParty:STL,"stdext::_Hash<stdext::_Hmap_traits<ECBase::ECString,GraphicsStructures::Morph::TargetNode>>",name
 8653,ThirdParty:STL,"stdext::_Hash<stdext::_Hmap_traits<ECBase::ECString,GraphicsStructures::Morph::TargetNode>>",owner
 8654,Core,ECBase::ECDynArray<Math::VectorUA4f>,name
@@ -8594,7 +8594,7 @@ id,subsystem,class,how
 8660,ThirdParty:STL,"std::list<std::pair<std::wstring,std::vector<Math::Vector4f>>>",name
 8661,ThirdParty:STL,std,name
 8662,Resources,Gff4::FlatFile,name
-8663,ThirdParty:STL,"stdext::hash_map<std::wstring,GraphicsStructures::Morph::NodeInfo>",name
+8663,ThirdParty:STL,"stdext::hash_map<ECBase::ECString,GraphicsStructures::Morph::NodeInfo>",name
 8664,Core,"ECBase::ECHashMap<ECBase::ECString,GraphicsStructures::Morph::NodeInfo>",name
 8665,ThirdParty:STL,"std::list<std::pair<std::wstring,std::vector<Math::Vector4f>>>",name
 8666,Core,Multithreading::SynchSafePointerList<GraphicsStructures::Morph>,name
@@ -8605,63 +8605,63 @@ id,subsystem,class,how
 8671,Rendering,GraphicsStructures::Morph,name
 8672,Rendering,GraphicsStructures::Morph::NodeInfo,name
 8673,Core,"ECBase::ECHashMap<ECBase::ECString,?>",name
-8674,ThirdParty:STL,"stdext::hash_map<std::wstring,std::vector<Math::Vector4f>>",name
+8674,ThirdParty:STL,"stdext::_Hash<stdext::_Hmap_traits<ECBase::ECString,ECBase::ECDynArray<Math::VectorUA4f>>>",name
 8675,ThirdParty:STL,"std::list<std::pair<std::wstring,std::vector<Math::Vector4f>>>",name
 8676,ThirdParty:STL,"std::list<std::pair<std::wstring,std::vector<Math::Vector4f>>>",owner
 8677,Resources,Gff4::FlatRef,name
 8678,Core,Multithreading::SynchSafePointerList<GraphicsStructures::Morph>,name
-8679,ThirdParty:STL,"std::pair<Multithreading::SynchSafePointer<?>,StringMap<?>>",name
+8679,ThirdParty:STL,"std::pair<Multithreading::SynchSafePointer<GraphicsStructures::ObjectBlueprint>,ECBase::ECHashMap<ECBase::ECString,GraphicsStructures::Morph::TargetNode>>",name
 8680,Rendering,GraphicsStructures::Morph,name
-8681,ThirdParty:STL,"std::pair<Multithreading::SynchSafePointer<?>,StringMap<?>>",name
-8682,ThirdParty:STL,"stdext::hash_map<std::wstring,std::vector<Math::Vector4f>>",name
-8683,ThirdParty:STL,"std::pair<std::wstring,std::pair<Multithreading::SynchSafePointer<?>,StringMap<?>>>",name
-8684,ThirdParty:STL,"std::list<std::pair<std::wstring,std::pair<Multithreading::SynchSafePointer<?>,StringMap<?>>>>",name
+8681,ThirdParty:STL,"std::pair<Multithreading::SynchSafePointer<GraphicsStructures::ObjectBlueprint>,ECBase::ECHashMap<ECBase::ECString,GraphicsStructures::Morph::TargetNode>>",name
+8682,ThirdParty:STL,"stdext::_Hash<stdext::_Hmap_traits<ECBase::ECString,ECBase::ECDynArray<Math::VectorUA4f>>>",name
+8683,ThirdParty:STL,"std::pair<const ECBase::ECString,std::pair<Multithreading::SynchSafePointer<GraphicsStructures::ObjectBlueprint>,ECBase::ECHashMap<ECBase::ECString,GraphicsStructures::Morph::TargetNode>>>",name
+8684,ThirdParty:STL,"std::list<std::pair<const ECBase::ECString,std::pair<Multithreading::SynchSafePointer<GraphicsStructures::ObjectBlueprint>,ECBase::ECHashMap<ECBase::ECString,GraphicsStructures::Morph::TargetNode>>>>",name
 8685,Resources,Gff4::FlatRef,name
-8686,ThirdParty:STL,"std::pair<std::wstring,std::pair<Multithreading::SynchSafePointer<?>,StringMap<?>>>",name
+8686,ThirdParty:STL,"std::pair<const ECBase::ECString,std::pair<Multithreading::SynchSafePointer<GraphicsStructures::ObjectBlueprint>,ECBase::ECHashMap<ECBase::ECString,GraphicsStructures::Morph::TargetNode>>>",name
 8687,ThirdParty:STL,std::list<?>,name
 8688,ThirdParty:STL,std::list<?>,owner
 8689,Resources,Gff4::FlatFile,name
 8690,Rendering,GraphicsStructures::Morph::NodeInfo,name
-8691,Core,"ECBase::ECHashMap<ECBase::ECString,std::vector<Math::Vector4f>>",name
-8692,Core,"ECBase::ECHashMap<ECBase::ECString,std::vector<Math::Vector4f>>",name
-8693,ThirdParty:STL,"std::pair<std::wstring,StringMap<std::vector<Math::Vector4f>>>",name
-8694,ThirdParty:STL,"std::list<std::pair<std::wstring,std::pair<Multithreading::SynchSafePointer<?>,StringMap<?>>>>",name
+8691,Core,"ECBase::ECHashMap<ECBase::ECString,ECBase::ECDynArray<Math::VectorUA4f>>",name
+8692,Core,"ECBase::ECHashMap<ECBase::ECString,ECBase::ECDynArray<Math::VectorUA4f>>",name
+8693,ThirdParty:STL,"std::pair<const ECBase::ECString,ECBase::ECHashMap<ECBase::ECString,ECBase::ECDynArray<Math::VectorUA4f>>>",name
+8694,ThirdParty:STL,"std::list<std::pair<const ECBase::ECString,std::pair<Multithreading::SynchSafePointer<GraphicsStructures::ObjectBlueprint>,ECBase::ECHashMap<ECBase::ECString,GraphicsStructures::Morph::TargetNode>>>>",name
 8695,ThirdParty:STL,std,name
-8696,ThirdParty:STL,"stdext::hash_map<std::wstring,std::pair<Multithreading::SynchSafePointer<?>,StringMap<?>>>",name
+8696,ThirdParty:STL,"stdext::_Hash<stdext::_Hmap_traits<ECBase::ECString,std::pair<Multithreading::SynchSafePointer<GraphicsStructures::ObjectBlueprint>,ECBase::ECHashMap<ECBase::ECString,GraphicsStructures::Morph::TargetNode>>>>",name
 8697,ThirdParty:STL,"stdext::_Hash<stdext::_Hmap_traits<ECBase::ECString,ECBase::ECDynArray<Math::VectorUA4f>>>",name
 8698,ThirdParty:STL,"stdext::_Hash<stdext::_Hmap_traits<ECBase::ECString,ECBase::ECDynArray<Math::VectorUA4f>>>",owner
-8699,ThirdParty:STL,"stdext::hash_map<std::wstring,std::pair<Multithreading::SynchSafePointer<?>,StringMap<?>>>",name
-8700,ThirdParty:STL,"stdext::hash_map<std::wstring,std::vector<Math::Vector4f>>",name
+8699,ThirdParty:STL,"stdext::_Hash<stdext::_Hmap_traits<ECBase::ECString,std::pair<Multithreading::SynchSafePointer<GraphicsStructures::ObjectBlueprint>,ECBase::ECHashMap<ECBase::ECString,GraphicsStructures::Morph::TargetNode>>>>",name
+8700,ThirdParty:STL,"stdext::_Hash<stdext::_Hmap_traits<ECBase::ECString,ECBase::ECDynArray<Math::VectorUA4f>>>",name
 8701,ThirdParty:STL,,string
-8702,ThirdParty:STL,"std::list<std::pair<std::wstring,std::pair<Multithreading::SynchSafePointer<?>,StringMap<?>>>>",name
-8703,ThirdParty:STL,"std::list<std::pair<std::wstring,std::pair<Multithreading::SynchSafePointer<?>,StringMap<?>>>>",owner
-8704,Core,"ECBase::ECHashMap<ECBase::ECString,std::pair<Multithreading::SynchSafePointer<?>,ECBase::ECHashMap<ECBase::ECString,?>>>",name
-8705,Core,"ECBase::ECHashMap<ECBase::ECString,std::pair<Multithreading::SynchSafePointer<?>,ECBase::ECHashMap<ECBase::ECString,?>>>",name
-8706,Core,"ECBase::ECHashMap<ECBase::ECString,std::vector<Math::Vector4f>>",name
+8702,ThirdParty:STL,"std::list<std::pair<const ECBase::ECString,std::pair<Multithreading::SynchSafePointer<GraphicsStructures::ObjectBlueprint>,ECBase::ECHashMap<ECBase::ECString,GraphicsStructures::Morph::TargetNode>>>>",name
+8703,ThirdParty:STL,"std::list<std::pair<const ECBase::ECString,std::pair<Multithreading::SynchSafePointer<GraphicsStructures::ObjectBlueprint>,ECBase::ECHashMap<ECBase::ECString,GraphicsStructures::Morph::TargetNode>>>>",owner
+8704,Core,"ECBase::ECHashMap<ECBase::ECString,std::pair<Multithreading::SynchSafePointer<GraphicsStructures::ObjectBlueprint>,ECBase::ECHashMap<ECBase::ECString,GraphicsStructures::Morph::TargetNode>>>",name
+8705,Core,"ECBase::ECHashMap<ECBase::ECString,std::pair<Multithreading::SynchSafePointer<GraphicsStructures::ObjectBlueprint>,ECBase::ECHashMap<ECBase::ECString,GraphicsStructures::Morph::TargetNode>>>",name
+8706,Core,"ECBase::ECHashMap<ECBase::ECString,ECBase::ECDynArray<Math::VectorUA4f>>",name
 8707,Rendering,GraphicsStructures::Morph,name
 8708,Rendering,GraphicsStructures::Morph,name
-8709,Core,"ECBase::ECHashMap<ECBase::ECString,std::vector<Math::Vector4f>>",name
-8710,ThirdParty:STL,"std::pair<std::wstring,StringMap<std::vector<Math::Vector4f>>>",name
-8711,ThirdParty:STL,"std::list<std::pair<std::wstring,StringMap<std::vector<Math::Vector4f>>>>",name
-8712,ThirdParty:STL,"std::pair<std::wstring,StringMap<std::vector<Math::Vector4f>>>",name
+8709,Core,"ECBase::ECHashMap<ECBase::ECString,ECBase::ECDynArray<Math::VectorUA4f>>",name
+8710,ThirdParty:STL,"std::pair<const ECBase::ECString,ECBase::ECHashMap<ECBase::ECString,ECBase::ECDynArray<Math::VectorUA4f>>>",name
+8711,ThirdParty:STL,"std::list<std::pair<const ECBase::ECString,ECBase::ECHashMap<ECBase::ECString,ECBase::ECDynArray<Math::VectorUA4f>>>>",name
+8712,ThirdParty:STL,"std::pair<const ECBase::ECString,ECBase::ECHashMap<ECBase::ECString,ECBase::ECDynArray<Math::VectorUA4f>>>",name
 8713,ThirdParty:STL,std,name
 8714,Resources,Gff4::FlatFile,name
 8715,Resources,Gff4::FlatFile,name
 8716,Rendering,GraphicsStructures::Morph,name
 8717,Rendering,GraphicsStructures::Morph,name
 8718,ThirdParty:STL,,string
-8719,ThirdParty:STL,"std::list<std::pair<std::wstring,StringMap<std::vector<Math::Vector4f>>>>",name
+8719,ThirdParty:STL,"std::list<std::pair<const ECBase::ECString,ECBase::ECHashMap<ECBase::ECString,ECBase::ECDynArray<Math::VectorUA4f>>>>",name
 8720,Rendering,GraphicsStructures::Morph,name
-8721,Core,"ECBase::ECHashMap<ECBase::ECString,std::pair<Multithreading::SynchSafePointer<?>,ECBase::ECHashMap<ECBase::ECString,?>>>",name
-8722,ThirdParty:STL,"stdext::hash_map<std::wstring,StringMap<std::vector<Math::Vector4f>>>",name
-8723,ThirdParty:STL,"std::list<std::pair<std::wstring,StringMap<std::vector<Math::Vector4f>>>>",name
-8724,ThirdParty:STL,"std::list<std::pair<std::wstring,StringMap<std::vector<Math::Vector4f>>>>",owner
+8721,Core,"ECBase::ECHashMap<ECBase::ECString,std::pair<Multithreading::SynchSafePointer<GraphicsStructures::ObjectBlueprint>,ECBase::ECHashMap<ECBase::ECString,GraphicsStructures::Morph::TargetNode>>>",name
+8722,ThirdParty:STL,"stdext::_Hash<stdext::_Hmap_traits<ECBase::ECString,ECBase::ECHashMap<ECBase::ECString,ECBase::ECDynArray<Math::VectorUA4f>>>>",name
+8723,ThirdParty:STL,"std::list<std::pair<const ECBase::ECString,ECBase::ECHashMap<ECBase::ECString,ECBase::ECDynArray<Math::VectorUA4f>>>>",name
+8724,ThirdParty:STL,"std::list<std::pair<const ECBase::ECString,ECBase::ECHashMap<ECBase::ECString,ECBase::ECDynArray<Math::VectorUA4f>>>>",owner
 8725,Rendering,GraphicsStructures::Morph,name
 8726,ThirdParty:STL,stdext::_Hash<?>,name
-8727,Core,"ECBase::ECHashMap<ECBase::ECString,ECBase::ECHashMap<ECBase::ECString,std::vector<Math::Vector4f>>>",name
-8728,Core,"ECBase::ECHashMap<ECBase::ECString,ECBase::ECHashMap<ECBase::ECString,std::vector<Math::Vector4f>>>",name
+8727,Core,"ECBase::ECHashMap<ECBase::ECString,ECBase::ECHashMap<ECBase::ECString,ECBase::ECDynArray<Math::VectorUA4f>>>",name
+8728,Core,"ECBase::ECHashMap<ECBase::ECString,ECBase::ECHashMap<ECBase::ECString,ECBase::ECDynArray<Math::VectorUA4f>>>",name
 8729,ThirdParty:STL,,string
-8730,Core,"ECBase::ECHashMap<ECBase::ECString,ECBase::ECHashMap<ECBase::ECString,ECBase::ECDynArray<GraphicsStructures::MaterialParameterValue>>>",name
+8730,Core,"ECBase::ECHashMap<ECBase::ECString,ECBase::ECHashMap<ECBase::ECString,ECBase::ECDynArray<Math::VectorUA4f>>>",name
 8731,Rendering,GraphicsStructures::Morph,name
 8732,Rendering,Stub,vtable
 8733,Rendering,Stub,vtable
@@ -10194,7 +10194,7 @@ id,subsystem,class,how
 10265,ThirdParty:STL,"std::allocator<std::pair<unsigned int,std::wstring>>",name
 10266,ThirdParty:STL,"std::list<std::pair<unsigned int,std::wstring>>",name
 10267,ThirdParty:STL,"std::list<std::pair<unsigned int,std::wstring>>",owner
-10268,ThirdParty:STL,"stdext::hash_map<unsigned int,?>",name
+10268,Core,"ECBase::ECHashMap<int,?>",name
 10269,ThirdParty:STL,"std::list<std::pair<unsigned int,std::wstring>>",name
 10270,Resources,GdaTables,name
 10271,ThirdParty:STL,"std::list<std::pair<unsigned int,std::wstring>>",name
@@ -10247,7 +10247,7 @@ id,subsystem,class,how
 10319,World,EC::ChunkTile,name
 10320,World,EC::ChunkTile,name
 10321,World,EC::CExteriorChunk,name
-10322,ThirdParty:STL,"stdext::hash_map<std::wstring,?>",name
+10322,ThirdParty:STL,"stdext::_Hash<stdext::_Hmap_traits<RoomModelUse,int,RoomModelUseCompare>>",name
 10323,ThirdParty:STL,std::vector<?>,name
 10324,ThirdParty:STL,std::list<?>,name
 10325,ThirdParty:STL,std::list<?>,owner
@@ -10277,7 +10277,7 @@ id,subsystem,class,how
 10349,World,EC::CExteriorChunk,name
 10350,World,EC::CExteriorChunk,name
 10351,World,EC::CExteriorChunk,name
-10352,ThirdParty:STL,"stdext::hash_map<std::wstring,?>",name
+10352,ThirdParty:STL,"stdext::hash_map<RoomModelUse,int,RoomModelUseCompare>",name
 10353,World,EC::ModelPlacement,name
 10354,World,EC::ChunkTile,name
 10355,World,EC::CExteriorChunk,name
@@ -12249,7 +12249,7 @@ id,subsystem,class,how
 12321,Game,CCParty,name
 12322,Game,CCParty,name
 12323,Game,CCParty,name
-12324,ThirdParty:STL,"stdext::hash_map<unsigned int,FollowerInfo>",name
+12324,Core,"ECBase::ECHashMap<unsigned int,FollowerInfo>",name
 12325,ThirdParty:STL,std::set<unsigned int>,name
 12326,Data,"SmartData::Attribute<ECBase::ECDynArray<unsigned int>,ObjectIDArrayMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>",name
 12327,Data,"SmartData::Attribute<ECBase::ECDynArray<unsigned int>,ObjectIDArrayMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>",name
@@ -13763,13 +13763,13 @@ id,subsystem,class,how
 13839,ThirdParty:STL,std::vector<CCArea::StageEntry>,name
 13840,ThirdParty:STL,std::set<unsigned int>,name
 13841,ThirdParty:STL,std::set<unsigned int>,owner
-13842,ThirdParty:STL,"stdext::hash_map<unk_key,?>",name
-13843,ThirdParty:STL,"stdext::hash_map<unk_key,?>",owner
+13842,ThirdParty:STL,"stdext::_Hash<stdext::_Hmap_traits<ECBase::ECString,ECBase::ECDynArray<unsigned int>*>>",name
+13843,ThirdParty:STL,"stdext::_Hash<stdext::_Hmap_traits<ECBase::ECString,ECBase::ECDynArray<unsigned int>*>>",owner
 13844,Core,ECBase::ECDynArray<ScriptVariable>,name
 13845,Core,"ECBase::ECDynArray<std::pair<int,int>>",name
 13846,ThirdParty:STL,std::vector<CCArea::StageEntry>,name
 13847,Core,ECBase::ECDynArray<PooledVfx>,name
-13848,ThirdParty:STL,"stdext::hash_map<unk_key,?>",name
+13848,ThirdParty:STL,"stdext::_Hash<stdext::_Hmap_traits<ECBase::ECString,ECBase::ECDynArray<unsigned int>*>>",name
 13849,Core,"ECBase::ECHashMap<ECBase::ECString,?>",name
 13850,ThirdParty:STL,"std::map<unsigned long long,std::vector<unsigned int>>",name
 13851,ThirdParty:STL,"std::map<unsigned long long,std::vector<unsigned int>>",owner
@@ -14734,7 +14734,7 @@ id,subsystem,class,how
 14813,ThirdParty:STL,std::vector<TintBlock>,owner
 14814,ThirdParty:STL,std::vector<TintBlock>,owner
 14815,Game,CCCreature,name
-14816,ThirdParty:STL,"stdext::hash_map<std::wstring,Resources>",name
+14816,ThirdParty:STL,"stdext::_Hash<stdext::_Hmap_traits<ECBase::ECString,Resources>>",name
 14817,ThirdParty:STL,std::vector<TintBlock>,name
 14818,ThirdParty:STL,"std::vector<SmartData::Attribute<short,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>",name
 14819,ThirdParty:STL,"std::vector<SmartData::Attribute<short,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>",name
@@ -14742,7 +14742,7 @@ id,subsystem,class,how
 14821,ThirdParty:STL,std::vector<TintBlock>,name
 14822,Game,CCCreature,name
 14823,Game,CCCreatureMember9A4,callers
-14824,ThirdParty:STL,"stdext::hash_map<std::wstring,Resources>",name
+14824,ThirdParty:STL,"stdext::_Hash<stdext::_Hmap_traits<ECBase::ECString,Resources>>",name
 14825,Core,"ECBase::ECDynArray<SmartData::Attribute<short,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>",name
 14826,Core,"ECBase::ECDynArray<SmartData::Attribute<short,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>",name
 14827,Core,DefaultSet<unsigned int>,name
@@ -14821,8 +14821,8 @@ id,subsystem,class,how
 14900,Game,CCCreature,name
 14901,Game,CCCreature,name
 14902,Game,CCCreature,name
-14903,Game,CCCreature::SoundSetData,callers
-14904,Game,CCCreature::SoundSetData,callers
+14903,Core,"ECBase::ECHashMap<ECBase::ECString,Resources>",name
+14904,Core,"ECBase::ECHashMap<ECBase::ECString,Resources>",name
 14905,Core,"ECBase::ECDynArray<SmartData::Attribute<short,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>",name
 14906,Game,CCCreature::LockedQueue,callers
 14907,Data,"SmartData::Attribute<ECBase::ECDynArray<SmartData::Attribute<short,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>,SmartData::IndexedMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>",name
@@ -18032,11 +18032,11 @@ id,subsystem,class,how
 18120,ThirdParty:STL,std::list<?>,name
 18121,Core,"ECBase::ECHashMap<ECBase::ECString,?>",name
 18122,Game,PlotManager,name
-18123,ThirdParty:STL,"stdext::hash_map<std::wstring,PlotManager::PlotEntry>",name
+18123,ThirdParty:STL,"stdext::_Hash<stdext::_Hmap_traits<ECBase::ECString,PlotManager::PlotEntry>>",name
 18124,ThirdParty:STL,,string
 18125,Core,ECBase::ECDynArray<Resources>,name
 18126,Game,PlotManager,name
-18127,ThirdParty:STL,"stdext::hash_map<std::wstring,PlotManager::PlotEntry>",name
+18127,ThirdParty:STL,"stdext::hash_map<ECBase::ECString,PlotManager::PlotEntry>",name
 18128,Core,"ECBase::ECHashMap<ECBase::ECString,PlotManager::PlotEntry>",name
 18129,Game,PlotManager,name
 18130,Game,PlotManager,name
@@ -24180,7 +24180,7 @@ id,subsystem,class,how
 24327,ThirdParty:STL,"stdext::hash_map<int,Input::BindingList>",name
 24328,ThirdParty:STL,"std::list<std::pair<const int,Input::BindingList>>",name
 24329,ThirdParty:STL,"std::list<std::pair<const int,Input::BindingList>>",owner
-24330,ThirdParty:STL,"stdext::hash_map<int,Input::BindingList>",name
+24330,Core,"ECBase::ECHashMap<int,Input::BindingList>",name
 24331,Input,Input,name
 24332,Input,Input,name
 24333,ThirdParty:STL,,string
@@ -32151,7 +32151,7 @@ id,subsystem,class,how
 32384,World,TreeInstanceArray,callers
 32385,World,TreeInstanceArray,callers
 32386,World,IRoomLayout,name
-32387,ThirdParty:STL,"stdext::hash_map<std::wstring,?>",name
+32387,ThirdParty:STL,"stdext::_Hash<stdext::_Hmap_traits<ECBase::ECString,?>>",name
 32388,World,IRoomLayout,name
 32389,World,IRoomLayout,name
 32390,World,IRoomLayout,name
@@ -32162,7 +32162,7 @@ id,subsystem,class,how
 32395,ThirdParty:STL,std::vector<EC::ModelPlacement::LightmapAtlas>,name
 32396,World,IRoomLayout,name
 32397,World,EC::ModelPlacement,name
-32398,ThirdParty:STL,"stdext::hash_map<std::wstring,Math::Vector4f>",name
+32398,ThirdParty:STL,"stdext::hash_map<ECBase::ECString,Math::VectorUA4f>",name
 32399,World,EC,callers
 32400,Resources,ResRef,name
 32401,Resources,ResRef,name
@@ -35107,9 +35107,9 @@ id,subsystem,class,how
 35349,Online,Online::TextTable,owner
 35350,Online,Online::TextTable,owner
 35351,Online,Online::TextTable,owner
-35352,ThirdParty:STL,"stdext::hash_map<std::wstring,std::wstring>",owner
-35353,ThirdParty:STL,"stdext::hash_map<std::wstring,std::wstring>",owner
-35354,ThirdParty:STL,"stdext::hash_map<std::wstring,std::wstring>",owner
+35352,ThirdParty:STL,"stdext::hash_map<ECBase::ECString,ECBase::ECString>",owner
+35353,ThirdParty:STL,"stdext::hash_map<ECBase::ECString,ECBase::ECString>",owner
+35354,ThirdParty:STL,"stdext::hash_map<ECBase::ECString,ECBase::ECString>",owner
 35355,ThirdParty:STL,"stdext::hash_map<unsigned int,Messages::MessageFactoryEntry>",owner
 35356,ThirdParty:STL,"stdext::hash_map<unsigned int,Messages::MessageFactoryEntry>",owner
 35357,ThirdParty:STL,"stdext::hash_map<unsigned int,Messages::MessageFactoryEntry>",owner
@@ -36747,12 +36747,12 @@ id,subsystem,class,how
 36989,Online,OnlineFeatures,owner
 36990,Resources,ECResMan::ResMan,owner
 36991,Resources,ECResMan::ResMan,owner
-36992,ThirdParty:STL,"stdext::hash_map<std::wstring,?>",owner
-36993,ThirdParty:STL,"stdext::hash_map<std::wstring,?>",owner
-36994,ThirdParty:STL,"stdext::hash_map<std::wstring,void*>",owner
-36995,ThirdParty:STL,"stdext::hash_map<std::wstring,void*>",owner
-36996,ThirdParty:STL,"stdext::hash_map<std::wstring,?>",owner
-36997,ThirdParty:STL,"stdext::hash_map<std::wstring,?>",owner
+36992,ThirdParty:STL,"stdext::_Hash<stdext::_Hmap_traits<ECBase::ECString,ECResMan::RimEntry>>",owner
+36993,ThirdParty:STL,"stdext::_Hash<stdext::_Hmap_traits<ECBase::ECString,ECResMan::RimEntry>>",owner
+36994,ThirdParty:STL,"stdext::hash_map<ECBase::ECString,Core::ListQueue<ECResMan::ResourceSource*>*>",owner
+36995,ThirdParty:STL,"stdext::hash_map<ECBase::ECString,Core::ListQueue<ECResMan::ResourceSource*>*>",owner
+36996,ThirdParty:STL,"stdext::hash_map<ECBase::ECString,ECResMan::RimEntry>",owner
+36997,ThirdParty:STL,"stdext::hash_map<ECBase::ECString,ECResMan::RimEntry>",owner
 36998,Resources,ECResMan::ResMan,owner
 36999,Resources,ECResMan::ResMan,owner
 37000,Resources,ECResMan::ResMan,owner
@@ -37517,9 +37517,9 @@ id,subsystem,class,how
 37759,Rendering,Graphics::MaterialParameterNames,owner
 37760,ThirdParty:STL,stdext::_Hash<?>,owner
 37761,ThirdParty:STL,stdext::_Hash<?>,owner
-37762,ThirdParty:STL,"stdext::hash_map<unsigned int,std::wstring>",owner
-37763,ThirdParty:STL,"stdext::hash_map<unsigned int,std::wstring>",owner
-37764,ThirdParty:STL,"stdext::hash_map<unsigned int,std::wstring>",owner
+37762,ThirdParty:STL,"stdext::hash_map<unsigned int,ECBase::ECString>",owner
+37763,ThirdParty:STL,"stdext::hash_map<unsigned int,ECBase::ECString>",owner
+37764,ThirdParty:STL,"stdext::hash_map<unsigned int,ECBase::ECString>",owner
 37765,Rendering,Graphics::MaterialParameterNames,owner
 37766,Rendering,Graphics::MaterialParameterNames,owner
 37767,Rendering,Graphics::MaterialParameterNames,owner
@@ -39360,12 +39360,12 @@ id,subsystem,class,how
 39602,Core,"ECBase::ECHashMap<ECBase::ECString,?>",owner
 39603,ThirdParty:STL,"std::pair<Multithreading::SynchSafePointer<?>,Core::IndexedList<std::pair<unsigned int,std::wstring>>>",owner
 39604,ThirdParty:STL,"std::pair<Multithreading::SynchSafePointer<?>,Core::IndexedList<std::pair<unsigned int,std::wstring>>>",owner
-39605,ThirdParty:STL,stdext::hash_map<?>,owner
-39606,ThirdParty:STL,stdext::hash_map<?>,owner
+39605,ThirdParty:STL,"stdext::_Hash<stdext::_Hmap_traits<ECBase::ECString,GraphicsStructures::Morph::NodeInfo>>",owner
+39606,ThirdParty:STL,"stdext::_Hash<stdext::_Hmap_traits<ECBase::ECString,GraphicsStructures::Morph::NodeInfo>>",owner
 39607,ThirdParty:STL,"stdext::_Hash<stdext::_Hmap_traits<ECBase::ECString,GraphicsStructures::Morph::TargetNode>>",owner
-39608,ThirdParty:STL,"stdext::hash_map<std::wstring,GraphicsStructures::Morph::NodeInfo>",owner
-39609,ThirdParty:STL,"stdext::hash_map<std::wstring,GraphicsStructures::Morph::NodeInfo>",owner
-39610,ThirdParty:STL,"stdext::hash_map<std::wstring,GraphicsStructures::Morph::NodeInfo>",owner
+39608,ThirdParty:STL,"stdext::hash_map<ECBase::ECString,GraphicsStructures::Morph::NodeInfo>",owner
+39609,ThirdParty:STL,"stdext::hash_map<ECBase::ECString,GraphicsStructures::Morph::NodeInfo>",owner
+39610,ThirdParty:STL,"stdext::hash_map<ECBase::ECString,GraphicsStructures::Morph::NodeInfo>",owner
 39611,Core,"ECBase::ECHashMap<ECBase::ECString,GraphicsStructures::Morph::NodeInfo>",owner
 39612,Core,"ECBase::ECHashMap<ECBase::ECString,GraphicsStructures::Morph::NodeInfo>",owner
 39613,Core,"ECBase::ECHashMap<ECBase::ECString,GraphicsStructures::Morph::NodeInfo>",owner
@@ -39378,18 +39378,18 @@ id,subsystem,class,how
 39620,Rendering,GraphicsStructures::Morph::NodeInfo,owner
 39621,Rendering,GraphicsStructures::Morph::NodeInfo,owner
 39622,Rendering,GraphicsStructures::Morph::NodeInfo,owner
-39623,ThirdParty:STL,"stdext::hash_map<std::wstring,std::vector<Math::Vector4f>>",owner
-39624,ThirdParty:STL,"stdext::hash_map<std::wstring,std::vector<Math::Vector4f>>",owner
+39623,ThirdParty:STL,"stdext::_Hash<stdext::_Hmap_traits<ECBase::ECString,ECBase::ECDynArray<Math::VectorUA4f>>>",owner
+39624,ThirdParty:STL,"stdext::_Hash<stdext::_Hmap_traits<ECBase::ECString,ECBase::ECDynArray<Math::VectorUA4f>>>",owner
 39625,ThirdParty:STL,"std::list<std::pair<std::wstring,std::vector<Math::Vector4f>>>",owner
 39626,Rendering,GraphicsStructures::Morph,owner
 39627,Rendering,GraphicsStructures::Morph,owner
 39628,Rendering,GraphicsStructures::Morph,owner
 39629,Rendering,GraphicsStructures::Morph,owner
-39630,ThirdParty:STL,"std::pair<Multithreading::SynchSafePointer<?>,StringMap<?>>",owner
-39631,ThirdParty:STL,"std::pair<Multithreading::SynchSafePointer<?>,StringMap<?>>",owner
-39632,ThirdParty:STL,"std::list<std::pair<std::wstring,std::pair<Multithreading::SynchSafePointer<?>,StringMap<?>>>>",owner
-39633,ThirdParty:STL,"std::list<std::pair<std::wstring,std::pair<Multithreading::SynchSafePointer<?>,StringMap<?>>>>",owner
-39634,ThirdParty:STL,"std::list<std::pair<std::wstring,std::pair<Multithreading::SynchSafePointer<?>,StringMap<?>>>>",owner
+39630,ThirdParty:STL,"std::pair<Multithreading::SynchSafePointer<GraphicsStructures::ObjectBlueprint>,ECBase::ECHashMap<ECBase::ECString,GraphicsStructures::Morph::TargetNode>>",owner
+39631,ThirdParty:STL,"std::pair<Multithreading::SynchSafePointer<GraphicsStructures::ObjectBlueprint>,ECBase::ECHashMap<ECBase::ECString,GraphicsStructures::Morph::TargetNode>>",owner
+39632,ThirdParty:STL,"std::list<std::pair<const ECBase::ECString,std::pair<Multithreading::SynchSafePointer<GraphicsStructures::ObjectBlueprint>,ECBase::ECHashMap<ECBase::ECString,GraphicsStructures::Morph::TargetNode>>>>",owner
+39633,ThirdParty:STL,"std::list<std::pair<const ECBase::ECString,std::pair<Multithreading::SynchSafePointer<GraphicsStructures::ObjectBlueprint>,ECBase::ECHashMap<ECBase::ECString,GraphicsStructures::Morph::TargetNode>>>>",owner
+39634,ThirdParty:STL,"std::list<std::pair<const ECBase::ECString,std::pair<Multithreading::SynchSafePointer<GraphicsStructures::ObjectBlueprint>,ECBase::ECHashMap<ECBase::ECString,GraphicsStructures::Morph::TargetNode>>>>",owner
 39635,ThirdParty:STL,std::list<?>,owner
 39636,Resources,Gff4::FlatFile,owner
 39637,Resources,Gff4::FlatFile,owner
@@ -39409,28 +39409,28 @@ id,subsystem,class,how
 39651,Rendering,GraphicsStructures::Morph::NodeInfo,owner
 39652,Rendering,GraphicsStructures::Morph::NodeInfo,owner
 39653,Rendering,GraphicsStructures::Morph::NodeInfo,owner
-39654,Core,"ECBase::ECHashMap<ECBase::ECString,std::vector<Math::Vector4f>>",owner
-39655,Core,"ECBase::ECHashMap<ECBase::ECString,std::vector<Math::Vector4f>>",owner
-39656,Core,"ECBase::ECHashMap<ECBase::ECString,std::vector<Math::Vector4f>>",owner
-39657,Core,"ECBase::ECHashMap<ECBase::ECString,std::vector<Math::Vector4f>>",owner
-39658,Core,"ECBase::ECHashMap<ECBase::ECString,std::vector<Math::Vector4f>>",owner
-39659,Core,"ECBase::ECHashMap<ECBase::ECString,std::vector<Math::Vector4f>>",owner
-39660,ThirdParty:STL,"stdext::hash_map<std::wstring,std::pair<Multithreading::SynchSafePointer<?>,StringMap<?>>>",owner
-39661,ThirdParty:STL,"stdext::hash_map<std::wstring,std::pair<Multithreading::SynchSafePointer<?>,StringMap<?>>>",owner
+39654,Core,"ECBase::ECHashMap<ECBase::ECString,ECBase::ECDynArray<Math::VectorUA4f>>",owner
+39655,Core,"ECBase::ECHashMap<ECBase::ECString,ECBase::ECDynArray<Math::VectorUA4f>>",owner
+39656,Core,"ECBase::ECHashMap<ECBase::ECString,ECBase::ECDynArray<Math::VectorUA4f>>",owner
+39657,Core,"ECBase::ECHashMap<ECBase::ECString,ECBase::ECDynArray<Math::VectorUA4f>>",owner
+39658,Core,"ECBase::ECHashMap<ECBase::ECString,ECBase::ECDynArray<Math::VectorUA4f>>",owner
+39659,Core,"ECBase::ECHashMap<ECBase::ECString,ECBase::ECDynArray<Math::VectorUA4f>>",owner
+39660,ThirdParty:STL,"stdext::_Hash<stdext::_Hmap_traits<ECBase::ECString,std::pair<Multithreading::SynchSafePointer<GraphicsStructures::ObjectBlueprint>,ECBase::ECHashMap<ECBase::ECString,GraphicsStructures::Morph::TargetNode>>>>",owner
+39661,ThirdParty:STL,"stdext::_Hash<stdext::_Hmap_traits<ECBase::ECString,std::pair<Multithreading::SynchSafePointer<GraphicsStructures::ObjectBlueprint>,ECBase::ECHashMap<ECBase::ECString,GraphicsStructures::Morph::TargetNode>>>>",owner
 39662,ThirdParty:STL,"stdext::_Hash<stdext::_Hmap_traits<ECBase::ECString,ECBase::ECDynArray<Math::VectorUA4f>>>",owner
-39663,ThirdParty:STL,"stdext::hash_map<std::wstring,std::vector<Math::Vector4f>>",owner
-39664,ThirdParty:STL,"stdext::hash_map<std::wstring,std::vector<Math::Vector4f>>",owner
-39665,ThirdParty:STL,"stdext::hash_map<std::wstring,std::vector<Math::Vector4f>>",owner
-39666,ThirdParty:STL,"std::list<std::pair<std::wstring,std::pair<Multithreading::SynchSafePointer<?>,StringMap<?>>>>",owner
-39667,Core,"ECBase::ECHashMap<ECBase::ECString,std::pair<Multithreading::SynchSafePointer<?>,ECBase::ECHashMap<ECBase::ECString,?>>>",owner
-39668,Core,"ECBase::ECHashMap<ECBase::ECString,std::pair<Multithreading::SynchSafePointer<?>,ECBase::ECHashMap<ECBase::ECString,?>>>",owner
-39669,Core,"ECBase::ECHashMap<ECBase::ECString,std::pair<Multithreading::SynchSafePointer<?>,ECBase::ECHashMap<ECBase::ECString,?>>>",owner
-39670,Core,"ECBase::ECHashMap<ECBase::ECString,std::pair<Multithreading::SynchSafePointer<?>,ECBase::ECHashMap<ECBase::ECString,?>>>",owner
-39671,Core,"ECBase::ECHashMap<ECBase::ECString,std::pair<Multithreading::SynchSafePointer<?>,ECBase::ECHashMap<ECBase::ECString,?>>>",owner
-39672,Core,"ECBase::ECHashMap<ECBase::ECString,std::pair<Multithreading::SynchSafePointer<?>,ECBase::ECHashMap<ECBase::ECString,?>>>",owner
-39673,Core,"ECBase::ECHashMap<ECBase::ECString,std::pair<Multithreading::SynchSafePointer<?>,ECBase::ECHashMap<ECBase::ECString,?>>>",owner
-39674,Core,"ECBase::ECHashMap<ECBase::ECString,std::vector<Math::Vector4f>>",owner
-39675,Core,"ECBase::ECHashMap<ECBase::ECString,std::vector<Math::Vector4f>>",owner
+39663,ThirdParty:STL,"stdext::_Hash<stdext::_Hmap_traits<ECBase::ECString,ECBase::ECDynArray<Math::VectorUA4f>>>",owner
+39664,ThirdParty:STL,"stdext::_Hash<stdext::_Hmap_traits<ECBase::ECString,ECBase::ECDynArray<Math::VectorUA4f>>>",owner
+39665,ThirdParty:STL,"stdext::_Hash<stdext::_Hmap_traits<ECBase::ECString,ECBase::ECDynArray<Math::VectorUA4f>>>",owner
+39666,ThirdParty:STL,"std::list<std::pair<const ECBase::ECString,std::pair<Multithreading::SynchSafePointer<GraphicsStructures::ObjectBlueprint>,ECBase::ECHashMap<ECBase::ECString,GraphicsStructures::Morph::TargetNode>>>>",owner
+39667,Core,"ECBase::ECHashMap<ECBase::ECString,std::pair<Multithreading::SynchSafePointer<GraphicsStructures::ObjectBlueprint>,ECBase::ECHashMap<ECBase::ECString,GraphicsStructures::Morph::TargetNode>>>",owner
+39668,Core,"ECBase::ECHashMap<ECBase::ECString,std::pair<Multithreading::SynchSafePointer<GraphicsStructures::ObjectBlueprint>,ECBase::ECHashMap<ECBase::ECString,GraphicsStructures::Morph::TargetNode>>>",owner
+39669,Core,"ECBase::ECHashMap<ECBase::ECString,std::pair<Multithreading::SynchSafePointer<GraphicsStructures::ObjectBlueprint>,ECBase::ECHashMap<ECBase::ECString,GraphicsStructures::Morph::TargetNode>>>",owner
+39670,Core,"ECBase::ECHashMap<ECBase::ECString,std::pair<Multithreading::SynchSafePointer<GraphicsStructures::ObjectBlueprint>,ECBase::ECHashMap<ECBase::ECString,GraphicsStructures::Morph::TargetNode>>>",owner
+39671,Core,"ECBase::ECHashMap<ECBase::ECString,std::pair<Multithreading::SynchSafePointer<GraphicsStructures::ObjectBlueprint>,ECBase::ECHashMap<ECBase::ECString,GraphicsStructures::Morph::TargetNode>>>",owner
+39672,Core,"ECBase::ECHashMap<ECBase::ECString,std::pair<Multithreading::SynchSafePointer<GraphicsStructures::ObjectBlueprint>,ECBase::ECHashMap<ECBase::ECString,GraphicsStructures::Morph::TargetNode>>>",owner
+39673,Core,"ECBase::ECHashMap<ECBase::ECString,std::pair<Multithreading::SynchSafePointer<GraphicsStructures::ObjectBlueprint>,ECBase::ECHashMap<ECBase::ECString,GraphicsStructures::Morph::TargetNode>>>",owner
+39674,Core,"ECBase::ECHashMap<ECBase::ECString,ECBase::ECDynArray<Math::VectorUA4f>>",owner
+39675,Core,"ECBase::ECHashMap<ECBase::ECString,ECBase::ECDynArray<Math::VectorUA4f>>",owner
 39676,Rendering,GraphicsStructures::Morph,owner
 39677,Rendering,GraphicsStructures::Morph,owner
 39678,Rendering,GraphicsStructures::Morph,owner
@@ -39444,9 +39444,9 @@ id,subsystem,class,how
 39686,Rendering,GraphicsStructures::Morph,owner
 39687,Rendering,GraphicsStructures::Morph,owner
 39688,Rendering,GraphicsStructures::Morph,owner
-39689,Core,"ECBase::ECHashMap<ECBase::ECString,std::vector<Math::Vector4f>>",owner
-39690,Core,"ECBase::ECHashMap<ECBase::ECString,std::vector<Math::Vector4f>>",owner
-39691,Core,"ECBase::ECHashMap<ECBase::ECString,std::vector<Math::Vector4f>>",owner
+39689,Core,"ECBase::ECHashMap<ECBase::ECString,ECBase::ECDynArray<Math::VectorUA4f>>",owner
+39690,Core,"ECBase::ECHashMap<ECBase::ECString,ECBase::ECDynArray<Math::VectorUA4f>>",owner
+39691,Core,"ECBase::ECHashMap<ECBase::ECString,ECBase::ECDynArray<Math::VectorUA4f>>",owner
 39692,Resources,Gff4,owner
 39693,Resources,Gff4,owner
 39694,Rendering,GraphicsStructures::Morph,owner
@@ -39457,24 +39457,24 @@ id,subsystem,class,how
 39699,Rendering,GraphicsStructures::Morph,owner
 39700,Rendering,GraphicsStructures::Morph,owner
 39701,Rendering,GraphicsStructures::Morph,owner
-39702,Core,"ECBase::ECHashMap<ECBase::ECString,std::pair<Multithreading::SynchSafePointer<?>,ECBase::ECHashMap<ECBase::ECString,?>>>",owner
-39703,Core,"ECBase::ECHashMap<ECBase::ECString,std::pair<Multithreading::SynchSafePointer<?>,ECBase::ECHashMap<ECBase::ECString,?>>>",owner
-39704,ThirdParty:STL,"stdext::hash_map<std::wstring,StringMap<std::vector<Math::Vector4f>>>",owner
-39705,ThirdParty:STL,"stdext::hash_map<std::wstring,StringMap<std::vector<Math::Vector4f>>>",owner
-39706,ThirdParty:STL,"std::list<std::pair<std::wstring,StringMap<std::vector<Math::Vector4f>>>>",owner
+39702,Core,"ECBase::ECHashMap<ECBase::ECString,std::pair<Multithreading::SynchSafePointer<GraphicsStructures::ObjectBlueprint>,ECBase::ECHashMap<ECBase::ECString,GraphicsStructures::Morph::TargetNode>>>",owner
+39703,Core,"ECBase::ECHashMap<ECBase::ECString,std::pair<Multithreading::SynchSafePointer<GraphicsStructures::ObjectBlueprint>,ECBase::ECHashMap<ECBase::ECString,GraphicsStructures::Morph::TargetNode>>>",owner
+39704,ThirdParty:STL,"stdext::_Hash<stdext::_Hmap_traits<ECBase::ECString,ECBase::ECHashMap<ECBase::ECString,ECBase::ECDynArray<Math::VectorUA4f>>>>",owner
+39705,ThirdParty:STL,"stdext::_Hash<stdext::_Hmap_traits<ECBase::ECString,ECBase::ECHashMap<ECBase::ECString,ECBase::ECDynArray<Math::VectorUA4f>>>>",owner
+39706,ThirdParty:STL,"std::list<std::pair<const ECBase::ECString,ECBase::ECHashMap<ECBase::ECString,ECBase::ECDynArray<Math::VectorUA4f>>>>",owner
 39707,Rendering,GraphicsStructures::Morph,owner
 39708,Rendering,GraphicsStructures::Morph,owner
 39709,Rendering,GraphicsStructures::Morph,owner
 39710,Rendering,GraphicsStructures::Morph,owner
-39711,Core,"ECBase::ECHashMap<ECBase::ECString,ECBase::ECHashMap<ECBase::ECString,std::vector<Math::Vector4f>>>",owner
-39712,Core,"ECBase::ECHashMap<ECBase::ECString,ECBase::ECHashMap<ECBase::ECString,std::vector<Math::Vector4f>>>",owner
-39713,Core,"ECBase::ECHashMap<ECBase::ECString,ECBase::ECHashMap<ECBase::ECString,std::vector<Math::Vector4f>>>",owner
-39714,Core,"ECBase::ECHashMap<ECBase::ECString,ECBase::ECHashMap<ECBase::ECString,std::vector<Math::Vector4f>>>",owner
-39715,Core,"ECBase::ECHashMap<ECBase::ECString,ECBase::ECHashMap<ECBase::ECString,std::vector<Math::Vector4f>>>",owner
-39716,Core,"ECBase::ECHashMap<ECBase::ECString,ECBase::ECHashMap<ECBase::ECString,std::vector<Math::Vector4f>>>",owner
-39717,Core,"ECBase::ECHashMap<ECBase::ECString,ECBase::ECHashMap<ECBase::ECString,std::vector<Math::Vector4f>>>",owner
-39718,Core,"ECBase::ECHashMap<ECBase::ECString,ECBase::ECHashMap<ECBase::ECString,ECBase::ECDynArray<GraphicsStructures::MaterialParameterValue>>>",owner
-39719,Core,"ECBase::ECHashMap<ECBase::ECString,ECBase::ECHashMap<ECBase::ECString,ECBase::ECDynArray<GraphicsStructures::MaterialParameterValue>>>",owner
+39711,Core,"ECBase::ECHashMap<ECBase::ECString,ECBase::ECHashMap<ECBase::ECString,ECBase::ECDynArray<Math::VectorUA4f>>>",owner
+39712,Core,"ECBase::ECHashMap<ECBase::ECString,ECBase::ECHashMap<ECBase::ECString,ECBase::ECDynArray<Math::VectorUA4f>>>",owner
+39713,Core,"ECBase::ECHashMap<ECBase::ECString,ECBase::ECHashMap<ECBase::ECString,ECBase::ECDynArray<Math::VectorUA4f>>>",owner
+39714,Core,"ECBase::ECHashMap<ECBase::ECString,ECBase::ECHashMap<ECBase::ECString,ECBase::ECDynArray<Math::VectorUA4f>>>",owner
+39715,Core,"ECBase::ECHashMap<ECBase::ECString,ECBase::ECHashMap<ECBase::ECString,ECBase::ECDynArray<Math::VectorUA4f>>>",owner
+39716,Core,"ECBase::ECHashMap<ECBase::ECString,ECBase::ECHashMap<ECBase::ECString,ECBase::ECDynArray<Math::VectorUA4f>>>",owner
+39717,Core,"ECBase::ECHashMap<ECBase::ECString,ECBase::ECHashMap<ECBase::ECString,ECBase::ECDynArray<Math::VectorUA4f>>>",owner
+39718,Core,"ECBase::ECHashMap<ECBase::ECString,ECBase::ECHashMap<ECBase::ECString,ECBase::ECDynArray<Math::VectorUA4f>>>",owner
+39719,Core,"ECBase::ECHashMap<ECBase::ECString,ECBase::ECHashMap<ECBase::ECString,ECBase::ECDynArray<Math::VectorUA4f>>>",owner
 39720,Rendering,GraphicsStructures::Morph,owner
 39721,Rendering,GraphicsStructures::Morph,owner
 39722,Rendering,GraphicsStructures::Morph,owner
@@ -41225,8 +41225,8 @@ id,subsystem,class,how
 41467,World,EC::CExteriorChunk,owner
 41468,World,EC::CExteriorChunk,owner
 41469,World,EC::CExteriorChunk,owner
-41470,ThirdParty:STL,"stdext::hash_map<std::wstring,?>",owner
-41471,ThirdParty:STL,"stdext::hash_map<std::wstring,?>",owner
+41470,ThirdParty:STL,"stdext::hash_map<RoomModelUse,int,RoomModelUseCompare>",owner
+41471,ThirdParty:STL,"stdext::hash_map<RoomModelUse,int,RoomModelUseCompare>",owner
 41472,World,EC::ModelPlacement,owner
 41473,World,EC::ModelPlacement,owner
 41474,World,EC::ModelPlacement,owner
@@ -45687,7 +45687,7 @@ id,subsystem,class,how
 45929,ThirdParty:STL,std::set<unsigned int>,owner
 45930,ThirdParty:STL,std::list<?>,owner
 45931,ThirdParty:STL,std::set<unsigned int>,owner
-45932,ThirdParty:STL,"stdext::hash_map<unk_key,?>",owner
+45932,ThirdParty:STL,"stdext::_Hash<stdext::_Hmap_traits<ECBase::ECString,ECBase::ECDynArray<unsigned int>*>>",owner
 45933,Core,ECBase::ECDynArray<unsigned int>,owner
 45934,Core,ECBase::ECDynArray<unsigned int>,owner
 45935,ThirdParty:STL,std::vector<CCArea::StageEntry>,owner
@@ -46435,8 +46435,8 @@ id,subsystem,class,how
 46677,Game,CCCreatureMember9A4,owner
 46678,Game,CCCreatureMember9A4,owner
 46679,Game,CCCreatureMember9A4,owner
-46680,ThirdParty:STL,"stdext::hash_map<std::wstring,Resources>",owner
-46681,ThirdParty:STL,"stdext::hash_map<std::wstring,Resources>",owner
+46680,ThirdParty:STL,"stdext::_Hash<stdext::_Hmap_traits<ECBase::ECString,Resources>>",owner
+46681,ThirdParty:STL,"stdext::_Hash<stdext::_Hmap_traits<ECBase::ECString,Resources>>",owner
 46682,Game,CCCreature,owner
 46683,Game,CCCreature,owner
 46684,Game,CCCreature,owner
@@ -46570,12 +46570,12 @@ id,subsystem,class,how
 46812,Game,CCCreature,owner
 46813,Game,CCCreature,owner
 46814,Game,CCCreature,owner
-46815,Game,CCCreature::SoundSetData,owner
-46816,Game,CCCreature::SoundSetData,owner
-46817,Game,CCCreature::SoundSetData,owner
-46818,Game,CCCreature::SoundSetData,owner
-46819,Game,CCCreature::SoundSetData,owner
-46820,Game,CCCreature::SoundSetData,owner
+46815,Core,"ECBase::ECHashMap<ECBase::ECString,Resources>",owner
+46816,Core,"ECBase::ECHashMap<ECBase::ECString,Resources>",owner
+46817,Core,"ECBase::ECHashMap<ECBase::ECString,Resources>",owner
+46818,Core,"ECBase::ECHashMap<ECBase::ECString,Resources>",owner
+46819,Core,"ECBase::ECHashMap<ECBase::ECString,Resources>",owner
+46820,Core,"ECBase::ECHashMap<ECBase::ECString,Resources>",owner
 46821,Data,SmartData,owner
 46822,Data,SmartData,owner
 46823,Data,"SmartData::Attribute<ECBase::ECDynArray<SmartData::Attribute<int,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>,SmartData::IndexedMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>",owner
@@ -51064,8 +51064,8 @@ id,subsystem,class,how
 51306,Game,PlotManager,owner
 51307,Game,PlotManager,owner
 51308,Game,PlotManager,owner
-51309,ThirdParty:STL,"stdext::hash_map<std::wstring,PlotManager::PlotEntry>",owner
-51310,ThirdParty:STL,"stdext::hash_map<std::wstring,PlotManager::PlotEntry>",owner
+51309,ThirdParty:STL,"stdext::hash_map<ECBase::ECString,PlotManager::PlotEntry>",owner
+51310,ThirdParty:STL,"stdext::hash_map<ECBase::ECString,PlotManager::PlotEntry>",owner
 51311,Game,PlotManager,owner
 51312,Game,PlotManager,owner
 51313,Game,PlotManager,owner
@@ -55822,9 +55822,9 @@ id,subsystem,class,how
 56064,ThirdParty:STL,"stdext::hash_map<int,Input::BindingList>",owner
 56065,ThirdParty:STL,"stdext::hash_map<int,Input::BindingList>",owner
 56066,ThirdParty:STL,"std::list<std::pair<const int,Input::BindingList>>",owner
-56067,ThirdParty:STL,"stdext::hash_map<int,Input::BindingList>",owner
-56068,ThirdParty:STL,"stdext::hash_map<int,Input::BindingList>",owner
-56069,ThirdParty:STL,"stdext::hash_map<int,Input::BindingList>",owner
+56067,Core,"ECBase::ECHashMap<int,Input::BindingList>",owner
+56068,Core,"ECBase::ECHashMap<int,Input::BindingList>",owner
+56069,Core,"ECBase::ECHashMap<int,Input::BindingList>",owner
 56070,ThirdParty:STL,"stdext::hash_map<int,Input::BindingList>",owner
 56071,ThirdParty:STL,"stdext::hash_map<int,Input::BindingList>",owner
 56072,ThirdParty:STL,"stdext::hash_map<int,Input::BindingList>",owner
@@ -56951,8 +56951,8 @@ id,subsystem,class,how
 57193,World,EC::ModelPlacement,owner
 57194,World,EC::ModelPlacement,owner
 57195,World,EC::ModelPlacement,owner
-57196,ThirdParty:STL,"stdext::hash_map<std::wstring,Math::Vector4f>",owner
-57197,ThirdParty:STL,"stdext::hash_map<std::wstring,Math::Vector4f>",owner
+57196,ThirdParty:STL,"stdext::hash_map<ECBase::ECString,Math::VectorUA4f>",owner
+57197,ThirdParty:STL,"stdext::hash_map<ECBase::ECString,Math::VectorUA4f>",owner
 57198,World,EC,owner
 57199,World,EC,owner
 57200,World,EC,owner

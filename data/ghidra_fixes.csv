@@ -13670,7 +13670,7 @@ address,what,value,why
 0x0056AF20,signature,"void* __thiscall f(void* this, void* key)",0x56AF20-0x56B030
 0x0056B0F0,signature,void __thiscall f(void* this),0x56B0F0-0x56B10C
 0x0056B500,signature,"void __thiscall f(void* this, void* stream, void* name)",0x56B500-0x56C46F
-0x0056C470,signature,"void* __thiscall f(void* this, StringMap *other)",0x56C470-0x56C4C4; a void * here is the class DAODecomp's matching definition gives
+0x0056C470,signature,"void* __thiscall f(void* this, void *other)",0x56C470-0x56C4C4; a void * here is the class DAODecomp's matching definition gives
 0x0056C4D0,signature,"void* __thiscall f(void* this, void* traits, void* alloc)",0x56C4D0-0x56C549
 0x0056C550,signature,"void* __thiscall f(void* this, void* next, void* prev, void* value)",0x56C550-0x56C5C9
 0x0056C5F0,signature,"void __thiscall f(void* this, unsigned int index, void* text)",0x56C5F0-0x56C63E
@@ -17034,15 +17034,15 @@ address,what,value,why
 0x00569C30,signature,"void * __thiscall f(void *this, void *next, void *prev, const void *nodeInfo)",0x00569C30 _Buynode
 0x00569CD0,signature,"void __thiscall GetMemoryFootprint(void *this, int *a, int *b)",0x00569CD0 GetMemoryFootprint
 0x0056A140,signature,void __thiscall f(void *this),0x0056A140 ~hash_map
-0x0056A2A0,signature,void __thiscall f(void *this),0x0056A2A0 ~StringMap
+0x0056A2A0,signature,void __thiscall f(void *this),0x0056A2A0 ~ECHashMap
 0x0056A3F0,signature,"void * __thiscall f(void *this, void *traits, void *alloc)",0x0056A3F0 hash_map
 0x0056B040,signature,"void * __thiscall f(void *this, int a1, int a2, int a3, int a4, int a5, int a6, int a7, unsigned char a8, int a9)",0x0056B040 NodeInfo
 0x0056B400,signature,"void * __thiscall f(void *this, void *blueprintHandle, const std::wstring *name)",0x0056B400 FindBlueprintNode
 0x0056C6F0,signature,"int __thiscall f(void *this, void *stream)",0x0056C6F0 WriteXML
-0x0056E9D0,signature,void __thiscall f(void *this),0x0056E9D0 ~StringMap
+0x0056E9D0,signature,void __thiscall f(void *this),0x0056E9D0 ~ECHashMap
 0x0056EB00,signature,"void * __thiscall f(void *this, void *manager, int mostDerived)",0x0056EB00 Morph
 0x0056EC40,signature,void __thiscall f(void *this),0x0056EC40 ~Morph
-0x0056EDF0,signature,"void * __thiscall f(void *this, const void *src)",0x0056EDF0 StringMap_copy
+0x0056EDF0,signature,"void * __thiscall f(void *this, const void *src)",0x0056EDF0 the ECHashMap copy constructor
 0x0056EE60,signature,"void * __thiscall f(void *this, const void *key, const void *map)",0x0056EE60 pair
 0x0056EEC0,signature,void __thiscall f(void *this),0x0056EEC0 clear
 0x0056EF50,signature,"void * __thiscall f(void *this, const void *other)",0x0056EF50 pair_copy
@@ -18859,7 +18859,7 @@ address,what,value,why
 0x00555660,signature,"void * __thiscall f(void *this, unsigned int flags)",adjustor thunk to 0x005557C0 (ret 4)
 0x005556F0,signature,"void * __thiscall f(void *this, int flag, int mostDerived)","ret 8 at 0x005557B5; flag [esp+0x28] stored to +0x28 at 0x00555785, mostDerived [esp+0x2C] at 0x0055571E"
 0x005557C0,signature,"void * __thiscall f(void *this, unsigned int flags)",ret 4 at 0x005557E3; flag test at 0x005557D0
-0x005703C0,signature,"void * __thiscall f(void *this, int d00, int d01, int d02, int d03, int d04, int d05, int d06, int d07, int d08, int d09, int d10, int d11, int d12, int d13, int d14, int d15, int d16, int d17, int d18, int d19, int d20)","ret 0x54 at 0x00570445: a 0x54-byte StringMap passed by value (21 dwords); mov esi,ecx at 0x005703E4"
+0x005703C0,signature,"void * __thiscall f(void *this, int d00, int d01, int d02, int d03, int d04, int d05, int d06, int d07, int d08, int d09, int d10, int d11, int d12, int d13, int d14, int d15, int d16, int d17, int d18, int d19, int d20)","ret 0x54 at 0x00570445: a 0x54-byte ECHashMap<ECString,ECDynArray<VectorUA4f>> passed by value (21 dwords); mov esi,ecx at 0x005703E4"
 0x00570450,signature,void __thiscall f(void *this),"mov esi,ecx at 0x00570473; plain ret at 0x005704E2"
 0x005727A0,signature,void __thiscall f(void *this),"mov esi,ecx at 0x005727A1; plain ret at 0x005727DE"
 0x00575740,signature,void __thiscall f(void *this),"mov esi,ecx at 0x00575742; plain ret at 0x0057577E"
