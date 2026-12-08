@@ -21259,35 +21259,35 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 21258,function,ConversationFile::EndScript,,0x007ef010,0x006d8760,0x007ef010
 21259,function,Conversation::PlotConditionHolds,,0x007ef090,0x006d87e0,0x007ef090
 21260,function,"std::_Uninit_copy<Elem20*,Elem20*,std::allocator<Elem20> >",,0x007ef0f0,0x005758d0,0x007ef0f0
-21261,function,Conversation::HasConvHeader,,0x007ef150,0x006d8840,0x007ef150
+21261,function,ConversationFile::HasConvHeader,"this = Conversation+0x20, the file view: Conversation::Open passes it (0x007EF333 mov esi,ecx; 0x007EF3C0 add esi,0x20; 0x007EF3C8 mov ecx,esi).",0x007ef150,0x006d8840,0x007ef150
 21262,function,ConversationFile::EndPlotFlag,,0x007ef190,0x006d8880,0x007ef190
 21263,function,ConversationFile::EndPlotTest,,0x007ef210,0x006d8900,0x007ef210
 21264,function,ConversationFile::EndScriptParameter,,0x007ef290,0x006d8980,0x007ef290
 21265,function,Conversation::Open,,0x007ef310,0x006d8a00,0x007ef310
 21266,function,Conversation::FindParticipant,,0x007ef400,0x006d8af0,0x007ef400
-21267,function,Conversation::GetStartingListCount,,0x007ef4c0,0x006d8bb0,0x007ef4c0
+21267,function,ConversationFile::GetStartingListCount,"this = Conversation+0x20, the file view: FirstAvailableStart passes it (0x007F14FD mov edi,ecx; 0x007F1503 lea ebp,[edi+0x20]).",0x007ef4c0,0x006d8bb0,0x007ef4c0
 21268,function,ConversationFile::GetLineText,"this = Conversation+0x20, the file view: every caller passes it (GetLineLocString 0x007F00FC add ecx,0x20; MakeLineCutscene 0x007F0A71; WasLineSeenInGame 0x007F0C8A; MarkLineSeenInGame 0x007F172A; PlayLine 0x007F1F3E; Start 0x007F221B), and it calls GetLine with that this (0x007EF56D mov ecx,esi).",0x007ef520,0x006d8c10,0x007ef520
 21269,function,ConversationFile::LineChildCount,,0x007ef5b0,0x006d8ca0,0x007ef5b0
 21270,function,ConversationFile::LineChildren,,0x007ef610,0x006d8d00,0x007ef610
-21271,function,Conversation::IsLineAmbient,,0x007ef660,0x006d8d50,0x007ef660
+21271,function,ConversationFile::IsLineAmbient,,0x007ef660,0x006d8d50,0x007ef660
 21272,function,ConversationFile::LineCondPlotGuid,,0x007ef6b0,0x006d8da0,0x007ef6b0
 21273,function,ConversationFile::LineCondPlotFlag,,0x007ef740,0x006d8e30,0x007ef740
 21274,function,ConversationFile::LineCondPlotTest,,0x007ef7d0,0x006d8ec0,0x007ef7d0
-21275,function,Conversation::GetLineConditionScript,,0x007ef850,0x006d8f40,0x007ef850
-21276,function,Conversation::GetLineConditionScriptParameter,,0x007ef8e0,0x006d8fd0,0x007ef8e0
-21277,function,Conversation::GetLineActionPlotGuid,,0x007ef970,0x006d9060,0x007ef970
-21278,function,Conversation::GetLineActionPlotFlag,,0x007efa00,0x006d90f0,0x007efa00
-21279,function,Conversation::GetLineActionPlotTest,,0x007efa90,0x006d9180,0x007efa90
-21280,function,Conversation::GetLineActionScript,,0x007efb10,0x006d9200,0x007efb10
-21281,function,Conversation::GetLineActionScriptParameter,,0x007efba0,0x006d9290,0x007efba0
-21282,function,Conversation::LineHasCut,,0x007efc30,0x006d9320,0x007efc30
-21283,function,Conversation::IsLineSkip,,0x007efc70,0x006d9360,0x007efc70
-21284,function,Conversation::GetLineCut,,0x007efcc0,0x006d93b0,0x007efcc0
-21285,function,Conversation::GetLineCutResRef,,0x007efd80,0x006d9470,0x007efd80
-21286,function,Conversation::GetLineStageAtCurrentLocation,,0x007efe40,0x006d9530,0x007efe40
-21287,function,Conversation::GetLineActiveCount,,0x007efe90,0x006d9580,0x007efe90
-21288,function,Conversation::GetLineActiveKeyTag,,0x007efef0,0x006d95e0,0x007efef0
-21289,function,Conversation::GetLineActiveValueTag,,0x007eff80,0x006d9670,0x007eff80
+21275,function,ConversationFile::GetLineConditionScript,,0x007ef850,0x006d8f40,0x007ef850
+21276,function,ConversationFile::GetLineConditionScriptParameter,,0x007ef8e0,0x006d8fd0,0x007ef8e0
+21277,function,ConversationFile::GetLineActionPlotGuid,,0x007ef970,0x006d9060,0x007ef970
+21278,function,ConversationFile::GetLineActionPlotFlag,,0x007efa00,0x006d90f0,0x007efa00
+21279,function,ConversationFile::GetLineActionPlotTest,,0x007efa90,0x006d9180,0x007efa90
+21280,function,ConversationFile::GetLineActionScript,,0x007efb10,0x006d9200,0x007efb10
+21281,function,ConversationFile::GetLineActionScriptParameter,,0x007efba0,0x006d9290,0x007efba0
+21282,function,ConversationFile::LineHasCut,,0x007efc30,0x006d9320,0x007efc30
+21283,function,ConversationFile::IsLineSkip,,0x007efc70,0x006d9360,0x007efc70
+21284,function,ConversationFile::GetLineCut,,0x007efcc0,0x006d93b0,0x007efcc0
+21285,function,ConversationFile::GetLineCutResRef,,0x007efd80,0x006d9470,0x007efd80
+21286,function,ConversationFile::GetLineStageAtCurrentLocation,,0x007efe40,0x006d9530,0x007efe40
+21287,function,ConversationFile::GetLineActiveCount,,0x007efe90,0x006d9580,0x007efe90
+21288,function,ConversationFile::GetLineActiveKeyTag,,0x007efef0,0x006d95e0,0x007efef0
+21289,function,ConversationFile::GetLineActiveValueTag,,0x007eff80,0x006d9670,0x007eff80
 21290,function,Conversation::GetLineCount,,0x007f0010,0x006d9700,0x007f0010
 21291,function,Conversation::GetAnimation,"this = the Conversation (GameModeDialog::ShowLine 0x0068E967 mov ecx,[esi+0x1C8]; CAmbientDialogManager::PlayLine ecx = AmbientDialogEntry+0xC); reads the line's field 0x2FB5 through ConversationFile::GetLine on this+0x20 (0x007F005E add ecx,0x20).",0x007f0050,0x006d9740,0x007f0050
 21292,function,Conversation::GetRevertAnim,"this = the Conversation, as for GetAnimation (callers 0x0068E9A0, 0x006FE7C3); reads the line through ConversationFile::GetLine on this+0x20.",0x007f00a0,0x006d9790,0x007f00a0
