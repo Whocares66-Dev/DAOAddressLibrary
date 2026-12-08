@@ -8171,7 +8171,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 8170,function,GraphicsStructures::SelectionBox::SelectionBox,,0x005551b0,0x0076b7f0,0x005551b0
 8171,function,Stub::CallSlot5OnMembers_0x2c_0x30,,0x00555280,0x00770410,0x00555280
 8172,function,Stub::SetDword_0x2c,,0x005552b0,0x00a3cbb0,0x005552b0
-8173,function,Stub::FindByNameNoCase_0x3c_0x5c,,0x005552c0,0x00770440,0x005552c0
+8173,function,GraphicsStructures::Mesh::FindChunk,"Finds a mesh chunk by name, case-insensitively: searches the chunks at +0x38 (0x005552F0..) and then the array at +0x58 (0x00555353..), both through the default 0x00C31A98 (0x0055530A, 0x0055537B), comparing element+4 with ECString::EqualsNoCase 0x004C0A50; slot 2 of Mesh's vftable 0x00AF8CA8, the name INFERRED (decomp-agent batch 29, re-read 2026-12-08)",0x005552c0,0x00770440,0x005552c0
 8174,retired,,,,,
 8175,function,GraphicsStructures::Mesh::GetMemoryFootprint,,0x005553d0,0x00770550,0x005553d0
 8176,function,Multithreading::SynchSafePointerList<GraphicsStructures::Mesh>::~SynchSafePointerList,,0x005554d0,0x00770650,0x005554d0
@@ -13620,10 +13620,10 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 13619,function,"std::_Copy_opt<AreaEntry*,AreaEntry*>",,0x0067bca0,0x00567dd0,0x0067bca0
 13620,function,"std::fill<AreaEntry*,AreaEntry>",,0x0067bd10,0x00567e40,0x0067bd10
 13621,function,"std::copy_backward<AreaEntry*,AreaEntry*>",,0x0067bd70,0x00567ea0,0x0067bd70
-13622,function,"std::_Med3<KDCreatureNode**,KDCompareX>",,0x0067bdd0,0x00567f00,0x0067bdd0
-13623,function,"std::_Med3<KDCreatureNode**,KDCompareY>",,0x0067be50,0x00567f80,0x0067be50
-13624,function,"std::_Push_heap_0<KDCreatureNode**,int,KDCreatureNode*,KDCompareX>",,0x0067bed0,0x00568000,0x0067bed0
-13625,function,"std::_Push_heap_0<KDCreatureNode**,int,KDCreatureNode*,KDCompareY>",,0x0067bf40,0x00568070,0x0067bf40
+13622,function,"std::_Med3<IKDNode**,CompareByX>",,0x0067bdd0,0x00567f00,0x0067bdd0
+13623,function,"std::_Med3<IKDNode**,CompareByY>",,0x0067be50,0x00567f80,0x0067be50
+13624,function,"std::_Push_heap_0<IKDNode**,int,IKDNode*,CompareByX>",,0x0067bed0,0x00568000,0x0067bed0
+13625,function,"std::_Push_heap_0<IKDNode**,int,IKDNode*,CompareByY>",,0x0067bf40,0x00568070,0x0067bf40
 13626,function,CCArea::RunEventScript,,0x0067bfb0,0x005680e0,0x0067bfb0
 13627,function,CCArea::FindEventListener,,0x0067c010,0x00568140,0x0067c010
 13628,function,CCArea::CreateVisual,,0x0067c070,0x005681a0,0x0067c070
@@ -13655,10 +13655,10 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 13654,function,std::vector<unsigned int>::size,,0x0067d390,0x00890f00,0x0067d390
 13655,function,CCArea::RegisterHandler_OnMinimapScaleChangedMessage,,0x0067d3b0,0x00569530,0x0067d3b0
 13656,function,"std::copy<AreaEntry*,AreaEntry*>",,0x0067d410,0x00569590,0x0067d410
-13657,function,"std::_Median<KDCreatureNode**,KDCompareX>",,0x0067d470,0x005695f0,0x0067d470
-13658,function,"std::_Median<KDCreatureNode**,KDCompareY>",,0x0067d520,0x005696a0,0x0067d520
-13659,function,"std::_Adjust_heap<KDCreatureNode**,int,KDCreatureNode*,KDCompareX>",,0x0067d5d0,0x00569750,0x0067d5d0
-13660,function,"std::_Adjust_heap<KDCreatureNode**,int,KDCreatureNode*,KDCompareY>",,0x0067d650,0x005697d0,0x0067d650
+13657,function,"std::_Median<IKDNode**,CompareByX>",,0x0067d470,0x005695f0,0x0067d470
+13658,function,"std::_Median<IKDNode**,CompareByY>",,0x0067d520,0x005696a0,0x0067d520
+13659,function,"std::_Adjust_heap<IKDNode**,int,IKDNode*,CompareByX>",,0x0067d5d0,0x00569750,0x0067d5d0
+13660,function,"std::_Adjust_heap<IKDNode**,int,IKDNode*,CompareByY>",,0x0067d650,0x005697d0,0x0067d650
 13661,function,CCArea::RunAreaEventScript,,0x0067d6d0,0x00569850,0x0067d6d0
 13662,function,CCArea::LoadPathfindExport,,0x0067d6f0,0x00569870,0x0067d6f0
 13663,function,CCArea::LoadLevelPhysics,,0x0067d850,0x005699d0,0x0067d850
@@ -13677,12 +13677,12 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 13676,function,Catch_All@0067e609,,0x0067e609,0x0056a7e9,0x0067e609
 13677,function,"std::_Uninit_fill_n<CCArea::StageEntry*,unsigned int,CCArea::StageEntry,std::allocator<CCArea::StageEntry>>",,0x0067e640,0x0056a820,0x0067e640
 13678,function,Catch_All@0067e6ab,,0x0067e6ab,0x0056a88b,0x0067e6ab
-13679,function,"std::_Unguarded_partition<CCArea::CreatureTreeEntry*,CompareByX>",,0x0067e6e0,0x0056a8c0,0x0067e6e0
-13680,function,"std::_Insertion_sort<CCArea::CreatureTreeEntry*,CompareByX>",,0x0067eb40,0x0056ad20,0x0067eb40
-13681,function,"std::_Unguarded_partition<CCArea::CreatureTreeEntry*,CompareByY>",,0x0067ebf0,0x0056add0,0x0067ebf0
-13682,function,"std::_Insertion_sort<CCArea::CreatureTreeEntry*,CompareByY>",,0x0067f050,0x0056b230,0x0067f050
-13683,function,"std::_Make_heap<CCArea::CreatureTreeEntry*,CompareByX>",,0x0067f100,0x0056b2e0,0x0067f100
-13684,function,"std::_Make_heap<CCArea::CreatureTreeEntry*,CompareByY>",,0x0067f140,0x0056b320,0x0067f140
+13679,function,"std::_Unguarded_partition<IKDNode**,CompareByX>",,0x0067e6e0,0x0056a8c0,0x0067e6e0
+13680,function,"std::_Insertion_sort<IKDNode**,CompareByX>",,0x0067eb40,0x0056ad20,0x0067eb40
+13681,function,"std::_Unguarded_partition<IKDNode**,CompareByY>",,0x0067ebf0,0x0056add0,0x0067ebf0
+13682,function,"std::_Insertion_sort<IKDNode**,CompareByY>",,0x0067f050,0x0056b230,0x0067f050
+13683,function,"std::_Make_heap<IKDNode**,CompareByX>",,0x0067f100,0x0056b2e0,0x0067f100
+13684,function,"std::_Make_heap<IKDNode**,CompareByY>",,0x0067f140,0x0056b320,0x0067f140
 13685,function,CCArea::HandleEvent,"Named from Engine.dll, the toolset's own link of the engine (2009-11-20): the function tools/exemap.py pairs with this one there logs ""ServerAI::CCArea::HandleEvent"". Was CCArea::EventHandler.",0x0067f180,0x0056b360,0x0067f180
 13686,function,CCArea::RaiseAreaLoadSpecialEvent,,0x0067f1c0,0x0056b3a0,0x0067f1c0
 13687,function,CCArea::LoadLayout,,0x0067f290,0x0056b470,0x0067f290
@@ -13708,8 +13708,8 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 13707,function,std::vector<CCArea::StageEntry>::erase,,0x0067fd40,0x0056be90,0x0067fd40
 13708,function,"std::vector<std::pair<std::wstring,std::wstring>>::_Ucopy",,0x0067fdb0,0x004edd10,0x0067fdb0
 13709,function,std::vector<CCArea::StageEntry>::_Ufill,,0x0067fde0,0x0056bf00,0x0067fde0
-13710,function,"std::_Sort_heap<CCArea::CreatureTreeEntry*,CompareByX>",,0x0067fe20,0x0056bf40,0x0067fe20
-13711,function,"std::_Sort_heap<CCArea::CreatureTreeEntry*,CompareByY>",,0x0067fe70,0x0056bf90,0x0067fe70
+13710,function,"std::_Sort_heap<IKDNode**,CompareByX>",,0x0067fe20,0x0056bf40,0x0067fe20
+13711,function,"std::_Sort_heap<IKDNode**,CompareByY>",,0x0067fe70,0x0056bf90,0x0067fe70
 13712,function,CCArea::ObjectPassesSearchFilter,,0x0067fec0,0x0056bfe0,0x0067fec0
 13713,function,"ECBase::ECHashMap<ECBase::ECString,?>::Find",,0x00680000,0x0056c120,0x00680000
 13714,function,std::vector<CCArea::StageEntry>::~vector,,0x00680070,0x0056c2d0,0x00680070
@@ -13725,8 +13725,8 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 13724,function,std::vector<?>::_Insert_n,,0x00680900,0x0056c5d0,0x00680900
 13725,function,,,0x00680acb,0x0056c79b,0x00680acb
 13726,function,,,0x00680b75,0x0056c845,0x00680b75
-13727,function,"std::_Sort<CCArea::CreatureTreeEntry*,int,CompareByX>",,0x00680c00,0x0056c8d0,0x00680c00
-13728,function,"std::_Sort<CCArea::CreatureTreeEntry*,int,CompareByY>",,0x00680cf0,0x0056c9c0,0x00680cf0
+13727,function,"std::_Sort<IKDNode**,int,CompareByX>","Sorts CCArea's treeLeavesByX (+0x598, ECDynArray<IKDNode*>): RebuildCreatureTree 0x00686C10 passes its begin and end (ebx = this+0x598 at 0x00686CAB) and the count (sar 2) at 0x00686D60 (decomp-agent batch 29, re-read 2026-12-08)",0x00680c00,0x0056c8d0,0x00680c00
+13728,function,"std::_Sort<IKDNode**,int,CompareByY>","Sorts CCArea's treeLeavesByY (+0x588, ECDynArray<IKDNode*>): RebuildCreatureTree passes its begin and end (esi = this+0x588 at 0x00686C93) at 0x00686D96 (decomp-agent batch 29, re-read 2026-12-08)",0x00680cf0,0x0056c9c0,0x00680cf0
 13729,function,"Core::MapEraseDeleteVector<int,?>","this is the team map (std::map<int,vector*>) that GetTeamMapForType returns, not the area: finds the key, deletes the vector the entry holds (std::vector<void*>::_Tidy, operator delete) and erases the entry. Only caller CCArea::RemoveObjectFromTeam 0x00687A50, when a team's vector has become empty.",0x00680de0,0x0056cab0,0x00680de0
 13730,function,std::vector<?>::_Buy,,0x00680e60,0x0056cb30,0x00680e60
 13731,function,std::vector<?>::_Buy,,0x00680eb0,0x0056cb80,0x00680eb0
@@ -100602,7 +100602,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 100601,data,Graphics::TextureInternal::s_totalTextureBytes,"Dword: TextureInternal::RegisterTextureMemory 0x00554440 adds the texture's byte size (this+0x18) to it (0x00554459) and ~TextureInternal 0x00554640 subtracts it (0x005546c3); no immediate reader found, so it is a running total of live texture bytes. INFERRED meaning.",0x00c31a78,0x00c22fe4,0x00c31a78
 100602,data,,,0x00c31a8c,,0x00c31a8c
 100603,data,,,0x00c31a90,,0x00c31a90
-100604,data,,,0x00c31a98,0x00c234a0,0x00c31a98
+100604,data,ECBase::ECDynArray<GraphicsStructures::MeshChunk*>::s_default,"The out-of-range default of ECDynArray<GraphicsStructures::MeshChunk*>: Mesh::FindChunk loads it for both Mesh+0x38 and Mesh+0x58 (0x0055530A, 0x0055537B), one instantiation (decomp-agent batch 29, re-read 2026-12-08)",0x00c31a98,0x00c234a0,0x00c31a98
 100605,data,g_primitiveMaterialNoD,"Byte: InitializePrimitives 0x005590e0 sets it to 1 (0x00559233) and SetPrimitiveMaterialFlags 0x00556050 stores its second argument here (0x0055608f); GetPrimitiveMaterial 0x00555860 uses it as bit 0 of the index into the eight material names at 0x00BF8020 (0 selects the '_D' names, 1 the plain ones: 'Primitive_D' / 'Primitive'). Meaning of the letter INFERRED.",0x00c31a9c,0x00c232b4,0x00c31a9c
 100606,data,g_primitiveMaterialW,"Byte: set to 0 by InitializePrimitives (0x0055923a), stored from SetPrimitiveMaterialFlags' first argument (0x0055608a); bit 1 of the GetPrimitiveMaterial 0x00555860 index (1 selects 'Primitive_W'/'Primitive_WD'). Meaning of W INFERRED.",0x00c31a9d,0x00c232b5,0x00c31a9d
 100607,data,g_primitiveMaterialText,Byte: set to 0 by InitializePrimitives (0x0055922c); read as the third GetPrimitiveMaterial argument (bit 2: the 'PrimitiveText' names) by CreateBoxPrimitive 0x00559260 (0x005595ce) and CreateTriangleMeshPrimitive 0x00559620 (0x00559b53); no immediate writer other than the initialiser.,0x00c31a9e,0x00c232b6,0x00c31a9e
