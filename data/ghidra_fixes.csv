@@ -15339,7 +15339,7 @@ address,what,value,why
 0x006368E0,signature,void __thiscall f(void *this),"add ecx,4 then jmp to a thiscall destructor"
 0x006F16C0,signature,"void __thiscall f(void *this, unsigned int count)",jmp to 0x006F12C0 which is ret 4 with ecx = this
 0x0070C770,signature,void __thiscall f(void *this),"plain ret, ecx = CursorTarget"
-0x0075CE00,signature,"void __thiscall f(void *this, void *plmr)","ret 4 at 0x0075D0C4; ecx = plot manager, the argument a GenericRef* (8 bytes {Block*, offset}) of the PRTY field 0x4010"
+0x0075CE00,signature,"void __thiscall f(void *this, Gff4::BlockRef *plmr)","ret 4 at 0x0075D0C4; ecx = plot manager, the argument a 12-byte Gff4::BlockRef* of the PRTY field 0x4010: 0x0075CE59 calls GetStructListField 0x004DA040 on it, which reads +8 (0x004DA04E)"
 0x00A47660,signature,"void __thiscall f(void *this, float *value, int index)","ret 8, ecx read; value first, index second"
 0x00A48390,signature,"void __thiscall f(void *this, float *value, int index)","ret 8, forwards to ECDynArray::InsertAt"
 0x00A483A0,signature,"void __thiscall f(void *this, float *value, int index)","ret 8 at 0xA483FE; value first, index second"

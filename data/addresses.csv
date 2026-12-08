@@ -5168,7 +5168,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 5167,function,Gff4::BlockRef::IsFieldUnset,,0x004db240,0x0082e080,0x004db240
 5168,function,Gff4::BlockRef::GetListCount,,0x004db2a0,0x0082e0e0,0x004db2a0
 5169,function,Gff4::BlockRef::GetStructListElement,,0x004db2e0,0x0082e120,0x004db2e0
-5170,function,Gff4::BlockRef::ReadDword,,0x004db360,0x0082e1a0,0x004db360
+5170,function,Gff4::GenericBlockRef::ReadDword,,0x004db360,0x0082e1a0,0x004db360
 5171,function,"std::find<Gff4::Template *,Gff4::Template>",,0x004db380,0x004b7c20,0x004db380
 5172,function,"std::_Insertion_sort<Gff4::Field *,Gff4::File::FieldLess>",,0x004db3d0,0x0082e1c0,0x004db3d0
 5173,function,"std::_Med3<Gff4::Field *,Gff4::File::FieldLess>",,0x004db470,0x0082e260,0x004db470
@@ -5215,7 +5215,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 5214,function,Gff4::BlockRef::ResizeList,,0x004dd730,0x0082ff90,0x004dd730
 5215,function,Gff4::BlockRef::RemoveListElement,,0x004dd810,0x00830070,0x004dd810
 5216,function,Gff4::BlockRef::AppendStructListElement,,0x004dd910,0x00830170,0x004dd910
-5217,function,Gff4::BlockRef::NewStructBlock,,0x004dd940,0x008301a0,0x004dd940
+5217,function,Gff4::GenericBlockRef::NewStructBlock,,0x004dd940,0x008301a0,0x004dd940
 5218,function,std::vector<Gff4::Template>::erase,,0x004dd990,0x0081f8e0,0x004dd990
 5219,function,"std::_Copy_backward<Gff4::Template *,Gff4::Template *>",,0x004dda00,0x004b8fc0,0x004dda00
 5220,function,"std::_Sort<Gff4::Field *,int,Gff4::File::FieldLess>",,0x004dda50,0x008301f0,0x004dda50
@@ -12633,7 +12633,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 12632,function,SaveGame::IsFileValid,,0x00642bd0,0x0052ab70,0x00642bd0
 12633,function,SaveGame::PlayersFolder,,0x00642be0,0x0052ab80,0x00642be0
 12634,function,SaveGame::SlotPrefix,,0x00642c70,0x0052ac10,0x00642c70
-12635,function,Gff4::BlockRef::ResolveStruct,,0x00642d10,0x0052acb0,0x00642d10
+12635,function,Gff4::GenericBlockRef::ResolveStruct,,0x00642d10,0x0052acb0,0x00642d10
 12636,function,Gff4::BlockRef::AllocateReferenced,,0x00642d90,0x0052ad30,0x00642d90
 12637,function,Gff4::BlockRef::IsReferenceNull,,0x00642dc0,0x0052ad60,0x00642dc0
 12638,function,Gff4::Block::WriteUInt64,,0x00642df0,0x0052aeb0,0x00642df0
@@ -15980,23 +15980,23 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 15979,function,ScriptVariableTable::SaveStructHasList,,0x00702490,0x005f37a0,0x00702490
 15980,function,ScriptVariableTable::GetSaveLabelForType,,0x007024a0,0x005f37b0,0x007024a0
 15981,function,ScriptVariableTable::GetTypeForSaveLabel,,0x00702510,0x005f3820,0x00702510
-15982,function,Gff4::GenericRef::GetWideString,,0x00702560,0x005f38d0,0x00702560
+15982,function,Gff4::GenericBlockRef::GetWideString,,0x00702560,0x005f38d0,0x00702560
 15983,function,Gff4::File::NewInt32Value,,0x007025b0,0x005f3920,0x007025b0
 15984,function,Gff4::File::NewFloatValue,,0x007025e0,0x005f3950,0x007025e0
 15985,function,std::_Copy_backward_opt<ScriptVariable*>,,0x00702610,0x005f39c0,0x00702610
 15986,function,CScriptEvent::operator=,,0x00702650,0x005f3a30,0x00702650
 15987,function,ScriptVariable::FreeValue,,0x007026c0,0x005f3aa0,0x007026c0
 15988,function,ScriptVariableKey::GetName,,0x00702760,0x005f3b40,0x00702760
-15989,function,Gff4::GenericRef::SetInt32,,0x007027c0,0x005f3c20,0x007027c0
-15990,function,Gff4::GenericRef::SetFloat,,0x00702800,0x005f3c60,0x00702800
-15991,function,Gff4::GenericRef::GetFloat,,0x00702840,0x005f3ca0,0x00702840
-15992,function,Gff4::GenericRef::GetInt32,,0x00702870,0x005f3cd0,0x00702870
+15989,function,Gff4::GenericBlockRef::SetInt32,,0x007027c0,0x005f3c20,0x007027c0
+15990,function,Gff4::GenericBlockRef::SetFloat,,0x00702800,0x005f3c60,0x00702800
+15991,function,Gff4::GenericBlockRef::GetFloat,,0x00702840,0x005f3ca0,0x00702840
+15992,function,Gff4::GenericBlockRef::GetInt32,,0x00702870,0x005f3cd0,0x00702870
 15993,function,Gff4::File::NewUInt32Value,,0x007028a0,0x005f3d00,0x007028a0
 15994,function,std::_Copy_backward<ScriptVariable*>,,0x007028d0,0x004bc6c0,0x007028d0
 15995,function,ScriptVariableKey::GetName,,0x00702930,0x005f3d30,0x00702930
 15996,function,ScriptVariableKey::operator==,,0x00702970,0x005f3d70,0x00702970
-15997,function,Gff4::GenericRef::SetWideString,,0x00702ac0,0x005f3ec0,0x00702ac0
-15998,function,Gff4::GenericRef::SetUInt32,,0x00702b80,0x005f3f80,0x00702b80
+15997,function,Gff4::GenericBlockRef::SetWideString,,0x00702ac0,0x005f3ec0,0x00702ac0
+15998,function,Gff4::GenericBlockRef::SetUInt32,,0x00702b80,0x005f3f80,0x00702b80
 15999,function,ScriptVariableTable::WriteValueField,,0x00702bc0,0x005f4000,0x00702bc0
 16000,retired,,,,,
 16001,function,ScriptVariableTable::AddValueField,,0x00702c70,0x005f40b0,0x00702c70
