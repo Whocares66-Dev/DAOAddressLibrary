@@ -5031,7 +5031,7 @@ address,what,value,why
 0x00407C50,signature,void __thiscall f(void *this),"plain ret, ecx to esi at 0x00407C55"
 0x00407E00,signature,void __cdecl f(void),"plain ret, no arguments"
 0x00407E30,signature,"void __thiscall f(void *this, void *commandLine, bool applyDirs)","ret 8 at 0x00408038, ecx stored at 0x00407E6C; the flag is passed on as 0x00404B10 third argument (0x00407FD3-0x00407FDA); start-up passes 1 then 0 (0x00410D5D, 0x00410E02)"
-0x00409EA0,signature,"unsigned char __stdcall f(void *path, void *unused, void *wanted, void *fallbacks, void *out)","ret 0x14 at 0x0040A1C6, ecx never read"
+0x00409EA0,signature,"unsigned char __thiscall f(void *this, void *path, void *unused, void *wanted, void *fallbacks, void *out)","ret 0x14 at 0x0040A1C6, ecx never read; thiscall: the body ignores ecx, but EclipseGame::SetUpFileAliases loads ecx with its own this right before (0x0040F537, 0x0040F7D3)"
 0x0040A1D0,signature,unsigned int __cdecl f(void **ppFacet),"static _Getcat, plain ret, 0x0040A1D0-0x0040A23C"
 0x0040A240,signature,unsigned int __cdecl f(void **ppFacet),"static _Getcat, plain ret, 0x0040A240-0x0040A2AC"
 0x0069B780,signature,void __cdecl f(void *builder),"plain ret, one stack arg at 0x0069B781 (builder into ecx for 0x004860F0)"
@@ -5831,7 +5831,7 @@ address,what,value,why
 0x00526650,signature,"void* __thiscall ScalarDeletingDestructor(void* this, unsigned int flags)",ret 4.
 0x00489BC0,signature,void* __cdecl MessageFactoryRegistry_Get(void),"Returns the static registry 0x00C2A8DC, built once; plain ret."
 0x00526640,signature,"void* __thiscall ScalarDeletingDestructorAdjustor16(void* this, unsigned int flags)","sub ecx,0x10 then jmp 0x00526650 (ret 4 there); entered through the +0x10 subobject's vtable 0x00AF6A88 slot 0."
-0x00526DE0,signature,"bool __thiscall ScaleformAtlasMap::Insert(void* this, std::wstring *name, Range5 *record)",ret 8; two stack args; returns pair.second byte; a void * here is the class DAODecomp's matching definition gives
+0x00526DE0,signature,"bool __thiscall StringMap<GUI::AtlasEntry>::Insert(void* this, std::wstring *name, GUI::AtlasEntry *record)",ret 8; two stack args; returns pair.second byte; a void * here is the class DAODecomp's matching definition gives
 0x00526E80,signature,"void __thiscall ScaleformAtlasReader::StartElement(void* this, void* elementName, void* attributes)",ret 8; Ghidra shows no args
 0x005BBA20,convention,__thiscall,reads ECX at 0x005BBA44; plain ret; decompiler shows wrong args to 0x005B6D40
 0x005BBB00,convention,__thiscall,reads ECX at 0x005BBB24; plain ret
@@ -7628,7 +7628,7 @@ address,what,value,why
 0x0069F670,signature,void * __thiscall f(void *this),0x0069F670: 0x0069F670-0x0069F697
 0x0069F6A0,signature,"void * __thiscall f(void *this, const void *source)",0x0069F6A0: 0x0069F6A0-0x0069F73C
 0x0069F780,signature,void __thiscall f(void *this),0x0069F780: 0x0069F780-0x0069F7D7
-0x0069F7E0,signature,"StringPairEntry * __thiscall f(void *this, const void *source)",0x0069F7E0: 0x0069F7E0-0x0069F808; a void * here is the class DAODecomp's matching definition gives
+0x0069F7E0,signature,"CombatTreeSetRecord * __thiscall f(void *this, const void *source)",0x0069F7E0: 0x0069F7E0-0x0069F808; a void * here is the class DAODecomp's matching definition gives
 0x0069F870,signature,"void * __thiscall f(void *this, const void *name)",0x0069F870: 0x0069F870-0x0069F8C7
 0x0069F8D0,signature,"void __thiscall f(void *this, float value)",0x0069F8D0: 0x0069F8D0-0x0069F92D
 0x0069F990,signature,"void * __thiscall f(void *this, const void *name, const void *handle)",0x0069F990: 0x0069F990-0x0069F9E9
@@ -8824,10 +8824,10 @@ address,what,value,why
 0x0064BF00,signature,"void* __thiscall f(void* this, unsigned int group)","0x0064BF00 (key store 0x0064BF58, existing-row path 0x0064C01B, insert 0x0064C041), caller ScriptBackend::ForScript_SetGroupHostility 0x0064C060"
 0x0064DDD0,signature,"void* __thiscall f(void* this, void* out, int type)","0x0064DDD0 slot 17 of vftable 0x00B0030C (strings 0x00B07C58, 0x00B07C4C, 0x00B07C44, 0x00AE8528, 0x00B07C34, 0x00B07C2C), constructor 0x004C4140 from a narrow string"
 0x0064F970,convention,__thiscall,"ecx to esi, plain ret 0x0064F9C7"
-0x006517B0,signature,"bool __stdcall f(void* effect, int value)","ret 8, no ecx 0x006517C0"
-0x006517D0,signature,"bool __stdcall f(void* effect, int value)",ret 8 0x006517E0
-0x00651830,signature,"bool __stdcall f(CGameEffect *effect, int value)","0x00651830 (0x00A653A0 pushes 0xB2B84870 and calls 0x00A65260), referenced from 0x00673B7A; a void * here is the class DAODecomp's matching definition gives"
-0x00651850,signature,"bool __stdcall f(void* effect, int unused)",ret 8 0x0065186A
+0x006517B0,signature,"bool __thiscall f(void *this, void* effect, int value)","ret 8, no ecx 0x006517C0; thiscall: the body ignores ecx, but EffectMatcherVector::MatchesAll calls the predicate through a member pointer with the vector in ecx (0x00A647FB mov ecx,esi; call ebp)"
+0x006517D0,signature,"bool __thiscall f(void *this, void* effect, int value)","ret 8 0x006517E0; thiscall: the body ignores ecx, but EffectMatcherVector::MatchesAll calls the predicate through a member pointer with the vector in ecx (0x00A647FB mov ecx,esi; call ebp)"
+0x00651830,signature,"bool __thiscall f(void *this, CGameEffect *effect, int value)","0x00651830 (0x00A653A0 pushes 0xB2B84870 and calls 0x00A65260), referenced from 0x00673B7A; a void * here is the class DAODecomp's matching definition gives; thiscall: the body ignores ecx, but EffectMatcherVector::MatchesAll calls the predicate through a member pointer with the vector in ecx (0x00A647FB mov ecx,esi; call ebp)"
+0x00651850,signature,"bool __thiscall f(void *this, void* effect, int unused)","ret 8 0x0065186A; thiscall: the body ignores ecx, but EffectMatcherVector::MatchesAll calls the predicate through a member pointer with the vector in ecx (0x00A647FB mov ecx,esi; call ebp)"
 0x00651A90,signature,"void __thiscall f(void* this, void* name)",ret 4 0x00651AAB
 0x00652860,convention,__thiscall,"ecx to esi, plain ret 0x00652887"
 0x00652890,signature,"void __thiscall f(void* this, void* scriptName, int error)","0x00652890 slot 4 of vftable 0x00B0030C (GetObjectById 0x005D5BE0, +0xB8)"
@@ -8999,8 +8999,8 @@ address,what,value,why
 0x00401FF0,signature,bool __thiscall f(void* this),call 0x0040EB87 with ecx=esi
 0x00402060,signature,bool __thiscall f(void* this),call 0x0040EF0D with ecx=esi
 0x00402100,signature,void __cdecl f(void),"plain ret 0x004021B5, ecx never read (reconciled: read 0x00402100)"
-0x00402270,signature,void* __stdcall f(void* out),"ret 4 at 0x0040237E, out in esi returned in eax"
-0x00402390,signature,"void* __stdcall f(void* out, void* languageCode)","ret 8 at 0x004025A2, ecx not read"
+0x00402270,signature,"void* __thiscall f(void *this, void* out)","ret 4 at 0x0040237E, out in esi returned in eax; thiscall: the body ignores ecx, but EclipseGame::SetUpFileAliases loads ecx with its own this right before (0x0040F354 mov ecx,ebp)"
+0x00402390,signature,"void* __thiscall f(void *this, void* out, void* languageCode)","ret 8 at 0x004025A2, ecx not read; thiscall: the body ignores ecx, but EclipseGame::SetUpFileAliases loads ecx with its own this right before (0x0040F36B mov ecx,ebp)"
 0x00402690,signature,bool __thiscall f(void* this),ecx read 0x00402693; al result 0x0040278B
 0x00402790,signature,void* __thiscall f(void* this),vftable slot 5
 0x004027A0,signature,void* __thiscall f(void* this),vftable slot 5
@@ -10496,7 +10496,7 @@ address,what,value,why
 0x007C3110,signature,"void __thiscall f(void *this, void *area)","0x007c3110: CCSoundObject::AddToArea, convention and arguments read at the entry and the ret"
 0x007C3170,signature,unsigned int __cdecl f(void *schema),"0x007c3170: CCSoundObject::SaveTemplate, convention and arguments read at the entry and the ret"
 0x007C33D0,signature,"void __thiscall f(void *this, unsigned char drawn, int which)","0x007c33d0: CCCombatData::SetWeaponsDrawn, convention and arguments read at the entry and the ret"
-0x007C3410,signature,"void * __thiscall f(void *this, int id, std::wstring *tree, std::wstring *overlay)","0x007c3410: WeaponSetRecord::WeaponSetRecord, convention and arguments read at the entry and the ret; a void * here is the class DAODecomp's matching definition gives"
+0x007C3410,signature,"void * __thiscall f(void *this, int id, std::wstring *tree, std::wstring *overlay)","0x007c3410: CombatTreeSetRecord::CombatTreeSetRecord (was WeaponSetRecord), convention and arguments read at the entry and the ret; a void * here is the class DAODecomp's matching definition gives"
 0x007C36E0,signature,"void * __thiscall f(void *this, unsigned int id)","0x007c36e0: CCCombatData::FindImpactEffect, convention and arguments read at the entry and the ret"
 0x007C37A0,signature,void * __thiscall f(void *this),"0x007c37a0: CCCombatData::CCCombatData, convention and arguments read at the entry and the ret"
 0x007C3840,signature,"void __thiscall f(void *this, void *effect)","0x007c3840: CCCombatData::StoreImpactEffect, convention and arguments read at the entry and the ret"
@@ -11853,7 +11853,7 @@ address,what,value,why
 0x0046C7F0,signature,void __thiscall Renderer::SubmissionQueueProgram::Clear(Renderer::SubmissionQueueProgram * this),plain ret; Ghidra's SubmissionQueueProgram_data shows +0xC/+0x10/+0x34 as field_0x4/field_0x8/offset_0x2c (8 bytes low)
 0x0046C870,signature,"void __thiscall Renderer::SubmissionQueueProgram::RemoveObject(Renderer::SubmissionQueueProgram * this, void * obj)",ret 4; the decrement of +0x34 at 0x0046C8E6 is dead (0x0046EA00 always returns 0)
 0x0046C900,signature,"void __thiscall Renderer::SubmissionQueueProgram::Remove(Renderer::SubmissionQueueProgram * this, void * objects)",ret 4
-0x0046C970,signature,"void __thiscall Renderer::SubmissionQueueProgram::DeleteGroups(void * this, bool freeStorage)",ret 4; this is the group vector (queue+8)
+0x0046C970,signature,"void __thiscall ECBase::ECDynArray<Renderer::SubmissionGroup*>::DeleteAll(void * this, bool freeStorage)",ret 4; this is the group vector (queue+8)
 0x0046CA90,convention,__thiscall,"plain ret, reads ecx at 0x0046CAB2; Ghidra has __fastcall"
 0x0046CA90,signature,void * __thiscall Renderer::SubmissionGroup::SubmissionGroup(void * this),plain ret
 0x0046CB00,signature,"void __thiscall Renderer::SubmissionQueueProgram::Classify(Renderer::SubmissionQueueProgram * this, void * obj)",ret 4
@@ -11898,12 +11898,12 @@ address,what,value,why
 0x0046EED0,signature,void __thiscall Renderer::SubmissionGroup::~SubmissionGroup(void* this),plain ret; Ghidra loses ECX
 0x0046EF40,signature,"bool __thiscall Renderer::SubmissionGroup::Classify(void* this, void* node)","ret 4; Ghidra shows a cdecl-like (undefined4*) and loses ECX (MOV EDI,ECX at 0x0046EF47)"
 0x0046F040,signature,"void __thiscall Renderer::SubmissionGroup::AddExclusion(void* this, void* directive)","ret 4; Ghidra loses ECX (MOV EDI,ECX at 0x0046F048)"
-0x0046F080,signature,"void __thiscall Renderer::SubmissionClass::SetKeepCopy(void* this, bool keep)",ret 4
+0x0046F080,signature,"void __thiscall Renderer::SubmissionStage::SetKeepCopy(void* this, bool keep)",ret 4
 0x0046F0A0,convention,__thiscall,Ghidra says __fastcall; ECX is the class
-0x0046F0A0,signature,bool __thiscall Renderer::SubmissionClass::KeepsCopy(void* this),plain ret
-0x0046F0B0,signature,"void __thiscall Renderer::SubmissionClass::SetForceDraw(void* this, bool force)",ret 4
+0x0046F0A0,signature,bool __thiscall Renderer::SubmissionStage::KeepsCopy(void* this),plain ret
+0x0046F0B0,signature,"void __thiscall Renderer::SubmissionStage::SetForceDraw(void* this, bool force)",ret 4
 0x0046F0D0,convention,__thiscall,Ghidra says __fastcall; ECX is the class
-0x0046F0D0,signature,bool __thiscall Renderer::SubmissionClass::HasIncludes(void* this),plain ret
+0x0046F0D0,signature,bool __thiscall Renderer::SubmissionStage::HasIncludes(void* this),plain ret
 0x0046F0E0,signature,"void* __thiscall Renderer::ISubmissionOperation::ISubmissionOperation(void* this, void* arg)","ret 4; returns this (MOV EAX,ECX)"
 0x00423E70,clear,IRoomLayout::GetName,"folded getter LEA EAX,[ECX+0x50]; also SubmissionClass's name (0x0046EB59); the label misleads at every other caller (outside this batch: only for addr-lib-agent's judgement)"
 0x00455850,clear,Messages::Observer::vfunction2,"the shared one-argument no-op (RET 4), slot 3 of six affinity vftables (outside this batch: only for addr-lib-agent's judgement)"
@@ -12345,7 +12345,7 @@ address,what,value,why
 0x0046D170,signature,"void * __thiscall Renderer::SubmissionQueue::SubmissionQueue(void * this, int type)",ret 4; +4 = type at 0x0046D17C (from reading B)
 0x0046DD80,signature,"void * __thiscall Renderer::EmitterManager::EmitterManager(void * this, void * owner)",ret 4 at 0x0046DDFE; owner passed to ISceneSubManager ctor 0x0046C4F0 (from reading B)
 0x0046DAB0,signature,"void __thiscall f(void * this, unsigned int n, unsigned int v0, unsigned int v1, unsigned int v2, unsigned int v3, unsigned int v4, unsigned int v5, unsigned int v6, unsigned int v7)","std::vector<Physics::Contact>::resize: the 32-byte element passed by value, as 8 words (ret 0x24)"
-0x0046F110,signature,"void __thiscall Renderer::SubmissionClass::SetCondition(void* this, SubmissionCondition *condition)",ret 4 (0x0046F12D); Ghidra has it unnamed.; a void * here is the class DAODecomp's matching definition gives
+0x0046F110,signature,"void __thiscall Renderer::SubmissionStage::SetCondition(void* this, SubmissionCondition *condition)",ret 4 (0x0046F12D); Ghidra has it unnamed.; a void * here is the class DAODecomp's matching definition gives
 0x0046F130,signature,"void* __thiscall Renderer::SOSemanticOverride::SOSemanticOverride(void* this, wchar_t* semantic)",ret 4; the argument is read at 0x0046F15F ([esp+0x3C]); Ghidra shows no parameter and mislabelled offsets.
 0x0046F1E0,signature,"void __thiscall Renderer::SOSemanticOverride::ExecuteOnObject(void* this, void* object)",vtable slot 2; ret 4.
 0x0046F250,signature,"void* __thiscall Renderer::SOMaterialObjectInstanceOverride::SOMaterialObjectInstanceOverride(void* this, wchar_t* materialObject, wchar_t* unused, wchar_t* semantic)",ret 0xC (0x0046F35B); the second argument is built into a wstring and never read (0x0046F2BD-0x0046F320).
@@ -12371,7 +12371,7 @@ address,what,value,why
 0x0046F680,convention,__cdecl,"Plain ret, reads [esp+4], caller pops (0x004732C9); Ghidra has __thiscall with a spurious parameter."
 0x0046F680,signature,void* __cdecl Renderer::ISubmissionSwitch::Create(int type),"0 SSShadowsEnabled, 1 SSFBEffectsEnabled, else null."
 0x0046F6D0,signature,void* __fastcall Graphics::MaterialObjectInstance::ResolveShader(void* this),"ECX only, tail jump to 0x004F6A80; returns a shader pointer (the runner calls its slot 3, 0x00470D51), not an int key."
-0x0046F700,signature,"bool __thiscall Renderer::SubmissionClass::GetFirstObjectMaterial(void* objects, void** out)",ECX = class+0x10 (0x00470D00); ret 4.
+0x0046F700,signature,"bool __thiscall Renderer::SubmissionStage::GetFirstObjectMaterial(void* objects, void** out)",ECX = class+0x10 (0x00470D00); ret 4.
 0x0046F760,convention,__stdcall,ret 8 (0x0046F7F0); Ghidra shows a cdecl with int* parameters.
 0x0046F760,signature,"bool __stdcall Renderer::SOMaterialSort::Less(void* a, void* b)","Shader, then material object, then address."
 0x004716A0,signature,"void* __thiscall Renderer::SOFBEffectStage::SOFBEffectStage(void* this, wchar_t* effect, wchar_t* stage)",ret 8; the stage name is the second argument (0x004717AF reads [esp+0x60] for 0x0045FA60).
@@ -13177,7 +13177,7 @@ address,what,value,why
 0x00747360,signature,"int __thiscall f(void *this, void *command, void *object)","start/end handler called as handler(command, object) with ecx = CSCommandHandler by 0x00742DA0/0x00742190: DeathblowEnd, ret 8"
 0x00742CE0,signature,void * __thiscall f(void *this),base constructor (0x00742CE0)
 0x00742CF0,signature,"void * __thiscall f(void *this, unsigned int flags)","scalar deleting destructor, ret 4 (0x00742CF0)"
-0x00742D10,signature,"bool __stdcall f(void *effect, int value)","ecx unread, ret 8, compares an int of the effect's arrays (0x00742D10)"
+0x00742D10,signature,"bool __thiscall f(void *this, void *effect, int value)","ecx unread, ret 8, compares an int of the effect's arrays (0x00742D10); thiscall: the body ignores ecx, but EffectMatcherVector::MatchesAll calls the predicate through a member pointer with the vector in ecx (0x00A647FB mov ecx,esi; call ebp)"
 0x00742D30,signature,void __thiscall f(void *this),ecx = MovementController (0x00742D34)
 0x00742D60,signature,void * __thiscall f(void *this),"ecx = record, returns it (0x00742D62)"
 0x00742DA0,signature,"int __thiscall f(void *this, void *object, void *command)","CSCommandHandler slot 2, ret 8 (0x00742DA0-0x00742DF9)"
@@ -14999,8 +14999,8 @@ address,what,value,why
 0x0079D1E0,signature,"void __thiscall f(void *this, void *structReaderOrWriter)","slot 17/18, ret 4; 0x0079D1E0"
 0x0079D200,signature,"void __thiscall f(void *this, void *structReaderOrWriter)","slot 17/18, ret 4; 0x0079D200"
 0x0079D230,signature,"void __thiscall f(void *this, void *structReaderOrWriter)","slot 17/18, ret 4; 0x0079D230"
-0x0079F2C0,signature,"bool __stdcall f(CGameEffect *effect, int value)","ret 8, ecx written before read; 0x0079F2C0; a void * here is the class DAODecomp's matching definition gives"
-0x0079F2E0,signature,"bool __stdcall f(EffectMatcher *effect, int flagIndex)",ret 8; 0x0079F2E0; a void * here is the class DAODecomp's matching definition gives
+0x0079F2C0,signature,"bool __thiscall f(void *this, CGameEffect *effect, int value)","ret 8, ecx written before read; 0x0079F2C0; a void * here is the class DAODecomp's matching definition gives; thiscall: the body ignores ecx, but EffectMatcherVector::MatchesAll calls the predicate through a member pointer with the vector in ecx (0x00A647FB mov ecx,esi; call ebp)"
+0x0079F2E0,signature,"bool __thiscall f(void *this, void *effect, int flagIndex)","ret 8; 0x0079F2E0; a void * here is the class DAODecomp's matching definition gives; thiscall: the body ignores ecx, but EffectMatcherVector::MatchesAll calls the predicate through a member pointer with the vector in ecx (0x00A647FB mov ecx,esi; call ebp)"
 0x0079F300,signature,"int __thiscall f(void *this, void *holder, void *effect)","ret 8, ecx unread; 0x0079F300. The apply handler of effect type 6 (InitHandlerTables 0x007A18A9), called at 0x007A0F18 with the manager in ecx as every handler is"
 0x0079F330,signature,"bool __stdcall f(void *holder, void *effect)","ret 8, ecx unread; 0x0079F330"
 0x0079F380,signature,bool __stdcall f(void *effect),ret 4; 0x0079F380
@@ -19274,7 +19274,7 @@ address,what,value,why
 0x0052D4B0,signature,"Physics::SphereShapePrototype * __thiscall f(void *this, unsigned int flags)",proven by DAODecomp: its definition `Physics::SphereShapePrototype* Physics::SphereShapePrototype::ScalarDelete(unsigned int flags)` (member) compiles to this function's bytes; ret 0x4 read in the code
 0x0052D5E0,signature,"void * __thiscall f(void *this, CInstance *owner, Math::Vector3f *p, void *q)","proven by DAODecomp: its definition `CInstancePhysicsNode::CInstancePhysicsNode(CInstance* owner, const Math::Vector3f& p, const void* q)` (member) compiles to this function's bytes; ret 0xC read in the code"
 0x0052E0D0,signature,void __thiscall f(void *this),proven by DAODecomp: its definition `GraphicsStructures::SpeedTreeInstance::~SpeedTreeInstance()` (virtual) compiles to this function's bytes; ret plain read in the code
-0x0053BBE0,signature,"void __stdcall f(unsigned int streamIndex, unsigned int unused, void *streams)","proven by DAODecomp: its definition `void __stdcall AddStream(unsigned int streamIndex, unsigned int unused, std::vector<Renderer::VertexStream>& streams)` (free) compiles to this function's bytes; ret 0xC read in the code"
+0x0053BBE0,signature,"void __thiscall f(void *this, unsigned int streamIndex, unsigned int unused, void *streams)","proven by DAODecomp: its definition `void __stdcall AddStream(unsigned int streamIndex, unsigned int unused, std::vector<Renderer::VertexStream>& streams)` (free) compiles to this function's bytes; ret 0xC read in the code; thiscall: the body ignores ecx, but Physics::DebugLineBatch's constructor and AddLines call it with their own this in ecx (0x0053BE7A mov ecx,esi)"
 0x0053C8D0,signature,bool __thiscall f(void *this),proven by DAODecomp: its definition `bool GraphicsStructures::ObjectNodePointLight::IsStatic() const` (member) compiles to this function's bytes; ret plain read in the code
 0x0053CC20,signature,void __thiscall f(void *this),proven by DAODecomp: its definition `void GraphicsStructures::ObjectNode::ClearPhysicsActor()` (member) compiles to this function's bytes; ret plain read in the code
 0x0053DF70,signature,unsigned int __cdecl f(unsigned int param_1),proven by DAODecomp: its definition `unsigned int RandomBelow(unsigned int param_1)` (free) compiles to this function's bytes; ret plain read in the code
@@ -19354,7 +19354,7 @@ address,what,value,why
 0x005C4910,signature,EclipsePrivate::CMusicThemeContent_FMOD * __thiscall f(void *this),proven by DAODecomp: its definition `EclipsePrivate::CMusicThemeContent_FMOD* EclipsePrivate::CContentRenderer_FMOD::CreateMusicThemeContent()` (member) compiles to this function's bytes; ret plain read in the code
 0x005C53E0,signature,void __thiscall f(void *this),proven by DAODecomp: its definition `void EclipsePrivate::CContentRenderer_FMOD::Shutdown()` (member) compiles to this function's bytes; ret plain read in the code
 0x005C5430,signature,void __thiscall f(void *this),proven by DAODecomp: its definition `EclipsePrivate::CContentRenderer_FMOD::~CContentRenderer_FMOD()` (virtual) compiles to this function's bytes; ret plain read in the code
-0x005C8480,signature,"float __stdcall f(float *pos, CCameraFixedPolicy *self)","proven by DAODecomp: its definition `float __stdcall CCameraFixedPolicy::DistanceXY(const float* pos, CCameraFixedPolicy* self)` (static) compiles to this function's bytes; ret 0x8 read in the code"
+0x005C8480,signature,"float __thiscall f(void *this, float *pos, CCameraFixedPolicy *policy)","proven by DAODecomp: its definition `float __stdcall CCameraFixedPolicy::DistanceXY(const float* pos, CCameraFixedPolicy* self)` (static) compiles to this function's bytes; ret 0x8 read in the code; thiscall: the body ignores ecx, but its one caller, CCameraFixedPolicy::Decide, loads ecx with its first argument, the EC::ChunkManager (0x005CB8E3)"
 0x005CB9B0,signature,void * __thiscall f(void *this),proven by DAODecomp: its definition `CCameraFixedPolicy::CCameraFixedPolicy() : thresholds(0)` (member) compiles to this function's bytes; ret plain read in the code
 0x005D4F20,signature,"void __thiscall f(void *this, GUI::DragonAgeGUISystem *sys)",proven by DAODecomp: its definition `void CClientExoApp::SetGUISystem(GUI::DragonAgeGUISystem* sys)` (member) compiles to this function's bytes; ret 0x4 read in the code
 0x005D4FC0,signature,CCModule * __thiscall f(void *this),proven by DAODecomp: its definition `CCModule* CClientExoApp::GetModule()` (member) compiles to this function's bytes; ret plain read in the code
@@ -19480,8 +19480,8 @@ address,what,value,why
 0x00651610,signature,"int __thiscall f(void *this, int param_1, int param_2)","proven by DAODecomp: its definition `int ScriptCommand::GETPARTY(int, int)` (member) compiles to this function's bytes; ret 0x8 read in the code"
 0x00651770,signature,"int __thiscall f(void *this, int param_1, int param_2)","proven by DAODecomp: its definition `int ScriptCommand::PRELOADCHARGEN(int, int)` (member) compiles to this function's bytes; ret 0x8 read in the code"
 0x00651780,signature,"int __thiscall f(void *this, int param_1, int param_2)","proven by DAODecomp: its definition `int ScriptCommand::SHOWTUTORIAL(int, int)` (member) compiles to this function's bytes; ret 0x8 read in the code"
-0x006517F0,signature,"bool __stdcall f(EffectMatcher *self, int id)","proven by DAODecomp: its definition `bool __stdcall EffectMatcher::AbilityIs(EffectMatcher* self, int id)` (static) compiles to this function's bytes; ret 0x8 read in the code"
-0x00651810,signature,"bool __stdcall f(EffectMatcher *self, int t)","proven by DAODecomp: its definition `bool __stdcall EffectMatcher::TypeIs(EffectMatcher* self, int t)` (static) compiles to this function's bytes; ret 0x8 read in the code"
+0x006517F0,signature,"bool __thiscall f(void *this, void *effect, int id)","proven by DAODecomp: its definition `bool __stdcall EffectMatcher::AbilityIs(EffectMatcher* self, int id)` (static) compiles to this function's bytes; ret 0x8 read in the code; thiscall: the body ignores ecx, but EffectMatcherVector::MatchesAll calls the predicate through a member pointer with the vector in ecx (0x00A647FB mov ecx,esi; call ebp)"
+0x00651810,signature,"bool __thiscall f(void *this, void *effect, int t)","proven by DAODecomp: its definition `bool __stdcall EffectMatcher::TypeIs(EffectMatcher* self, int t)` (static) compiles to this function's bytes; ret 0x8 read in the code; thiscall: the body ignores ecx, but EffectMatcherVector::MatchesAll calls the predicate through a member pointer with the vector in ecx (0x00A647FB mov ecx,esi; call ebp)"
 0x00651AB0,signature,"int __stdcall f(int param_1, int param_2)","proven by DAODecomp: its definition `int ScriptCommand::GETPLATFORM(int, int)` (member) compiles to this function's bytes; ret 0x8 read in the code"
 0x00651B90,signature,"int __stdcall f(int param_1, int param_2)","proven by DAODecomp: its definition `int ScriptCommand::DEBUGSETCURSORPOSITION(int, int)` (member) compiles to this function's bytes; ret 0x8 read in the code"
 0x00652730,signature,"void __thiscall f(void *this, LoadHint *hint)",proven by DAODecomp: its definition `void ScriptBackend::ForScript_SetLoadHint(LoadHint* hint)` (member) compiles to this function's bytes; ret 0x4 read in the code
@@ -19563,8 +19563,8 @@ address,what,value,why
 0x00695260,signature,void __thiscall f(void *this),proven by DAODecomp: its definition `void CCObject::UpdateModelLoads()` (member) compiles to this function's bytes; ret plain read in the code
 0x00695300,signature,int __thiscall f(void *this),proven by DAODecomp: its definition `int CCObject::ForScript_IsDead()` (member) compiles to this function's bytes; ret plain read in the code
 0x00695320,signature,"float __cdecl f(int *param_1, int *param_2)","proven by DAODecomp: its definition `float CCObject::PersonalSpaces(int* param_1, int* param_2)` (static) compiles to this function's bytes; ret plain read in the code"
-0x006953E0,signature,"bool __stdcall f(EffectMatcher *self, int value)","proven by DAODecomp: its definition `bool __stdcall EffectMatcher::InvalidWordIs(EffectMatcher* self, int value)` (static) compiles to this function's bytes; ret 0x8 read in the code"
-0x00695400,signature,"bool __stdcall f(EffectMatcher *self, int type)","proven by DAODecomp: its definition `bool __stdcall EffectMatcher::DurationTypeIs(EffectMatcher* self, int type)` (static) compiles to this function's bytes; ret 0x8 read in the code"
+0x006953E0,signature,"bool __thiscall f(void *this, void *effect, int value)","proven by DAODecomp: its definition `bool __stdcall EffectMatcher::InvalidWordIs(EffectMatcher* self, int value)` (static) compiles to this function's bytes; ret 0x8 read in the code; thiscall: the body ignores ecx, but EffectMatcherVector::MatchesAll calls the predicate through a member pointer with the vector in ecx (0x00A647FB mov ecx,esi; call ebp)"
+0x00695400,signature,"bool __thiscall f(void *this, void *effect, int type)","proven by DAODecomp: its definition `bool __stdcall EffectMatcher::DurationTypeIs(EffectMatcher* self, int type)` (static) compiles to this function's bytes; ret 0x8 read in the code; thiscall: the body ignores ecx, but EffectMatcherVector::MatchesAll calls the predicate through a member pointer with the vector in ecx (0x00A647FB mov ecx,esi; call ebp)"
 0x00695640,signature,bool __thiscall f(void *this),proven by DAODecomp: its definition `bool CCObject::CanGlow()` (member) compiles to this function's bytes; ret plain read in the code
 0x00695690,signature,int __thiscall f(void *this),proven by DAODecomp: its definition `int CCObject::GetAnimBaseField_0xBC()` (member) compiles to this function's bytes; ret plain read in the code
 0x00695700,signature,int __thiscall f(void *this),proven by DAODecomp: its definition `int CCObject::GetNextAnimation()` (member) compiles to this function's bytes; ret plain read in the code

@@ -68,9 +68,9 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 67,function,EclipseGame::ShutdownSound,,0x00402080,0x00402170,0x00402080
 68,function,EclipseGame::ShutdownGame,,0x00402090,0x00402180,0x00402090
 69,function,EclipseGame::LoadCoreRimFiles,,0x00402100,0x004021f0,0x00402100
-70,function,Resources::AreCoreRimFilesLoaded,,0x004021c0,0x004022b0,0x004021c0
-71,function,Language::ReadInstalledCode,,0x00402270,0x00402360,0x00402270
-72,function,Language::CodeToLocaleName,,0x00402390,0x00402480,0x00402390
+70,function,EclipseGame::AreCoreRimFilesLoaded,,0x004021c0,0x004022b0,0x004021c0
+71,function,EclipseGame::ReadInstalledCode,,0x00402270,0x00402360,0x00402270
+72,function,EclipseGame::CodeToLocaleName,,0x00402390,0x00402480,0x00402390
 73,function,EclipseGame::DispatchInput,,0x004025b0,0x004026a0,0x004025b0
 74,function,EclipseGame::FrameStep,,0x004025c0,0x004026b0,0x004025c0
 75,function,EclipseGame::UpdateRenderTimer,,0x00402690,0x00402780,0x00402690
@@ -304,7 +304,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 303,function,"std::basic_ios<wchar_t,std::char_traits<wchar_t>>::widen",,0x00409cc0,0x00409f60,0x00409cc0
 304,function,std::list<?>::_Insert,,0x00409d80,0x0040a020,0x00409d80
 305,function,,,0x00409e2a,0x0040a0ca,0x00409e2a
-306,function,ECFileAccess::FindLanguageEntry,,0x00409ea0,0x0040a140,0x00409ea0
+306,function,EclipseGame::FindLanguageEntry,,0x00409ea0,0x0040a140,0x00409ea0
 307,function,"std::num_put<wchar_t,std::ostreambuf_iterator<wchar_t,std::char_traits<wchar_t>>>::_Getcat",,0x0040a1d0,0x0040a470,0x0040a1d0
 308,function,"std::num_get<wchar_t,std::istreambuf_iterator<wchar_t,std::char_traits<wchar_t>>>::_Getcat",,0x0040a240,0x0040a4e0,0x0040a240
 309,function,std::numpunct<wchar_t>::_Getcat,,0x0040a2b0,0x0040a550,0x0040a2b0
@@ -2886,7 +2886,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 2885,function,Renderer::SubmissionQueueProgram::Clear,,0x0046c7f0,0x008aabe0,0x0046c7f0
 2886,function,Renderer::SubmissionQueueProgram::RemoveObject,,0x0046c870,0x008aac60,0x0046c870
 2887,function,Renderer::SubmissionQueueProgram::Remove,,0x0046c900,0x008aacf0,0x0046c900
-2888,function,Renderer::SubmissionQueueProgram::DeleteGroups,,0x0046c970,0x008aad60,0x0046c970
+2888,function,ECBase::ECDynArray<Renderer::SubmissionGroup*>::DeleteAll,,0x0046c970,0x008aad60,0x0046c970
 2889,function,Renderer::SubmissionGroup::SubmissionGroup,,0x0046ca90,0x008aae80,0x0046ca90
 2890,function,Renderer::SubmissionQueueProgram::Classify,,0x0046cb00,0x008aaef0,0x0046cb00
 2891,function,Renderer::SubmissionQueueProgram::Submit,,0x0046cbb0,0x008aafa0,0x0046cbb0
@@ -2968,13 +2968,13 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 2967,function,Renderer::SubmissionGroup::~SubmissionGroup,,0x0046eed0,0x008af5e0,0x0046eed0
 2968,function,Renderer::SubmissionGroup::Classify,,0x0046ef40,0x008af650,0x0046ef40
 2969,function,Renderer::SubmissionGroup::AddExclusion,,0x0046f040,0x008af750,0x0046f040
-2970,function,Renderer::SubmissionClass::SetKeepCopy,,0x0046f080,0x008ab560,0x0046f080
-2971,function,Renderer::SubmissionClass::KeepsCopy,,0x0046f0a0,0x008ab580,0x0046f0a0
-2972,function,Renderer::SubmissionClass::SetForceDraw,,0x0046f0b0,0x008ab590,0x0046f0b0
-2973,function,Renderer::SubmissionClass::HasIncludes,,0x0046f0d0,0x008ab5b0,0x0046f0d0
+2970,function,Renderer::SubmissionStage::SetKeepCopy,,0x0046f080,0x008ab560,0x0046f080
+2971,function,Renderer::SubmissionStage::KeepsCopy,,0x0046f0a0,0x008ab580,0x0046f0a0
+2972,function,Renderer::SubmissionStage::SetForceDraw,,0x0046f0b0,0x008ab590,0x0046f0b0
+2973,function,Renderer::SubmissionStage::HasIncludes,,0x0046f0d0,0x008ab5b0,0x0046f0d0
 2974,function,Renderer::ISubmissionOperation::ISubmissionOperation,,0x0046f0e0,0x008ab5c0,0x0046f0e0
 2975,function,Renderer::ISubmissionOperation::~ISubmissionOperation,,0x0046f100,0x008ab5e0,0x0046f100
-2976,function,Renderer::SubmissionClass::SetCondition,,0x0046f110,0x008ab600,0x0046f110
+2976,function,Renderer::SubmissionStage::SetCondition,,0x0046f110,0x008ab600,0x0046f110
 2977,function,Renderer::SOSemanticOverride::SOSemanticOverride,,0x0046f130,0x008ab620,0x0046f130
 2978,function,Renderer::SOSemanticOverride::ExecuteOnObject,,0x0046f1e0,0x008ab6d0,0x0046f1e0
 2979,function,Renderer::ISubmissionOperation::`scalar deleting destructor',,0x0046f230,0x008abd10,0x0046f230
@@ -3004,7 +3004,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 3003,function,Renderer::SSFBEffectsEnabled::IsEnabled,,0x0046f670,0x008abb70,0x0046f670
 3004,function,Renderer::ISubmissionSwitch::Create,,0x0046f680,0x008abb80,0x0046f680
 3005,function,Graphics::MaterialObjectInstance::ResolveShader,,0x0046f6d0,0x008abbd0,0x0046f6d0
-3006,function,Renderer::SubmissionClass::GetFirstObjectMaterial,,0x0046f700,0x008abc00,0x0046f700
+3006,function,Renderer::SubmissionStage::GetFirstObjectMaterial,,0x0046f700,0x008abc00,0x0046f700
 3007,function,Renderer::SOMaterialSort::Less,,0x0046f760,0x008abc60,0x0046f760
 3008,function,Renderer::ISubmissionSwitch::`scalar deleting destructor',,0x0046f810,0x008abd30,0x0046f810
 3009,function,"std::_Med3<Graphics::IRenderableNode **,Renderer::CameraDistanceLess>",,0x0046f830,0x008abd50,0x0046f830
@@ -7044,7 +7044,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 7043,function,Catch_All@0052676c,,0x0052676c,0x007cd4dc,0x0052676c
 7044,function,std::list<?>::_Incsize,,0x00526790,0x007cd500,0x00526790
 7045,function,,,0x00526830,0x007cd5a0,0x00526830
-7046,function,ScaleformAtlasMap::Insert,,0x00526de0,0x007cdb50,0x00526de0
+7046,function,StringMap<GUI::AtlasEntry>::Insert,,0x00526de0,0x007cdb50,0x00526de0
 7047,function,ScaleformAtlasReader::StartElement,,0x00526e80,0x007cdbf0,0x00526e80
 7048,function,Messages::GFxValueDataStream::SetValues,,0x00527080,0x007cddf0,0x00527080
 7049,function,Messages::GFxValueDataStream::ReadWString,,0x005270a0,0x007cde10,0x005270a0
@@ -7530,7 +7530,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 7529,function,Physics::DebugLineBatch::Clear,,0x0053ba50,0x00743930,0x0053ba50
 7530,function,Physics::DebugLineBatch::Draw,,0x0053ba60,0x00743940,0x0053ba60
 7531,function,Physics::DebugLineBatch::GrowBuffer,,0x0053bb40,0x00743a20,0x0053bb40
-7532,function,Renderer::VertexStreamList::AddStream,,0x0053bbe0,0x00743ac0,0x0053bbe0
+7532,function,Physics::DebugLineBatch::AddStream,,0x0053bbe0,0x00743ac0,0x0053bbe0
 7533,function,Physics::DebugLineBatch::DebugLineBatch,,0x0053bc10,0x00743af0,0x0053bc10
 7534,function,Physics::DebugLineBatch::Get,,0x0053bd30,0x00743c10,0x0053bd30
 7535,function,Physics::DebugLineBatch::AddLines,,0x0053bdb0,0x00743c90,0x0053bdb0
@@ -10210,7 +10210,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 10209,function,EC::ChunkManager::SetGlobalFlags,,0x005c8410,0x006faf30,0x005c8410
 10210,function,EC::ChunkManager::ClearGlobalFlags,,0x005c8420,0x006faf40,0x005c8420
 10211,function,EC::ChunkManager::UpdateRoomState,,0x005c8430,0x006faf50,0x005c8430
-10212,function,CCameraFixedPolicy::DistanceXY,,0x005c8480,0x006fafa0,0x005c8480
+10212,function,EC::ChunkManager::DistanceXY,,0x005c8480,0x006fafa0,0x005c8480
 10213,function,IAreaLayout::CountPendingRooms,,0x005c84d0,0x006faff0,0x005c84d0
 10214,function,EC::ChunkManager::RemakeTreeBounds,,0x005c8520,0x006fb040,0x005c8520
 10215,function,std::_Tree<?>::_Max,,0x005c8580,0x006fb0a0,0x005c8580
@@ -12771,7 +12771,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 12770,function,HostilityRow::FindGroupIndex,,0x0064b5b0,0x00533f50,0x0064b5b0
 12771,function,HostilityRow::Save,,0x0064b690,0x00534030,0x0064b690
 12772,retired,,,,,
-12773,function,AIMaster::RefreshPerceptionForGroupChange,,0x0064b750,0x005340f0,0x0064b750
+12773,function,GroupHostility::RefreshPerceptionForGroupChange,,0x0064b750,0x005340f0,0x0064b750
 12774,function,HostilityRow::IsHostileTo,,0x0064b810,0x005341b0,0x0064b810
 12775,function,GroupHostility::FindHostilityRow,,0x0064b830,0x005341d0,0x0064b830
 12776,function,GroupHostility::IsCreatureHostile,,0x0064b900,0x005342a0,0x0064b900
@@ -12933,12 +12933,12 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 12932,function,ScriptCommand::ADDTACTICPRESETID,,0x00651710,0x0053d410,0x00651710
 12933,function,ScriptCommand::PRELOADCHARGEN,,0x00651770,0x0053d470,0x00651770
 12934,function,ScriptCommand::SHOWTUTORIAL,,0x00651780,0x0053d480,0x00651780
-12935,function,EffectMatcher::IdIs,,0x006517b0,0x0053d4b0,0x006517b0
-12936,function,EffectMatcher::CreatorIs,,0x006517d0,0x0053d4d0,0x006517d0
-12937,function,EffectMatcher::AbilityIs,,0x006517f0,0x0053d4f0,0x006517f0
-12938,function,EffectMatcher::TypeIs,,0x00651810,0x0053d510,0x00651810
-12939,function,EffectMatcher::IgnoreDeathIs,,0x00651830,0x0053d530,0x00651830
-12940,function,EffectMatcher::AbilityIsInjury,,0x00651850,0x0053d550,0x00651850
+12935,function,EffectMatcherVector::IdIs,,0x006517b0,0x0053d4b0,0x006517b0
+12936,function,EffectMatcherVector::CreatorIs,,0x006517d0,0x0053d4d0,0x006517d0
+12937,function,EffectMatcherVector::AbilityIs,,0x006517f0,0x0053d4f0,0x006517f0
+12938,function,EffectMatcherVector::TypeIs,,0x00651810,0x0053d510,0x00651810
+12939,function,EffectMatcherVector::IgnoreDeathIs,,0x00651830,0x0053d530,0x00651830
+12940,function,EffectMatcherVector::AbilityIsInjury,,0x00651850,0x0053d550,0x00651850
 12941,function,ScriptCommand::FB_SETEFFECTRESOURCE,,0x00651880,0x0053d580,0x00651880
 12942,function,ScriptCommand::FB_SETEFFECTENABLED,,0x006519b0,0x0053d6b0,0x006519b0
 12943,function,CCObject::SetEventScript,,0x00651a90,0x0053d790,0x00651a90
@@ -14076,8 +14076,8 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 14075,function,CCObject::IsAnimationLooping,,0x00695390,0x00586240,0x00695390
 14076,function,CCObject::IsNotDeathblowing,,0x006953c0,0x00586270,0x006953c0
 14077,function,CCObject::GetInteractionRadius,,0x006953d0,0x00586280,0x006953d0
-14078,function,EffectMatcher::InvalidWordIs,,0x006953e0,0x00586350,0x006953e0
-14079,function,EffectMatcher::DurationTypeIs,,0x00695400,0x00586370,0x00695400
+14078,function,EffectMatcherVector::InvalidWordIs,,0x006953e0,0x00586350,0x006953e0
+14079,function,EffectMatcherVector::DurationTypeIs,,0x00695400,0x00586370,0x00695400
 14080,function,CastRecord::Reset,,0x00695420,0x00586390,0x00695420
 14081,function,Gff4::Block::WriteVector4At,,0x00695470,0x005863e0,0x00695470
 14082,function,Gff4::Block::ReadFloatVector4At,,0x006954a0,0x00586460,0x006954a0
@@ -14376,7 +14376,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 14375,function,Math::CollisionOutputParameter::~CollisionOutputParameter,,0x0069f740,0x005908b0,0x0069f740
 14376,function,MoveUpdateFrame::MoveUpdateFrame,,0x0069f750,0x005908c0,0x0069f750
 14377,function,"std::pair<const ECBase::ECString,Resources>::~pair",,0x0069f780,0x005908f0,0x0069f780
-14378,function,StringPairEntry::operator=,,0x0069f7e0,0x00590950,0x0069f7e0
+14378,function,CombatTreeSetRecord::operator=,,0x0069f7e0,0x00590950,0x0069f7e0
 14379,function,SyncAlign::IsRatePositive,,0x0069f810,0x00590980,0x0069f810
 14380,function,SyncAlign::IsRateNegative,,0x0069f840,0x005909b0,0x0069f840
 14381,function,CreaturePool::CreaturePool(const std::wstring&),,0x0069f870,0x005909e0,0x0069f870
@@ -17677,7 +17677,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 17676,function,CSCommandHandler::FlyStart,"command handler: stored in CSCommandHandler::startHandlers/endHandlers by CSCommandHandler::Initialize 0x00747480 and called (this->*h)(command, object) with ecx = the CSCommandHandler by CSCommandHandler::Start 0x00742DA0 / End 0x00742190; reads CSCommandHandler::endImmediate/endResult (+0x4C/+0x50). It was named Commands::FlyStart (DAODecomp VM agents via decomp-agent; ecx use, callers and handler-table stores read again here, 2026-11-25)",0x00742c30,0x0064eb40,0x00742c30
 17677,function,CCommandController::~CCommandController,,0x00742ce0,0x0064ebf0,0x00742ce0
 17678,function,CCommandController::`scalar deleting destructor',,0x00742cf0,0x0064ec00,0x00742cf0
-17679,function,EffectMatcher::VfxIs,,0x00742d10,0x0064ec20,0x00742d10
+17679,function,EffectMatcherVector::VfxIs,,0x00742d10,0x0064ec20,0x00742d10
 17680,function,MovementController::ClearMoveTarget,"Clears the move target: moveTargetId = -1, aimAtStrikePoint and hasMoveTarget = 0, moveTargetPoint = (0,0,0); EndShared does the same inline",0x00742d30,0x0064ec40,0x00742d30
 17681,function,DeathblowParams::DeathblowParams,,0x00742d60,0x0064ec70,0x00742d60
 17682,function,CSCommandHandler::Start,,0x00742da0,0x0064ecb0,0x00742da0
@@ -19722,8 +19722,8 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 19721,function,EffectsHolder::GetTopEffectAnimation,,0x0079f240,0x006707a0,0x0079f240
 19722,function,EffectsHolder::GetTopEffectAnimationPriority,,0x0079f270,0x006707d0,0x0079f270
 19723,function,CGameEffect::AddElapsed,,0x0079f2a0,0x00670800,0x0079f2a0
-19724,function,EffectMatcher::IsSync,,0x0079f2c0,0x00670820,0x0079f2c0
-19725,function,EffectMatcher::EngineFlagIs,"__stdcall (effect, index), returns bool: true when CDataArrays::GetFlag(index) on the effect's data arrays (+0x54) is 1.",0x0079f2e0,0x00670840,0x0079f2e0
+19724,function,EffectMatcherVector::IsSync,,0x0079f2c0,0x00670820,0x0079f2c0
+19725,function,EffectMatcherVector::EngineFlagIs,"Predicate of EffectMatcherVector::MatchesAll, called through a member pointer with the vector in ecx (0x00A647FB): __thiscall (effect, index), ignores this; returns bool: true when CDataArrays::GetFlag(index) on the effect's data arrays (+0x54) is 1.",0x0079f2e0,0x00670840,0x0079f2e0
 19726,function,EffectsManager::ApplyCameraShake,,0x0079f300,0x00670860,0x0079f300
 19727,function,EffectsManager::IsVisualUnstarted,,0x0079f330,0x00670890,0x0079f330
 19728,function,EffectsManager::IsHeldOrNonVisualEffect,,0x0079f380,0x006708e0,0x0079f380
@@ -20339,7 +20339,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 20338,function,CCSoundObject::AddToArea,,0x007c3110,0x006a5540,0x007c3110
 20339,function,CCSoundObject::SaveTemplate,,0x007c3170,0x006a55a0,0x007c3170
 20340,function,CCCombatData::SetWeaponsDrawn,,0x007c33d0,0x006a5800,0x007c33d0
-20341,function,WeaponSetRecord::WeaponSetRecord,,0x007c3410,0x006a5840,0x007c3410
+20341,function,"CombatTreeSetRecord::CombatTreeSetRecord(int,const ECBase::ECString&,const ECBase::ECString&)",,0x007c3410,0x006a5840,0x007c3410
 20342,function,CCCombatData::ClearTargetIfGone,,0x007c3490,0x006a58c0,0x007c3490
 20343,function,CCCombatData::WeaponsDrawn,,0x007c34c0,0x006a58f0,0x007c34c0
 20344,function,CCCombatData::ChooseWeaponSetRecord,,0x007c3500,0x006a5930,0x007c3500
@@ -32866,7 +32866,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 32865,function,ScriptDebugger::FindVariable,,0x00a3dc20,0x00841250,0x00a3dc20
 32866,function,ScriptDebugger::ScriptDebugger,,0x00a3dca0,0x008412d0,0x00a3dca0
 32867,function,ScriptDebugger::~ScriptDebugger,,0x00a3dda0,0x008413d0,0x00a3dda0
-32868,function,ScriptDebugger::LoadResource,,0x00a3e1b0,0x008417e0,0x00a3e1b0
+32868,function,Resources::LoadResource,,0x00a3e1b0,0x008417e0,0x00a3e1b0
 32869,function,ScriptDebugger::GetTypeSize,,0x00a3e2c0,0x008418f0,0x00a3e2c0
 32870,function,ScriptDebugger::GetTypeName,,0x00a3e3a0,0x008419d0,0x00a3e3a0
 32871,function,ScriptDebugger::FormatValue,,0x00a3e500,0x00841b30,0x00a3e500
