@@ -69991,7 +69991,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 69990,data,D3DDriver::D3DGraphicsDriverManager::vftable,,0x00b2db7c,0x00ae36a4,0x00b2db7c
 69991,data,Graphics::VertexStreamMask::s_usageBit,"table of 14 u32: the single bit (1 to 0x2000) of each vertex usage, 0 as the end. AddUsage ORs it into the mask (0x00867EF4) and HasUsage ANDs it (0x00867F64)",0x00b2dbc4,0x00ae47a4,0x00b2dbc4
 69992,data,D3DDriver::D3DGraphicsDriver::s_primitiveTypeToD3D,"table of 6 u32 {4,5,6,2,3,1}: the engine's primitive kind to D3DPRIMITIVETYPE (triangle list, strip, fan, line list, line strip, point list). Read by CreateBatch, CreateBatchWithPrimitive and CreateIndexedBatch (mov esi at 0x0086A794, 0x0086A9D4, 0x0086AC14)",0x00b2dc00,0x00ae36f0,0x00b2dc00
-69993,data,D3DDriver::D3DGraphicsDriver::CreateIndexStream::s_indexFormatToD3D,"table of 2 u32 {0x65, 0x66}: the engine's index width to D3DFORMAT INDEX16 and INDEX32. mov edi at 0x0086A41A",0x00b2dc18,0x00ae3708,0x00b2dc18
+69993,data,D3DDriver::D3DGraphicsDriver::s_indexFormatToD3D,"table of 2 u32 {0x65, 0x66}: the engine's index width to D3DFORMAT INDEX16 and INDEX32. mov edi at 0x0086A41A",0x00b2dc18,0x00ae3708,0x00b2dc18
 69994,data,D3DDriver::D3DGraphicsDriver::s_poolToD3D,"table of 4 u32 {0,1,2,3}: the engine's pool kind to D3DPOOL (default, managed, system memory, scratch). Passed as the pool argument of the device's CreateTexture (slot +0x5C) in CreateTexture2D (0x00869005) and CreateTextureCubeMap (0x00869407)",0x00b2dc20,0x00ae3710,0x00b2dc20
 69995,data,D3DDriver::D3DGraphicsDriver::SetRenderState::s_renderStateToD3D,"table of 67 u32 D3DRENDERSTATETYPE values (7, 8, 9, 0xE, 0xF, 0x13, 0x14, 0x16 ... 0xCD), indexed by the engine's render state; SetRenderState passes the entry to the state cache (mov edx at 0x00868EB8)",0x00b2dc30,0x00ae3720,0x00b2dc30
 69996,data,D3DDriver::D3DGraphicsDriver::s_samplerStateToD3D,"table of 12 u32 {1,2,3,5,6,7,8,9,10,11,12,4}: the engine's sampler state to D3DSAMPLERSTATETYPE (address U, V, W, then mag, min, mip filter, mip bias, max mip level, max anisotropy, sRGB, element index, border colour last), 0 as the end. Read by SetSamplerState and SetSamplerStateUnchecked (0x00868F40, 0x00868F86)",0x00b2dd3c,0x00ae382c,0x00b2dd3c
@@ -95713,14 +95713,14 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 95712,data,Renderer::ShadowMaps::Update::s_blurWidth,,0x00bf2084,0x00c0d294,0x00bf2084
 95713,data,Renderer::ShadowMaps::Partition::s_boundsSmoothing,"It was Renderer::ShadowMaps::Partition::FitProjection::s_boundsSmoothing (decomp-agent): External-linkage static float (0x00BF2088) read in Partition::FitProjection (0x00453240); exe spills it to [esp+0x14] before writing casterBounds, proving external linkage rather than untaken function-local static (2026-11-26)",0x00bf2088,0x00c0d298,0x00bf2088
 95714,data,Renderer::ShadowMaps::s_overrideReach,float 15.0; copied to 0x00BF20BC when g_shadowRangeOverrideSq is above 0,0x00bf208c,0x00c0d29c,0x00bf208c
-95715,data,Renderer::ShadowMaps::SetLightDirection::s_lightAngleLimit,,0x00bf2090,0x00c0d2a0,0x00bf2090
+95715,data,Renderer::ShadowMaps::s_lightAngleLimit,,0x00bf2090,0x00c0d2a0,0x00bf2090
 95716,data,g_shadowRangeOverrideSq,,0x00bf2094,0x00c0d2a4,0x00bf2094
 95717,data,Renderer::ShadowMaps::s_nearPartitionIndex,"Int, -1 until set; SetPartitions (0x00455420, called from Create 0x00455631) stores 0 at 0x00455636; read by GetNearPartition 0x00451830 (index * 0x6D0 into the partitions array) and StopPartition 0x00452D6F.",0x00bf2098,0x00c0d2a8,0x00bf2098
 95718,data,Renderer::ShadowMaps::s_farPartitionIndex,"Int, -1 until set; SetPartitions stores 1 at 0x00455640; read by GetFarPartition 0x00451850 and StopPartition 0x00452DC9.",0x00bf209c,0x00c0d2ac,0x00bf209c
 95719,data,Renderer::ShadowMaps::s_currentPartitionIndex,"Int, -1 when no partition is being drawn; StartPartition (0x00453440) stores the requested index clamped to s_activePartitionCount - 1 at 0x0045346D, StopPartition stores -1 at 0x00452D89; read by GetCurrentPartition 0x00451870.",0x00bf20a0,0x00c0d2b0,0x00bf20a0
 95720,data,Renderer::ShadowMaps::s_cameraNear,"Float (file 0.01), the camera near distance: SetCamera stores camera vtable slot 0x94 (0x00465750 for PerspectiveCamera) at 0x00452A70; read by UpdateSplits 0x004537B9 into the first partition +0xC0.",0x00bf20a4,0x00c0d2b4,0x00bf20a4
 95721,data,Renderer::ShadowMaps::s_cameraFar,"Float (file 10000.0), the camera far distance: SetCamera stores camera vtable slot 0x40 (0x00465760) at 0x00452A83; UpdateSplits 0x00453804 limits the far partition to it.",0x00bf20a8,0x00c0d2b8,0x00bf20a8
-95722,data,Renderer::ShadowMaps::CreateBlurFilters::s_initialBlurWidth,,0x00bf20ac,0x00c0d2bc,0x00bf20ac
+95722,data,Renderer::ShadowMaps::s_initialBlurWidth,,0x00bf20ac,0x00c0d2bc,0x00bf20ac
 95723,data,Renderer::ShadowMaps::s_unusedArgument,"float 1.0 whose address is passed as an argument of FitProjection, BuildFrustum, SetCellAndCamera and SetUmbraCameraParameters; none of the callees reads it (checked FitProjection, SetUpLightCamera, SetUmbraCameraParameters). A dummy argument",0x00bf20b0,0x00c0d2c0,0x00bf20b0
 95724,data,Renderer::ShadowMaps::s_farReachSquared,"float 900.0 at start; the far reach squared (SetDetailLevel stores reach*reach), square-rooted by UpdateSplits; ResetMatrices overwrites it with g_shadowRangeOverrideSq when that is above 0",0x00bf20b4,0x00c0d2c4,0x00bf20b4
 95725,data,Renderer::ShadowMaps::s_reachWhenOverridden,float 15.0 at start; written from 0x00BF208C when the range override applies; no reader found,0x00bf20bc,0x00c0d2cc,0x00bf20bc
@@ -95728,11 +95728,11 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 95727,data,Renderer::ShadowMaps::s_mapFormat,"Int render-target format (file 9, g16r16; 0x20 g16r16f is stored when the driver object (D3DGraphicsDriverManager::Get 0x00867E30) field +0x18 minus one is zero, 0x004555DA-0x004555E1); read by CreateBlurFilters 0x00454596 for the temporary target.",0x00bf20c8,0x00c0d2d8,0x00bf20c8
 95728,data,Renderer::ShadowMaps::s_mapFormatCopy,,0x00bf20cc,0x00c0d2dc,0x00bf20cc
 95729,data,Renderer::ShadowMaps::s_splitBlendReach,"Float 20.0: UpdateSplits with a = camera vtable slot 0x98 (PerspectiveCamera GetFloat138 0x004656A0) above 0.4 (double at 0x00AE7128) sets the near reach n to n + a * (20 - n) and the far reach to far + a * (20 - n) (x87 traced 0x00453778-0x004537B5), then the first partition ends at n and the second at min(max(far, n), camera far).",0x00bf20d0,0x00c0d2e0,0x00bf20d0
-95730,data,Renderer::ShadowMaps::UpdatePartitionCells::s_freezePartitionCells,,0x00bf20d4,0x00c0d2e4,0x00bf20d4
+95730,data,Renderer::ShadowMaps::s_freezePartitionCells,,0x00bf20d4,0x00c0d2e4,0x00bf20d4
 95731,data,Renderer::ShadowMaps::s_cameraMoveThresholdSq,"Was Renderer::ShadowMaps::SetCamera::s_cameraMoveThresholdSq: not function-local, as it lies in its object's plain data before Renderer::ShadowMaps::s_detailLevel, where VC8 SP1 would put a function-local static in a COMDAT after that data (decomp-agent's rule and compiled tests, 2026-12-07); class or file scope the exe cannot tell, so it keeps its owner",0x00bf20d8,0x00c0d2e8,0x00bf20d8
 95732,data,Renderer::ShadowMaps::s_cameraTurnThresholdCos,"Was Renderer::ShadowMaps::SetCamera::s_cameraTurnThresholdCos: not function-local, as it lies in its object's plain data before Renderer::ShadowMaps::s_detailLevel, where VC8 SP1 would put a function-local static in a COMDAT after that data (decomp-agent's rule and compiled tests, 2026-12-07); class or file scope the exe cannot tell, so it keeps its owner",0x00bf20dc,0x00c0d2ec,0x00bf20dc
 95733,data,Renderer::ShadowMaps::s_detailLevel,"Int shadow detail (file 2): SetDetailLevel stores it (0x00455705, 0x004557A4), Create picks the map size from it (jump table 0x004556CC); only the first dword is used by code.",0x00bf20e0,0x00c0d2f0,0x00bf20e0
-95734,data,Renderer::ShadowMaps::Update::s_speedTreeLightDirection,,0x00bf20f0,0x00c0d300,0x00bf20f0
+95734,data,Renderer::ShadowMaps::s_speedTreeLightDirection,,0x00bf20f0,0x00c0d300,0x00bf20f0
 95735,data,,,0x00bf20f4,0x00c0d304,0x00bf20f4
 95736,data,,,0x00bf20f8,0x00c0d308,0x00bf20f8
 95737,data,Renderer::ShadowMaps::s_lightDirection,"Vector4 of floats (16 bytes), the shadow light direction: SetLightDirection stores the normalised sun direction at 0x00452ACF, may rewrite z and renormalise (0x00452B14, 0x00452B25), and builds the light matrix from it; read by SetUpLightCamera 0x00452F9C-0x00452FB5 and its tail 0x00453103-0x0045310F.",0x00bf2100,0x00c0d310,0x00bf2100
@@ -97152,9 +97152,9 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 97151,data,CScriptEvent::typeinfo,,0x00c02168,0x00bf5178,0x00c02168
 97152,data,CDataArrays::typeinfo,,0x00c02184,0x00bf5194,0x00c02184
 97153,data,CCPlayer::typeinfo,,0x00c021a0,0x00bf51b0,0x00c021a0
-97154,data,CCCreature::ForScript_SpawnBodyBag::s_bodyBagTemplateResRef,,0x00c021b8,0x00bf51c8,0x00c021b8
-97155,data,CCCreature::ApplyHandItemStealth::s_stealthCrustVfxId,,0x00c021bc,0x00bf51cc,0x00c021bc
-97156,data,CCCreature::ThrottleUpdate::s_throttleUpdates,,0x00c021c0,0x00bf51d0,0x00c021c0
+97154,data,CCCreature::s_bodyBagTemplateResRef,,0x00c021b8,0x00bf51c8,0x00c021b8
+97155,data,CCCreature::s_stealthCrustVfxId,,0x00c021bc,0x00bf51cc,0x00c021bc
+97156,data,CCCreature::s_throttleUpdates,,0x00c021c0,0x00bf51d0,0x00c021c0
 97157,data,g_timeBeforeDecay,,0x00c021c4,0x00bf51d4,0x00c021c4
 97158,data,CCCreature::s_corpseFadeMs,Int 2000: the corpse fade length in ms (COMBAT.md 623).,0x00c021c8,0x00bf51d8,0x00c021c8
 97159,data,CCCreature::s_corpseDecayStepMs,,0x00c021cc,0x00bf51dc,0x00c021cc
