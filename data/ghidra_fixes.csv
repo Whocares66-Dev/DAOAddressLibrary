@@ -5640,12 +5640,12 @@ address,what,value,why
 0x004B33A0,signature,void * __thiscall DialogBoxClosedMessage_GetName(void * this),"plain ret, returns a static wstring*"
 0x00511590,signature,void * __thiscall Tree_Set_Buyheadnode(void * this),plain ret; operator_new(0x14)
 0x00511610,signature,"void* __cdecl StdCopy16(void* first, void* last, void* dest)",Plain ret; three stack arguments forwarded to 0x00503C00.
-0x00511640,signature,"void* __cdecl GuiMovieSet_FindIfSameView(void* out, void* firstCont, void* firstNode, void* lastCont, void* lastNode, void* predView)","Plain ret, caller adds esp 0x18 (0x0051187E)."
+0x00511640,signature,"void* __cdecl f(void* out, void* firstCont, void* firstNode, void* lastCont, void* lastNode, void* predView)","Plain ret, caller adds esp 0x18 (0x0051187E)."
 0x00511700,signature,"void __cdecl StdUninitCopyWchar(unsigned short* first, unsigned short* last, unsigned short* dest)",Plain ret.
 0x005117C0,convention,__thiscall,"Passes ecx through to FindMovie 0x00511730 (a thiscall), ret 4; Ghidra drops this."
 0x005117C0,signature,"bool __thiscall ScaleformManager_HasMovie(void* this, void* name)","ret 4, one argument."
 0x005117E0,signature,void __thiscall GPtr_dtor(void** this),"Reads ecx as the GPtr's address (0x005117E1), plain ret; a member destructor, so thiscall (the same registers as fastcall with one argument)."
-0x00511810,signature,"void* __cdecl GuiMovieSet_FindByView(void* out, void* firstCont, void* firstNode, void* lastCont, void* lastNode, void* predView)","Plain ret, six arguments."
+0x00511810,signature,"void* __cdecl f(void* out, void* firstCont, void* firstNode, void* lastCont, void* lastNode, void* predView)","Plain ret, six arguments."
 0x005118C0,signature,"void __thiscall ScaleformManager_SetRunning(void* this, bool on)",ret 4; writes [ecx+0x15].
 0x00511990,convention,__thiscall,ret 4; ecx passed through to FindMovie 0x00511730 at 0x00511999; Ghidra shows no this.
 0x00511990,signature,"void __thiscall ScaleformManager_HideMovie(void* this, void* name)","One argument, ret 4."
@@ -5655,7 +5655,7 @@ address,what,value,why
 0x00511D20,signature,void __thiscall ScaleformManager_UpdateAllLayouts(void* this),"Plain ret, reads ecx at 0x00511D46."
 0x00511E00,signature,"void __thiscall MovieDefMap_Erase(void* this, void* node)","ret 4, recursive."
 0x00511E90,signature,"void __thiscall MovieViewMap_Erase(void* this, void* node)","ret 4, recursive."
-0x00512000,signature,void __thiscall GuiMovieSet_DeleteAll(void* this),"Plain ret, ecx = set."
+0x00512000,signature,void __thiscall f(void* this),"Plain ret, ecx = set."
 0x00512340,signature,"void __thiscall ScaleformManager_DispatchMouseDown(void* this, int button, bool dblclick)",ret 8.
 0x00512480,signature,"void __thiscall ScaleformManager_DispatchMouseUp(void* this, int button)",ret 4.
 0x005129F0,signature,"void __thiscall ScaleformManager_StopDragging(void* this, void* movie)",ret 4.
@@ -5664,7 +5664,7 @@ address,what,value,why
 0x005144E0,signature,"unsigned int __thiscall MovieDefMap_EraseKey(void* this, void* key)",ret 4.
 0x00514550,signature,"unsigned int __thiscall MovieViewMap_EraseKey(void* this, void* key)",ret 4.
 0x005145C0,convention,__thiscall,ecx passed through to 0x00513CF0; ret 4.
-0x005145C0,signature,"void __thiscall GuiMovieSet_Insert(void* this, void* record)",ret 4.
+0x005145C0,signature,"void __thiscall f(void* this, void* record)",ret 4.
 0x00514AF0,convention,__thiscall,ecx passed through to GetMovieDef 0x005146E0; ret 4.
 0x00514AF0,signature,"void __thiscall ScaleformManager_PreloadMovieDef(void* this, GFxResource *name)",ret 4.; a void * here is the class DAODecomp's matching definition gives
 0x00514C90,signature,void __thiscall ScaleformManager_SendKeysAndText(void* this),Plain ret.
@@ -16186,7 +16186,7 @@ address,what,value,why
 0x004DF570,signature,void __thiscall f(void *this),0x004df570 ret 0
 0x005111B0,signature,"void __thiscall f(void *this, void *gfxMovieView)","ret 4; the caller loads ecx with the manager before the call (0x00514AB1 mov ecx,ebp, 0x00514AB3 call): thiscall (decomp-agent, 2026-11-24)"
 0x005120A0,signature,void * __thiscall f(void *this),0x005120A0-0x005120F8; GUI.md:50 ret 0
-0x00512100,signature,"void * __thiscall f(void *this, void *result, void *view)",0x00512100 calls GuiMovieSet::FindByView 0x511810; GUI.md li ret 8
+0x00512100,signature,"void * __thiscall f(void *this, void *result, void *view)",0x00512100 calls std::find_if 0x511810; GUI.md li ret 8
 0x005121D0,signature,"void * __thiscall f(void *this, void *out, void *owner1, wchar_t *first, void *owner2, wchar_t *last)",0x005121D0-0x00512232 ret 20
 0x00512240,signature,"void * __thiscall f(void *this, void *out, void *owner1, void *first, void *owner2, void *last)","0x00512240 calls 0x503c00 (std::_Copy_opt<Elem16*,Elem16*>) ret 20"
 0x00512800,signature,void __thiscall f(void *this),0x00512800-0x00512838 ret 0
@@ -17814,10 +17814,10 @@ address,what,value,why
 0x00528060,signature,"void __thiscall Eclipse::IGraphicsInternal::ForwardToRenderers(void* this, void* x)",ret 4
 0x00528100,signature,"void* __thiscall GuiMovieRef::GuiMovieRef(void* this, void* movie)","ret 4, returns this"
 0x00528170,signature,"void* __thiscall Eclipse::IGraphicsInternal::CreateModelNodeFromNames(void* this, void* names, void* a2, void* a3, void* a4, void* a5)",ret 0x14
-0x00528380,signature,"void* __thiscall GuiMovieSet::Advance(void* this, void* iterator)",ret 4
+0x00528380,signature,"void* __thiscall f(void* this, void* iterator)",ret 4
 0x00528450,signature,void __thiscall Eclipse::IGraphicsInternal::ApplyLightQuality(void* this),plain ret
 0x005284E0,signature,void __thiscall Eclipse::IGraphicsInternal::SaveScreenshots(void* this),plain ret
-0x00528A30,signature,"void* __thiscall GuiMovieSet::Find(void* this, void* out, void* movie)","ret 8, returns out"
+0x00528A30,signature,"void* __thiscall f(void* this, void* out, void* movie)","ret 8, returns out"
 0x00528B00,signature,bool __thiscall Eclipse::IGraphicsInternal::DestroyRegisteredObjects(void* this),"plain ret, returns 1 at 0x00528BA5"
 0x00528F30,convention,__thiscall,"reads ecx at 0x00528F52, plain ret; Ghidra has __fastcall"
 0x00528FA0,signature,"void __thiscall Eclipse::IGraphicsInternal::UnregisterObject(void* this, void* obj)",ret 4

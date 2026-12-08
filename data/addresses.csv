@@ -6599,12 +6599,12 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 6598,function,std::set<void*>::_Buynode,,0x00511590,0x005bd730,0x00511590
 6599,function,std::_Copy_opt<wchar_t*>,,0x005115d0,0x00454910,0x005115d0
 6600,function,"std::_Copy_opt<Elem16*,Elem16*>",,0x00511610,0x007d7c80,0x00511610
-6601,function,"std::find_if<GuiMovieSet::iterator,SameViewPred>",,0x00511640,0x007b98c0,0x00511640
+6601,function,"std::_Find_if<std::_Tree<?>::const_iterator,GUI::MovieViewEquals>",,0x00511640,0x007b98c0,0x00511640
 6602,function,"std::_Uninit_copy<wchar_t*,wchar_t*>",,0x00511700,0x00454660,0x00511700
 6603,function,GUI::ScaleformManager::FindMovie,,0x00511730,0x007b9980,0x00511730
 6604,function,GUI::ScaleformManager::HasMovie,,0x005117c0,0x007b9a10,0x005117c0
 6605,function,GPtr<GRefCountBase>::~GPtr,,0x005117e0,0x007b9a30,0x005117e0
-6606,function,GuiMovieSet::FindByView,,0x00511810,0x007b9a60,0x00511810
+6606,function,"std::find_if<std::_Tree<?>::const_iterator,GUI::MovieViewEquals>",,0x00511810,0x007b9a60,0x00511810
 6607,function,GUI::ScaleformManager::SetRunning,,0x005118c0,0x007b9b10,0x005118c0
 6608,function,GUI::ScaleformManager::StopMovie,,0x00511940,0x007b9b90,0x00511940
 6609,function,GUI::ScaleformManager::HideMovie,,0x00511990,0x007b9be0,0x00511990
@@ -6616,9 +6616,9 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 6615,function,"std::map<ECString,GFxMovieDef*>::_Erase",,0x00511e00,0x007ba050,0x00511e00
 6616,function,"std::map<ECString,GPtr<GFxMovieView>>::_Erase",,0x00511e90,0x007ba0e0,0x00511e90
 6617,function,"std::_Tree<std::map<std::wstring,?>>::_Ubound",,0x00511f30,0x004657d0,0x00511f30
-6618,function,GuiMovieSet::DeleteAll,,0x00512000,0x007ba180,0x00512000
+6618,function,DefaultSet<GuiMovie*>::DeleteAll,,0x00512000,0x007ba180,0x00512000
 6619,function,ECBase::ECDynArray<GuiMovie*>::Back,,0x005120a0,0x004fd810,0x005120a0
-6620,function,GuiMovieSet::Find,,0x00512100,0x007ba220,0x00512100
+6620,function,DefaultSet<GuiMovie*>::Find,"One member template with 7122 (0x00528A30), instantiated in each unit: the bodies are the same 72 instructions apart from call targets and share the EH handler 0x00A81F38, whose unwind destroys a by-value GPtr<GFxMovieView> key (0x005109E0); the set's comparator (LayerLess) is left out of the template arguments (decomp-agent batch 7, 2026-12-08).",0x00512100,0x007ba220,0x00512100
 6621,function,std::vector<wchar_t>::erase,,0x005121d0,0x00454a90,0x005121d0
 6622,function,std::vector<Elem16>::erase,,0x00512240,0x0063b050,0x00512240
 6623,function,GUI::ScaleformManager::RegisterHandler_StopMovieMessage,,0x005122a0,0x007ba2f0,0x005122a0
@@ -7112,15 +7112,15 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 7111,function,Eclipse::IGraphicsInternal::DrawMixGui,,0x00528090,0x0072ef20,0x00528090
 7112,function,GuiMovieRef::GuiMovieRef,,0x00528100,0x0072ef90,0x00528100
 7113,function,Eclipse::IGraphicsInternal::CreateModelNodeFromNames,,0x00528170,0x0072f000,0x00528170
-7114,function,GuiMovieSet::Advance,,0x00528380,0x0072f210,0x00528380
-7115,function,"std::_Find<?,?>",,0x005283e0,0x0072f270,0x005283e0
+7114,function,DefaultSet<GuiMovieEntry>::Next,,0x00528380,0x0072f210,0x00528380
+7115,function,"std::_Find_if<std::_Tree<?>::const_iterator,Eclipse::SameMovie>",,0x005283e0,0x0072f270,0x005283e0
 7116,function,Eclipse::IGraphicsInternal::ApplyLightQuality,,0x00528450,0x0072f2e0,0x00528450
 7117,function,Eclipse::IGraphicsInternal::SaveScreenshots,,0x005284e0,0x0072f370,0x005284e0
 7118,function,Eclipse::IGraphicsInternal::DisplayMovies,,0x00528640,0x0072f4d0,0x00528640
 7119,function,Eclipse::IGraphicsInternal::DrawGuiMovies,,0x005287b0,0x0072f640,0x005287b0
-7120,function,"std::find<?,?>",,0x00528890,0x0072f720,0x00528890
+7120,function,"std::find_if<std::_Tree<?>::const_iterator,Eclipse::SameMovie>","VC8's checked find_if over the GuiMovieEntry set: copies the predicate by value (AddRef), calls the unchecked _Find_if 0x005283E0, releases the copy; only caller DefaultSet<GuiMovieEntry>::Find 0x00528A30. The predicate's operator() is inlined, so its name Eclipse::SameMovie is DAODecomp's, INFERRED (decomp-agent batch 7, 2026-12-08).",0x00528890,0x0072f720,0x00528890
 7121,function,Eclipse::UpdateAndRenderLoadingGUITask::Execute,,0x00528940,0x0072f7d0,0x00528940
-7122,function,GuiMovieSet::Find,,0x00528a30,0x0072f8c0,0x00528a30
+7122,function,DefaultSet<GuiMovieEntry>::Find,,0x00528a30,0x0072f8c0,0x00528a30
 7123,function,Eclipse::IGraphicsInternal::DestroyRegisteredObjects,,0x00528b00,0x0072f990,0x00528b00
 7124,function,Eclipse::IGraphicsInternal::EndFrame,,0x00528bb0,0x0072fa40,0x00528bb0
 7125,function,GuiMovieEntry::~GuiMovieEntry,,0x00528f30,0x0072fdc0,0x00528f30
@@ -7130,7 +7130,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 7129,function,std::_Tree<?>::_Erase,,0x00529040,0x0072fed0,0x00529040
 7130,function,,,0x005290e0,0x0072ff70,0x005290e0
 7131,function,,,0x005293b0,0x00730240,0x005293b0
-7132,function,,,0x005293d0,0x00730260,0x005293d0
+7132,function,DefaultSet<GuiMovieEntry>::Erase,,0x005293d0,0x00730260,0x005293d0
 7133,function,"std::map<?,?>::erase",,0x00529440,0x007302d0,0x00529440
 7134,function,Eclipse::IGraphicsInternal::RegisterObject,,0x00529510,0x007303a0,0x00529510
 7135,function,Eclipse::IGraphicsInternal::AddOffscreenScene,,0x00529520,0x007303b0,0x00529520
@@ -7149,11 +7149,11 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 7148,function,GuiMovieEntry::GuiMovieEntry,,0x0052a400,0x00731290,0x0052a400
 7149,function,Eclipse::IGraphicsInternal::UpdateFrame,,0x0052a470,0x00731300,0x0052a470
 7150,function,Eclipse::IGraphicsInternal::RenderFrame,,0x0052a600,0x00731490,0x0052a600
-7151,function,GuiMovieSet::~GuiMovieSet,,0x0052a7b0,0x00731640,0x0052a7b0
+7151,function,std::multiset<GuiMovieEntry>::~multiset,,0x0052a7b0,0x00731640,0x0052a7b0
 7152,function,"std::_Copy_opt<GuiMovieEntry*,GuiMovieEntry*>",,0x0052a7f0,0x00731680,0x0052a7f0
 7153,function,"std::_Copy_backward_opt<?*,?*>",,0x0052a860,0x007316f0,0x0052a860
-7154,function,DefaultSet<?>::DefaultSet,,0x0052a8d0,0x00731760,0x0052a8d0
-7155,function,DefaultSet<?>::~DefaultSet,,0x0052a980,0x00731810,0x0052a980
+7154,function,DefaultSet<GuiMovieEntry>::DefaultSet,,0x0052a8d0,0x00731760,0x0052a8d0
+7155,function,DefaultSet<GuiMovieEntry>::~DefaultSet,,0x0052a980,0x00731810,0x0052a980
 7156,function,std::_Tree<?>::_Buynode,,0x0052aa20,0x007318b0,0x0052aa20
 7157,function,,,0x0052aaa9,0x00731939,0x0052aaa9
 7158,function,"std::_Copy_opt<?*,?*>",,0x0052aac0,0x00731950,0x0052aac0
@@ -7182,7 +7182,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 7181,function,std::vector<?>::erase,,0x0052b370,0x007321f0,0x0052b370
 7182,function,"stdext::_Unchecked_move_backward<?*,?*>","Its bytes are stdext::_Unchecked_move_backward's (and std::_Move_backward's, the same code) as VC8 compiles them for an element with an out-of-line copy; std::copy_backward's are other code of the same length. Compiled and compared 2026-11-20 (decomp-agent asked: every model's copy_backward was 2 bytes off). Was named std::_Copy_backward<?*,?*>.",0x0052b3d0,0x00732250,0x0052b3d0
 7183,function,std::vector<?>::_Ufill,,0x0052b400,0x00732280,0x0052b400
-7184,function,std::_Tree<?>::insert,,0x0052b440,0x007322c0,0x0052b440
+7184,function,DefaultSet<GuiMovieEntry>::Insert,,0x0052b440,0x007322c0,0x0052b440
 7185,function,std::vector<?>::_Ucopy,,0x0052b460,0x007322e0,0x0052b460
 7186,function,Eclipse::IGraphicsInternal::AddGuiMovie,,0x0052b490,0x00732310,0x0052b490
 7187,function,std::vector<GuiMovieEntry>::_Insert_n,,0x0052b5c0,0x00732440,0x0052b5c0
