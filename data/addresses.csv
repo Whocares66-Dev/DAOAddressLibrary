@@ -7222,7 +7222,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 7221,function,Math::FastSqrt,,0x0052cff0,0x00733e70,0x0052cff0
 7222,function,GraphicsStructures::SpeedTreeWorld::GetWindByFraction,,0x0052d060,0x00733ee0,0x0052d060
 7223,function,GraphicsStructures::SpeedTreeWorld::WindProxy::UpdateWind,,0x0052d0e0,0x00733f60,0x0052d0e0
-7224,function,GraphicsStructures::SpeedTreeModel::LodMeshArray::GetAt,,0x0052d100,0x00733f80,0x0052d100
+7224,function,FixedArray<Graphics::Batch*>::At,"if (index < count) return &data[index]; else return &s_default (0x00C3180C): the FixedArray accessor for the Batch* instantiation, whose default the inlined accessor shares (decomp-agent batch 26, re-read 2026-12-08)",0x0052d100,0x00733f80,0x0052d100
 7225,function,Physics::ISimulatable::~ISimulatable,,0x0052d120,0x00733fa0,0x0052d120
 7226,function,Physics::ISimulatable::`scalar deleting destructor',,0x0052d130,0x00733fb0,0x0052d130
 7227,function,Physics::ISimulatableNode::~ISimulatableNode,,0x0052d150,0x00733fd0,0x0052d150
@@ -100523,7 +100523,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 100522,data,GraphicsStructures::SpeedTreeModel::UpdateAlphaMultiplier::s_transparentCategory,"uint64 (8 bytes, 0x00C31800-0x00C31807, low word here and high word = 100523): the render-category mask of L'transparent' (0x00AE7D94) looked up by 0x004F6660 on the first call of SpeedTreeModel::UpdateAlphaMultiplier 0x0052cc60 (0x0052cce7, 0x0052cced) and used to add or remove the class on the branch material (+0xd28).",0x00c31800,0x00c22f10,0x00c31800
 100523,data,,,0x00c31804,0x00c22f14,0x00c31804
 100524,data,GraphicsStructures::SpeedTreeModel::UpdateAlphaMultiplier::s_guard,Init guard of the s_transparentCategory static (bit 0),0x00c31808,0x00c22f18,0x00c31808
-100525,data,GraphicsStructures::SpeedTreeModel::LodMeshArray::s_default,"Null pointer returned by LodMeshArray::GetAt 0x0052d100 for an index at or past the count (0x0052d109); also the fallback in DrawLeafInstance 0x0052de10, CreateLeafCardLodMeshes 0x00530960, CreateLeafMeshLodMeshes 0x00535a80 and BuildIndexBuffers 0x00536e80.",0x00c3180c,0x00c22f1c,0x00c3180c
+100525,data,FixedArray<Graphics::Batch*>::s_default,"The Batch* array's default element (a null pointer), answered by FixedArray<Graphics::Batch*>::At 0x0052D100 for an index at or past the count (0x0052D109); the inlined accessor uses it too in SpeedTreeModel's DrawLeafInstance 0x0052DE10, CreateLeafCardLodMeshes 0x00530960 (0x005309F7, where the driver's CreateBatch result, slot 25, is stored at 0x00530A0D), CreateLeafMeshLodMeshes 0x00535A80 and BuildIndexBuffers 0x00536E80 (decomp-agent batch 26, re-read 2026-12-08)",0x00c3180c,0x00c22f1c,0x00c3180c
 100526,data,ECBase::ECDynArray<GraphicsStructures::SpeedTreeWorld::WindProxy*>::s_default,Null pointer fallback for the world's wind-proxy array (world+0x10): SpeedTreeWorld::UpdateWindProxies 0x005324e0 (0x0053251a) then calls 0x0052d0e0 on each element; element type INFERRED from the function and class names.,0x00c31810,0x00c22f20,0x00c31810
 100527,data,SpeedTree::QuaternionFromAngles::s_axisZ2,"Function-static unit axis Z (0,0,1) of SpeedTree::QuaternionFromAngles (0x0052E6D0); Quaternion::FromYawPitchRoll (0x004EE200) has its own at 0xc30260 / 0xc1e870 / 0xc1eed0",0x00c31820,0x00c22f30,0x00c31820
 100528,data,,,0x00c31824,0x00c22f34,0x00c31824
