@@ -10402,7 +10402,7 @@ address,what,value,why
 0x004D1F80,signature,void __thiscall f(void* this),ecx read at 0x004D1F81; 0x004D1F80
 0x004D2610,signature,void* __cdecl f(void),"plain ret, no args; caller 0x00413E10; 0x004D2610"
 0x0053AB10,signature,"void __thiscall f(void* this, float brightness, float contrast, float gamma)",ret 0xc; the driver is D3DGraphicsDriverManager slot 7's result; 0x0053AB10
-0x005C6430,signature,"void __thiscall f(void* this, float dt)",ret 4; the caller 0x005D7824 sets ecx (the observer singleton from 0x00455BF0); ecx unread
+0x005C6430,signature,"void __thiscall f(void* this, float dt)",ret 4; the caller 0x005D7824 sets ecx to SmartData::TokenManager::Get() (0x00455BF0); ecx unread
 0x005D4A50,signature,void* __cdecl f(void),"plain ret, no args; 0x005D4A50"
 0x005D5020,signature,"void* __thiscall f(void* this, float* out)","ret 4, ecx passed on to 0x005D5000; 0x005D5020"
 0x005D5290,signature,bool __thiscall f(void* this),ecx read at 0x005D52C4; returns true (eax=edi+2 with edi=-1 at 0x005D542C); caller 0x005D6AA5
