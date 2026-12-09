@@ -4956,7 +4956,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 4955,function,Math::Plane::SetFromPointNormal,,0x004d4450,0x00837760,0x004d4450
 4956,function,Math::Plane::SetFromNormalDistance,,0x004d44a0,0x008377b0,0x004d44a0
 4957,function,Math::Vector4f::CopyXYZ,"Copies x, y, z (12 bytes) from the argument into this with fld/fstp, leaves +0xC alone, returns this. Its 54 calls from 27 functions all write a 16-byte vector: 24 of the callers have 16-aligned frames (and esp,0xFFFFFFF0) and pass a stack slot as this, and EC::ChunkManager::GetRoomBoundsMin/Max and MovementPath::GetWaypoint pass their hidden return slot (mov ecx,esi); the sources are 12-byte triples. So the owner is the 4-vector, which the bytes prove; that it is a member and not a converting constructor or free function is INFERRED. It was Vector3::CopyXYZ until 2026-12-08 (decomp-agent; Vector3::Equals/NotEquals, which take real 12-byte objects, stay Vector3)",0x004d4580,0x00818210,0x004d4580
-4958,function,Vector3::FromVector4Homogeneous,,0x004d45a0,0x00818230,0x004d45a0
+4958,function,Vector3f::FromVector4Homogeneous,"Divides the argument by its w into a temporary (VectorUA4f copy 0x00933D70, DivideByW 0x004D4E10) and copies x, y, z into this; returns this. this is a 16-byte array element: both callers, ObjectNodeEmitterBlueprint::FinishLoading (0x0056220A) and ModelHierarchyReader::ReadSpawnVolumeMeshData (0x0058FAA3), pass the result of the 16-byte At 0x005728B0 on an array they sized with SetSize 0x0053F400 (0x00561F3B, 0x0058FA3A), whose SetCapacity 0x0053F150 builds the elements with Vector3f's constructor 0x00451950. It was Vector3::FromVector4Homogeneous until 2026-12-08; Vector3f is itself an INFERRED type name (decomp-agent)",0x004d45a0,0x00818230,0x004d45a0
 4959,function,Endian::SwapVector3,,0x004d45e0,0x00818270,0x004d45e0
 4960,function,Endian::SwapVector3Array,,0x004d45f0,0x008182c0,0x004d45f0
 4961,function,Endian::SwapVector4Array,,0x004d4620,0x0080c870,0x004d4620
@@ -7687,7 +7687,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 7686,function,"std::copy_backward<?*,?*>",,0x0053f320,0x006b6440,0x0053f320
 7687,function,GraphicsStructures::SpriteParticle::GetPercentLifeElapsed,,0x0053f380,0x00771390,0x0053f380
 7688,function,GraphicsStructures::Array<Math::Vector4f>::Array,,0x0053f3d0,0x00701030,0x0053f3d0
-7689,function,GraphicsStructures::Array<Math::Vector4f>::SetSize,,0x0053f400,0x007009d0,0x0053f400
+7689,function,GraphicsStructures::Array<Vector3f>::SetSize,"Grows through 0x0053F150 (Array<Vector3f>::SetCapacity, which builds its elements with Vector3f's constructor 0x00451950) when count passes the capacity at +8, frees at count 0, sets the count at +4. It was Array<Math::Vector4f>::SetSize until 2026-12-08: the SetCapacity it calls is the Vector3f instantiation's (2026-12-08, from decomp-agent's FromVector4Homogeneous question)",0x0053f400,0x007009d0,0x0053f400
 7690,function,GraphicsStructures::SpawnVolumeMesh::Sample,,0x0053f440,0x0077b0e0,0x0053f440
 7691,function,GraphicsStructures::ObjectNodeEmitter::Birth,,0x0053f980,0x0077b620,0x0053f980
 7692,function,std::vector<?>::size,,0x0053fd40,0x0077b9e0,0x0053fd40
