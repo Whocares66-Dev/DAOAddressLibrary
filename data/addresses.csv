@@ -4955,7 +4955,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 4954,function,Math::Plane::IntersectSegment,,0x004d4300,0x00837610,0x004d4300
 4955,function,Math::Plane::SetFromPointNormal,,0x004d4450,0x00837760,0x004d4450
 4956,function,Math::Plane::SetFromNormalDistance,,0x004d44a0,0x008377b0,0x004d44a0
-4957,function,Vector3::CopyXYZ,,0x004d4580,0x00818210,0x004d4580
+4957,function,Math::Vector4f::CopyXYZ,"Copies x, y, z (12 bytes) from the argument into this with fld/fstp, leaves +0xC alone, returns this. Its 54 calls from 27 functions all write a 16-byte vector: 24 of the callers have 16-aligned frames (and esp,0xFFFFFFF0) and pass a stack slot as this, and EC::ChunkManager::GetRoomBoundsMin/Max and MovementPath::GetWaypoint pass their hidden return slot (mov ecx,esi); the sources are 12-byte triples. So the owner is the 4-vector, which the bytes prove; that it is a member and not a converting constructor or free function is INFERRED. It was Vector3::CopyXYZ until 2026-12-08 (decomp-agent; Vector3::Equals/NotEquals, which take real 12-byte objects, stay Vector3)",0x004d4580,0x00818210,0x004d4580
 4958,function,Vector3::FromVector4Homogeneous,,0x004d45a0,0x00818230,0x004d45a0
 4959,function,Endian::SwapVector3,,0x004d45e0,0x00818270,0x004d45e0
 4960,function,Endian::SwapVector3Array,,0x004d45f0,0x008182c0,0x004d45f0
