@@ -14242,7 +14242,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 14241,function,CScriptEvent::CScriptEvent,,0x0069bac0,0x0058cdd0,0x0069bac0
 14242,function,CScriptEvent::CScriptEvent,,0x0069bb30,0x0058ce40,0x0069bb30
 14243,function,CScriptEvent::Equals,,0x0069bba0,0x0058ceb0,0x0069bba0
-14244,function,"ECBase::ECString::ECString(const std::basic_string<wchar_t,std::char_traits<wchar_t>,ECMemory::StringAllocator<wchar_t>>&)","ret 4: copies a pool string into this through basic_string's copy constructor 0x004C2510 (the argument is DAODecomp's ECBase::PoolString, ECString's base); ScriptArray copies a resource-name element with it. A second, unfolded ECString constructor, byte-identical under this name (DAODecomp, 2026-12-02).",0x0069bbd0,0x0058cee0,0x0069bbd0
+14244,function,CScriptEvent::ResourceName::ResourceName,"Inferred resource-name copy. In the CScriptEvent run between Equals and WriteToResGFF, this 19-byte wrapper calls the string copy at 0x004C2510. VC8 emits that exact implicit copy for CScriptEvent::ResourceName in the event object. The only two GOG calls, 0x00A2EE7F and 0x00A2FA5A, copy VM resource elements. Ordinary strings use 0x004C2510 directly. The construction from ECString and the copy fold together. Checked 2026-12-11.",0x0069bbd0,0x0058cee0,0x0069bbd0
 14245,function,std::_Allocate<std::wstring>,,0x0069bbf0,0x007fbdf0,0x0069bbf0
 14246,function,CScriptEvent::WriteToResGFF,,0x0069bc60,0x0058cf00,0x0069bc60
 14247,function,CScriptEvent::ReadFromResGFF,,0x0069bcd0,0x0058cf70,0x0069bcd0
@@ -32512,8 +32512,8 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 32511,function,CVirtualMachine::StackPushObject,,0x00a2d980,0x00822110,0x00a2d980
 32512,function,CVirtualMachine::RunDebugSession,,0x00a2d9c0,0x00822150,0x00a2d9c0
 32513,function,ECBase::ECDynArray<char>::At,,0x00a2da80,0x00822210,0x00a2da80
-32514,function,"ECBase::ECDynArray<std::basic_string<wchar_t,std::char_traits<wchar_t>,ECMemory::StringAllocator<wchar_t>>*>::At",,0x00a2dab0,0x00822240,0x00a2dab0
-32515,function,ECBase::ECDynArray<ECBase::ECString*>::At,,0x00a2dae0,0x00822270,0x00a2dae0
+32514,function,ECBase::ECDynArray<ECBase::ECString*>::At,"String-array accessor inferred from LOADCUTSCENE at 0x0066D496 and ReadArrayElement at 0x00A2F9CB. Both copy the selected string through 0x004C2510. The fallback at 0x00A2DAD6 differs from the resource array's. Both arrays use DeleteAll at 0x00A2E710, reproduced with ECString and its ResourceName derivative. Checked 2026-12-11.",0x00a2dab0,0x00822240,0x00a2dab0
+32515,function,ECBase::ECDynArray<CScriptEvent::ResourceName*>::At,"Resource-array accessor. ReadArrayElement calls it at 0x00A2FA4E and copies the result at 0x00A2FA5A through 0x0069BBD0. WriteArrayElement uses the same copy at 0x00A2EE7F. Distinct fallback proven at 0x00A2DB06, element type inferred from the CScriptEvent copy and the folded deletion loop. Checked 2026-12-11.",0x00a2dae0,0x00822270,0x00a2dae0
 32516,function,ScriptStackValue::ScriptStackValue,,0x00a2db10,0x008222a0,0x00a2db10
 32517,function,"std::_Fill<char*,char>",,0x00a2db30,0x008222c0,0x00a2db30
 32518,function,"std::_Copy_backward_opt<char*,char*>",,0x00a2db50,0x00477510,0x00a2db50
@@ -101307,7 +101307,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 101306,data,ScriptCommand::GETPLOTSUMMARY::g_plotSummaryOpenTag,,0x00c34b64,0x00c1df8c,0x00c34b64
 101307,data,,,0x00c34b78,0x00c1dfa0,0x00c34b78
 101308,data,ScriptCommand::GETPLOTSUMMARY::s_guard,"dword of guard bits: bit 0 for g_plotSummaryOpenTag, bit 1 for g_plotSummaryCloseTag (constructed on first use)",0x00c34b80,0x00c1dfa8,0x00c34b80
-101309,data,"ECBase::ECDynArray<std::basic_string<wchar_t,std::char_traits<wchar_t>,ECMemory::StringAllocator<wchar_t>>*>::s_default","Out-of-range element ECDynArray<pool string*>::At 0x00A2DAB0 returns (0x00A2DAD6). The script VM's string arrays: ReadArrayElement copies an element with the pool string's own copy constructor 0x004C2510 (0x00A2F9D7), where a resource element goes through ECString's converting constructor 0x0069BBD0; the same source converted two ways means two destination types, so this array is not the ECString one (103125). Element type INFERRED from those copies; that the two arrays differ is PROVEN by their two defaults (decomp-agent batch 5, checked 2026-12-08).",0x00c34b84,0x00c1dfd0,0x00c34b84
+101309,data,ECBase::ECDynArray<ECBase::ECString*>::s_default,"Out-of-range element returned at 0x00A2DAD6 by the VM string-array accessor 0x00A2DAB0 (ID 32514). Address proven, type inferred from the callers. Checked 2026-12-11.",0x00c34b84,0x00c1dfd0,0x00c34b84
 101310,data,ECBase::ECDynArray<CGameEffect*>::s_default,,0x00c34b88,0x00c1dfd8,0x00c34b88
 101311,data,ECBase::ECDynArray<Command*>::s_default,,0x00c34b8c,0x00c1dfdc,0x00c34b8c
 101312,data,ScriptCommand::READINIENTRY::g_skipCharGenKey,It was g_skipCharGenKey (decomp-agent): Function-local static ECBase::ECString in ScriptCommand::READINIENTRY (0x00674E90) guarded by 0x00C34BC8 bit 2 with atexit dtor 0x00AD6E00 (2026-11-26),0x00c34b90,0x00c1dfe0,0x00c34b90
@@ -103123,7 +103123,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 103122,data,,,0x00c4be0c,,0x00c4be0c
 103123,data,,,0x00c4be28,,0x00c4be28
 103124,data,ECBase::ECDynArray<char>::s_default,"4-byte (one byte read) default returned by ECDynArray<char>::At 0x00a2da80 for an out-of-range index (mov eax,0xc4be44 at 0x00a2daa2); the element is 1 byte (index added unscaled).",0x00c4be44,0x00c2584c,0x00c4be44
-103125,data,ECBase::ECDynArray<ECBase::ECString*>::s_default,"Out-of-range element ECDynArray<ECString*>::At 0x00A2DAE0 returns (0x00A2DB06): the script VM's resource-name arrays, whose elements ReadArrayElement copies through ECString's converting constructor 0x0069BBD0 (0x00A2FA5A). It was named s_default2 of the same type as 101309; one instantiation has one static, so the two At bodies are two element types (decomp-agent batch 5, checked 2026-12-08).",0x00c4be48,0x00c25850,0x00c4be48
+103125,data,ECBase::ECDynArray<CScriptEvent::ResourceName*>::s_default,"Out-of-range element returned at 0x00A2DB06 by the VM resource-array accessor 0x00A2DAE0 (ID 32515). Address proven, type inferred from the callers. Checked 2026-12-11.",0x00c4be48,0x00c25850,0x00c4be48
 103126,data,,,0x00c4be4c,0x00c25854,0x00c4be4c
 103127,data,CNetLayer::GetHostAddressPortString::s_text,std::wstring (0x1C) function-static that holds the host address and port text CNetLayer::GetHostAddressPortString builds and returns; atexit 0x00AD9340 named by the exe's own symbol.,0x00c4be68,0x00c25870,0x00c4be68
 103128,data,,,0x00c4be6c,0x00c25874,0x00c4be6c
