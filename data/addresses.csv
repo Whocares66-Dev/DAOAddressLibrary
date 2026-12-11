@@ -7655,8 +7655,8 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 7654,function,GraphicsStructures::Array<?>::operator[],"No bounds check, the data pointer at +0 (add eax,[ecx]), 0x50-byte elements: GraphicsStructures::Array's operator[], not ECDynArray's At (whose first pointer is at +4). FillSplats calls it on SplatObject's Array (ObjectNodeEmitter +0x4D8, then +0xC). It was named ECBase::ECDynArray<?>::At (decomp-agent, read 2026-11-24)",0x0053dd10,0x00770ec0,0x0053dd10
 7655,function,GraphicsStructures::Array<?>::operator[],"The same template's operator[] for 0xC-byte elements (mov ecx,[ecx], index*12), its this a local built by Array<?>::Array (0x0053F220). It was named ECBase::ECDynArray<?>::At (decomp-agent, read 2026-11-24)",0x0053dd20,0x00779fb0,0x0053dd20
 7656,function,Math::Vector4f::UnitZW,,0x0053dd30,0x006cdd10,0x0053dd30
-7657,function,Math::Vector4f::Saturate,,0x0053dd70,0x00770d30,0x0053dd70
-7658,function,Math::Vector4f::Scaled,,0x0053dec0,0x00770e80,0x0053dec0
+7657,function,Math::PointUA4f::Saturate,INFERRED type. Clamps four floats in place on the same color that FillSplats passes to Scaled at 0x54025D.,0x0053dd70,0x00770d30,0x0053dd70
+7658,function,Math::PointUA4f::Scaled,INFERRED type. Four x87 products into caller storage. FillSplats calls at 0x54025D and SampleVector4Track at 0x811B93 and 0x811BBB.,0x0053dec0,0x00770e80,0x0053dec0
 7659,function,RandomUnitFloat,,0x0053def0,0x004a9870,0x0053def0
 7660,function,RandomSignedUnitFloat,,0x0053df30,0x004a98b0,0x0053df30
 7661,function,RandomBelow,,0x0053df70,0x004a98f0,0x0053df70
@@ -21888,9 +21888,9 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 21887,function,GraphicsStructures::ExportValue::AccumulateWeightedFloat,,0x00810e30,0x00a65870,0x00810e30
 21888,function,GraphicsStructures::ExportValue::AddScaledFloat,,0x00810e70,0x00a658b0,0x00810e70
 21889,function,GraphicsStructures::ExportValue::GetNeutralFloat,,0x00810e90,0x00a658d0,0x00810e90
-21890,function,Math::VectorUA4f::Add,,0x00810ea0,0x00487f20,0x00810ea0
-21891,function,Math::Vector4f::DividedByScalar,,0x00810ed0,0x00a658e0,0x00810ed0
-21892,function,Math::Vector4f::Scaled_cdecl,,0x00810f10,0x00487f50,0x00810f10
+21890,function,Math::PointUA4f::Add,INFERRED type. Four x87 sums into caller storage. Combines Scaled results at 0x811BC2 and Scaled_cdecl results at 0x844B7F.,0x00810ea0,0x00487f20,0x00810ea0
+21891,function,Math::PointUA4f::DividedByScalar,INFERRED type. Four x87 products by reciprocal. AccumulateWeightedVector4 passes the result of Scaled_cdecl at 0x810FAC then adds the quotient at 0x810FB9.,0x00810ed0,0x00a658e0,0x00810ed0
+21892,function,Math::PointUA4f::Scaled_cdecl,INFERRED type. Four x87 products into caller storage. UpdateColor scales the unaligned colors at 0xC39C98 and 0xC39CA8 via calls at 0x844B75 and 0x844B55.,0x00810f10,0x00487f50,0x00810f10
 21893,function,GraphicsStructures::ExportValue::AccumulateWeightedVector4,,0x00810f40,0x00a65920,0x00810f40
 21894,function,GraphicsStructures::ExportValue::AddScaledVector4,,0x00810fe0,0x00a659c0,0x00810fe0
 21895,function,GraphicsStructures::ExportValue::AccumulateWeightedVector3,,0x00811030,0x00a65a10,0x00811030
@@ -22919,14 +22919,14 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 22918,function,TexManager::TextureManager::ReleaseDeviceTexture,,0x00844fe0,0x00488070,0x00844fe0
 22919,function,TexManager::TextureManager::Shutdown,,0x00845020,0x00488150,0x00845020
 22920,function,TexManager::GetImageFormat,,0x008450a0,0x004881d0,0x008450a0
-22921,function,TexManager::ColorizeMipLevels,,0x00845190,0x004882c0,0x00845190
+22921,function,TexManager::TextureManager::ColorizeMipLevels,INFERRED owner. LoadTextureResource at 0x846D5C pushes the texture handle address and sets ECX to the manager before the call at 0x846D63. Callee returns with ret 4.,0x00845190,0x004882c0,0x00845190
 22922,function,TexManager::TextureManager::FindNameByTexture,,0x008453f0,0x004887d0,0x008453f0
 22923,function,TexManager::DDSResourceHelper::FreeResource,,0x008455e0,0x00489b50,0x008455e0
 22924,function,TexManager::TextureManager::FindCachedTexture,,0x00845600,0x0048a080,0x00845600
 22925,function,TexManager::TextureManager::MakeTextureHandle,"A TextureManager member: 0x008476EA call TextureManager::Get (0x008472C0), then mov ecx,eax and call here (0x008476F1); ret 0x14, five stack arguments. It was named TexManager::MakeTextureHandle (decomp-agent, read 2026-11-24)",0x008456d0,0x0048a150,0x008456d0
 22926,function,TexManager::TextureManager::LoadTGA,,0x00845820,0x0048a2a0,0x00845820
 22927,function,TexManager::TextureManager::LoadWithD3DX,,0x00845910,0x0048a390,0x00845910
-22928,function,,,0x00845a50,0x0048a4d0,0x00845a50
+22928,function,TexManager::TextureManager::PruneTextureCache,INFERRED. 0x6C5200 calls TextureManager::Get then passes the result in ECX at 0x6C5207. Looks up the missing texture via 0x845600 then prunes cache entries.,0x00845a50,0x0048a4d0,0x00845a50
 22929,function,TexManager::TextureManager::GetResourceTexture,,0x00845be0,0x0048a660,0x00845be0
 22930,function,TexManager::TextureManager::~TextureManager,,0x00845c30,0x0048a7b0,0x00845c30
 22931,function,TexManager::TextureManager::`scalar deleting destructor',,0x00845ce0,0x0048a860,0x00845ce0
@@ -69866,7 +69866,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 69865,data,,,0x00b2b46c,0x00ae4c18,0x00b2b46c
 69866,data,,,0x00b2b480,0x00ae4c2c,0x00b2b480
 69867,data,,,0x00b2b494,0x00ae4c40,0x00b2b494
-69868,data,TexManager::TGA::GetFormatInfo::s_formatInfo,"table of 2 records of 0x14 bytes {format enum 3 and 4; 4; 4 or 3 bytes per pixel; 0; 0}: the TGA reader's format info, 32-bit then 24-bit (INFERRED). GetFormatInfo (0x0084C490) returns the first for one predicate and the second (and eax, 0xB2B4C0 at 0x0084C4B7) for the other",0x00b2b4ac,0x00ae4c58,0x00b2b4ac
+69868,data,TexManager::TGA::GetFormatInfo::s_formatInfo,Two 0x14-byte entries in source bytes per pixel / destination bytes per pixel / format / two zero dwords order. 0x84C430 checks 24 bpp and selects {3 4 4 0 0} at 0xB2B4AC. 0x84C460 checks 32 bpp and selects {4 4 3 0 0} at 0xB2B4C0. Field names INFERRED.,0x00b2b4ac,0x00ae4c58,0x00b2b4ac
 69869,data,,,0x00b2b4c0,0x00ae4c6c,0x00b2b4c0
 69870,data,TexManager::FillTGADataOp::vftable,,0x00b2b4d8,0x00ae4c84,0x00b2b4d8
 69871,data,FacialAnimation::FacialAnimationManager::vftable,,0x00b2b4ec,0x00ae48ac,0x00b2b4ec
