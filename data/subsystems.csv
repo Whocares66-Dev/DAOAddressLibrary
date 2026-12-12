@@ -4790,19 +4790,19 @@ id,subsystem,class,how
 4830,Resources,ECResMan::DirectorySource,name
 4831,Resources,ECResMan::DirectorySource,name
 4832,Resources,ECResMan::DirectorySource,name
-4833,ThirdParty:STL,std::vector<std::wstring>,name
+4833,ThirdParty:STL,std::vector<const ECBase::ECString>,name
 4834,ThirdParty:STL,std::vector<std::wstring>,owner
 4835,ThirdParty:STL,std::vector<std::wstring>,owner
 4836,Resources,ECResMan::DirectorySource,name
-4837,ThirdParty:STL,std::vector<std::wstring>,name
-4838,ThirdParty:STL,std::vector<std::wstring>,name
+4837,ThirdParty:STL,std::vector<const ECBase::ECString>,name
+4838,ThirdParty:STL,std::vector<const ECBase::ECString>,name
 4839,Resources,ECResMan::DirectorySource,name
 4840,Resources,ECResMan::DirectorySource,name
 4841,Resources,ECResMan::DirectorySource,name
 4842,Resources,ECResMan::DirectorySource,name
 4843,Resources,ECResMan::DirectorySource,name
 4844,Core,"ECBase::ECHashMap<ECBase::ECString*,Resource*>",name
-4845,Resources,ECResMan::TypeList,name
+4845,Core,ECBase::ECDynArray<const ECBase::ECString>,name
 4846,Resources,ECResMan::DirectorySource,name
 4847,Resources,ECResMan::DirectorySource,name
 4848,Resources,ECResMan::DirectorySource,name
@@ -5396,8 +5396,8 @@ id,subsystem,class,how
 5446,Resources,ECResMan::NameList,name
 5447,Resources,ECResMan::ResourceSource,name
 5448,Resources,ECResMan::ResourceSource,name
-5449,ThirdParty:STL,std::vector<std::wstring>,name
-5450,Core,ECBase::ECDynArray<std::wstring>,name
+5449,ThirdParty:STL,std::vector<const ECBase::ECString>,name
+5450,Core,ECBase::ECDynArray<const ECBase::ECString>,name
 5451,Resources,ECResMan::NameList,name
 5452,Resources,ECResMan::ResourceSource,name
 5453,Resources,ECResMan::ResourceSource,name
@@ -13451,7 +13451,7 @@ id,subsystem,class,how
 13526,Scripting,ScriptCommand,name
 13527,Scripting,ScriptCommand,name
 13528,Game,ChunkPool<Command>,callers
-13529,Game,CommandPool,name
+13529,Game,ChunkPool<Command>,name
 13530,Scripting,CVirtualMachineCommands,name
 13531,Scripting,ScriptCommand,name
 13532,Scripting,ScriptCommand,name
@@ -13676,7 +13676,7 @@ id,subsystem,class,how
 13752,World,CCArea,name
 13753,ThirdParty:STL,"std::map<std::wstring,float>",name
 13754,World,CCModule,name
-13755,ThirdParty:STL,std::vector<float>,name
+13755,Core,ECBase::ECDynArray<float>,name
 13756,Core,ECBase::ECDynArray<CreatureTreeEntry>,name
 13757,Core,ECBase::ECDynArray<CCArea::StageEntry>,name
 13758,Core,ECBase::ECDynArray<PooledVfx>,name
@@ -14090,7 +14090,7 @@ id,subsystem,class,how
 14166,Game,CCObject,name
 14167,Game,CCObject,name
 14168,ThirdParty:STL,std::list<unsigned int>,name
-14169,Game,CommandPool,name
+14169,Game,ChunkPool<Command>,name
 14170,Core,Core::ListQueue<unsigned int>,name
 14171,Game,CCObject,name
 14172,Game,CCObject,name
@@ -15129,7 +15129,7 @@ id,subsystem,class,how
 15209,ThirdParty:STL,std::vector<SaveLoadProxy::SaveEntry>,name
 15210,Core,DefaultSet<int>,name
 15211,ThirdParty:STL,std::vector<?>,name
-15212,Core,ECBase::ECDynArray<void*>,name
+15212,Core,ECBase::ECDynArray<HeroInfo*>,name
 15213,Data,"SmartData::Attribute<ECBase::ECDynArray<HeroInfo*>,SmartData::IndexedPointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>",name
 15214,Core,ECBase::ECDynArray<?>,name
 15215,Save,SaveLoadProxy,name
@@ -32572,13 +32572,13 @@ id,subsystem,class,how
 32807,Game,CombatAnimTable,name
 32808,Game,CombatAnimTable,name
 32809,Game,CombatAnimTable,name
-32810,ThirdParty:STL,std::_Vector_const_iterator<?>,name
+32810,ThirdParty:STL,std,name
 32811,Game,CombatAnimTable,name
 32812,Game,CombatAnimTable,name
 32813,Game,CombatAnimTable,name
 32814,Game,CombatAnimTable,name
 32815,ThirdParty:STL,"std::map<?,?>",name
-32816,ThirdParty:STL,,string
+32816,ThirdParty:STL,std::vector<int>,name
 32817,ThirdParty:STL,"std::map<?,?>",name
 32818,ThirdParty:STL,"std::map<?,?>",name
 32819,Core,ECBase::ECDynArray<int>,name
@@ -32586,8 +32586,8 @@ id,subsystem,class,how
 32821,Game,CombatAnimTable,name
 32822,Game,CombatAnimTable,name
 32823,Game,CombatAnimTable,name
-32824,Game,CombatAnimTable,name
-32825,Game,CombatAnimTable,name
+32824,Game,CombatAnimPicker,name
+32825,Game,CombatAnimPicker,name
 32826,Game,CombatAnimTable,name
 32827,Game,CombatAnimTable,name
 32828,Game,CombatAnimTable,name

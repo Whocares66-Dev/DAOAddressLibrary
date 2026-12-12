@@ -4831,19 +4831,19 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 4830,function,ECResMan::DirectorySource::Remove,,0x004cf0c0,0x00810390,0x004cf0c0
 4831,function,ECResMan::DirectorySource::~DirectorySource,,0x004cf110,0x008103e0,0x004cf110
 4832,function,ECResMan::DirectorySource::GetSortRank,,0x004cf1b0,0x00810480,0x004cf1b0
-4833,function,std::vector<std::wstring>::_Insert_n,,0x004cf1c0,0x00810490,0x004cf1c0
+4833,function,std::vector<const ECBase::ECString>::_Insert_n,INFERRED const element type. The extension array's insert (0x004CF592) and resize (0x004E6956) both call this 0x1C-byte element insertion routine.,0x004cf1c0,0x00810490,0x004cf1c0
 4834,function,,,0x004cf3ad,0x0081067d,0x004cf3ad
 4835,function,,,0x004cf467,0x00810737,0x004cf467
 4836,function,ECResMan::DirectorySource::`scalar deleting destructor',,0x004cf500,0x008107d0,0x004cf500
-4837,function,std::vector<std::wstring>::insert,,0x004cf520,0x008107f0,0x004cf520
-4838,function,std::vector<std::wstring>::push_back,,0x004cf5e0,0x008108b0,0x004cf5e0
+4837,function,std::vector<const ECBase::ECString>::insert,INFERRED const element type. Called by the extension array's push_back at 0x004CF677 and calls _Insert_n at 0x004CF592.,0x004cf520,0x008107f0,0x004cf520
+4838,function,std::vector<const ECBase::ECString>::push_back,INFERRED const element type. FindOrAppend calls this push_back at 0x004D0080 and 0x004D00A8. Mutable ECString arrays use 0x0040AB40.,0x004cf5e0,0x008108b0,0x004cf5e0
 4839,function,ECResMan::DirectorySource::Scan,,0x004cf690,0x00810960,0x004cf690
 4840,function,ECResMan::DirectorySource::Rescan,,0x004cfb80,0x00810e50,0x004cfb80
 4841,function,ECResMan::DirectorySource::DirectorySource,,0x004cfc40,0x00810f10,0x004cfc40
 4842,function,ECResMan::DirectorySource::Reindex,,0x004cfd90,0x00811060,0x004cfd90
 4843,function,ECResMan::DirectorySource::Empty,,0x004cfdd0,0x008110a0,0x004cfdd0
 4844,function,"ECBase::ECHashMap<ECBase::ECString*,Resource*>::Insert",,0x004d0030,0x00811300,0x004d0030
-4845,function,ECResMan::TypeList::AddUnique,,0x004d0060,0x00811330,0x004d0060
+4845,function,ECBase::ECDynArray<const ECBase::ECString>::FindOrAppend,"INFERRED name and const element type. DirectorySource and ErfSource pass a lowercased extension. This method calls IndexOf (0x0051F550), then push_back on a miss. The array at ResourceSource +0x50 uses a separate default (0x00C2BE34). VC8 allocator<const T> stores T.",0x004d0060,0x00811330,0x004d0060
 4846,function,ECResMan::DirectorySource::CreateLoose,,0x004d00c0,0x00811390,0x004d00c0
 4847,function,ECResMan::DirectorySource::CreateTree,,0x004d0150,0x00811420,0x004d0150
 4848,function,ECResMan::DirectorySource::Add,,0x004d01e0,0x008114b0,0x004d01e0
@@ -5447,8 +5447,8 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 5446,function,ECResMan::NameList::Contains,,0x004e66d0,0x0083a510,0x004e66d0
 5447,function,ECResMan::ResourceSource::Close,,0x004e6740,0x0083ded0,0x004e6740
 5448,function,ECResMan::ResourceSource::Find,,0x004e6880,0x0083e010,0x004e6880
-5449,function,std::vector<std::wstring>::resize,,0x004e68c0,0x0083e060,0x004e68c0
-5450,function,ECBase::ECDynArray<std::wstring>::ECDynArray(unsigned int),,0x004e69f0,0x0083e190,0x004e69f0
+5449,function,std::vector<const ECBase::ECString>::resize,INFERRED const element type. The extension array constructor calls this resize at 0x004E6A41. Growth uses the same _Insert_n as insert (0x004CF1C0).,0x004e68c0,0x0083e060,0x004e68c0
+5450,function,ECBase::ECDynArray<const ECBase::ECString>::ECDynArray(unsigned int),INFERRED const element type. ResourceSource constructs the array at +0x50 (call at 0x004E6CB6). Its resize uses the same _Insert_n as the extension insertion path.,0x004e69f0,0x0083e190,0x004e69f0
 5451,function,ECResMan::NameList::Splice,,0x004e6a60,0x0083e200,0x004e6a60
 5452,function,ECResMan::ResourceSource::ListNames,,0x004e6a90,0x0083e230,0x004e6a90
 5453,function,ECResMan::ResourceSource::ResourceSource,,0x004e6c50,0x0083e3f0,0x004e6c50
@@ -13527,7 +13527,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 13526,function,ScriptCommand::REMOVEITEMVFX,"REMOVEITEMVFX: pops an object and an effect id; for an item, removes its effects of type 4 with that id (RemoveMatchingEffects on +0x70), with +0x75 set while it runs",0x006747f0,0x00560850,0x006747f0
 13527,function,ScriptCommand::REMOVEALLITEMVFXS,,0x006748e0,0x00560940,0x006748e0
 13528,function,ChunkPool<Command>::Acquire,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C34B8C ECDynArray<Command*>::s_default; 240 bytes; masked bytes = ChunkPool<CameraRigBehaviour>::Acquire. Was CommandPool::TakeFreeCommand (decomp-agent, 2026-12-03; masked bytes checked here)",0x006749a0,0x00560a00,0x006749a0
-13529,function,CommandPool::AllocateCommand,,0x00674a90,0x00560af0,0x00674a90
+13529,function,ChunkPool<Command>::AcquireAndInit,Calls Acquire at 0x00674AB4 and constructs Command at 0x00674AD1 on non-null storage. The same template as SubAction at 0x0073D470 reproduces all 89 bytes. All three callers pass the pool at handler +4.,0x00674a90,0x00560af0,0x00674a90
 13530,function,CVirtualMachineCommands::CopyGameDefinedStructure,,0x00674af0,0x00560b50,0x00674af0
 13531,function,ScriptCommand::SETAPPEARANCETYPE,,0x00674c80,0x00560ce0,0x00674c80
 13532,function,ScriptCommand::READINIENTRY,,0x00674e90,0x00560ef0,0x00674e90
@@ -13753,7 +13753,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 13752,function,CCArea::AddToObjectLists,"Adds an object to the area's lists by type, static (5, 8, 10, 12, 13, 15) or mobile (6, 7, 9), then into the list at +0x690 in x order (FindObjectIndexByX)",0x00682450,0x0056e0c0,0x00682450
 13753,function,"std::map<std::wstring,float>::operator[]",,0x00682500,0x0056e170,0x00682500
 13754,function,CCModule::GetLinkAreaMiniMaps,,0x006825e0,0x0056e2d0,0x006825e0
-13755,function,std::vector<float>::insert,,0x00682610,0x0056e300,0x00682610
+13755,function,ECBase::ECDynArray<float>::InsertAt,CCArea::GetNearestObjects and GetNearestObjectsToLocation insert squared distances here. The array inserts before a valid index or appends otherwise. It calls vector<float>::insert (ID 8205) or push_back (ID 8207) in all three builds (read 2026-12-12).,0x00682610,0x0056e300,0x00682610
 13756,function,ECBase::ECDynArray<CreatureTreeEntry>::Clear,"Checks bool release argument at [esp+0x30] (ret 4): erases and frees buffer if true, else resizes to 0 via 0x004E7D30; called by CCArea::SpatialQuerySphere at 0x00686F81.",0x00682690,0x0056e380,0x00682690
 13757,function,ECBase::ECDynArray<CCArea::StageEntry>::ECDynArray(unsigned int),,0x00682770,0x0056e460,0x00682770
 13758,function,ECBase::ECDynArray<PooledVfx>::ECDynArray(unsigned int),,0x006827e0,0x0056e4d0,0x006827e0
@@ -14167,7 +14167,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 14166,function,CCObject::UnregisterEventListener,,0x006983a0,0x005896d0,0x006983a0
 14167,function,CCObject::RemoveAttachedObject,,0x006983d0,0x00589700,0x006983d0
 14168,function,std::list<unsigned int>::pop_front,,0x00698400,0x00589730,0x00698400
-14169,function,CommandPool::ReleaseQueue,,0x00698420,0x00589750,0x00698420
+14169,function,ChunkPool<Command>::ReleaseQueue,The caller at 0x0069A1EA passes the handler pool and a command queue. Calls PopFront at 0x00698432 and ChunkPool<Command>::Release at 0x00698442 until empty. The template reproduces all 50 bytes.,0x00698420,0x00589750,0x00698420
 14170,function,Core::ListQueue<unsigned int>::PopFront,"Pops and returns the front id, or 0xFFFFFFFF when empty: size 0x007B51E0, front 0x00697BF0, pop 0x00698400, all on ecx. Its callers pass CCObject's projectile queue (GetProjectileQueue 0x006984F0, a ListQueue built by 0x004C5C60): RaiseProjectileLaunched 0x006985A8 and CSCommandHandler::ReleaseLookAtAndProjectiles 0x00745D97.",0x00698460,0x00589790,0x00698460
 14171,function,CCObject::IsEventEnabled,,0x00698490,0x005897c0,0x00698490
 14172,function,CCObject::GetProjectileQueue,,0x006984f0,0x00589820,0x006984f0
@@ -15210,7 +15210,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 15209,function,std::vector<SaveLoadProxy::SaveEntry>::insert,,0x006ce6f0,0x005bffe0,0x006ce6f0
 15210,function,DefaultSet<int>::Insert,SaveLoadProxy::GatherSaves calls this void wrapper at 0x006D0B13 and 0x006D0D67 in GOG and Steam and 0x005C23A3 and 0x005C25F7 in EA. It discards the return value of the tree insertion.,0x006ce7a0,0x005c00c0,0x006ce7a0
 15211,function,std::vector<?>::push_back,,0x006ce7c0,0x005c00e0,0x006ce7c0
-15212,function,ECBase::ECDynArray<void*>::InsertAt,,0x006ce860,0x005c0c30,0x006ce860
+15212,function,ECBase::ECDynArray<HeroInfo*>::InsertAt,"SaveLoadProxy::AddHero inserts a HeroInfo* here (GOG and Steam 0x006CEF86, EA 0x005C0826). The same body handles SaveFileInfo* and other four-byte elements. GOG and Steam have 22 direct calls, EA has 14 because eight unsigned int calls fold with ID 24129 instead (read 2026-12-12).",0x006ce860,0x005c0c30,0x006ce860
 15213,function,"SmartData::Attribute<ECBase::ECDynArray<HeroInfo*>,SmartData::IndexedPointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::Attribute",,0x006ce8e0,0x005c0180,0x006ce8e0
 15214,function,ECBase::ECDynArray<?>::ECDynArray(unsigned int),,0x006ce960,0x005c0200,0x006ce960
 15215,function,SaveLoadProxy::ClearHeroList,,0x006ce9d0,0x005c0270,0x006ce9d0
@@ -32808,13 +32808,13 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 32807,function,CombatAnimTable::GetColumnBitWidth,,0x00a3a260,0x0083ad30,0x00a3a260
 32808,function,CombatAnimTable::UnpackKey,,0x00a3a2e0,0x0083adb0,0x00a3a2e0
 32809,function,CombatAnimTable::PackKey,,0x00a3a340,0x0083ae10,0x00a3a340
-32810,function,std::_Vector_const_iterator<?>::operator+=,,0x00a3a370,0x0083ae40,0x00a3a370
+32810,function,"std::advance<std::_Vector_const_iterator<?>,int>",GOG/Steam 0x00A3A8E9 and EA 0x0083B219 push the distance and iterator address and call this cdecl helper. It reads two stack arguments and returns with plain ret. VC8 emits std::advance here for vector<int> and also shares these bytes with _Advance. GOG/Steam 0x0071CC39 also calls it.,0x00a3a370,0x0083ae40,0x00a3a370
 32811,function,CombatAnimTable::PackBitList,,0x00a3a3b0,0x0083ae80,0x00a3a3b0
 32812,function,CombatAnimTable::PackKeyFromLists,,0x00a3a440,0x0083af10,0x00a3a440
 32813,function,CombatAnimTable::PickRandomRow,,0x00a3a4a0,0x0083afd0,0x00a3a4a0
 32814,function,CombatAnimTable::PickRandomAnimation,,0x00a3a510,0x0083b040,0x00a3a510
 32815,function,"std::map<?,?>::_Insert",,0x00a3a540,0x00719020,0x00a3a540
-32816,function,,,0x00a3a740,0x0083b070,0x00a3a740
+32816,function,std::vector<int>::_Insert<std::_Vector_const_iterator<int>>,Called by ECBase::ECDynArray<int>::append at GOG/Steam 0x00A3AC76 and EA 0x0083B5A6. All 576 bytes match the VC8 forward iterator overload after relocation. EA shares this address with ID 16536. GOG and Steam have separate functions.,0x00a3a740,0x0083b070,0x00a3a740
 32817,function,"std::map<?,?>::insert",,0x00a3a980,0x0083b2b0,0x00a3a980
 32818,function,"std::map<?,?>::insert",,0x00a3aa40,0x0083b370,0x00a3aa40
 32819,function,ECBase::ECDynArray<int>::append,CombatAnimTable::Load calls it on integer row lists at GOG 0x00A3B8FF and EA 0x0083C22F. Both builds fold it with the MaterialParam* specialization. EA also folds it with the ability-list append (16542). The signed int VC8 body matches 130 bytes and all five call targets.,0x00a3ac00,0x0083b530,0x00a3ac00
@@ -32822,8 +32822,8 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 32821,function,CombatAnimTable::SplitKey,,0x00a3ad20,0x0083b650,0x00a3ad20
 32822,function,CombatAnimTable::ComputeColumnWidths,,0x00a3ae10,0x0083b740,0x00a3ae10
 32823,function,CombatAnimTable::ReadRowColumns,,0x00a3aef0,0x0083b820,0x00a3aef0
-32824,function,CombatAnimTable::PickNonRepeating,,0x00a3afe0,0x0083b910,0x00a3afe0
-32825,function,CombatAnimTable::PickAnimation,,0x00a3b0d0,0x0083ba00,0x00a3b0d0
+32824,function,CombatAnimPicker::PickNonRepeating,Reads the picker map at this+0x50 (GOG/Steam 0x00A3B01D and EA 0x0083B94D). CombatAnimTable ends at +0x50. CombatAnimPicker constructs the map there at GOG/Steam 0x007AAA80 and EA 0x0067BC20.,0x00a3afe0,0x0083b910,0x00a3afe0
+32825,function,CombatAnimPicker::PickAnimation,CSSubActionHandler::Swing passes the picker at this+0x60 (GOG/Steam 0x007A8A07 and EA 0x00679BA7). Calls CombatAnimPicker::PickNonRepeating at GOG/Steam 0x00A3B0F1 and EA 0x0083BA21.,0x00a3b0d0,0x0083ba00,0x00a3b0d0
 32826,function,CombatAnimTable::CombatAnimTable,,0x00a3b100,0x0083ba30,0x00a3b100
 32827,function,CombatAnimTable::~CombatAnimTable,,0x00a3b1a0,0x0083bad0,0x00a3b1a0
 32828,function,CombatAnimTable::Load,,0x00a3b240,0x0083bb70,0x00a3b240
@@ -100183,7 +100183,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 100182,data,ECResMan::Manager::s_manager,,0x00c2be28,0x00c2545c,0x00c2be28
 100183,data,,,0x00c2be2c,0x00c25460,0x00c2be2c
 100184,data,ECResMan::ResMan::SweepClosedSources::s_sweepSlice,"int rotating counter: ECResMan::ResMan::SweepClosedSources (0x004c6490) reads it, stores (value+1) mod 5 back at 0x004c64f0 and works on the slice it names; INFERRED from the 'div 5' at 0x004c64e9.",0x00c2be30,0x00c25464,0x00c2be30
-100185,data,ECBase::ECDynArray<std::wstring>::s_default,"std::wstring (0x1c bytes, built by the dynamic initializer 0x00acec50, atexit 0x00ad57c0) returned for an out-of-range index of the per-source type-name vector at ResMan source +0x54 by ECResMan::ResMan::IndexSourceByType (0x004c7c50) and UnindexSourceByType (0x004c6330).",0x00c2be34,0x00c25468,0x00c2be34
+100185,data,ECBase::ECDynArray<const ECBase::ECString>::s_default,INFERRED const element type. ResMan::IndexSourceByType and UnindexSourceByType use this 0x1C-byte fallback for ResourceSource's extension array at +0x50 (first pointer +0x54). Initialized at 0x00ACEC50 and destroyed at 0x00AD57C0. The mutable ECString array uses 0x00C1D23C.,0x00c2be34,0x00c25468,0x00c2be34
 100186,data,g_FileReadBytes,,0x00c2be50,0x00c25488,0x00c2be50
 100187,data,,,0x00c2be54,0x00c2548c,0x00c2be54
 100188,data,g_FileReadMicroseconds,,0x00c2be58,0x00c25490,0x00c2be58
