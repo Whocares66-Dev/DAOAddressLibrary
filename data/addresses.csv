@@ -2432,7 +2432,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 2431,function,Renderer::RemoveFrameBufferEffect,,0x00459d90,0x0089b160,0x00459d90
 2432,function,std::vector<Renderer::ShaderParameter>::erase,,0x00459db0,0x0089b180,0x00459db0
 2433,function,std::vector<Renderer::ShaderParameter>::_Tidy,,0x00459e20,0x0089b1f0,0x00459e20
-2434,function,std::vector<Renderer::ShaderParameter>::~vector,,0x00459e70,0x0089b240,0x00459e70
+2434,function,Renderer::ShaderParameterList::~ShaderParameterList,"Renderer::~Renderer passes this+0x2C at 0x0045AD4C and calls this entry at 0x0045AD54. It jumps to vector<ShaderParameter>::_Tidy (0x00459E20, 0x40-byte stride). The local vector in ShaderParameterList::Clear calls _Tidy directly. Inferred from GOG and VC8.",0x00459e70,0x0089b240,0x00459e70
 2435,function,std::vector<Renderer::ShaderParameter>::_Insert_n,,0x00459e80,0x0089b250,0x00459e80
 2436,function,,,0x0045a03f,0x0089b40f,0x0045a03f
 2437,function,,,0x0045a0c8,0x0089b498,0x0045a0c8
@@ -2848,7 +2848,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 2847,function,Renderer::LightState::SetDefaultProbeCube,,0x0046b1e0,0x008a52d0,0x0046b1e0
 2848,function,Renderer::LightState::Fill,,0x0046b260,0x008a5350,0x0046b260
 2849,function,Renderer::LightState::LightState,,0x0046b920,0x008a5a10,0x0046b920
-2850,function,Renderer::LightState::Teardown,"A function of its own whose whole body is a jmp to Renderer::LightState::~LightState 0x0046B040 (ID 2844); 5 calls reach it directly. INFERRED name: the exe holds none, and DAODecomp builds it byte-identical as this (2026-12-02); it had its target's name.",0x0046bae0,0x008aa750,0x0046bae0
+2850,function,Renderer::LightStateOwner::~LightStateOwner,"Jumps to the base LightState destructor 0x0046B040. The cloth and terrain destructors call it at 0x005648C0 and 0x005B2360 on the members at +0x1B0 and +0x250. ChunkPool::Release calls it at 0x00574E43 before decrementing the live count. Inferred owner name, paired with ID 2873.",0x0046bae0,0x008aa750,0x0046bae0
 2851,function,Renderer::LightState::ProvideLightParams,,0x0046baf0,0x008aa760,0x0046baf0
 2852,function,Renderer::LightState::ProvideLightProbeCube,,0x0046bb30,0x008aa7a0,0x0046bb30
 2853,function,Renderer::LightState::SetMode,"A function of its own whose whole body is a jmp to Renderer::LightState::Reset 0x0046A4E0 (ID 2823); 1 calls reach it directly. INFERRED name: the exe holds none, and DAODecomp builds it byte-identical as this (2026-12-02); it had its target's name.",0x0046bb70,0x008aa7e0,0x0046bb70
@@ -2871,7 +2871,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 2870,function,"std::vector<Math::Float4>::resize(unsigned int,Math::Float4)","Math::Float4 (INFERRED type name, decomp-agent's math work, 2026-11-23): a trivial 16-byte element, not Math::Vector4f. resize(n) (0x0046C420) passes it by value as 16 uninitialised bytes (sub esp,0x10, no stores), which a 16-aligned Vector4f cannot be (read 2026-11-23)",0x0046c2f0,0x00485db0,0x0046c2f0
 2871,function,ECBase::ECDynArray<Math::Float4>::ECDynArray(unsigned int),"ECDynArray'""'""'s own count constructor: an empty array, then resize(n, a default element) (0x0046C2F0); VC8'""'""'s vector(n) never calls resize. Math::Float4 (INFERRED type name, decomp-agent's math work, 2026-11-23): a trivial 16-byte element, not Math::Vector4f. resize(n) (0x0046C420) passes it by value as 16 uninitialised bytes (sub esp,0x10, no stores), which a 16-aligned Vector4f cannot be (read 2026-11-23)",0x0046c3b0,0x005066d0,0x0046c3b0
 2872,function,std::vector<Math::Float4>::resize(unsigned int),,0x0046c420,0x0073c490,0x0046c420
-2873,function,Renderer::LightState::LightState_Complete,,0x0046c440,0x008aaa90,0x0046c440
+2873,function,Renderer::LightStateOwner::LightStateOwner,"Calls LightState::LightState at 0x0046C469 then clears three words at +0x210, +0x214 and +0x218 and a byte at +0x21C. Called by cloth (0x00564F6B), terrain and pool construction (0x005794C1). Inferred owner name, paired with ID 2850.",0x0046c440,0x008aaa90,0x0046c440
 2874,function,Graphics::ISceneSubManager::ISceneSubManager,,0x0046c4f0,0x008aa520,0x0046c4f0
 2875,function,Graphics::ISceneSubManager::~ISceneSubManager,,0x0046c510,0x008aa540,0x0046c510
 2876,function,Animation::AnimSceneManagerDefault::AnimSceneManagerDefault,,0x0046c520,0x008aa550,0x0046c520
@@ -18024,7 +18024,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 18023,function,std::vector<?>::reserve,,0x007563d0,0x00664be0,0x007563d0
 18024,function,,,0x007564d7,0x00664ce7,0x007564d7
 18025,function,CCItem::`scalar deleting destructor',,0x007564f0,0x00664d00,0x007564f0
-18026,function,"std::vector<SmartData::Attribute<int,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>::ReserveIfLarger",,0x00756510,0x00664d20,0x00756510
+18026,function,ECBase::ECDynArray<SmartData::Attribute<int>>::ReserveIfAboveSize,CCItem::ReadFields calls this at 0x0075770E and 0x00757718 for the property ID and power arrays. LoadFromStruct repeats the pair at 0x0075855C and 0x00758566. Compares count with (end-begin)/16 before jumping to reserve 0x007563D0. Inferred from GOG and matched VC8 instantiation.,0x00756510,0x00664d20,0x00756510
 18027,function,CCItem::SetMaterialType,"__thiscall on a CCItem (ret 4): removes the wearer's item stats (CCCreatureStats::ApplyItemStats with -1), stores the new material type through the attribute at +0x4FC, applies the stats again with +1, refreshes the wearer's appearance slot material and resizes the rune slot list for the new material. Also the item's own loaders call it (CCItem::LoadFromStruct 0x00758778, ReadFields, CopyFrom), besides ScriptCommand::SETITEMMATERIALTYPE.",0x00756540,0x00664d50,0x00756540
 18028,function,ECBase::ECDynArray<?>::Clear,,0x00756700,0x00664f10,0x00756700
 18029,function,CCItem::AddProperty,,0x00756800,0x00665010,0x00756800
@@ -20709,7 +20709,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 20708,function,ECBase::ECDynArray<EC::Cutscene::Actor::Action*>::At,,0x007cee30,0x006b61d0,0x007cee30
 20709,function,FixedArray<double>::Resize,,0x007cee60,0x006b6200,0x007cee60
 20710,function,std::_Vector_const_iterator<?>::operator!=,,0x007cef80,0x007609f0,0x007cef80
-20711,function,WStringArray::Clear,"No code of its own: one jmp to the function of the same name at 0x007CECE0 (ID 20706), whose callers pass their arguments the same way. Whether the source has it as a function of its own is not known: many such forwarders are (2026-12-02) (decomp-agent, 2026-11-20)",0x007cefb0,0x006b6320,0x007cefb0
+20711,function,WStringArray::~WStringArray,"Jumps to WStringArray::Clear (0x007CECE0, destroys 0x1C-byte ECString elements). Called on ActionPlayAnimation+0x78 at 0x007D9617 and VisualEffectEntry+0xB4 at 0x007EAED1 during destruction, also reached from unwind code at 0x00ABA5BF. Inferred from GOG and VC8.",0x007cefb0,0x006b6320,0x007cefb0
 20712,function,std::_Copy<EC::Cutscene::Actor::ClipRecord*>,,0x007cefc0,0x006b6330,0x007cefc0
 20713,function,"std::_Fill<EC::Cutscene::Actor::ClipRecord*,EC::Cutscene::Actor::ClipRecord>",,0x007cf020,0x006b6390,0x007cf020
 20714,function,"std::_Fill<EC::Cutscene::Actor::BlendGadRecord*,EC::Cutscene::Actor::BlendGadRecord>",,0x007cf070,0x006b63e0,0x007cf070
@@ -29931,7 +29931,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 29930,function,GASBitmapData::LoadBitmap,"log string GASBitmapData::LoadBitmap: LoadMovieImageCallback failed; img:// prefix; GASBitmapData* (...) (decomp-agent, its strings read in the function 2026-12-02)",0x009a5610,0x0097bfd0,0x009a5610
 29931,function,GASBitmapData::LoadBitmap,"same strings as LoadBitmap; called from GASBitmapData ctor function; GASBitmapData* (...) (decomp-agent, its strings read in the function 2026-12-02)",0x009a5920,0x0097c2e0,0x009a5920
 29932,function,GASBitmapData::`scalar deleting destructor',,0x009a5c20,0x0097c5e0,0x009a5c20
-29933,function,,,0x009a5c40,0x0097c600,0x009a5c40
+29933,function,LoadBitmapForImageTag,"ProcessImageTags passes two arguments at 0x009238E5 and calls here at 0x009238E7, then tests the returned pointer. This entry jumps to GASBitmapData::LoadBitmap(GASEnvironment *, const GFxString &) at 0x009A5610. Descriptive name inferred from the sole direct caller.",0x009a5c40,0x0097c600,0x009a5c40
 29934,function,GASBitmapDataProto::GASBitmapDataProto,,0x009a5c50,0x0097c610,0x009a5c50
 29935,function,GASBitmapDataCtorFunction::GASBitmapDataCtorFunction,,0x009a5c90,0x0097c660,0x009a5c90
 29936,function,GASBitmapCtorFunction::LoadBitmap,"INFERRED from shape (medium): static BitmapData.loadBitmap: Arg ToString then LoadBitmapImpl; void (GASFnCall*) (decomp-agent, 2026-12-02)",0x009a5d40,0x0097c740,0x009a5d40
@@ -31149,7 +31149,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 31148,retired,,,,,
 31149,function,GEdgeAA::ProcessEdges,,0x009f3a00,0x009c9fb0,0x009f3a00
 31150,function,jpeg_CreateDecompress,,0x009f4800,0x009cadb0,0x009f4800
-31151,function,,,0x009f4900,0x009caeb0,0x009f4900
+31151,function,jpeg_destroy_decompress,"Eight GOG Scaleform input calls including 0x0090AE08 in the input destructor pass the decompressor to this entry point. VC8 SP1 links these calls through jpeg_destroy_decompress from jdapimin.obj. The encoder cleanup shares this address (see folds.csv).",0x009f4900,0x009caeb0,0x009f4900
 31152,function,default_decompress_parms,,0x009f4910,0x009caec0,0x009f4910
 31153,function,jpeg_consume_input,,0x009f4ae0,0x009cb090,0x009f4ae0
 31154,retired,,,,,
@@ -32559,7 +32559,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 32558,function,CVirtualMachine::StackPopValue,,0x00a2f720,0x00823e80,0x00a2f720
 32559,function,CVirtualMachine::StackPopCells,,0x00a2f780,0x00823ee0,0x00a2f780
 32560,function,ScriptStackValue::~ScriptStackValue,,0x00a2f7c0,0x00823f20,0x00a2f7c0
-32561,function,CVirtualMachineStack::Clear,"No code of its own: one jmp to the function of the same name at 0x00A2F330 (ID 32548), whose callers pass their arguments the same way. Whether the source has it as a function of its own is not known: many such forwarders are (2026-12-02) (decomp-agent, 2026-11-20)",0x00a2f7e0,0x00823f40,0x00a2f7e0
+32561,function,CVirtualMachineStack::~CVirtualMachineStack,"Jumps to Clear (0x00A2F330). Called by CVirtualMachine::~CVirtualMachine at 0x00A30128 for this+0x1738, before operator delete at 0x00A2FE9F and from unwind at 0x00ACA9A3. The same entry resets live stacks in SaveStack and RunScript. Inferred destructor and folded reset from GOG and VC8.",0x00a2f7e0,0x00823f40,0x00a2f7e0
 32562,function,CVirtualMachineStack::CopyCell,,0x00a2f7f0,0x00823f50,0x00a2f7f0
 32563,function,CVirtualMachineStack::ReadArrayElement,,0x00a2f840,0x00823fa0,0x00a2f840
 32564,function,CVirtualMachineStack::SaveStack,,0x00a2fb90,0x008242f0,0x00a2fb90
