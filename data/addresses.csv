@@ -3170,7 +3170,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 3169,function,Online::FormatFeslResultError,,0x00477eb0,0x008529c0,0x00477eb0
 3170,function,OnlineFeatures::SetCurrentAccountName,,0x00477f10,0x00852a20,0x00477f10
 3171,function,ATL::CW2AEX<128>::~CW2AEX,,0x00477f40,0x00852a50,0x00477f40
-3172,function,ATL::CW2AEX<128>::CW2AEX,,0x00477f60,0x00852a70,0x00477f60
+3172,function,ATL::CW2AEX<128>::Init,,0x00477f60,0x00852a70,0x00477f60
 3173,function,std::_Tree<?>::const_iterator::_Inc,,0x00478030,0x0047dbf0,0x00478030
 3174,function,std::_Tree<?>::_Lrotate,,0x004780a0,0x0047dda0,0x004780a0
 3175,function,ECBase::ECDynArray<OnlineRec24>::At,,0x004780f0,0x00852b40,0x004780f0
@@ -3222,7 +3222,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 3221,function,OnlineFeatures::HandleMessage_ReConnectMessage,,0x00479610,0x00853bf0,0x00479610
 3222,function,OnlineFeatures::ApplyOnlineOptions,,0x00479620,0x00853c00,0x00479620
 3223,function,OpenWebPage,,0x004796b0,0x00853c90,0x004796b0
-3224,function,ATL::CA2WEX<128>::CA2WEX,,0x00479760,0x00853d40,0x00479760
+3224,function,ATL::CW2AEX<128>::CW2AEX,,0x00479760,0x00853d40,0x00479760
 3225,function,std::deque<?>::pop_back,,0x00479790,0x00853d70,0x00479790
 3226,function,"std::_Tree<std::pair<std::wstring,std::wstring>>::_Buynode",,0x004797b0,0x00535ca0,0x004797b0
 3227,function,Catch_All@00479839,,0x00479839,0x00535d29,0x00479839
@@ -14792,7 +14792,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 14791,function,std::vector<?>::_Construct_n,,0x006afe40,0x0056cd80,0x006afe40
 14792,function,,,0x006afee0,0x0056ce20,0x006afee0
 14793,function,MinimizedAbilityHeaderList::Remove,,0x006aff00,0x005a1730,0x006aff00
-14794,function,,,0x006aff70,0x005a17a0,0x006aff70
+14794,function,DefaultSet<unsigned long>::Erase,"CCCreature::UpdatePerception calls it on perceivedIds at +0xC18 at GOG 0x006B8C48 and EA 0x005AA6D8. Clears the input cursor's valid byte at +8, erases the node and marks the returned cursor valid unless it reached the head. The VC8 unsigned long specialization matches all 110 bytes including three calls.",0x006aff70,0x005a17a0,0x006aff70
 14795,function,"SmartData::Attribute<ECBase::ECDynArray<SmartData::Attribute<short,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>,SmartData::IndexedMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::~Attribute",,0x006affe0,0x005a1810,0x006affe0
 14796,function,"SmartData::Attribute<ECBase::ECDynArray<SmartData::Attribute<short,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>,SmartData::IndexedMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::`scalar deleting destructor'",,0x006b0050,0x005a1880,0x006b0050
 14797,function,"SmartData::IndexedMemberLookup<ECBase::ECDynArray<SmartData::Attribute<short,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>>::GetMemberName",,0x006b0060,0x005a1890,0x006b0060
@@ -16540,7 +16540,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 16539,function,CCCreatureStats::CanUseAbility,"Cost test: the cost (table 1 column 0xF03D763E) is multiplied by a factor made from property 41 (0x29) read through virtual slot 6 (+0x18, GetModifier, call at 0x0071D03F), not its total, then compared with property 8's current (slot 9, +0x24, 0x0071D097).",0x0071ce90,0x0061ac70,0x0071ce90
 16540,function,CCCreatureStats::RefreshQuickslotUsable,"(all): CanUseAbility(ability, &reason = -1, &tag) per record of the current bar's std::map (CreatureAbilities +0x1B0's, at +0x14C), every record or only the one at the cursor (+0x1BC); keeps the reason at record +0x64 and +0x68 = (old != new); the usable bool CanUseAbility returns is not kept",0x0071d1b0,0x0061b0a0,0x0071d1b0
 16541,function,CCCreatureStats::PublishQuickslotReasons,"When any record of the current bar has +0x68 set, refreshes all first (RefreshQuickslotUsable(1), 0x0071D369); then SetInstanceError(ability, reason +0x64, &tag) on the party data for every record in map order",0x0071d2b0,0x0061b1a0,0x0071d2b0
-16542,function,std::vector<unsigned int>::append,,0x0071d410,0x0083b530,0x0071d410
+16542,function,ECBase::ECDynArray<unsigned int>::append,"CCCreatureStats::GetAbilityList appends ability IDs at GOG 0x0071D97E and 0x0071D99B, EA 0x0061BAAE and 0x0061BACB. The exact VC8 specialization takes a pointer to the source array, reserves the combined size and inserts its range. Shares GOG and Steam with 103341 and EA with 32819.",0x0071d410,0x0083b530,0x0071d410
 16543,function,CCCreatureStats::UpdateQuickbarUsable,"One round-robin step per call, for the controlled creature or the one the GUI system shows (g_clientExoApp+0x158, +0x15C); needs +0x5C and +0x1B4: refresh the record at the cursor (+0x1BC), cursor++ while below count-1 (unsigned), else PublishQuickslotReasons and reset to 0. Called per frame by CCParty::UpdateMemberGuiStats 0x0062FD60 for each active member (the pool in camp), from the explore (combat's 0x0076E6C0 calls explore's), GUI and chargen updates, and by CCCreature::AIUpdate; also on equip, unequip, drop item, set quickslot, weapon-set switch and SetSelectedChar",0x0071d4a0,0x0061b4d0,0x0071d4a0
 16544,function,ECBase::ECDynArray<unsigned int>::`default constructor closure',,0x0071d570,0x0061b6e0,0x0071d570
 16545,function,ECBase::ECDynArray<?>::SwapRemoveAt,,0x0071d580,0x0074d2f0,0x0071d580
@@ -31476,7 +31476,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 31475,function,,,0x00a09390,0x009dfb30,0x00a09390
 31476,function,,,0x00a09440,0x009ec600,0x00a09440
 31477,function,,,0x00a09450,0x009dfbe0,0x00a09450
-31478,function,OC3Ent::Face::FxNameTable::AddName,"INFERRED from shape (medium): FxRefString ctor, FxName ctor callers; FxRefString* (const char*) (decomp-agent, 2026-12-02)",0x00a09490,0x009dfc20,0x00a09490
+31478,function,OC3Ent::Face::FxName::SetName,"Inferred from FxName construction at GOG 0x00A098EE, assignment at 0x00A099B1 and deserialization at 0x00A097EC. Saves the receiver at 0x00A094D2, writes its interned string slot at 0x00A0953D and increments the string reference count at 0x00A095F7.",0x00a09490,0x009dfc20,0x00a09490
 31479,function,,,0x00a09630,0x009dfdc0,0x00a09630
 31480,function,,,0x00a09850,0x009dffe0,0x00a09850
 31481,function,OC3Ent::Face::FxName::FxName,,0x00a098e0,0x009e0070,0x00a098e0
@@ -31554,7 +31554,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 31553,function,,,0x00a0c5e0,0x009e2d70,0x00a0c5e0
 31554,function,OC3Ent::Face::FxActorInstance::FxActorInstance,,0x00a0c6c0,0x009e2e50,0x00a0c6c0
 31555,function,,,0x00a0c740,0x009e2f20,0x00a0c740
-31556,function,OC3Ent::Face::FxByteSwap32Array,"INFERRED from shape (medium): xor swap of byte 0<->3 and 1<->2 for count elements; endian conversion in Serialize; void (void*, uint count) (decomp-agent, 2026-12-02)",0x00a0c790,0x009e2ed0,0x00a0c790
+31556,function,OC3Ent::Face::FxArchive::ByteSwap32Array,"Inferred from SerializePODArray at GOG 0x00A0C900. On a byte-swapped write, it restores the archive to ECX at 0x00A0C968 before the second call. The member form matches all 117 caller bytes. A free stdcall function loses that two-byte move.",0x00a0c790,0x009e2ed0,0x00a0c790
 31557,function,,,0x00a0c7e0,0x009e2f70,0x00a0c7e0
 31558,function,,,0x00a0c8b0,0x009ed810,0x00a0c8b0
 31559,function,,,0x00a0c900,0x009e3040,0x00a0c900
@@ -31614,7 +31614,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 31613,function,OC3Ent::Face::FxArchive::operator<<(float),"INFERRED from shape (medium): progress +4; callers FxAnim::Serialize, UserProperty::Serialize; FxArchive& (float&) (decomp-agent, 2026-12-02)",0x00a0e3c0,0x009e4b70,0x00a0e3c0
 31614,function,,,0x00a0e430,0x009e7270,0x00a0e430
 31615,function,,,0x00a0e4d0,0x009e4be0,0x00a0e4d0
-31616,function,OC3Ent::Face::FxNamedObject::FxNamedObject,,0x00a0e530,0x009e4c40,0x00a0e530
+31616,function,OC3Ent::Face::FxArchive::NameEntry::NameEntry,"Inferred from FxArchive::AddName. After a failed lookup in the directory at +0x18, GOG 0x00A0F058 constructs a temporary entry. It copies the string at +0 via 0x00A08C90 and initializes FxName at +0xC via 0x00A08BA0.",0x00a0e530,0x009e4c40,0x00a0e530
 31617,function,,,0x00a0e590,0x009e4ca0,0x00a0e590
 31618,function,,,0x00a0e640,0x009e4d50,0x00a0e640
 31619,function,,,0x00a0e6c0,0x009e4dd0,0x00a0e6c0
@@ -31640,7 +31640,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 31639,function,,,0x00a0f650,0x009e5da0,0x00a0f650
 31640,function,,,0x00a0f6b0,0x009e5e00,0x00a0f6b0
 31641,function,,,0x00a0f720,0x009e5e70,0x00a0f720
-31642,function,EC::Cutscene::Actor::ActionJumpToCamera::~ActionJumpToCamera,,0x00a0f790,0x009e5ee0,0x00a0f790
+31642,function,OC3Ent::Face::FxArchive::NameDirectory::~NameDirectory,Inferred from FxArchive::Directory destruction. GOG 0x00A0F884 passes directory +0x18. It destroys ClassVersions at +0x10 via 0x00A0F6B0 and clears the name entries at +0 via 0x00A0EAB0.,0x00a0f790,0x009e5ee0,0x00a0f790
 31643,function,,,0x00a0f7f0,0x009e5f40,0x00a0f7f0
 31644,function,,,0x00a0f850,0x009e5fa0,0x00a0f850
 31645,function,,,0x00a0f8e0,0x009e6030,0x00a0f8e0
@@ -31805,7 +31805,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 31804,function,,,0x00a13eb0,0x009ea630,0x00a13eb0
 31805,function,,,0x00a13f00,0x009ea680,0x00a13f00
 31806,function,,,0x00a13f50,0x009ea6d0,0x00a13f50
-31807,function,OC3Ent::Face::FxFaceGraphNode::FindInputLinkIndex,"INFERRED from shape (medium): loops +0x40 count entries compares names; returns index or -1; int (const FxName&) (decomp-agent, 2026-12-02)",0x00a13fa0,0x009ea720,0x00a13fa0
+31807,function,OC3Ent::Face::FxFaceGraphNode::FindUserProperty,"Inferred from AddUserProperty at GOG 0x00A14779. Searches the array at +0x38 using count +0x40, stride 0x20 and name +4. A missing name returns -1 and the caller appends to the same array at 0x00A14787.",0x00a13fa0,0x009ea720,0x00a13fa0
 31808,function,,,0x00a14000,0x009ea780,0x00a14000
 31809,function,,,0x00a14010,0x009ea790,0x00a14010
 31810,function,,,0x00a14080,0x009ea800,0x00a14080
@@ -31995,7 +31995,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 31994,function,,,0x00a1a880,0x009f0e30,0x00a1a880
 31995,function,OC3Ent::Face::FxCompiledFaceGraphLink::~FxCompiledFaceGraphLink,Inferred from the temporary link passed to PushBack at 0x00A1B43E. State 4 of the node constructor unwinds through 0x00AC9BBC and frees the parameter array at +8 using four bytes per float.,0x00a1a8f0,0x009f0ea0,0x00a1a8f0
 31996,function,OC3Ent::Face::FxHashTable::Find,"INFERRED from shape (medium): djb2 hash (0x1505) over string; caller FxFaceGraph tables; int (const char*, int*) (decomp-agent, 2026-12-02)",0x00a1a920,0x009ebef0,0x00a1a920
-31997,function,OC3Ent::Face::FxHashTable::FindB,"INFERRED from shape (medium): djb2 variant; int (const char*, int*) (decomp-agent, 2026-12-02)",0x00a1a9c0,0x009f0f30,0x00a1a9c0
+31997,function,OC3Ent::Face::FxHashTable::Contains,Inferred from FxCompiledFaceGraph::VisitNode at GOG 0x00A1B597. The caller passes one name string and tests AL at 0x00A1B59C. The callee returns a Boolean with ret 4 and increments the hit counter at +0xC on success.,0x00a1a9c0,0x009f0f30,0x00a1a9c0
 31998,function,,,0x00a1aa50,0x009f0fc0,0x00a1aa50
 31999,function,,,0x00a1aab0,0x009f1020,0x00a1aab0
 32000,function,OC3Ent::Face::FxArray<OC3Ent::Face::FxArchive::ClassVersion>::DestroyRange,"Inferred representative of folded 16-byte element instances. Calls FxFree at 0x00A1AB2C and advances by 16 at 0x00A1AB3C. Called by ClassVersion push-back at 0x00A0EFB7 (copies a word at +12) and hash-entry growth at 0x00A15E95. The FxString loop at 0x00A133A0 advances by 12.",0x00a1ab10,0x009e51c0,0x00a1ab10
@@ -32817,7 +32817,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 32816,function,,,0x00a3a740,0x0083b070,0x00a3a740
 32817,function,"std::map<?,?>::insert",,0x00a3a980,0x0083b2b0,0x00a3a980
 32818,function,"std::map<?,?>::insert",,0x00a3aa40,0x0083b370,0x00a3aa40
-32819,function,std::vector<unsigned int>::append,,0x00a3ac00,0x0083b530,0x00a3ac00
+32819,function,ECBase::ECDynArray<int>::append,CombatAnimTable::Load calls it on integer row lists at GOG 0x00A3B8FF and EA 0x0083C22F. Both builds fold it with the MaterialParam* specialization. EA also folds it with the ability-list append (16542). The signed int VC8 body matches 130 bytes and all five call targets.,0x00a3ac00,0x0083b530,0x00a3ac00
 32820,function,"std::map<unsigned int,std::pair<unsigned int,unsigned int>>::operator[]",,0x00a3ac90,0x0083b5c0,0x00a3ac90
 32821,function,CombatAnimTable::SplitKey,,0x00a3ad20,0x0083b650,0x00a3ad20
 32822,function,CombatAnimTable::ComputeColumnWidths,,0x00a3ae10,0x0083b740,0x00a3ae10
@@ -33510,7 +33510,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 33509,function,AnimBase::SetNextAnimationIfNotLooping,,0x00a5f480,0x00705a60,0x00a5f480
 33510,function,"std::map<?,?>::insert",,0x00a5f4b0,0x00720780,0x00a5f4b0
 33511,function,,,0x00a5f570,0x00705c40,0x00a5f570
-33512,function,std::vector<?>::reserve,,0x00a5f690,0x00705d60,0x00a5f690
+33512,function,std::vector<Math::VectorUA4f>::reserve,"VC8 matches 241 bytes plus the 22-byte catch block. ID 33523 is the only direct caller in GOG, EA and Steam. It tail-jumps here at GOG 0x00A5FFFF and EA 0x0070663F after testing the count of 16-byte elements.",0x00a5f690,0x00705d60,0x00a5f690
 33513,function,,,0x00a5f781,0x00705e51,0x00a5f781
 33514,function,AnimBase::GetNodeLengthById,,0x00a5f7a0,0x00705e70,0x00a5f7a0
 33515,function,AnimBase::GetWeightById,,0x00a5f810,0x00705ee0,0x00a5f810
@@ -33521,7 +33521,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 33520,function,AnimBase::ReapplyCurrentAnimation,,0x00a5fda0,0x00706470,0x00a5fda0
 33521,function,WStringMap<?>::Insert,"WStringMap<unsigned char>::Insert'""'""'s body (0x0088F5A0), 37 of 39 instructions, the rest its value copied as a dword where that copies a byte; ret as there. CContentRenderer_FMOD::AddCategory calls it on a category'""'""'s children map (0x005C4AE2). It was named std::map<std::wstring,?>::insert (decomp-agent, read 2026-11-24)",0x00a5fee0,0x00415a30,0x00a5fee0
 33522,function,"std::map<std::wstring,unsigned int>::erase",,0x00a5ff70,0x007065b0,0x00a5ff70
-33523,function,Vec4Vector::Reserve,,0x00a5ffe0,0x00706620,0x00a5ffe0
+33523,function,ECBase::ECDynArray<Math::VectorUA4f>::Reserve,"AnimBase::SetTintMaskColors reserves ten elements at GOG 0x00A604EA and EA 0x00706B2A, appends ten tint colours and passes the same array to Graphics::MaterialObjectInstance::SetVector4ArrayParameter. The 39-byte wrapper compares n with (last - first) / 16 and tail-jumps to ID 33512 when n is larger.",0x00a5ffe0,0x00706620,0x00a5ffe0
 33524,function,AnimBase::CacheClipGad,,0x00a60010,0x00706650,0x00a60010
 33525,function,AnimBase::CacheClipEvents,,0x00a60150,0x00706790,0x00a60150
 33526,function,AnimBase::SetCurrentAnimationByName,,0x00a60220,0x00706860,0x00a60220
@@ -98845,7 +98845,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 98844,data,,,0x00c14f5c,0x00c166b4,0x00c14f5c
 98845,data,,,0x00c14f60,0x00c166b8,0x00c14f60
 98846,data,,,0x00c14fc8,0x00c0e330,0x00c14fc8
-98847,data,GraphicsStructures::ObjectNodeMeshBlueprint::ApplyMorph::s_quietNaN,,0x00c14fd8,0x00c0e340,0x00c14fd8
+98847,data,_FNan,,0x00c14fd8,0x00c0e340,0x00c14fd8
 98848,data,,,0x00c15040,0x00c0e3a8,0x00c15040
 98849,data,,,0x00c15088,0x00c0e3f0,0x00c15088
 98850,data,std::locale::_Locimp::typeinfo,,0x00c15090,0x00c0e3f8,0x00c15090
@@ -103339,7 +103339,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 103338,function,ECBase::ECDynArray<?>::SwapRemoveAt,,0x0071d580,0x005f07e0,0x0071d580
 103339,function,std::vector<?>::resize,,0x005d26e0,0x0060f610,0x005d26e0
 103340,function,,,0x0071ca90,0x0064bd40,0x0071ca90
-103341,function,std::vector<unsigned int>::append,,0x0071d410,0x0064c080,0x0071d410
+103341,function,ECBase::ECDynArray<CCItem*>::append,"Inventory::RemoveByTag and ItemLocation::MoveItemList append ItemMove::displaced at +0x20. The CCItem* relocations at GOG 0x007404ED and 0x00762E41 share 16542's target. EA separates these calls at 0x0064C2FD and 0x006A15A1, the only direct callers of 0x0064C080.",0x0071d410,0x0064c080,0x0071d410
 103342,function,"std::fill<ECBase::ECDynArray *,ECBase::ECDynArray>",,0x007af160,0x0068cf20,0x007af160
 103343,function,Multithreading::SynchSafePointerListBase::Remove,,0x00538c90,0x006929b0,0x00538c90
 103344,function,Multithreading::SynchSafePointer<?>::Release,,0x00538f30,0x00693100,0x00538f30

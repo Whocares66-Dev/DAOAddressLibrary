@@ -2284,6 +2284,8 @@ EC::WorldTimer,0x58,0x1,uint8_t,frozen,"0x00A359ED mov [esi+0x58],al (1) in SetF
 ECBase::ECDynArray<?>,0x4,0x4,void*,begin,"0x0068F869 mov eax,[esi+4]"
 ECBase::ECDynArray<?>,0x8,0x4,void*,end,"0x0068F876 mov ebp,[esi+8]"
 ECBase::ECDynArray<?>,0xC,0x4,void*,capacityEnd,"0x0068F90F mov edx,[esi+0xC]"
+ECBase::ECDynArray<Math::VectorUA4f>,0x4,0x4,Math::VectorUA4f*,first,0x00A5FFE0 loads [ecx+4] in Reserve. The element count is zero for a null first pointer.
+ECBase::ECDynArray<Math::VectorUA4f>,0x8,0x4,Math::VectorUA4f*,last,0x00A5FFEB loads [ecx+8] in Reserve. The difference from first is shifted right by four for 16-byte tint colours.
 ECBase::ECDynArray<T>,0x0,0x10,struct,sizeof,"0x00687CF9 lea ecx,[ebx+0x338], 0x00687CA5 lea ecx,[ebx+0x348] and 0x00687CCD lea ecx,[ebx+0x358] in CCArea::ReadTriggerList: three ECDynArray<ObjectId> 0x10 apart, a fourth at +0x368; the constructor 0x005E3D00 writes +4 (0x005E3D2D), +8 (0x005E3D30) and +0xC (0x005E3D33)"
 ECBase::ECDynArray<T>,0x4,0x4,T*,first,"0x00474F20 mov edx,[ecx+4] in ECDynArray<unsigned char>::GetCount (null gives 0); 0x004782A3 mov eax,[esi+4] in ECDynArray<?>::At (0x004782A0), the element address is 0x004782CB imul eax,eax,0x2A4 then 0x004782D1 add eax,[esi+4]"
 ECBase::ECDynArray<T>,0x8,0x4,T*,last,"0x00474F2A mov eax,[ecx+8] then sub eax,edx in GetCount: the bytes in use; 0x004782AB mov ecx,[esi+8] then sub ecx,eax in At is divided by 0x2A4 (imul 0x60F25DEB) and compared with the index"
@@ -5858,8 +5860,6 @@ Vec4,0x0,0x4,float,x,"0x00A62BC0: INFERRED: DAODecomp's definition of MovementPa
 Vec4,0x4,0x4,float,y,"0x00A62BC0: INFERRED: DAODecomp's definition of MovementPath::HoldAtWaypoint, which may rest on a stand-in class, puts it here; no instruction there reaches +0x4 by itself (re-read 2026-11-23)"
 Vec4,0x8,0x4,float,z,"0x00A62BC0: INFERRED: DAODecomp's definition of MovementPath::HoldAtWaypoint, which may rest on a stand-in class, puts it here; no instruction there reaches +0x8 by itself (re-read 2026-11-23)"
 Vec4,0xC,0x4,float,w,"0x00A62BC0: INFERRED: DAODecomp's definition of MovementPath::HoldAtWaypoint, which may rest on a stand-in class, puts it here; no instruction there reaches +0xC by itself (re-read 2026-11-23)"
-Vec4Vector,0x4,0x4,int,begin,"0x00A5FFE0 mov edx, dword ptr [ecx + 4] in Vec4Vector::Reserve: a 4-byte access at +0x4 (re-read 2026-11-23; DAODecomp's definition had put it here)"
-Vec4Vector,0x8,0x4,int,end,"0x00A5FFEB mov eax, dword ptr [ecx + 8] in Vec4Vector::Reserve: a 4-byte access at +0x8 (re-read 2026-11-23; DAODecomp's definition had put it here)"
 Vec4f,0x0,0x4,float,x,0x0076082C fstp dword ptr [esi] in PartyFollow::WouldBeLocation: a 4-byte access at +0x0 (re-read 2026-11-23; DAODecomp's definition had put it here)
 Vec4f,0x4,0x4,float,y,0x00760834 fstp dword ptr [esi + 4] in PartyFollow::WouldBeLocation: a 4-byte access at +0x4 (re-read 2026-11-23; DAODecomp's definition had put it here)
 Vec4f,0x8,0x4,float,z,"0x0076081F mov esi, dword ptr [ebp + 8] in PartyFollow::WouldBeLocation: a 4-byte access at +0x8 (re-read 2026-11-23; DAODecomp's definition had put it here)"
