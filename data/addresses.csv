@@ -6863,7 +6863,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 6862,function,GuiExternal::ReplaceDesignerTags,,0x0051f2f0,0x007c8140,0x0051f2f0
 6863,function,GuiFSCommand::ReplaceDesignerTags,,0x0051f410,0x007c8260,0x0051f410
 6864,function,"Map<unsigned int,?>::FindValue","__thiscall on the Map, ret 4: the std map'""'""'s find (0x007F4F60), then the found value'""'""'s address or the Map'""'""'s default (this+0x10). The engine'""'""'s Map<K,V>, beside TryFind (0x004F2F00) and ValueOrDefault (0x0050B4D0); it was named Core::MapFindValue<unsigned int,void*> (decomp-agent, read 2026-11-24)",0x0051f4f0,0x00806f80,0x0051f4f0
-6865,function,ECBase::ECDynArray<std::wstring>::IndexOf,"ecx the array (mov esi,ecx; first +4, last +8): the index of a string in an ECDynArray, for AnimBase's trees, GUIPaperdoll and ECResMan::TypeList. It was named Core::VectorIndexOf<std::wstring> (decomp-agent, read 2026-11-24)",0x0051f550,0x00505c80,0x0051f550
+6865,function,ECBase::ECDynArray<ECBase::ECString>::IndexOf,FindOrAppend calls IndexOf at GOG 0x0054B389 for mutable strings and 0x004D0069 for resource extensions. Both VC8 versions use the array bounds at +4 and +8 and match the same 153 bytes and relocations.,0x0051f550,0x00505c80,0x0051f550
 6866,function,GuiCommands::DispatchFSCommand,,0x0051f5f0,0x007c8340,0x0051f5f0
 6867,function,GuiCommands::DispatchExternalInterface,,0x0051f640,0x007c8390,0x0051f640
 6868,function,"std::basic_string<char,std::char_traits<char>,ECMemory::StringAllocator<char>>::substr",,0x0051f6a0,0x007c83f0,0x0051f6a0
@@ -7686,7 +7686,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 7685,function,"std::fill<?*,?>",,0x0053f2c0,0x0077b080,0x0053f2c0
 7686,function,"std::copy_backward<?*,?*>",,0x0053f320,0x006b6440,0x0053f320
 7687,function,GraphicsStructures::SpriteParticle::GetPercentLifeElapsed,,0x0053f380,0x00771390,0x0053f380
-7688,function,GraphicsStructures::Array<Math::Vector4f>::Array,,0x0053f3d0,0x00701030,0x0053f3d0
+7688,function,GraphicsStructures::Array<Vector3f>::Array,,0x0053f3d0,0x00701030,0x0053f3d0
 7689,function,GraphicsStructures::Array<Vector3f>::SetSize,"Grows through 0x0053F150 (Array<Vector3f>::SetCapacity, which builds its elements with Vector3f's constructor 0x00451950) when count passes the capacity at +8, frees at count 0, sets the count at +4. It was Array<Math::Vector4f>::SetSize until 2026-12-08: the SetCapacity it calls is the Vector3f instantiation's (2026-12-08, from decomp-agent's FromVector4Homogeneous question)",0x0053f400,0x007009d0,0x0053f400
 7690,function,GraphicsStructures::SpawnVolumeMesh::Sample,,0x0053f440,0x0077b0e0,0x0053f440
 7691,function,GraphicsStructures::ObjectNodeEmitter::Birth,,0x0053f980,0x0077b620,0x0053f980
@@ -7961,7 +7961,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 7960,function,std::vector<?>::resize,,0x0054b0e0,0x0074be90,0x0054b0e0
 7961,function,std::vector<?>::resize,,0x0054b1c0,0x004bd6d0,0x0054b1c0
 7962,function,std::vector<?>::resize,,0x0054b2a0,0x004bd860,0x0054b2a0
-7963,function,,,0x0054b380,0x00506670,0x0054b380
+7963,function,ECBase::ECDynArray<ECBase::ECString>::FindOrAppend,"INFERRED name. Calls IndexOf (0x0051F550), returns the existing index on a hit and otherwise appends via 0x0040AB40 and returns the previous size. The extension array uses a separate FindOrAppend (0x004D0060) with a different push_back (0x004CF5E0).",0x0054b380,0x00506670,0x0054b380
 7964,function,std::list<?>::push_back,,0x0054b3e0,0x0075f790,0x0054b3e0
 7965,function,"stdext::_Hash<stdext::_Hmap_traits<unsigned int,ECBase::ECString>>::_Hash","Exe-proven VC8 stdext::_Hash::_Hash(traits, alloc): calls _Buynode 0x546900 and _Construct_n(9) 0x891690.",0x0054b420,0x00713570,0x0054b420
 7966,function,GraphicsStructures::Object::CollectNodes,,0x0054b4a0,0x0074bf80,0x0054b4a0
@@ -8768,8 +8768,8 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 8767,function,std::_Tree<?>::_Rrotate,,0x00572740,0x00752be0,0x00572740
 8768,function,std::_Tree_const_iterator<?>::_Inc,,0x005727a0,0x00752c40,0x005727a0
 8769,function,Multithreading::SynchSafePointer<?>::MakeStrong,The +4 vbptr family of MakeStrong. The shader version at 0x004FD450 uses +0x30. Both clear the weak byte and jump to 0x004D7BA0.,0x00572810,0x004b2a30,0x00572810
-8770,function,GraphicsStructures::Array<Math::Vector4f>::PushBack,,0x00572830,0x007006b0,0x00572830
-8771,function,ECBase::ECDynArray<Math::Vector4f>::At,,0x005728b0,0x007004a0,0x005728b0
+8770,function,GraphicsStructures::Array<Vector3f>::PushBack,,0x00572830,0x007006b0,0x00572830
+8771,function,GraphicsStructures::Array<?>::operator[],"The 16-byte element stride and data pointer at +0 are shared by Vector3f, Math::Point4f and Math::PointUA4f. The 71 direct call sites in each build use all three Array specializations. See folds.csv.",0x005728b0,0x007004a0,0x005728b0
 8772,function,GraphicsStructures::Array<Math::Point4f>::operator=,,0x005728c0,0x0046fbe0,0x005728c0
 8773,function,GraphicsStructures::Array<Math::Point4f>::SetCapacity,,0x00572980,0x0046fca0,0x00572980
 8774,function,Multithreading::Task::~Task,,0x00572a50,0x00401d40,0x00572a50
@@ -8790,11 +8790,11 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 8789,function,std::_String_const_iterator<char>::_String_const_iterator,,0x00573150,0x00488560,0x00573150
 8790,function,std::_Tree<?>::_Lrotate,,0x005731b0,0x007532d0,0x005731b0
 8791,function,GraphicsStructures::Array<Math::Point4f>::Array(const GraphicsStructures::Array<Math::Point4f>&),"Zeroes +0 (the element block), then GraphicsStructures::Array<Math::Point4f>::operator= (0x005728C0) from the other; returns this, ret 4 (decomp-agent, read 2026-11-24)",0x00573200,0x00753320,0x00573200
-8792,function,GraphicsStructures::Array<Math::Vector4f>::Array,,0x00573220,0x00470160,0x00573220
-8793,function,GraphicsStructures::Array<GraphicsStructures::Array<?>>::~Array,"As 0x0053FD60 (Array<?>::~Array) for 12-byte elements that are themselves Arrays, each destroyed by GraphicsStructures::Array<?>::~Array (0x0053E370) (decomp-agent, read 2026-11-24)",0x00573250,0x00753340,0x00573250
+8792,function,GraphicsStructures::Array<Math::Point4f>::Array,,0x00573220,0x00470160,0x00573220
+8793,function,GraphicsStructures::Array<GraphicsStructures::Array<Math::Point4f>>::~Array,"The caller at GOG 0x00577C95 destroys the nested array, followed by four individual arrays. The destructor passes 0x0053E370 at 0x0057325D to destroy the nested 12-byte array elements. SetCapacity at 0x005735F0 uses the same destructor and the Point4f array constructor closure at 0x005732F0.",0x00573250,0x00753340,0x00573250
 8794,function,ECBase::ECDynArray<Renderer::LightState*>::At,"Returns the address of element [i] of a 4-byte-element array (begin +4, end +8) or, out of range, ECDynArray<Renderer::LightState*>::s_default (0x00C31E1C, row 100691); its one caller is Renderer::LightStatePool::Acquire (0x00578132), which loads the LightState* from it.",0x00573280,0x00753370,0x00573280
 8795,function,std::_Fill<MeshLightmapRecord *>,,0x005732b0,0x00711720,0x005732b0
-8796,function,ECBase::ECDynArray<Math::Vector4f>::ECDynArray,,0x005732f0,0x00470220,0x005732f0
+8796,function,GraphicsStructures::Array<Math::Point4f>::`default constructor closure',,0x005732f0,0x00470220,0x005732f0
 8797,function,GraphicsStructures::ConstructCrustObjectTask::`scalar deleting destructor',,0x00573300,0x007533a0,0x00573300
 8798,function,std::copy_backward<MeshLightmapRecord *>,,0x00573320,0x007117c0,0x00573320
 8799,function,GraphicsStructures::ApplyLightmapsOrTextureVariant,,0x00573380,0x007533c0,0x00573380
@@ -8802,7 +8802,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 8801,function,std::_String_const_iterator<char>::operator*,,0x00573530,0x00488520,0x00573530
 8802,function,std::list<?>::_Buynode,,0x00573570,0x00753570,0x00573570
 8803,function,std::copy<MeshLightmapRecord *>,,0x00573590,0x00711970,0x00573590
-8804,function,GraphicsStructures::Array<GraphicsStructures::Array<Math::Vector4f>>::SetCapacity,,0x005735f0,0x00470720,0x005735f0
+8804,function,GraphicsStructures::Array<GraphicsStructures::Array<Math::Point4f>>::SetCapacity,,0x005735f0,0x00470720,0x005735f0
 8805,function,std::_Copy_opt<Multithreading::SynchSafePointer<?> *>,,0x005736d0,0x004ec3d0,0x005736d0
 8806,function,std::_Fill<Multithreading::SynchSafePointer<?> *>,,0x00573710,0x004ec410,0x00573710
 8807,function,std::_Uninit_copy<MeshLightmapRecord *>,,0x00573740,0x007119d0,0x00573740
@@ -8819,7 +8819,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 8818,function,,,0x00573e20,0x00488630,0x00573e20
 8819,function,,,0x00573e60,0x00488720,0x00573e60
 8820,function,std::list<?>::_Tidy,"Walks a circular doubly linked list freeing each node, frees the head and zeroes head and size; folded across SmartObject, GameModeDialog and the SmartData attribute destructors.",0x00573ed0,0x00619a00,0x00573ed0
-8821,function,GraphicsStructures::Array<GraphicsStructures::Array<Math::Vector4f>>::Array,,0x00573f20,0x007539d0,0x00573f20
+8821,function,GraphicsStructures::Array<GraphicsStructures::Array<Math::Point4f>>::Array,,0x00573f20,0x007539d0,0x00573f20
 8822,function,"stdext::_Unchecked_move_backward<?*,?*>","Its bytes are stdext::_Unchecked_move_backward's (and std::_Move_backward's, the same code) as VC8 compiles them for an element with an out-of-line copy; std::copy_backward's are other code of the same length. Compiled and compared 2026-11-20 (decomp-agent asked: every model's copy_backward was 2 bytes off).",0x00573f50,0x00712360,0x00573f50
 8823,function,,,0x00573f80,0x00712430,0x00573f80
 8824,function,,,0x00573ff0,0x007124a0,0x00573ff0
@@ -16543,7 +16543,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 16542,function,ECBase::ECDynArray<unsigned int>::append,"CCCreatureStats::GetAbilityList appends ability IDs at GOG 0x0071D97E and 0x0071D99B, EA 0x0061BAAE and 0x0061BACB. The exact VC8 specialization takes a pointer to the source array, reserves the combined size and inserts its range. Shares GOG and Steam with 103341 and EA with 32819.",0x0071d410,0x0083b530,0x0071d410
 16543,function,CCCreatureStats::UpdateQuickbarUsable,"One round-robin step per call, for the controlled creature or the one the GUI system shows (g_clientExoApp+0x158, +0x15C); needs +0x5C and +0x1B4: refresh the record at the cursor (+0x1BC), cursor++ while below count-1 (unsigned), else PublishQuickslotReasons and reset to 0. Called per frame by CCParty::UpdateMemberGuiStats 0x0062FD60 for each active member (the pool in camp), from the explore (combat's 0x0076E6C0 calls explore's), GUI and chargen updates, and by CCCreature::AIUpdate; also on equip, unequip, drop item, set quickslot, weapon-set switch and SetSelectedChar",0x0071d4a0,0x0061b4d0,0x0071d4a0
 16544,function,ECBase::ECDynArray<unsigned int>::`default constructor closure',,0x0071d570,0x0061b6e0,0x0071d570
-16545,function,ECBase::ECDynArray<?>::SwapRemoveAt,,0x0071d580,0x0074d2f0,0x0071d580
+16545,function,ECBase::ECDynArray<unsigned int>::SwapRemoveAt,CCCreatureStats::GetAbilityList removes an ability id at GOG and Steam 0x0071DA4E and EA 0x0061BB7E. EA shares this body with ID 6388. GOG and Steam fold it with ID 103338.,0x0071d580,0x0074d2f0,0x0071d580
 16546,function,CooldownManager::SetCooldown,,0x0071d630,0x0061b760,0x0071d630
 16547,function,CooldownManager::FindOrCreate,,0x0071d6d0,0x0061b800,0x0071d6d0
 16548,function,CCCreatureStats::~CCCreatureStats,,0x0071d7b0,0x0061b8e0,0x0071d7b0
@@ -18406,7 +18406,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 18405,function,GameModePartyPicker::SortAndPlaceEntries,"Places each entry's clone at its mark's +0x120 and raw +0x130 (SetOrientation at 0x0076B3A0); (0,0,0) for both with no mark",0x0076ae90,0x00682610,0x0076ae90
 18406,function,ECBase::ECDynArray<GameModePartyPicker::StageEntry>::ECDynArray(unsigned int),,0x0076b3f0,0x00682b70,0x0076b3f0
 18407,function,ECBase::ECDynArray<GameModePartyPicker::StageEntry>::Clear,,0x0076b450,0x00682bd0,0x0076b450
-18408,function,ECBase::ECDynArray<?>::FindOrAppend,,0x0076b540,0x00531870,0x0076b540
+18408,function,ECBase::ECDynArray<unsigned int>::FindOrAppend,The 13 unsigned int calls include CCCreatureStats::AddAbility at GOG and Steam 0x0071EB52 and EA 0x0061CDB2. EA uses push_back at 0x0074BE20. GOG and Steam share this body with ID 103361.,0x0076b540,0x00531870,0x0076b540
 18409,function,"ECBase::ECDynArray<SmartData::Attribute<unsigned int,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>::ECDynArray(unsigned int)",,0x0076b590,0x00682cc0,0x0076b590
 18410,function,ECBase::ECDynArray<SmartData::Attribute<unsigned int>>::Clear,,0x0076b610,0x00682d40,0x0076b610
 18411,function,"SmartData::Attribute<ECBase::ECDynArray<SmartData::Attribute<unsigned int,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>,SmartData::IndexedMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::Attribute",,0x0076b6f0,0x00682e20,0x0076b6f0
@@ -22647,7 +22647,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 22646,function,Physics::ToNxJointProjectionMode,,0x00837640,0x004a8e40,0x00837640
 22647,function,Physics::ToNxD6JointMotion,,0x00837670,0x004a8e70,0x00837670
 22648,function,Physics::ToNxEnum,,0x00837690,0x00449ea0,0x00837690
-22649,function,Physics::ToNxPlatform,,0x008376a0,0x004a8ed0,0x008376a0
+22649,function,Physics::ToNxHeightFieldAxis,The only caller is CookTriangleMesh at 0x00819646 in GOG and Steam and 0x00497016 in EA. It passes the height field axis from prototype offset 0x108 and stores the result in NxTriangleMeshDesc::heightFieldVerticalAxis. Inputs 1 through 3 map to NX_X through NX_Z. Other inputs return NX_NOT_HEIGHTFIELD.,0x008376a0,0x004a8ed0,0x008376a0
 22650,function,Physics::ToNxControllerUpAxis,,0x008376d0,0x004a8f00,0x008376d0
 22651,function,Physics::ToNxControllerAction,,0x00837700,0x004a8f30,0x00837700
 22652,function,Physics::FromNxTriggerFlags,,0x00837720,0x004a8f50,0x00837720
@@ -23511,9 +23511,9 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 23510,function,std::vector<void *>::operator=,,0x00866cd0,0x0046cb10,0x00866cd0
 23511,function,D3DDriver::D3DGraphicsDriverManager::FitCreationParametersToMode,"Slot 14: INFERRED name. Settles a request against one chosen mode: back buffer format, depth format by bit depth, multisample level clamped to the adapter's list, vsync, then writes the finished creation parameters (width +0x10, height +0x14, format +0x0C, up to +0x40) to the output.",0x00866e00,0x0046cc40,0x00866e00
 23512,function,std::vector<void *>::vector(const std::vector<void *>&),,0x00867670,0x0046d4b0,0x00867670
-23513,function,ECBase::ECDynArray<void *>::ECDynArray(unsigned int),,0x008676d0,0x00401bd0,0x008676d0
+23513,function,ECBase::ECDynArray<Graphics::DisplayModeEntry>::ECDynArray(unsigned int),ExternalDeviceCaps constructs displayModes at +0x14 here at GOG and Steam 0x0086787A and EA 0x0046D72A. The resize call at 0x0086771F takes a 12-byte element. Gff4::Field shares this body.,0x008676d0,0x00401bd0,0x008676d0
 23514,function,ECBase::ECDynArray<Graphics::DisplayModeEntry>::Clear,"D3DGraphicsDriverManager::BuildExternalDeviceCaps clears displayModes at 0x0086791F and then appends 12-byte DisplayModeEntry records containing width, height and refresh rate.",0x00867740,0x0046d5f0,0x00867740
-23515,function,Graphics::ExternalDeviceCaps::ExternalDeviceCaps,Sets the vptr and builds a vector<unsigned int> at +4 and a vector<void*> at +0x14; GraphicsDriverManager embeds it at +4.,0x00867830,0x0046d6e0,0x00867830
+23515,function,Graphics::ExternalDeviceCaps::ExternalDeviceCaps,Sets the vptr and constructs multisampleTypes at +4 and displayModes at +0x14. The latter uses the 12-byte element constructor at 0x008676D0.,0x00867830,0x0046d6e0,0x00867830
 23516,function,D3DDriver::D3DGraphicsDriverManager::D3DGraphicsDriverManager,"Constructor: vftable 0xB2DB4C then 0xB2DB7C, the Graphics::ExternalDeviceCaps at +4 built, and +0x2C..+0x4C, +0x8C cleared; called once for the function-static manager at 0x00C3A020 (Get, 0x00867E70).",0x008678a0,0x0046d750,0x008678a0
 23517,function,D3DDriver::D3DGraphicsDriverManager::BuildExternalDeviceCaps,"Slot 8: INFERRED name. Refills the Graphics::ExternalDeviceCaps at +4 from the live driver and capabilities: the resolutions (width, height, refresh) of the current format, the multisample levels and the enabled feature ids 0 to 0x10 (jump table at 0x00867DEC, each added with 0x0086CC10); the engine-side list of what the options screen may offer.",0x008678e0,0x0046d790,0x008678e0
 23518,function,D3DDriver::D3DGraphicsDriverManager::Get,Function-local static D3DGraphicsDriverManager at 0x00C3A020 built by 0x008678A0; on first use calls slot 3 (0x008653C0) and returns null when it fails.,0x00867e30,0x0046dce0,0x00867e30
@@ -23608,7 +23608,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 23607,function,D3DDriver::VertexElementSizeOf,"A function of its own whose whole body is a jmp to D3DDriver::GetVertexElementTypeSize 0x008699E0 (ID 23592); 7 calls reach it directly. INFERRED name: the exe holds none, and DAODecomp builds it byte-identical as this (2026-12-02); it had its target's name. A jmp to 0x008699E0; called by the splat, cloth and sprite-emitter vertex declaration builders.",0x00869f20,0x0046ff00,0x00869f20
 23608,function,D3DDriver::D3DGraphicsDriver::CreateSwapChain,"Fills a 0x38-byte presentation structure from the arguments (size, windowed, back buffer count), makes a depth-stencil surface (D3DFMT_D24S8 = 0x4B, device CreateDepthStencilSurface, slot 0x74) when asked, calls the device's CreateAdditionalSwapChain (slot 0x34) and wraps both in a new D3DSwapChain (0x28 bytes); same slot as the threaded CreateSwapChain (ID 32198).",0x00869f30,0x0046ff10,0x00869f30
 23609,function,D3DDriver::D3DGraphicsDriver::CreateDefaultSwapChain,"Takes the device's own swap chain 0 (GetSwapChain, slot 0x38) and its depth-stencil surface (GetDepthStencilSurface, slot 0xA0) and wraps them in a D3DSwapChain; same name as the threaded slot 4 (ID 32199).",0x0086a0c0,0x004700a0,0x0086a0c0
-23610,function,GraphicsStructures::Array<Math::Vector4f>::PushBack,,0x0086a180,0x00470190,0x0086a180
+23610,function,GraphicsStructures::Array<Math::Point4f>::PushBack,,0x0086a180,0x00470190,0x0086a180
 23611,function,Stub::GetDword_0x1C,"Returns the dword at +0x1C; folded across D3DIndexStream, D3DIndexStreamDriver, StreamDataXMLBuilder and PhysicsActor.",0x0086a210,0x008b1550,0x0086a210
 23612,function,D3DDriver::D3DIndexStreamDriver::D3DIndexStreamDriver,"Constructor (buffer, byte length, usage, format, initial data or null, driver): keeps the native index buffer (+0x34), the length (+0x1C), usage (+0x38) and format (+0x20), registers as a D3DResetable at +0x24, and allocates a CPU shadow copy (+0x3C) filled from the initial data or zeroed.",0x0086a220,0x00470230,0x0086a220
 23613,function,D3DDriver::D3DIndexStreamDriver::`scalar deleting destructor'`adjustor{4}',"This-adjusting jump (sub ecx,4) to the deleting destructor 0x0086A3D0.",0x0086a310,0x00470320,0x0086a310
@@ -23624,7 +23624,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 23623,function,D3DDriver::D3DGraphicsDriver::ReleaseResetables,"Calls slot 3 (OnDeviceLost) of every registered D3DResetable with the device, then ApplyWindowStyle; INFERRED name.",0x0086af30,0x00471020,0x0086af30
 23624,function,D3DDriver::D3DGraphicsDriver::RestoreResetables,"If a device exists, calls slot 2 (OnDeviceReset) of every registered D3DResetable with the device, then resets the state cache; INFERRED name.",0x0086afb0,0x004710a0,0x0086afb0
 23625,function,D3DDriver::D3DGraphicsDriver::ResetDevice,"Recovers a lost device: tells every resetable it is lost, releases the Umbra queries, waits (Sleep 100) until TestCooperativeLevel answers D3DERR_DEVICENOTRESET or OK, calls the device's Reset with the display settings (+0x12C, +0x10), then has every resetable recreate its resources, remakes the Umbra queries, resets the state cache and applies the window style; returns false when there is no device.",0x0086b030,0x00471120,0x0086b030
-23626,function,GraphicsStructures::Array<GraphicsStructures::Array<Math::Vector4f>>::PushBack,,0x0086b220,0x00471310,0x0086b220
+23626,function,GraphicsStructures::Array<GraphicsStructures::Array<Math::Point4f>>::PushBack,,0x0086b220,0x00471310,0x0086b220
 23627,function,"std::remove<std::vector<void *>::iterator,void *>",,0x0086b2a0,0x00534ee0,0x0086b2a0
 23628,function,D3DDriver::D3DGraphicsDriver::UnregisterResetable,Under the driver's lock (+0x184) removes the argument from the vector of resetables at +0x174 (Core::VectorRemoveValue); called by ~D3DResetable.,0x0086b330,0x00471390,0x0086b330
 23629,function,D3DDriver::D3DStateCache::~D3DStateCache,Tidies the vector at +0x61B4 of the cache; the D3DGraphicsDriver constructor's unwind funclets call it on the member at +0x1AC.,0x0086b360,0x004713c0,0x0086b360
@@ -33717,7 +33717,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 33716,function,AnimModelLods::ReleaseModelLod,"INFERRED from shape (medium): callers AnimBase::ReleaseModelLod / AnimBaseWield::ReleaseModelLod; Map<int,?>::TryFind, erase, ModelDeleteTask::Queue; void (int lod) (decomp-agent, 2026-12-02)",0x00a67cf0,0x00717a10,0x00a67cf0
 33717,function,AnimModelLods::ReleaseCurrentModel,,0x00a67d80,0x00717aa0,0x00a67d80
 33718,retired,,,,,
-33719,function,std::vector<unsigned int>::vector,,0x00a67fb0,0x0061b6e0,0x00a67fb0
+33719,function,ECBase::ECDynArray<unsigned int>::`default constructor closure',AnimModelLods passes this closure to construct four lodHashes arrays at +0x74. The immediate is at GOG and Steam 0x00A682CE and EA 0x00717FDE. The closure passes zero to ID 336. EA folds it with ID 16544.,0x00a67fb0,0x0061b6e0,0x00a67fb0
 33720,function,AnimModelLods::Reset,,0x00a67fc0,0x00717cd0,0x00a67fc0
 33721,function,AnimModelLods::CollectModelFilesForLevel,,0x00a68100,0x00717e10,0x00a68100
 33722,function,AnimModelLods::AnimModelLods,,0x00a68220,0x00717f30,0x00a68220
@@ -103336,7 +103336,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 103335,function,std::vector<?>::operator=,,0x0048d870,0x0057ad70,0x0048d870
 103336,function,ECBase::ECDynArray<?>::operator=,,0x0072bc30,0x0057aea0,0x0072bc30
 103337,function,std::vector<?>::reserve,,0x0072c730,0x005bfe10,0x0072c730
-103338,function,ECBase::ECDynArray<?>::SwapRemoveAt,,0x0071d580,0x005f07e0,0x0071d580
+103338,function,ECBase::ECDynArray<SavedBark*>::SwapRemoveAt,CAmbientDialogManager::Update passes index zero for savedBarks at GOG and Steam 0x006FF897 and EA 0x005F1487. EA uses a separate body from the unsigned ability ids in ID 16545.,0x0071d580,0x005f07e0,0x0071d580
 103339,function,std::vector<?>::resize,,0x005d26e0,0x0060f610,0x005d26e0
 103340,function,,,0x0071ca90,0x0064bd40,0x0071ca90
 103341,function,ECBase::ECDynArray<CCItem*>::append,"Inventory::RemoveByTag and ItemLocation::MoveItemList append ItemMove::displaced at +0x20. The CCItem* relocations at GOG 0x007404ED and 0x00762E41 share 16542's target. EA separates these calls at 0x0064C2FD and 0x006A15A1, the only direct callers of 0x0064C080.",0x0071d410,0x0064c080,0x0071d410
@@ -103359,7 +103359,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 103358,function,"std::map<std::wstring,?>::insert",,0x00601130,0x00705a90,0x00601130
 103359,function,std::list<?>::_Incsize,,0x0054a3f0,0x00712b50,0x0054a3f0
 103360,function,std::vector<?>::insert,,0x006f1160,0x0071d020,0x006f1160
-103361,function,ECBase::ECDynArray<?>::FindOrAppend,,0x0076b540,0x00720c80,0x0076b540
+103361,function,ECBase::ECDynArray<CCWayPoint*>::FindOrAppend,GameModePartyPicker::GatherStageMarks calls at GOG and Steam 0x0076CE39 and EA 0x00684569. EA uses push_back at 0x006FC520 for the two folded pointer callers. The unsigned int array uses ID 18408.,0x0076b540,0x00720c80,0x0076b540
 103362,function,"std::map<std::wstring,int>::operator[]",,0x00706a30,0x0072c800,0x00706a30
 103363,function,"std::_Copy_opt<ECBase::ECDynArray<?>*,ECBase::ECDynArray<?>*>",,0x007af9f0,0x00742440,0x007af9f0
 103364,function,"std::_Copy_backward<ECBase::ECDynArray *,ECBase::ECDynArray *>",,0x007b0890,0x00742480,0x007b0890
