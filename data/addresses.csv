@@ -3131,7 +3131,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 3130,function,Gff4::Block::WriteUint32,,0x00474e10,0x0052af10,0x00474e10
 3131,function,ATL::AtlConvAllocMemory<char>,,0x00474e30,0x0084fd40,0x00474e30
 3132,function,"std::_Construct<std::pair<std::wstring,std::wstring>,std::pair<std::wstring,std::wstring>>",,0x00474ec0,0x00768db0,0x00474ec0
-3133,function,ECBase::ECDynArray<unsigned char>::GetCount,,0x00474f20,0x00477120,0x00474f20
+3133,function,std::vector<unsigned char>::size,EncodeFirstLevel calls this on its byte vector at 0x00A4F0E3 in GOG and Steam and 0x007D7FD3 in EA. This is the only direct caller in each build. VC8 emits the same 16 bytes for vector::size and ECDynArray::GetCount.,0x00474f20,0x00477120,0x00474f20
 3134,function,std::vector<OnlineRec84>::size,,0x00474f30,0x0084fdd0,0x00474f30
 3135,function,std::vector<Online::DatedRecord>::size,,0x00474f50,0x0084fdf0,0x00474f50
 3136,function,ECBase::ECDynArray<OnlineFeatures::Achievement>::GetCount,"ECDynArray's own out-of-line GetCount, not std::vector::size: the body is vector::size's form (mov eax,[ecx+4]; test eax,eax; ...), but the exe calls it out of line at some sites while other sites in the same unit compute the size inline, which an inline vector::size cannot give in one VC8 unit; DAODecomp's matches reproduce every site only with an out-of-line ECDynArray<T>::GetCount (PROVEN by codegen for 0x00474FB0 and 0x00479930, the others by the same pattern; decomp-agent, 2026-12-08, reversing batch 8).",0x00474f80,0x00853db0,0x00474f80
@@ -3930,7 +3930,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 3929,function,std::vector<std::wstring>::operator=,,0x004a6540,0x004936e0,0x004a6540
 3930,function,std::vector<int>::resize,,0x004a66d0,0x00493620,0x004a66d0
 3931,function,ECBase::ECDynArray<DADM::MessageEntry*>::Clear,,0x004a6790,0x0086a080,0x004a6790
-3932,function,ECBase::ECDynArray<std::wstring>::Clear,,0x004a68b0,0x00493b90,0x004a68b0
+3932,function,ECBase::ECDynArray<ECBase::ECString>::Clear,"All 24 direct calls use ECDynArray<ECBase::ECString>, including GuiMovie::DeliverTokens at 0x00519DA4. The release branch calls vector<ECString>::_Tidy at 0x00406A60 and the other branch calls vector<ECString>::resize at 0x0040A320.",0x004a68b0,0x00493b90,0x004a68b0
 3933,function,DADM::DADM,,0x004a69b0,0x0086a1a0,0x004a69b0
 3934,function,DADM::HandleDisconnect,,0x004a6ba0,0x0086a390,0x004a6ba0
 3935,function,DADM::QueueDownloadRequest,,0x004a6c70,0x0086a460,0x004a6c70
@@ -4857,7 +4857,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 4856,function,"ECBase::ECHashMap<?,?>::erase",,0x004d0b30,0x00811e30,0x004d0b30
 4857,function,ECResMan::ErfSource::~ErfSource,,0x004d0bb0,0x00811eb0,0x004d0bb0
 4858,function,std::vector<Resource>::resize,,0x004d0c50,0x00811f50,0x004d0c50
-4859,function,ResourceArray::Clear,,0x004d0c80,0x00811f80,0x004d0c80
+4859,function,ECBase::ECDynArray<Resource>::Clear,ErfSource::Empty at 0x004D0EA8 and Close at 0x004D1031 clear resources at +0xBC. The non-release path constructs a Resource at 0x004D0D43 before resizing to zero.,0x004d0c80,0x00811f80,0x004d0c80
 4860,function,ECResMan::ErfSource::Empty,,0x004d0d70,0x00812070,0x004d0d70
 4861,function,ECResMan::ErfSource::Close,,0x004d0ec0,0x008121c0,0x004d0ec0
 4862,function,ECResMan::ErfSource::ReadDirectory,,0x004d1040,0x00812340,0x004d1040
@@ -5793,7 +5793,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 5792,function,"std::map<unsigned int,Multithreading::SynchSafePointer>::_Erase",,0x004f3830,0x007e0e90,0x004f3830
 5793,function,"std::map<?,?>::erase",,0x004f3870,0x007e0ed0,0x004f3870
 5794,function,"ECBase::ECDynArray<std::pair<int,int>>::ECDynArray(unsigned int)",,0x004f3b40,0x007e11a0,0x004f3b40
-5795,function,"ECBase::ECDynArray<std::pair<int,int>>::Clear","ECDynArray'""'""'s Clear(bool): a byte argument (0x004F3BC8) chooses between freeing the storage and resize(0) (0x004F3670); ret 4. ~MaterialState calls it (0x004FB82F). It was named Core::VectorClear<std::pair<int,int>> (decomp-agent, read 2026-11-24)",0x004f3ba0,0x007e1200,0x004f3ba0
+5795,function,ECBase::ECDynArray<Graphics::DeviceStatePair>::Clear,"MaterialStateOverride::ClearStates at 0x004F44A8 and MaterialState::~MaterialState at 0x004FB82F clear DeviceStatePair arrays. AddDeviceState stores the id at 0x004FA44A before parsing the value. CClientOptions clears its std::pair<int,int> resolutions separately at 0x005E3720.",0x004f3ba0,0x007e1200,0x004f3ba0
 5796,function,"Graphics::MaterialObjectInstance::ParameterValueProvider<ECBase::ECDynArray<Math::VectorUA4f>,Graphics::MaterialObjectInstance::ParameterAccessByValue<ECBase::ECDynArray<Math::VectorUA4f>>>::ParameterValueProvider",,0x004f3c80,0x007e12e0,0x004f3c80
 5797,function,ECBase::ECDynArray<Math::VectorUA4f>::operator=,,0x004f3ce0,0x005a2bb0,0x004f3ce0
 5798,function,"Graphics::MaterialObjectInstance::ParameterValueProvider<ECBase::ECDynArray<Math::VectorUA4f>,Graphics::MaterialObjectInstance::ParameterAccessByValue<ECBase::ECDynArray<Math::VectorUA4f>>>::`scalar deleting destructor'",,0x004f3d00,0x007e1340,0x004f3d00
@@ -6128,7 +6128,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 6127,function,"std::map<unsigned int,?>::~map",,0x00500ae0,0x007e92f0,0x00500ae0
 6128,function,"std::map<unsigned int,Math::Float4>::operator[]",,0x00500b20,0x007e8cb0,0x00500b20
 6129,function,ECBase::ECDynArray<Graphics::MaterialTextureDeclaration>::ECDynArray(unsigned int),"ECDynArray'""'""'s own count constructor; MaterialObject'""'""'s constructor builds declaredTextures (+0x10C, an ECDynArray<Graphics::MaterialTextureDeclaration>) with it (0x005023CD). It was named ECDynArray<MaterialTextureRequest> (decomp-agent, read 2026-11-24)",0x00500bb0,0x007e8d40,0x00500bb0
-6130,function,ECBase::ECDynArray<?>::Clear,,0x00500c20,0x007e8db0,0x00500c20
+6130,function,ECBase::ECDynArray<Graphics::MaterialTextureDeclaration>::Clear,MaterialObject::ClearParameters at 0x00501CB3 and Load at 0x005030AD clear declaredTextures at +0x10C. The resize branch constructs a MaterialTextureDeclaration at 0x00500D00.,0x00500c20,0x007e8db0,0x00500c20
 6131,function,Multithreading::SynchSafePointerList<Graphics::MaterialObject>::~SynchSafePointerList,,0x00500d30,0x007e8ec0,0x00500d30
 6132,function,Graphics::MaterialObject::AddTextureRequest,,0x00500df0,0x007e8f80,0x00500df0
 6133,function,Graphics::MaterialObject::SetFloatParameter,,0x00500fd0,0x007e9160,0x00500fd0
@@ -7982,7 +7982,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 7981,function,std::vector<?>::resize,,0x0054ca70,0x004bdd50,0x0054ca70
 7982,function,ECBase::ECDynArray<Animation::ClipContribution>::ECDynArray(unsigned int),,0x0054cab0,0x0074d600,0x0054cab0
 7983,function,std::vector<?>::resize,,0x0054cb20,0x004bdd90,0x0054cb20
-7984,function,ECBase::ECDynArray<Elem12A>::Clear,,0x0054cb50,0x0074d670,0x0054cb50
+7984,function,ECBase::ECDynArray<GraphicsStructures::EmitterAttachmentShape>::Clear,Object::UnbindEmittersFromPhysics calls at 0x0054E15A on ObjectNodeEmitter::shapes at +0x4C4. These are the 12-byte EmitterAttachmentShape records whose fallback is 0x00BF7B68.,0x0054cb50,0x0074d670,0x0054cb50
 7985,function,GraphicsStructures::Object::ClearAnimationArrays,,0x0054cc40,0x0074d760,0x0054cc40
 7986,function,GraphicsStructures::Object::FindMaterialInstancesByName,,0x0054cca0,0x0074d7c0,0x0054cca0
 7987,function,GraphicsStructures::Object::HasPhysicsNodes,,0x0054cd90,0x0074d8b0,0x0054cd90
@@ -8208,7 +8208,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 8207,function,std::vector<float>::push_back,,0x00556670,0x00506600,0x00556670
 8208,function,std::vector<unsigned short>::insert,,0x005566e0,0x0061b650,0x005566e0
 8209,function,std::vector<unsigned short>::push_back,,0x00556770,0x0061b6f0,0x00556770
-8210,function,ECBase::ECDynArray<?>::Clear,,0x005567e0,0x005288f0,0x005567e0
+8210,function,ECBase::ECDynArray<float>::Clear,"All five direct calls clear float arrays. FloatyLayer::Update clears positions, scales and alphas at 0x0063F98E and message durations at 0x0063FA11. The resize call is at 0x005568A0.",0x005567e0,0x005288f0,0x005567e0
 8211,function,GraphicsStructures::CreateSphereDeviceMesh,,0x005568c0,0x00759ef0,0x005568c0
 8212,function,GraphicsStructures::CreateBoxDeviceMesh,,0x00556a40,0x0075a070,0x00556a40
 8213,function,GraphicsStructures::ShutdownPrimitives,,0x00556c50,0x0075a280,0x00556c50
@@ -10776,7 +10776,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 10775,function,ECBase::ECDynArray<SmartData::Attribute<ECBase::ECString>>::Resize,"No code of its own: one jmp to the function of the same name at 0x005E1070 (ID 10766), whose callers pass their arguments the same way. Whether the source has it as a function of its own is not known: many such forwarders are (2026-12-02) (decomp-agent, 2026-11-20)",0x005e35c0,0x004cff90,0x005e35c0
 10776,function,"ECBase::ECDynArray<SmartData::Attribute<ECBase::ECString,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>::Clear",,0x005e35d0,0x004cffa0,0x005e35d0
 10777,function,ECBase::ECDynArray<?>::ECDynArray(unsigned int),,0x005e36c0,0x004d0090,0x005e36c0
-10778,function,ECBase::ECDynArray<?>::Clear,,0x005e3720,0x004d00f0,0x005e3720
+10778,function,"ECBase::ECDynArray<std::pair<int,int>>::Clear","CClientOptions::BuildResolutionChoices calls at 0x005E4198 on resolutions at +0x894. Its std::pair<int,int> elements use the 8-byte resize path at 0x005E37DF.",0x005e3720,0x004d00f0,0x005e3720
 10779,function,"SmartData::Attribute<ECBase::ECDynArray<SmartData::Attribute<ECBase::ECString,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>,SmartData::IndexedMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::Attribute",,0x005e3800,0x004d01d0,0x005e3800
 10780,function,"std::vector<SmartData::Attribute<int,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>::push_back",,0x005e3880,0x004d02e0,0x005e3880
 10781,function,"std::fill<ECBase::ECDynArray<ECBase::ECString>*,ECBase::ECDynArray<ECBase::ECString>>",,0x005e3910,0x004d0370,0x005e3910
@@ -11693,7 +11693,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 11692,function,LodManager::ReleaseObject,,0x006186e0,0x006d7a00,0x006186e0
 11693,function,"Map<unsigned int,LodEntry>::Map","Map<unsigned int,LodEntry>::Map(LodEntry): initializes the 0x0C-byte tree, default-constructs LodEntry at +0x10 (0x00616FC0), copies the 0x10-byte by-value default, ret 0x10",0x00618740,0x006d7a60,0x00618740
 11694,function,"ECBase::ECDynArray<std::pair<unsigned int,float>>::ECDynArray(unsigned int)",,0x00618790,0x006d7ab0,0x00618790
-11695,function,"ECBase::ECDynArray<std::pair<unsigned int,float>>::Clear",,0x00618800,0x006d7b20,0x00618800
+11695,function,ECBase::ECDynArray<LodManager::DistanceEntry>::Clear,"LodManager::RebuildBands calls at 0x00618EBA. The resize path calls the DistanceEntry constructor at 0x00616F90, which initializes the id to 0xFFFFFFFF and the distance to 0.0f.",0x00618800,0x006d7b20,0x00618800
 11696,function,LodBand::LodBand,,0x006188f0,0x006d7c10,0x006188f0
 11697,function,LodBand::Add,,0x00618950,0x006d7c70,0x00618950
 11698,function,"ECBase::ECDynArray<std::pair<unsigned int,float>>::`default constructor closure'",,0x006189b0,0x006d7cd0,0x006189b0
@@ -12411,7 +12411,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 12410,function,ECBase::ECDynArray<unsigned int>::ClearAndFree,,0x00634db0,0x00610920,0x00634db0
 12411,function,"std::map<unsigned int,PartyStoredItem>::operator[]","operator[] of the map CCParty keeps at +0x434 (item id to PartyStoredItem: owner id, slot, set; a missing key is inserted with the 12-byte value zeroed, 0x00634E10). Callers: ForScript_StorePartyInventory 0x00638DE6, StoreFollowerInventory 0x00638F9E, the restore pair and CCParty::Load. CCParty::ForgetStoredItem erases from the same map with find/erase of std::map<unsigned int,PartyStoredItem>.",0x00634e10,0x00610980,0x00634e10
 12412,function,"stdext::_Hash<stdext::_Hmap_traits<unsigned int,FollowerInfo>>::_Hash","Exe-proven VC8 stdext::_Hash::_Hash(traits, alloc) for FollowerInfo map: calls _Buynode 0x0087D9C0 and _Construct_n(9) 0x006AFE40; called by CCParty constructors 0x006398B0 and 0x0063A3C0.",0x00634ea0,0x00610a10,0x00634ea0
-12413,function,ECBase::ECDynArray<unsigned int>::Clear,,0x00634f20,0x00720cd0,0x00634f20
+12413,function,ECBase::ECDynArray<CCCreature*>::Clear,Representative of folded pointer arrays. CCParty::SetSelection calls 0x005198D0 on selectedIds at 0x006356B6 and clears selectedCreatures here at 0x006356CA. FillSelectedCreatures calls here at 0x00635AA5. EA also separates those destinations at 0x007F0DC0 and 0x00720CD0.,0x00634f20,0x00720cd0,0x00634f20
 12414,function,"SmartData::Attribute<ECBase::ECDynArray<unsigned int>,ObjectIDArrayMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::Attribute",,0x00635000,0x00610a90,0x00635000
 12415,function,"SmartData::Attribute<ECBase::ECDynArray<SmartData::Attribute<bool,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>,SmartData::IndexedMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::Attribute",,0x00635080,0x00610b10,0x00635080
 12416,function,"ECBase::ECDynArray<SmartData::Attribute<bool,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>::ECDynArray(unsigned int)",,0x00635100,0x00610b90,0x00635100
@@ -16641,7 +16641,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 16640,function,GUI::GUIScreenshots::`scalar deleting destructor',,0x00721810,0x00626fa0,0x00721810
 16641,function,"std::vector<SmartData::Attribute<bool,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>::push_back",,0x00721830,0x00626fc0,0x00721830
 16642,function,"SmartData::Attribute<ECBase::ECDynArray<SmartData::Attribute<bool,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>,SmartData::IndexedMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::Attribute",,0x007218c0,0x00627050,0x007218c0
-16643,function,ECBase::ECDynArray<?>::Clear,,0x00721940,0x006270d0,0x00721940
+16643,function,"ECBase::ECDynArray<SmartData::Attribute<bool,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>::Clear","GUIScreenshots::ClearLists clears the three boolean attribute arrays at 0x00721B44, 0x00721B63 and 0x00721BA1. The resize path calls the SmartData::Attribute<bool> constructor at 0x00478190.",0x00721940,0x006270d0,0x00721940
 16644,function,GUI::GUIScreenshots::GUIScreenshots(const GUIScreenshots&),,0x00721a20,0x006271b0,0x00721a20
 16645,function,GUI::GUIScreenshots::ClearLists,,0x00721b10,0x006272a0,0x00721b10
 16646,function,GUI::GUIScreenshots::Clone,,0x00721bc0,0x00627350,0x00721bc0
@@ -19688,7 +19688,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 19687,function,"ECBase::ECDynArray<std::pair<unsigned int,CCVisualEffect *>>::ECDynArray(unsigned int)",,0x0079dea0,0x0066f400,0x0079dea0
 19688,function,VfxManager::DestroyEffect,,0x0079df10,0x0066f470,0x0079df10
 19689,function,VfxManager::DestroyAllEffects,,0x0079e0b0,0x0066f610,0x0079e0b0
-19690,function,"ECBase::ECDynArray<std::pair<unsigned int,CCVisualEffect *>>::Clear",,0x0079e110,0x0066f670,0x0079e110
+19690,function,ECBase::ECDynArray<VfxManager::KeptEffect>::Clear,VfxManager::ReleaseListedEffects clears kept at +0x64 at 0x0079E4A6. The resize path at 0x0079E1C6 passes the two uninitialized words of a default KeptEffect. The tick and effect pointer would both be zero for std::pair.,0x0079e110,0x0066f670,0x0079e110
 19691,function,ChunkPool<CCVisualEffect>::Grow,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C3534C ECDynArray<CCVisualEffect*>::s_default; 192 bytes; same call sequence as ChunkPool<160>::Grow, element-size / register differences only. Was CCVisualEffectPool::Grow (decomp-agent, 2026-12-03; masked bytes checked here)",0x0079e1f0,0x0066f750,0x0079e1f0
 19692,function,ChunkPool<CCVisualEffect>::Acquire,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C3534C ECDynArray<CCVisualEffect*>::s_default; 240 bytes; masked bytes = ChunkPool<CameraRigBehaviour>::Acquire. Was CCVisualEffectPool::Acquire (decomp-agent, 2026-12-03; masked bytes checked here)",0x0079e2b0,0x0066f810,0x0079e2b0
 19693,function,VfxManager::DestroyEffectIfFinished,,0x0079e3a0,0x0066f900,0x0079e3a0
@@ -23512,7 +23512,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 23511,function,D3DDriver::D3DGraphicsDriverManager::FitCreationParametersToMode,"Slot 14: INFERRED name. Settles a request against one chosen mode: back buffer format, depth format by bit depth, multisample level clamped to the adapter's list, vsync, then writes the finished creation parameters (width +0x10, height +0x14, format +0x0C, up to +0x40) to the output.",0x00866e00,0x0046cc40,0x00866e00
 23512,function,std::vector<void *>::vector(const std::vector<void *>&),,0x00867670,0x0046d4b0,0x00867670
 23513,function,ECBase::ECDynArray<void *>::ECDynArray(unsigned int),,0x008676d0,0x00401bd0,0x008676d0
-23514,function,Core::VectorClear<?>,,0x00867740,0x0046d5f0,0x00867740
+23514,function,ECBase::ECDynArray<Graphics::DisplayModeEntry>::Clear,"D3DGraphicsDriverManager::BuildExternalDeviceCaps clears displayModes at 0x0086791F and then appends 12-byte DisplayModeEntry records containing width, height and refresh rate.",0x00867740,0x0046d5f0,0x00867740
 23515,function,Graphics::ExternalDeviceCaps::ExternalDeviceCaps,Sets the vptr and builds a vector<unsigned int> at +4 and a vector<void*> at +0x14; GraphicsDriverManager embeds it at +4.,0x00867830,0x0046d6e0,0x00867830
 23516,function,D3DDriver::D3DGraphicsDriverManager::D3DGraphicsDriverManager,"Constructor: vftable 0xB2DB4C then 0xB2DB7C, the Graphics::ExternalDeviceCaps at +4 built, and +0x2C..+0x4C, +0x8C cleared; called once for the function-static manager at 0x00C3A020 (Get, 0x00867E70).",0x008678a0,0x0046d750,0x008678a0
 23517,function,D3DDriver::D3DGraphicsDriverManager::BuildExternalDeviceCaps,"Slot 8: INFERRED name. Refills the Graphics::ExternalDeviceCaps at +4 from the live driver and capabilities: the resolutions (width, height, refresh) of the current format, the multisample levels and the enabled feature ids 0 to 0x10 (jump table at 0x00867DEC, each added with 0x0086CC10); the engine-side list of what the options screen may offer.",0x008678e0,0x0046d790,0x008678e0
@@ -32451,7 +32451,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 32450,function,Gff4::File::MakeSortedStruct,"Never reads this. Called by Gff4::File'""'""'s own members (ExpandStructTemplates 0x004DE29A, SetRootTemplate 0x004DE7DD, AddBuiltTemplate 0x004DF0C3) as well as FlatFile'""'""'s, so it is File'""'""'s; c060ccb had moved it to FlatFile with its neighbours (decomp-agent, read 2026-11-24)",0x00a2b720,0x0082e9c0,0x00a2b720
 32451,function,Gff4::FlatFile::AppendData,,0x00a2b800,0x0081ecd0,0x00a2b800
 32452,function,Gff4::SwapImageEndian,,0x00a2b900,0x0081edd0,0x00a2b900
-32453,function,std::vector<unsigned char>::_Tidy,,0x00a2ba50,0x0081ef20,0x00a2ba50
+32453,function,ECBase::ECDynArray<unsigned char>::Clear,FlatFile::BuildImage calls at 0x00A2BF9F and Reset at 0x00A2C308 and 0x00A2C312 on byte arrays. The bool at 0x00A2BA76 selects release of the buffer or resize to zero at 0x00A2BAE0. Both paths return with ret 4.,0x00a2ba50,0x0081ef20,0x00a2ba50
 32454,function,Gff4::FlatFile::MakeAlignedStruct,,0x00a2bb00,0x0081efd0,0x00a2bb00
 32455,function,Gff4::FlatFile::AllocStruct,"Uses +0x40 (0x00A2BDE2), past Gff4::File'""'""'s 0x2C bytes: Gff4::FlatFile'""'""'s (decomp-agent, read 2026-11-24)",0x00a2bd90,0x0081f260,0x00a2bd90
 32456,function,Gff4::FlatFile::AllocStructArray,,0x00a2be00,0x0081f2d0,0x00a2be00
@@ -32540,7 +32540,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 32539,function,CVirtualMachineStack::WriteArrayElement,,0x00a2ec20,0x00823380,0x00a2ec20
 32540,function,ScriptCache::ScriptCache,,0x00a2efd0,0x00823730,0x00a2efd0
 32541,function,ScriptCache::Preload,,0x00a2f040,0x008237a0,0x00a2f040
-32542,function,ECBase::ECDynArray<unsigned int>::Clear,,0x00a2f130,0x00823890,0x00a2f130
+32542,function,ECBase::ECDynArray<Resources>::Clear(),ScriptCache::~ScriptCache and CCModule::~CCModule clear ScriptCache::preloaded. The wrapper pushes false and calls ECDynArray<Resources>::Clear(bool) at 0x0075D700 in GOG and Steam or 0x006A88D0 in EA.,0x00a2f130,0x00823890,0x00a2f130
 32543,function,CVirtualMachine::StackPushNewArray,,0x00a2f140,0x008238a0,0x00a2f140
 32544,function,ScriptArray::Delete,,0x00a2f1d0,0x00823930,0x00a2f1d0
 32545,function,ScriptCache::~ScriptCache,,0x00a2f1f0,0x00823950,0x00a2f1f0
