@@ -1568,7 +1568,7 @@ address,what,value,why
 0x004E0EA0,signature,void __thiscall f(void* this),plain ret at 0x004E1136
 0x004E3670,signature,void __thiscall f(void* this),plain ret at 0x004E36DE
 0x004E3700,signature,"void* __thiscall f(void* this, void* path, void* b, void* c, void* d)","ret 0x10 at 0x004E37A4, ecx saved at 0x004E3724"
-0x004E46E0,convention,__stdcall,"ret 0x1C at 0x004E47ED, a wstring (28 bytes) by value; caller 0x004E5770 pushes it at 0x004E579B-0x004E57A8 and adds nothing after the call at 0x004E57AF; ecx written at 0x004E470D before any read"
+0x004E46E0,convention,__thiscall,"CTlkTable::HandleMessage saves the table in ESI at 0x004E5795 and restores ECX from ESI before the call at 0x004E57AF (Steam identical, EA 0x0082B4CF). The callee leaves this unused. The 0x1C-byte ECBase::ECString is copied by value at 0x004E57A8 and popped by ret 0x1C at 0x004E47ED."
 0x004E47F0,signature,"void* __thiscall f(void* this, unsigned int strref)",ret 4 at 0x004E48F7; returns the string of list 0x4A3B (0x004E4911-0x004E4933)
 0x004E4A20,signature,"void __stdcall f(void* first, void* last)",ret 8 at 0x004E4A41
 0x004E4A50,signature,void __thiscall f(void* this),plain ret at 0x004E4A96
@@ -16964,7 +16964,7 @@ address,what,value,why
 0x00560430,convention,__cdecl,"plain ret, three stack arguments, add esp,0x18 after its inner call"
 0x00560430,signature,"void* __cdecl std::copy_backward<?*,?*>(void* first, void* last, void* destEnd)","plain ret, three stack arguments, add esp,0x18 after its inner call"
 0x00561A90,convention,__thiscall,"esi=ecx, ret 4"
-0x00561A90,signature,"void* __thiscall f(void* this, unsigned int count)","ID 8423 ECBase::ECDynArray<GraphicsStructures::AgeMapKey>::ECDynArray(unsigned int): esi=ecx, ret 4"
+0x00561A90,signature,"void* __thiscall f(void* this, unsigned int count)","ID 8423 ECBase::ECDynArray<GraphicsStructures::EmitterPhysicsBindRule>::ECDynArray(unsigned int): esi=ecx, ret 4"
 0x00562700,convention,__thiscall,"reads [ecx+4] first, ret 8, result address returned in eax"
 0x00562700,signature,"void* __thiscall std::_Tree<?>::equal_range(void* this, void* result, unsigned int* key)","reads [ecx+4] first, ret 8, result address returned in eax"
 0x0055CC40,signature,"bool __thiscall f(void *this, const std::wstring *text, int x, int y, unsigned int color)","0x0055CC40: [ebp+0xC] fild at 0x55CC94 is the pen x reset at 0x55CD14, [ebp+0x10] fild at 0x55CC7F is stored at [esp+0x28] and added to each vertex y at 0x55CDF6, [ebp+0x14] goes t"
@@ -18573,7 +18573,7 @@ address,what,value,why
 0x0054EE40,signature,"bool __thiscall GraphicsStructures::Object::AddMorphTargets(void* this, const void* name, const void* preset)",ret 8 at 0x0054F225; this is Object+8; al set to 1 at 0x0054F210
 0x0040AE60,signature,"void* __thiscall EclipseGame::CreateScene(void* this, bool createGuiScene, bool arg2)",ret 8 at 0x0040AFD3; ecx saved to edi at 0x0040AE87; returns the scene instance (ebp)
 0x004D29A0,signature,"void* __thiscall std::basic_istream<wchar_t,std::char_traits<wchar_t>>::get(void* this, wchar_t* ch)",ret 4 at 0x004D29BB; returns this
-0x004D33C0,signature,void* __cdecl Math::Matrix4x4f::GetZero(void),plain ret; returns the static at 0x00C2BF60
+0x004D33C0,signature,Math::Matrix4x4f * __cdecl Math::Matrix4x4f::GetZero(void),The static getter returns 0x00C2BF60 in eax at 0x004D33E2. On first use 0x004D33DD calls 0x004D3360 to copy 16 dwords from 0x00AF0DF8. Plain ret at 0x004D33E7. DAODecomp matches all 40 bytes.
 0x004D3940,signature,"void __cdecl Math::Matrix4x4f::FromQuaternion(void* out, const float* quaternion)","plain ret at 0x004D3A53; out [esp+0x24], quaternion [esp+0x28] after sub esp,0x20"
 0x004D4FC0,signature,"void* __thiscall Math::Sphere::operator=(void* this, const void* other)",ret 4 at 0x004D4FE0; eax = ecx at 0x004D4FC6
 0x004E1D40,signature,"void __thiscall std::basic_stringstream<char,std::char_traits<char>,std::allocator<char>>::`vbase destructor'(void* this)",plain ret at 0x004E1DD9; ecx is the virtual-base subobject
@@ -19097,7 +19097,7 @@ address,what,value,why
 0x004D25E0,signature,void __thiscall f(void *this),proven by DAODecomp: its definition `void CpuFeatures::Detect()` (member) compiles to this function's bytes; ret plain read in the code
 0x004D2600,signature,void * __thiscall f(void *this),proven by DAODecomp: its definition `CpuFeatures::CpuFeatures()` (member) compiles to this function's bytes; ret plain read in the code
 0x004D3390,signature,"void __cdecl f(void *data, int count)","proven by DAODecomp: its definition `void Gff4::SwapMatrix4x4fArray(void* data, int count)` (static) compiles to this function's bytes; ret plain read in the code"
-0x004D38E0,signature,void * __cdecl f(void),proven by DAODecomp: its definition `void* Math::Matrix4x4f::GetIdentity(void)` (static) compiles to this function's bytes; ret plain read in the code
+0x004D38E0,signature,Math::Matrix4x4f * __cdecl f(void),"Math::Matrix4x4f::GetIdentity returns 0x00C2BFB0 in eax at 0x004D392B. The initializer clears 64 bytes and writes 1.0f at offsets 0, 0x14, 0x28 and 0x3C. Plain ret at 0x004D3930. DAODecomp matches all 81 bytes."
 0x004D4650,signature,Math::Vector4f * __thiscall f(void *this),proven by DAODecomp: its definition `Math::Vector4f* Math::Vector4f::NormalizeW()` (member) compiles to this function's bytes; ret plain read in the code
 0x004D4990,signature,"void __cdecl f(void *out, float r, float a, float b)","proven by DAODecomp: its definition `void Vector3::FromSpherical(void* out, float r, float a, float b)` (static) compiles to this function's bytes; ret plain read in the code"
 0x004D4C90,signature,"float __cdecl f(Vector3 *a, Vector3 *b)","proven by DAODecomp: its definition `float Vector3::AngleBetween(const Vector3* a, const Vector3* b)` (static) compiles to this function's bytes; ret plain read in the code"
@@ -19145,7 +19145,7 @@ address,what,value,why
 0x004E9A60,signature,"void __cdecl f(void *p, int count)","proven by DAODecomp: its definition `void Endian::SwapUInt32Array(void* p, int count)` (static) compiles to this function's bytes; ret plain read in the code"
 0x004E9AA0,signature,"void __cdecl f(void *p, int count)","proven by DAODecomp: its definition `void Endian::SwapUInt16Array(void* p, int count)` (static) compiles to this function's bytes; ret plain read in the code"
 0x004EAC60,signature,void * __thiscall f(void *this),proven by DAODecomp: its definition `InputStringDataStream::InputStringDataStream() : InputStringDataStream_data(3)` (member) compiles to this function's bytes; ret plain read in the code
-0x004EAE30,signature,"void __cdecl f(float *out, float angle)","proven by DAODecomp: its definition `void Vector3::FromAngle(float* out, float angle)` (static) compiles to this function's bytes; ret plain read in the code"
+0x004EAE30,signature,"float * __cdecl f(float *out, float angle)",Vector3::FromAngle loads out into eax at 0x004EAE65 and writes its three components. It returns that pointer at 0x004EAE7E. InCone2D calls it at 0x004EB438 and 0x004EB487 and reads [eax] immediately after both calls. DAODecomp matches all 79 bytes.
 0x004EB010,signature,"int __cdecl f(Vec4f *a, Vec4f *b, float r)","proven by DAODecomp: its definition `int Geometry::PointWithinRadius2D(const Vec4f* a, const Vec4f* b, float r)` (static) compiles to this function's bytes; ret plain read in the code"
 0x004EB340,signature,"int __cdecl f(Vec4f *a, float ra, Vec4f *b, float rb)","proven by DAODecomp: its definition `int Geometry::WithinRadius2D(const Vec4f* a, float ra, const Vec4f* b, float rb)` (static) compiles to this function's bytes; ret plain read in the code"
 0x004EBB50,signature,int __thiscall f(void *this),proven by DAODecomp: its definition `int Multithreading::AtomicInt::PostDecrement()` (member) compiles to this function's bytes; ret plain read in the code

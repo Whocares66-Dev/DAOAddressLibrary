@@ -5376,10 +5376,10 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 5375,function,,,0x004e44e7,0x0082a207,0x004e44e7
 5376,function,"std::_Uninit_fill_n<?*,unsigned,?,std::allocator<?>>",,0x004e4520,0x0082a240,0x004e4520
 5377,function,,,0x004e459c,0x0082a2bc,0x004e459c
-5378,function,TlkFile::TlkFile,Zeroes the two leading dwords and copy-assigns the by-value wstring argument to the file name at +8.,0x004e45d0,0x0082a2f0,0x004e45d0
+5378,function,TlkFile::TlkFile,Zeroes the two leading dwords and copy-assigns the by-value ECBase::ECString argument to the file name at +8.,0x004e45d0,0x0082a2f0,0x004e45d0
 5379,function,"std::_Copy_backward_opt<?*,?*>",,0x004e4650,0x0082a370,0x004e4650
 5380,function,"stdext::_Unchecked_move_backward<?*,?*>","Its bytes are stdext::_Unchecked_move_backward's (and std::_Move_backward's, the same code) as VC8 compiles them for an element with an out-of-line copy; std::copy_backward's are other code of the same length. Compiled and compared 2026-11-20 (decomp-agent asked: every model's copy_backward was 2 bytes off). Was named std::copy<?*,?*>.",0x004e46b0,0x0082a3d0,0x004e46b0
-5381,function,TlkFile::Create,,0x004e46e0,0x0082a400,0x004e46e0
+5381,function,CTlkTable::Create,Creates a TlkFile for a loaded rim. The sole caller restores the table in ECX at 0x004E57AD and appends the returned file to the entries at table+0x24. The factory passes a separate 0x24-byte allocation to TlkFile::TlkFile at 0x004E47AA.,0x004e46e0,0x0082a400,0x004e46e0
 5382,function,TlkFile::FindString,,0x004e47f0,0x0082a510,0x004e47f0
 5383,function,std::vector<?>::_Ufill,,0x004e4950,0x0082a670,0x004e4950
 5384,function,CTlkTable::GetString,,0x004e4990,0x0082a6b0,0x004e4990
@@ -7722,7 +7722,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 7721,function,GraphicsStructures::ObjectNodeEmitter::`scalar deleting destructor',,0x005418b0,0x0077d5d0,0x005418b0
 7722,function,std::vector<?>::resize,,0x005418d0,0x0077d5f0,0x005418d0
 7723,function,ECBase::ECDynArray<?>::operator=,,0x00541980,0x0056da00,0x00541980
-7724,function,ECBase::ECDynArray<?>::ECDynArray(unsigned int),,0x005419a0,0x0077d6a0,0x005419a0
+7724,function,ECBase::ECDynArray<GraphicsStructures::AgeMapKey>::ECDynArray(unsigned int),Constructs the 0x20-byte AgeMapKey array at EmitterSplatParameters +0x44 and ObjectNodeEmitterBlueprint +0x1D4. GOG and Steam calls at 0x00541B25 and 0x00561C15. EA calls at 0x0077D825 and 0x007AC295. Initializes the resize value via AgeMapKey::AgeMapKey (ID 7697).,0x005419a0,0x0077d6a0,0x005419a0
 7725,function,ECBase::ECDynArray<?>::ECDynArray(unsigned int),,0x00541a10,0x0077d710,0x00541a10
 7726,function,ECBase::ECDynArray<?>::ResizeZeroFilled,,0x00541aa0,0x0077d7a0,0x00541aa0
 7727,function,GraphicsStructures::EmitterSplatParameters::EmitterSplatParameters,,0x00541ae0,0x0077d7e0,0x00541ae0
@@ -8421,7 +8421,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 8420,function,GraphicsStructures::ObjectNodeEmitterBlueprint::~ObjectNodeEmitterBlueprint,,0x00561980,0x007ac000,0x00561980
 8421,function,Stub::GetByte_0x2BC,,0x00561a60,0x007ac0e0,0x00561a60
 8422,function,GraphicsStructures::ObjectNodeEmitterBlueprint::`scalar deleting destructor',,0x00561a70,0x007ac0f0,0x00561a70
-8423,function,ECBase::ECDynArray<GraphicsStructures::AgeMapKey>::ECDynArray(unsigned int),Initializes empty base vector and calls resize(count) at 0x00561840 if count > 0; called by ObjectNodeEmitterBlueprint::ObjectNodeEmitterBlueprint at 0x00561CBB.,0x00561a90,0x007ac110,0x00561a90
+8423,function,ECBase::ECDynArray<GraphicsStructures::EmitterPhysicsBindRule>::ECDynArray(unsigned int),ObjectNodeEmitterBlueprint constructs physicsBindRules at +0x270. GOG and Steam call 0x00561A90 at 0x00561CBA. EA calls 0x007AC110 at 0x007AC33A. The 0x24-byte resize value has flags at +4 and +5 and a string at +8. AgeMapKey uses ID 7724.,0x00561a90,0x007ac110,0x00561a90
 8424,function,GraphicsStructures::ObjectNodeEmitterBlueprint::ObjectNodeEmitterBlueprint,,0x00561b10,0x007ac190,0x00561b10
 8425,function,GraphicsStructures::ObjectNodeEmitterBlueprint::FinishLoading,,0x00561e30,0x007ac4b0,0x00561e30
 8426,function,GraphicsStructures::VertexPool::VertexPool,,0x00562250,0x007a8c50,0x00562250
@@ -10911,7 +10911,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 10910,function,std::vector<?>::_Tidy,"No code of its own: one jmp to the function of the same name at 0x005F19E0 (ID 10904), whose callers pass their arguments the same way. Whether the source has it as a function of its own is not known: many such forwarders are (2026-12-02) (decomp-agent, 2026-11-20)",0x005f1f00,0x004df410,0x005f1f00
 10911,function,ECBase::ECDynArray<?>::RemoveAt,"The same instructions as ECDynArray<OnlineRec24>::RemoveAt (0x00482290), the element size computed with imul; element type not known (read 2026-11-23)",0x005f1f10,0x004df420,0x005f1f10
 10912,function,AddInXmlEntry::~AddInXmlEntry,,0x005f1fc0,0x004df4d0,0x005f1fc0
-10913,function,AddInRecord::operator<,,0x005f2170,0x004df680,0x005f2170
+10913,function,AddInRecordPriorityLess::operator(),GOG 0x005F42C8 / 0x005F4329 / 0x005F4383 set ECX to the comparator on the stack. It compares +0x154 in two by-value AddInRecords and returns with ret 0x548. Comparator spelling inferred from DAODecomp.,0x005f2170,0x004df680,0x005f2170
 10914,function,std::vector<AddInsManager::AddInEntry>::_Insert_n,,0x005f21e0,0x004df780,0x005f21e0
 10915,function,,,0x005f23d8,0x004df978,0x005f23d8
 10916,function,,,0x005f2483,0x004dfa23,0x005f2483
@@ -10984,7 +10984,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 10983,function,ECBase::ECDynArray<AddInRecord>::ECDynArray(unsigned int),,0x005f8cd0,0x004e6300,0x005f8cd0
 10984,function,AddInsManager::VectorClear<AddInRecord>,,0x005f8d50,0x004e6380,0x005f8d50
 10985,function,ECBase::ECDynArray<AddInXmlEntry>::ECDynArray(unsigned int),,0x005f8e50,0x004e6480,0x005f8e50
-10986,function,AddInsManager::VectorClear<AddInXmlEntry>,,0x005f8ed0,0x004e6500,0x005f8ed0
+10986,function,ECBase::ECDynArray<AddInXmlEntry>::Clear(bool),GOG 0x005FA023 and 0x005FAA2F pass the array at AddInsManager +0x20 and a bool. The callee tests it at 0x005F8EF8 and calls vector<AddInXmlEntry>::erase at 0x005F8F24. VC8 matches.,0x005f8ed0,0x004e6500,0x005f8ed0
 10987,function,AddInsManager::AddInsManager,,0x005f8fd0,0x004e6600,0x005f8fd0
 10988,function,AddInsManager::ReleaseAllResources,,0x005f9070,0x004e66a0,0x005f9070
 10989,function,AddInsManager::SaveAddInsXml,,0x005fa090,0x004e76c0,0x005fa090
@@ -12234,7 +12234,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 12233,function,CCParty::StaticClassInfo,,0x0062ef80,0x0060aea0,0x0062ef80
 12234,function,HideAlertMessage::Create,,0x0062efe0,0x0060af90,0x0062efe0
 12235,function,HideUberAlertMessage::Create,,0x0062f060,0x0060b010,0x0062f060
-12236,function,Gff4::Field::StoreFloat,,0x0062f0c0,0x0058e410,0x0062f0c0
+12236,function,Gff4::Block::StoreFloat,,0x0062f0c0,0x0058e410,0x0062f0c0
 12237,function,Data::StructAccessor::ReadFieldNameSet,,0x0062f0e0,0x00586430,0x0062f0e0
 12238,function,FocusCameraOnObject::Clone,,0x0062f110,0x005109a0,0x0062f110
 12239,function,FocusCameraOnObject::GetName,,0x0062f180,0x00510a10,0x0062f180
