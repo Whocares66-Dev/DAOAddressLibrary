@@ -3597,8 +3597,8 @@ GraphicsStructures::ObjectNode,0xC,0x4,void*,vftableMemoryFootprint,"0x0055ED89 
 GraphicsStructures::ObjectNode,0x10,0x10,std::vector<GraphicsStructures::ObjectNode*>,children,"0x0055E103 mov ecx,[esi+0x14] ; GetChild (0x0055E100) reads begin +0x14 and end +0x18 in 4-byte elements ; GetChildCount 0x0055E140 ; AddChild 0x0055F068 pushes onto it"
 GraphicsStructures::ObjectNode,0x60,0x40,Math::Matrix4x4f,worldMatrix,"0x0055EEE5 movaps [esi+0x60],xmm0 (identity from Matrix4x4f::GetIdentity, call 0x0055EEDD); column-vector layout"
 GraphicsStructures::ObjectNode,0xA0,0x40,float[16],modelSpaceMatrix,"0x0053CBC0 lea eax,[ecx+0xa0]: node slot 1, GetModelSpaceMatrix"
-GraphicsStructures::ObjectNode,0xE0,0x10,Math::Vector4f,localRotation,0x0057223F fstp [eax+0xE0] in ObjectNodeBlueprint::InitNode (0x00572230) from the blueprint's +4 ; the constructor sets +0xEC to 1.0 at 0x0055EDB5
-GraphicsStructures::ObjectNode,0xF0,0x10,Math::Vector4f,faceRotation,"0x0055EDBB fstp [esi+0xFC]=1.0, 0x0055EDC1..0x0055EDCD zero; FaceFX rotation, identity"
+GraphicsStructures::ObjectNode,0xE0,0x10,Quaternion,localRotation,INFERRED. InitNode copies blueprint +4 to node +0xE0 at 0x0057223F. ResetToRestPose reads the same field through 0x006EF100 at 0x0055E202.
+GraphicsStructures::ObjectNode,0xF0,0x10,Quaternion,faceRotation,INFERRED. 0x0055E1D4 calls 0x004CC060 with true. Four fld/fstp pairs write the result at node +0xF0 through +0xFC.
 GraphicsStructures::ObjectNode,0x100,0x10,Math::Vector4f,restTranslation,"0x00572266 movaps [eax+0x100],xmm0 in InitNode from the blueprint's +0x20; the node's translation is +0x100 + animation's +0x120 + FaceFX's +0x130 (0x0055E9D0, ANIMATION.md), so nothing animates this one"
 GraphicsStructures::ObjectNode,0x110,0x10,Math::Vector4f,localScale,"0x00572271 movaps [eax+0x110],xmm0 in InitNode from the blueprint's +0x30"
 GraphicsStructures::ObjectNode,0x130,0x10,float[4],faceTranslation,"0x0055E032 movaps xmmword ptr [ecx+0x128],xmm0 in GraphicsStructures::ObjectNode::SetFaceFXTransform, slot 1 of the vftable at +0x8, so its this is the base at +0x8: +0x128 + 8 (filed at +0x128 until 2026-12-08, decomp-agent batch 27)"
@@ -3619,7 +3619,7 @@ GraphicsStructures::ObjectNodeAmbientLight,0x1A0,0x10,float[4],color,"0x0053CFAB
 GraphicsStructures::ObjectNodeAmbientLightBlueprint,0x0,0x150,struct,sizeof,0x00594332 push 0x150 (allocation)
 GraphicsStructures::ObjectNodeAmbientLightBlueprint,0x130,0x10,Math::Vector4f,color,"0x0055F7FE mov ecx,[esi+0x130] to node+0x1A0, up to 0x0055F82C [esi+0x13C]; zeroed by the constructor 0x0055F420..0x0055F434"
 GraphicsStructures::ObjectNodeBlueprint,0x0,0x4,void*,vftable,"0x00571F04 mov dword [esi],0xAF9F04"
-GraphicsStructures::ObjectNodeBlueprint,0x4,0x10,Math::VectorUA4f,rotation,"0x00571EFD lea ecx,[esi+4] ; 0x004CC060 fills four floats ; InitNode copies them to the node's +0xE0 (0x0057223F)"
+GraphicsStructures::ObjectNodeBlueprint,0x4,0x10,Quaternion,rotation,INFERRED. 0x00571EFD loads this+4 for 0x004CC060 at 0x00571F0A. InitNode copies this rotation into node +0xE0 at 0x0057223F.
 GraphicsStructures::ObjectNodeBlueprint,0x20,0x10,Math::Vector4f,translation,"0x00571F11 fst [esi+0x20] ; zero in the constructor ; InitNode 0x00572262 movaps xmm0,[ecx+0x20] copies it to the node's +0x100"
 GraphicsStructures::ObjectNodeBlueprint,0x30,0x10,Math::Vector4f,scale,"0x0057226D movaps xmm0,[ecx+0x30] to node+0x110; the constructor stores 1.0 at 0x00571F22..0x00571F28"
 GraphicsStructures::ObjectNodeBlueprint,0x40,0x40,Math::Matrix4x4f,bindMatrix,"0x00571500 lea eax,[ecx+0x40] ; returned to the node's GetBindMatrices (0x0055DD82), which copies 64 bytes from it at 0x0055DD87..0x0055DDA4 ; 0x00571905 movaps [esi+0x80],xmm0 stores the 64 bytes Math::Matrix4x4f::InverseRigid (0x004D3830, called at 0x005718FD) returns for the matrix at +0x40: Matrix4 is Math::Matrix4x4f"
