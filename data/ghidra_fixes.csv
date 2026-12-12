@@ -1185,7 +1185,7 @@ address,what,value,why
 0x004EDE20,signature,void* __cdecl f(void),Read at 0x004EDE20: Vector::UnitYZ
 0x004EDE50,signature,"void* __cdecl f(void* out, void* in)",Read at 0x004EDE50: Vector::NormalizedOrXAxis
 0x004EE420,signature,"float __cdecl f(float x, float y, float z, float w)",Read at 0x004EE420: Quaternion::Roll
-0x004EE9B0,signature,"bool __cdecl f(void* verts, int count, void* a, void* b, void* outPoint, void* outNormal)",Read at 0x004EE9B0: Geometry::SegmentIntersectsPolygon
+0x004EE9B0,signature,"int __cdecl f(const Vector3f *verts, int count, const Math::Vector4f *a, const Math::Vector4f *b, Math::Vector4f *outPoint, Math::Vector4f *outNormal)","SegmentIntersectsPolygon walks vertices at 16-byte stride, stores the normal with movaps at 0x004EED0F and copies the point. The trigger path tests EAX at 0x00543B0C."
 0x004FA1E0,signature,void __thiscall f(void* this),Read at 0x004FA1E0: Multithreading::SynchSafePointerListBase::~SynchSafePointerListBase
 0x004FA240,signature,bool __thiscall f(void* this),Read at 0x004FA240: Multithreading::SynchSafePointerListBase::IsUnreferenced
 0x004FA250,signature,"void* __thiscall f(void* this, unsigned int flags)",Read at 0x004FA250: Multithreading::SynchSafePointerListBase::`scalar deleting destructor'
@@ -5277,8 +5277,8 @@ address,what,value,why
 0x005BDE60,signature,"void __thiscall EclipsePrivate::CContent::SetOcclusion(void* this, float direct, float reverb)","ret 8, floats on the stack"
 0x005BDE80,signature,"void __thiscall EclipsePrivate::CContent::GetPanLevel(void* this, float* panLevel)",ret 4
 0x005BDE90,signature,"void __thiscall EclipsePrivate::CContent::SetPanLevel(void* this, float panLevel)",ret 4
-0x005BDEA0,signature,"void __thiscall EclipsePrivate::CContent::SetVelocity(void* this, const float* velocity)",ret 4; aligned vec4
-0x005BDEC0,signature,"void __thiscall EclipsePrivate::CContent::SetPosition(void* this, const float* position)",ret 4; aligned vec4
+0x005BDEA0,signature,"void __thiscall EclipsePrivate::CContent::Set3DVelocity(void *this, const Math::Vector4f *velocity)","EclipsePrivate::CContent::Set3DVelocity, slot 27. Aligned 16-byte copy to offset 0x60. Ret 4."
+0x005BDEC0,signature,"void __thiscall EclipsePrivate::CContent::Set3DPosition(void *this, const Math::Vector4f *position)","EclipsePrivate::CContent::Set3DPosition, slot 25. Aligned 16-byte copy to offset 0x40. Ret 4."
 0x005BDEF0,signature,"void* __thiscall EclipsePrivate::CContentRenderer::`scalar deleting destructor'(void* this, unsigned int flags)",ret 4
 0x005BDF10,signature,"void* __thiscall EclipsePrivate::CContent::`scalar deleting destructor'(void* this, unsigned int flags)",ret 4
 0x005BE1E0,signature,"void* __stdcall FMODMemoryReallocCallback(void* ptr, unsigned int size, int type)",ret 0xC
@@ -5404,7 +5404,7 @@ address,what,value,why
 0x005B65A0,signature,unsigned char __thiscall SoundEventInstance__FreeEvent(void *this),Reads [ECX+0x70]; tail-jumps content slot +0x1C (0x005BF600); plain ret.
 0x005B6600,signature,"unsigned char __thiscall SoundEventInstance__SetPlaybackPositionMs(void *this, unsigned int ms_low, unsigned int ms_high)","Ret 8 at 0x005B6608 and 0x005B661F; both dwords pushed to slot +0x28 (0x005C0660 reads only the low one, 0x005C068C)."
 0x005B6740,signature,"unsigned char __thiscall SoundEventInstance__SetParameterByIndex(void *this, int index, const void *info)","Tail jump to slot +0x78 (0x005BF820, ret 8); info +4 value, +0x10 seek speed, +0x14 velocity (0x005BF84E-0x005BF86C)."
-0x005B6810,signature,"void __thiscall SoundEventInstance__SetOrientationFromQuat(void *this, const float *quat_xyzw)","Ret 4 at 0x005B685B; rotates (0,1,0) by the quaternion (0x004CB6D0) and calls content slot +0x68."
+0x005B6810,signature,"void __thiscall SoundEventInstance__SetOrientationFromQuat(void *this, const Quaternion *quat)","SoundEventInstance::SetOrientationFromQuat rotates the Y axis at 0x004CB6D0 and passes the aligned result to content slot 26. Ret 4."
 0x0068D260,signature,"unsigned char __thiscall ConversationData__HandleMessage_SelectResponseMessage(void *this, const void *msg)",Thunk: ECX=[ECX+0xE4]; JMP 0x0068D050 (stack args untouched).
 0x0068D2A0,signature,"void * __thiscall Response__ctor(void *this, const void *text_ecstring, int icon)","Ret 8 at 0x0068D3EA; +0x58 Text, +0x80 Icon (the address of arg2 is taken for the int attribute)."
 0x0068D3F0,clear,Response::vfunction2,"Adjustor{28} thunk to the scalar deleting destructor 0x0068D490 (sub ecx,0x1C), not a distinct virtual."
@@ -8684,7 +8684,7 @@ address,what,value,why
 0x005CE370,signature,int __thiscall f(void* this),0x005CE370 (ret imm and ecx use read)
 0x005CE380,signature,bool __thiscall f(void* this),0x005CE380 (ret imm and ecx use read)
 0x005CE390,signature,void* __thiscall f(void* this),0x005CE390 (ret imm and ecx use read)
-0x005CE3A0,signature,"void __thiscall f(void* this, void* vec4)",0x005CE3A0 (ret imm and ecx use read)
+0x005CE3A0,signature,"void __thiscall f(void *this, const Math::Vector4f *value)","IRoomLayout::SetFogColor and EclipsePrivate::CContent::Set3DOrientation share this aligned 16-byte copy to offset 0x50. Ret 4."
 0x005CE3C0,signature,int __thiscall f(void* this),reconciled: read 0x005CE3C0 and its callers
 0x005CE3D0,signature,"void* __thiscall f(void* this, unsigned int index)",0x005CE3D0 (ret imm and ecx use read)
 0x005CE410,signature,"void __thiscall f(void* this, float dt, void* layout)",0x005CE410-0x005CE4B8 (ret imm and ecx use read)
@@ -11479,7 +11479,7 @@ address,what,value,why
 0x0076D450,signature,void * __thiscall f(void *this),"slot 0 GetClassInfo, returns the static pair"
 0x0076D4A0,signature,void __thiscall f(void *this),"slot 6, plain ret at 0x0076D55F"
 0x0076D560,signature,"void __thiscall f(void *this, int arg)","slot 7, ret 4 at 0x0076D614"
-0x0076D620,signature,bool __thiscall f(void *this),"plain ret, al = 1 at 0x0076D797 and 0x0076D937"
+0x0076D620,signature,"int __thiscall f(void *this)","UpdateMouseLook returns in EAX on all three exits. GOG and Steam have mov eax, 1 at 0x0076D797 and 0x0076D937 and lea eax, [edi - 0x23] at 0x0076D7EF. The int definition is exact in all three editions."
 0x0076D950,signature,"bool __thiscall f(void *this, float dt)","dt at [ebp+8], ret 4 at 0x0076DD07"
 0x0076DD20,signature,void * __thiscall f(void *this),"slot 1 Clone, plain ret"
 0x0076DDA0,signature,void __thiscall f(void *this),"slot 2 RegisterClass, plain ret or tail jmp"
@@ -13865,7 +13865,7 @@ address,what,value,why
 0x005B6390,signature,"bool __thiscall f(void* this, float* camera, float* player)","ret N, ecx and callers read at 0x005B6390"
 0x005B6440,signature,bool __thiscall f(void* this),"ret N, ecx and callers read at 0x005B6440"
 0x005B64A0,signature,"void __thiscall f(void* this, void* forward, void* up)","ret N, ecx and callers read at 0x005B64A0"
-0x005B64C0,signature,"void __thiscall f(void* this, float* quat)","ret N, ecx and callers read at 0x005B64C0"
+0x005B64C0,signature,"void __thiscall f(void *this, const Quaternion *quat)","SetListenerOrientationFromQuat sends the input quaternion to RotateVector twice, at 0x005B64EB and 0x005B650F, to rotate the Y and negative Z axes. Ret 4."
 0x005B6530,signature,void __thiscall f(void* this),"ret N, ecx and callers read at 0x005B6530"
 0x005B6560,signature,"bool __thiscall f(void* this, int arg)","ret N, ecx and callers read at 0x005B6560"
 0x005B6580,signature,bool __thiscall f(void* this),"ret N, ecx and callers read at 0x005B6580"
@@ -13879,10 +13879,10 @@ address,what,value,why
 0x005B6700,signature,"bool __thiscall f(void* this, int a, void* out)","ret N, ecx and callers read at 0x005B6700"
 0x005B6720,signature,"bool __thiscall f(void* this, int index, void* out)","ret N, ecx and callers read at 0x005B6720"
 0x005B6760,signature,"bool __thiscall f(void* this, void* out)","ret N, ecx and callers read at 0x005B6760"
-0x005B6780,signature,"void __thiscall f(void* this, void* velocity)","ret N, ecx and callers read at 0x005B6780"
+0x005B6780,signature,"void __thiscall f(void *this, const Math::Vector4f *velocity)","SoundEventInstance::Set3DVelocity forwards its argument to content slot 27. Ret 4."
 0x005B67A0,signature,"void __thiscall f(void* this, float* out)","ret N, ecx and callers read at 0x005B67A0"
-0x005B67D0,signature,"void __thiscall f(void* this, void* position)","ret N, ecx and callers read at 0x005B67D0"
-0x005B67F0,signature,"void __thiscall f(void* this, void* forward)","ret N, ecx and callers read at 0x005B67F0"
+0x005B67D0,signature,"void __thiscall f(void *this, const Math::Vector4f *position)","SoundEventInstance::Set3DPosition forwards its argument to content slot 25. Ret 4."
+0x005B67F0,signature,"void __thiscall f(void *this, const Math::Vector4f *forward)","SoundEventInstance::Set3DOrientation forwards its argument to content slot 26. Ret 4."
 0x005B6860,signature,"bool __thiscall f(void* this, std::wstring *outName)","ret N, ecx and callers read at 0x005B6860; a void * here is the class DAODecomp's matching definition gives"
 0x005B6980,signature,"void __thiscall f(void* this, float pitch)","ret N, ecx and callers read at 0x005B6980"
 0x005B69A0,signature,"void __thiscall f(void* this, std::wstring *name)","ret N, ecx and callers read at 0x005B69A0; a void * here is the class DAODecomp's matching definition gives"
@@ -15318,7 +15318,7 @@ address,what,value,why
 0x007A3130,signature,"void __stdcall f(void *progress, void *subAction, int result)",ret 0xC; ecx set from arg 2 for SubAction::GetProgress
 0x007A3190,signature,"int __stdcall f(void *creature, int result)","ret 8, ecx unread"
 0x007A31C0,signature,"void * __stdcall f(void *out, void *area, void *creature, void *place, float distance, float minimum)","ret 0x18, ecx unread (0x007A31C0-0x007A31DD)"
-0x007A3370,signature,"void __cdecl f(CCCreature *creature, int ms, void *placement)","plain ret; args at [ebp+8], [ebp+0x10] as the placement; a void * here is the class DAODecomp's matching definition gives"
+0x007A3370,signature,"void __cdecl f(CCObject *owner, int ms, AnimationPlacement *placement)",Calls from PlayAnimation and PlayClipTimed pass the same CCObject used for AnimationStepLength. Slot 4 yields a nullable creature before movementController access. Reads placement flags and the position at +0x10.
 0x007A3400,signature,"void __thiscall f(void *this, int targetId, unsigned char flag)","ret 8, ecx = MovementController (stores +0xC0..+0xF8)"
 0x007A4BC0,convention,__cdecl,"plain ret, five stack arguments, ecx written before it is read"
 0x007A4F90,signature,"void __stdcall f(void *creature, int mode, unsigned char overlay)","ret 0xC, ecx unread"
@@ -18338,7 +18338,7 @@ address,what,value,why
 0x00542F40,signature,"void* __thiscall GraphicsStructures::NodeAttachDependency::`scalar deleting destructor'(void* this, unsigned int flags)",ret 4 at 0x00542F61
 0x00542F70,signature,"void* __thiscall GraphicsStructures::RemoteMaterial::RemoteMaterial(void* this, GraphicsStructures::Object *ownerObject, const void* decalName, const void* tint, float fresnelFalloff, bool invertFresnel, float alpha)",ret 0x18 at 0x00542FB9; returns this; a void * here is the class DAODecomp's matching definition gives
 0x00542FC0,signature,const void* __thiscall GraphicsStructures::Object::GetModelName(void* this),plain ret at 0x00542FD0 and 0x00542FD6; this is the Object+8 interface
-0x00542FE0,signature,"void __thiscall GraphicsStructures::Object::SetRootNodeScale(void* this, const void* scale)",ret 4 at 0x0054300B; the vector must be 16-byte aligned (movaps); this is the Object+8 interface
+0x00542FE0,signature,"void __thiscall GraphicsStructures::Object::SetRootNodeScale(void *this, const Math::Vector4f *scale)","IBaseObject slot 42 at Object +8. The input type is inferred from movaps at 0x00542FFE and the complete copy to ObjectNode::localScale at +0x110. Ret 4."
 0x00543010,signature,"void __thiscall GraphicsStructures::Object::GetWorldBoundingBoxCorners(void* this, Math::Vector4f *c0, Math::Vector4f *c1, Math::Vector4f *c2, Math::Vector4f *c3, Math::Vector4f *c4, Math::Vector4f *c5, Math::Vector4f *c6, Math::Vector4f *c7)",ret 0x20 at 0x005433F0; this is the Object+4 interface; a void * here is the class DAODecomp's matching definition gives
 0x00543400,signature,void __thiscall GraphicsStructures::IObjectNodeFunctor::~IObjectNodeFunctor(void* this),plain ret at 0x00543406
 0x00543410,signature,void __thiscall GraphicsStructures::Object::ResetHeadBaseNodeToRest(void* this),plain ret at 0x00543431; tail jump to the node reset
@@ -18375,8 +18375,8 @@ address,what,value,why
 0x00543660,signature,"bool __thiscall GraphicsStructures::Object::AttachEmitterTargetToObjectNode(void* this, const void* emitterNodeName, void* targetObject, void* targetNode)",read at 0x0054368e call FindRootNodeByName
 0x00543750,signature,"void* __thiscall GraphicsStructures::TriggerSubObject::TriggerSubObject(void* this, const void* points, const void* triangleCorners, unsigned int pointCount, unsigned int cornerCount)",read at 0x00543791 vftable 0xaf83b0
 0x005438E0,signature,void __thiscall GraphicsStructures::TriggerSubObject::~TriggerSubObject(void* this),read at 0x005438f3 ~ECDynArray at +0x10
-0x00543910,signature,"bool __thiscall GraphicsStructures::Object::FindTriggerVertexNearSegment(void* this, const void* start, const void* end, int* outIndex, int unused)","read at 0x00543927 mov [out],-1"
-0x00543AD0,signature,"int __thiscall GraphicsStructures::Object::IntersectTriggerPolygonSegment(void* this, void* start, void* endInOut, void* outHit, float unused, float tolerance)",read at 0x00543afe At(i) on array +4
+0x00543910,signature,"unsigned char __thiscall GraphicsStructures::Object::FindTriggerVertexNearSegment(void *this, const Math::Vector4f *start, const Math::Vector4f *end, int *outIndex, Math::Vector4f *outHit)","The sole caller at 0x005461AD passes the same hit pointer used by the polygon test. This path leaves it untouched and writes the index. The caller compares AL with 1. Ret 16."
+0x00543AD0,signature,"int __thiscall GraphicsStructures::Object::IntersectTriggerPolygonSegment(void *this, const Math::Vector4f *start, Math::Vector4f *endInOut, Math::Vector4f *outHit, float unused, Math::Vector4f *outNormal)","The call at 0x00543B04 uses endInOut as endpoint and point output. Argument five is the normal output. On success movaps copies the updated endpoint to outHit at 0x00543B35. Ret 20."
 0x00543B40,signature,void __thiscall GraphicsStructures::Object::SyncUmbraProxyVisibility(void* this),"read at 0x00543b44 mov esi,[ecx+0x300]"
 0x00543BD0,signature,"bool __thiscall GraphicsStructures::Object::AttachEffectObject(void* this, void* effectObject)","read at 0x00543bf8 cmp [esi+0x26c],0"
 0x00543CC0,signature,"void __thiscall GraphicsStructures::Object::DetachEffectObject(void* this, void* effectObject)","""read at 0x00543cf2 L""""GOB"""""""
@@ -18403,7 +18403,7 @@ address,what,value,why
 0x00545E30,signature,void __thiscall GraphicsStructures::Object::BakeStatic(void* this),read at 0x00545e45 test eax
 0x00545FD0,signature,"void __thiscall GraphicsStructures::Object::CreateTriggerSubObject(void* this, const void* points, const void* triangleCorners, unsigned int pointCount, unsigned int cornerCount)",read at 0x00545ff4 push 0x160
 0x00546050,signature,"void* __thiscall GraphicsStructures::TriggerSubObject::`scalar deleting destructor'(void* this, unsigned int flags)",read at 0x00546053 call 0x005438e0
-0x00546070,signature,"bool __thiscall GraphicsStructures::Object::IntersectTriggerSegment(void* this, void* start, void* endInOut, int* outVertexIndex, void* outHit, float tolerance)",read at 0x00546108 fld [0xaf80ac]
+0x00546070,signature,"bool __thiscall GraphicsStructures::Object::IntersectTriggerSegment(void *this, const Math::Vector4f *start, Math::Vector4f *endInOut, int *outIndex, Math::Vector4f *outHit, Math::Vector4f *outNormal)","Object slot 62. On a vertex miss it passes 1.0f as argument four and the caller-provided normal output as argument five to 0x00543AD0. The tolerance comes from the global at 0x00AF80AC. Ret 20."
 0x00546210,signature,int __thiscall GraphicsStructures::Object::SumNodeBatchVertexCounts(void* this),read at 0x0054624d call [edx]
 0x00546280,signature,int __thiscall GraphicsStructures::Object::SumNodeBatchIndexCounts(void* this),read at 0x005462bd call [edx+4]
 0x005462F0,signature,"void __thiscall GraphicsStructures::Object::SetUserParametersOnNodes(void* this, void* parameters)",read at 0x00546336 call [edx+0x30]
@@ -19342,14 +19342,15 @@ address,what,value,why
 0x005BEFC0,signature,"void __thiscall f(void *this, int *index, std::wstring *name)","proven by DAODecomp: its definition `void EclipsePrivate::CContent_FMOD::GetSoundDefIndex(int* index, std::wstring& name)` (member) compiles to this function's bytes; ret 0x8 read in the code"
 0x005BF0B0,signature,"bool __thiscall f(void *this, bool enable)",proven by DAODecomp: its definition `bool EclipsePrivate::CContent_FMOD::SetCallback(bool enable)` (member) compiles to this function's bytes; ret 0x4 read in the code
 0x005BF530,signature,"bool __thiscall f(void *this, bool immediate)",proven by DAODecomp: its definition `bool EclipsePrivate::CContent_FMOD::Stop(bool immediate)` (virtual) compiles to this function's bytes; ret 0x4 read in the code
-0x005BF740,signature,"void __thiscall f(void *this, float *v)",proven by DAODecomp: its definition `void EclipsePrivate::CContent_FMOD::Set3DVelocity(const float* v)` (member) compiles to this function's bytes; ret 0x4 read in the code
+0x005BF660,signature,"void __thiscall f(void *this, const Math::Vector4f *forward)","EclipsePrivate::CContent_FMOD::Set3DOrientation, slot 26. Normalizes xyz at 0x00451A30 and stores a full aligned vector at offset 0x50. Ret 4."
+0x005BF740,signature,"void __thiscall f(void *this, const Math::Vector4f *velocity)","EclipsePrivate::CContent_FMOD::Set3DVelocity, slot 27. Copies all 16 bytes to offset 0x60 and passes xyz to FMOD. Ret 4."
 0x005BF950,signature,void __thiscall f(void *this),proven by DAODecomp: its definition `void EclipsePrivate::CContentBank_FMOD::Unload()` (member) compiles to this function's bytes; ret plain read in the code
 0x005BF970,signature,unsigned int __thiscall f(void *this),proven by DAODecomp: its definition `unsigned int EclipsePrivate::CContentBank_FMOD::GetMemoryUsedKB()` (virtual) compiles to this function's bytes; ret plain read in the code
 0x005BFAE0,signature,void __thiscall f(void *this),proven by DAODecomp: its definition `ReverbChannelGroup::~ReverbChannelGroup()` (member) compiles to this function's bytes; ret plain read in the code
 0x005C0110,signature,"void __stdcall f(FMOD::Event *ev, float value)","proven by DAODecomp: its definition `void __stdcall SetMusicStateParameter(FMOD::Event* ev, float value)` (free) compiles to this function's bytes; ret 0x8 read in the code"
 0x005C02D0,signature,"int __stdcall f(FMODFileHandle *h, void *userData)","proven by DAODecomp: its definition `int __stdcall FMODFileCloseCallback(FMODFileHandle* h, void* userData)` (free) compiles to this function's bytes; ret 0x8 read in the code"
 0x005C0500,signature,void __thiscall f(void *this),proven by DAODecomp: its definition `EclipsePrivate::CContent_FMOD::~CContent_FMOD()` (virtual) compiles to this function's bytes; ret plain read in the code
-0x005C0880,signature,"void __thiscall f(void *this, float *pos)",proven by DAODecomp: its definition `void EclipsePrivate::CContent_FMOD::Set3DPosition(const float* pos)` (member) compiles to this function's bytes; ret 0x4 read in the code
+0x005C0880,signature,"void __thiscall f(void *this, const Math::Vector4f *position)","EclipsePrivate::CContent_FMOD::Set3DPosition, slot 25. Calls 0x005BDEC0 and passes xyz to FMOD. Ret 4."
 0x005C08D0,signature,"void __thiscall f(void *this, float directOcclusion, float reverbOcclusion)","proven by DAODecomp: its definition `void EclipsePrivate::CContent_FMOD::SetOcclusion(float directOcclusion, float reverbOcclusion)` (member) compiles to this function's bytes; ret 0x8 read in the code"
 0x005C0940,signature,void __thiscall f(void *this),proven by DAODecomp: its definition `EclipsePrivate::CContentBank_FMOD::~CContentBank_FMOD()` (virtual) compiles to this function's bytes; ret plain read in the code
 0x005C35B0,signature,"int __thiscall f(void *this, void *name)",proven by DAODecomp: its definition `int EclipsePrivate::CContent_FMOD::GetParameterIndex(void* name)` (member) compiles to this function's bytes; ret 0x4 read in the code
@@ -19570,9 +19571,9 @@ address,what,value,why
 0x00695640,signature,bool __thiscall f(void *this),proven by DAODecomp: its definition `bool CCObject::CanGlow()` (member) compiles to this function's bytes; ret plain read in the code
 0x00695690,signature,int __thiscall f(void *this),proven by DAODecomp: its definition `int CCObject::GetAnimBaseField_0xBC()` (member) compiles to this function's bytes; ret plain read in the code
 0x00695700,signature,int __thiscall f(void *this),proven by DAODecomp: its definition `int CCObject::GetNextAnimation()` (member) compiles to this function's bytes; ret plain read in the code
-0x00695720,signature,"void __thiscall f(void *this, __m128 *pos)",proven by DAODecomp: its definition `void CCCreature::SetRootMotionTargetPosition(__m128* pos)` (member) compiles to this function's bytes; ret 0x4 read in the code
-0x00695750,signature,"void __thiscall f(void *this, float yaw)",proven by DAODecomp: its definition `void CCCreature::SetRootMotionTargetYaw(float yaw)` (member) compiles to this function's bytes; ret 0x4 read in the code
-0x00695780,signature,"void __thiscall f(void *this, int value)",proven by DAODecomp: its definition `void CCCreature::SetRootMotionEndTime(int value)` (member) compiles to this function's bytes; ret 0x4 read in the code
+0x00695720,signature,"void __thiscall f(void *this, const Math::Vector4f *pos)",The only caller passes &placement.pos to this CCObject member. The callee copies all four lanes with movaps at 0x00695738 and 0x0069573B. The C++ reference spelling is inferred.
+0x00695750,signature,"void __thiscall f(void *this, float yaw)",CCObject::SetRootMotionTargetYaw calls GetAnimation via the +0x70 table and stores the supplied float. ret 4.
+0x00695780,signature,"void __thiscall f(void *this, int value)",CCObject::SetRootMotionEndTime calls GetAnimation via the +0x70 table and stores the supplied time. ret 4.
 0x006958D0,signature,void * __thiscall f(void *this),proven by DAODecomp: its definition `void* CCObject::GetModelObject()` (member) compiles to this function's bytes; ret plain read in the code
 0x00695CD0,signature,int __thiscall f(void *this),proven by DAODecomp: its definition `int CCObject::GetArea()` (member) compiles to this function's bytes; ret plain read in the code
 0x00695D70,signature,void __thiscall f(void *this),proven by DAODecomp: its definition `void CCObject::UpdateRoom()` (member) compiles to this function's bytes; ret plain read in the code
@@ -20557,7 +20558,7 @@ address,what,value,why
 0x0079C510,signature,bool __thiscall f(void *this),proven by DAODecomp: its definition `bool CreaturePropertyDepletable::IsModified()` (member) compiles to this function's bytes; ret plain read in the code
 0x0079E820,signature,VfxManager * __cdecl f(void),proven by DAODecomp: its definition `VfxManager* VfxManager::Get()` (static) compiles to this function's bytes; ret plain read in the code
 0x0079F540,signature,"void __thiscall f(void *this, CGameEffect *effect, VisualEffectParams *params, int *out)","ret 0xC; this (unread) is the SEffectsHolder: CCObject::CreateVisualForEffect (0x00695EC4) and CCArea::CreateVisualForEffect (0x0067AB94), slot 15 of that table, pass their own this, and RemoveAlpha its holder argument (0x0079FC8C) (decomp-agent, 2026-12-07)"
-0x007A4D50,signature,"void __cdecl f(CCCreature *creature, int p2, unsigned int value, void *out)","proven by DAODecomp: its definition `void __cdecl CSSubActionHandler::PlayClipTimed(CCCreature *creature, int p2, unsigned int value, void *out)` (static) compiles to this function's bytes; ret plain read in the code"
+0x007A4D50,signature,"void __cdecl f(CCObject *owner, SubAction *subAction, unsigned int value, AnimationPlacement *out)","PlayClipOnce, PlayClipWithPlacement and PlayEffectOneShotPlaced pass CCObject. The second argument is null or a SubAction updated at +0x14. Passes placement to ApplyAnimationPlacement then reads its root motion duration fraction at +0x24."
 0x007A6C10,signature,"void __cdecl f(CSSubActionHandler *self, int value, bool flag, void *clipRequest)","proven by DAODecomp: its definition `void __cdecl CSSubActionHandler::PlayClipWithPlacement(CSSubActionHandler *self, int value, bool flag, void *clipRequest)` (static) compiles to this function's bytes; ret plain read in the code"
 0x007AAAD0,signature,void __thiscall f(void *this),proven by DAODecomp: its definition `CombatAnimPicker::~CombatAnimPicker()` (member) compiles to this function's bytes; ret plain read in the code
 0x007C20F0,signature,void __thiscall f(void *this),proven by DAODecomp: its definition `void CCSoundObject::Play()` (member) compiles to this function's bytes; ret plain read in the code
@@ -20799,7 +20800,7 @@ address,what,value,why
 0x0061D6B0,signature,"bool __thiscall f(void *this, void *message)",proven by DAODecomp: its definition `bool GUI::GUILogin::HandleMessage_CancelTOSMessage(void* message)` (member) compiles to this function's bytes; ret 0x4 read in the code
 0x00621DA0,signature,"bool __thiscall f(void *this, void *message)",proven by DAODecomp: its definition `bool GUI::GUICommunityFeatures::HandleMessage_DeleteSelectedScreenshotsMessage(void* message)` (member) compiles to this function's bytes; ret 0x4 read in the code
 0x00622010,signature,"bool __thiscall f(void *this, void *message)",proven by DAODecomp: its definition `bool GUI::GUICommunityFeatures::HandleMessage_ClearAchievementStatusMessage(void* message)` (member) compiles to this function's bytes; ret 0x4 read in the code
-0x0062DAB0,signature,"AbilityNode * __thiscall f(void *this, AbilityNode *parent)",proven by DAODecomp: its definition `AbilityNode* AbilityChains::CreateNode(AbilityNode* parent)` (member) compiles to this function's bytes; ret 0x4 read in the code
+0x0062DAB0,signature,"AbilityTreeNode * __thiscall f(AbilityTreeNode *this, Ability *ability)",Allocates a 0x14-byte child and stores the Ability pointer at +0x10. The receiver owns the child array. Called at 0x0062DBE5 with a list element. Returns the child in EAX and pops four bytes.
 0x0062E9C0,signature,"void __cdecl f(CCCreatureStats *stats, int kind, int b)","proven by DAODecomp: its definition `void AbilityChains::Find(CCCreatureStats* stats, int kind, int b)` (static) compiles to this function's bytes; ret plain read in the code"
 0x0062EBC0,signature,int __thiscall f(void *this),proven by DAODecomp: its definition `int CCParty::EnsurePlotManager()` (member) compiles to this function's bytes; ret plain read in the code
 0x00630810,signature,"void __thiscall f(void *this, unsigned int fieldId, void *value)","proven by DAODecomp: its definition `void Gff4::BlockRef::SetTlkString(unsigned int fieldId, void* value)` (member) compiles to this function's bytes; ret 0x8 read in the code"
@@ -21001,7 +21002,7 @@ address,what,value,why
 0x00694640,signature,"void __thiscall f(void *this, float dt)",proven by DAODecomp: its definition `void GameMode::Update(float dt)` (virtual) compiles to this function's bytes; ret 0x4 read in the code
 0x00694730,signature,void __thiscall f(void *this),proven by DAODecomp: its definition `void GameMode::UpdateInputContext()` (virtual) compiles to this function's bytes; ret plain read in the code
 0x00695F20,signature,"void __thiscall f(void *this, CGameEffect *param_1)",proven by DAODecomp: its definition `void CCObject::QueueExecuteEffect(CGameEffect* param_1)` (member) compiles to this function's bytes; ret 0x4 read in the code
-0x00696060,signature,"int __thiscall f(void *this, int from, int to)","proven by DAODecomp: its definition `int CCCreature::SkipToStateLoop(int from, int to)` (member) compiles to this function's bytes; ret 0x8 read in the code"
+0x00696060,signature,"int __thiscall f(void *this, int from, int to)",CCObject::SkipToStateLoop receives the object used for GetNextAnimation in ExecuteEffect at 0x007AACFD. ret 8.
 0x006965E0,signature,void __thiscall f(void *this),proven by DAODecomp: its definition `void CCObject::UpdateGlow()` (member) compiles to this function's bytes; ret plain read in the code
 0x00697220,signature,"AttackRecord * __thiscall f(void *this, unsigned int index)",proven by DAODecomp: its definition `AttackRecord* AttackRecordList::Get(unsigned int index)` (member) compiles to this function's bytes; ret 0x4 read in the code
 0x00698960,signature,"void __thiscall f(void *this, CScriptEvent *ev)",proven by DAODecomp: its definition `void CCObject::RunEventScript(CScriptEvent* ev)` (member) compiles to this function's bytes; ret 0x4 read in the code

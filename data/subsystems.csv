@@ -1658,7 +1658,7 @@ id,subsystem,class,how
 1669,ThirdParty:Fesl,,range
 1670,ThirdParty:Fesl,,range
 1671,ThirdParty:Fesl,,range
-1672,ThirdParty:Fesl,,range
+1672,ThirdParty:Fesl,Fesl::Serializable,name
 1673,ThirdParty:Fesl,,range
 1674,ThirdParty:Fesl,,range
 1675,ThirdParty:Fesl,,range
@@ -5130,28 +5130,28 @@ id,subsystem,class,how
 5177,ThirdParty:STL,"std::map<?,?>",name
 5178,ThirdParty:STL,std,name
 5179,ThirdParty:STL,std,name
-5180,ThirdParty:STL,std::vector<?>,name
+5180,ThirdParty:STL,std::vector<Gff4::Field>,name
 5181,Core,"Map<unsigned int,Gff4::Block *>",name
 5182,Core,ECBase::ECDynArray<Gff4::Field>,name
 5183,ThirdParty:STL,,range
 5184,ThirdParty:STL,std,name
 5185,ThirdParty:STL,std,name
 5186,Core,ECBase::ECDynArray<Gff4::Field>,name
-5187,ThirdParty:STL,,range
-5188,ThirdParty:STL,,range
-5189,ThirdParty:STL,,range
-5190,ThirdParty:STL,,range
+5187,Core,ECBase::ECDynArray<unsigned char>,name
+5188,ThirdParty:STL,std,name
+5189,ThirdParty:STL,std,name
+5190,ThirdParty:STL,std,name
 5191,Resources,Gff4::RootedFile,name
 5192,Core,"Map<unsigned int,Gff4::Block *>",name
-5193,ThirdParty:STL,,range
+5193,ThirdParty:STL,std,name
 5194,ThirdParty:STL,std,name
 5195,Resources,Gff4::Template,name
 5196,Core,"Map<unsigned int,Gff4::Block *>",name
 5197,Resources,Gff4::Block,name
-5198,unknown,,
+5198,ThirdParty:STL,std::vector<Gff4::Template>,name
 5199,ThirdParty:STL,std::vector<Gff4::Template>,name
-5200,unknown,,
-5201,unknown,,
+5200,ThirdParty:STL,stdext,name
+5201,ThirdParty:STL,std,name
 5202,unknown,,
 5203,Resources,Gff4::Block,name
 5204,Resources,Gff4::Block,name
@@ -5167,7 +5167,7 @@ id,subsystem,class,how
 5216,Resources,Gff4::BlockRef,name
 5217,Resources,Gff4::GenericBlockRef,name
 5218,ThirdParty:STL,std::vector<Gff4::Template>,name
-5219,ThirdParty:STL,std,name
+5219,ThirdParty:STL,stdext,name
 5220,ThirdParty:STL,std,name
 5221,ThirdParty:STL,std,name
 5222,ThirdParty:STL,std,owner
@@ -10806,8 +10806,8 @@ id,subsystem,class,how
 10878,Resources,AddInRecord,name
 10879,ThirdParty:STL,std,name
 10880,ThirdParty:STL,std,name
-10881,Resources,AddInXmlEntry,name
-10882,ThirdParty:STL,std,name
+10881,Resources,AddInsManager,name
+10882,ThirdParty:STL,stdext,name
 10883,ThirdParty:STL,std,name
 10884,ThirdParty:STL,std,owner
 10885,Resources,AddInsManager,name
@@ -10829,14 +10829,14 @@ id,subsystem,class,how
 10901,Resources,AddInsManager,name
 10902,Resources,AddInsManager,name
 10903,ThirdParty:STL,std::vector<AddInsManager::AddInEntry>,name
-10904,ThirdParty:STL,std::vector<?>,name
+10904,ThirdParty:STL,std::vector<AddInsManager::AddInEntry>,name
 10905,ThirdParty:STL,std::vector<AddInsManager::AddInEntry>,name
 10906,Core,ECBase::ECDynArray<PrereqItem>,name
-10907,ThirdParty:STL,std::vector<?>,name
-10908,ThirdParty:STL,std,name
+10907,ThirdParty:STL,std::vector<AddInsManager::AddInEntry>,name
+10908,ThirdParty:STL,std::vector<AddInsManager::AddInEntry>,name
 10909,Resources,AddInsManager,name
-10910,ThirdParty:STL,std::vector<?>,name
-10911,Core,ECBase::ECDynArray<?>,name
+10910,Core,ECBase::ECDynArray<AddInsManager::AddInEntry>,name
+10911,Core,ECBase::ECDynArray<AddInsManager::AddInEntry>,name
 10912,Resources,AddInXmlEntry,name
 10913,Resources,AddInRecordPriorityLess,name
 10914,ThirdParty:STL,std::vector<AddInsManager::AddInEntry>,name
@@ -10860,7 +10860,7 @@ id,subsystem,class,how
 10932,Resources,AddInsManager,name
 10933,Resources,AddInsManager,name
 10934,Resources,AddInsManager,name
-10935,Resources,AddInXmlEntry,name
+10935,Resources,AddInsManager,name
 10936,Core,ECBase::ECDynArray<AddInsManager::AddInEntry>,name
 10937,ThirdParty:STL,std,name
 10938,ThirdParty:STL,std,name
@@ -10909,7 +10909,7 @@ id,subsystem,class,how
 10981,ThirdParty:STL,std::vector<AddInRecord>,name
 10982,ThirdParty:STL,std::vector<AddInXmlEntry>,name
 10983,Core,ECBase::ECDynArray<AddInRecord>,name
-10984,Resources,AddInsManager,name
+10984,Core,ECBase::ECDynArray<AddInRecord>,name
 10985,Core,ECBase::ECDynArray<AddInXmlEntry>,name
 10986,Core,ECBase::ECDynArray<AddInXmlEntry>,name
 10987,Resources,AddInsManager,name
@@ -12123,9 +12123,9 @@ id,subsystem,class,how
 12195,Game,CreatureAbilities,name
 12196,Game,CreatureAbilities,name
 12197,Game,AbilityChains,name
-12198,Game,AbilityChains,name
-12199,Game,AbilityChains,name
-12200,Game,AbilityChains,name
+12198,Game,AbilityTreeNode,name
+12199,Game,AbilityTreeNode,name
+12200,Game,AbilityTreeNode,name
 12201,Game,AbilityChains,name
 12202,Core,"ECBase::ECDynArray<SmartData::Attribute<AbilityInstance*,SmartData::PointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>",name
 12203,Game,AbilityChains,name
@@ -12151,7 +12151,7 @@ id,subsystem,class,how
 12223,Game,CCParty,name
 12224,Resources,TlkString,name
 12225,World,CCModule,name
-12226,unknown,Stub,
+12226,Game,ItemIteratorHandle,builds
 12227,Game,Stub,callers
 12228,ThirdParty:STL,std::_Tree,name
 12229,Messaging,HideAlertMessage,name
@@ -12509,7 +12509,7 @@ id,subsystem,class,how
 12582,GameModes,GameModeController,name
 12583,GameModes,GameModeController,name
 12584,Game,CCObject,name
-12585,unknown,Stub,
+12585,Core,ECBase::ECDynArray<GameModeRequest>,name
 12586,GameModes,GameModeController,name
 12587,GameModes,GameModeController,name
 12588,GameModes,GameModeController,name
@@ -12536,9 +12536,9 @@ id,subsystem,class,how
 12609,GameModes,GameModeController,name
 12610,ThirdParty:STL,std::vector<?>,name
 12611,ThirdParty:STL,std::vector<T16>,name
-12612,ThirdParty:STL,std::vector<GameModeRequest>,name
+12612,Core,ECBase::ECDynArray<GameModeRequest>,name
 12613,GameModes,GameModeController,name
-12614,ThirdParty:STL,std::vector<GameModeRequest>,name
+12614,Core,ECBase::ECDynArray<GameModeRequest>,name
 12615,Core,ECBase::ECDynArray<GameModeRequest>,name
 12616,Core,ECBase::ECDynArray<GameModeRequest>,name
 12617,GameModes,GameModeController,name
@@ -14014,10 +14014,10 @@ id,subsystem,class,how
 14090,Game,CCObject,name
 14091,Game,CCObject,name
 14092,Game,CCObject,name
-14093,Game,CCCreature,name
-14094,Game,CCCreature,name
-14095,Game,CCCreature,name
-14096,Game,CCCreature,name
+14093,Game,CCObject,name
+14094,Game,CCObject,name
+14095,Game,CCObject,name
+14096,Game,CCObject,name
 14097,Game,CCObject,name
 14098,Game,CCObject,name
 14099,Game,CCObject,name
@@ -14037,7 +14037,7 @@ id,subsystem,class,how
 14113,Game,CCObject,name
 14114,Game,CCObject,name
 14115,Game,CCObject,name
-14116,Game,CCCreature,name
+14116,Game,CCObject,name
 14117,Game,CCObject,name
 14118,Game,CCObject,name
 14119,Game,CCObject,name
@@ -59612,7 +59612,7 @@ id,subsystem,class,how
 103296,Data,"SmartData::Attribute<bool,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>",name
 103297,ThirdParty:STL,"std::basic_ostream<wchar_t,std::char_traits<wchar_t>>",owner
 103299,ThirdParty:STL,,between
-103300,ThirdParty:Fesl,,range
+103300,ThirdParty:Fesl,Fesl::EndpointAddress,name
 103301,ThirdParty:Fesl,,range
 103302,ThirdParty:STL,std::list<?>,name
 103303,ThirdParty:STL,std::list<?>,owner
