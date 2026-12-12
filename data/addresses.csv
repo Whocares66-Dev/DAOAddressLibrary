@@ -1440,7 +1440,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 1439,function,,,0x00430210,0x004304c0,0x00430210
 1440,function,Fesl::CoreServicesRegistration::Initialize,"INFERRED from DAODecomp's Fesl class work: class CoreServicesRegistration: Name() returns ""Core Services (Chunk, Account, UserManager)""; Initialize creates the system, chunk and account services and the user manager (2026-12-02)",0x00430320,0x004305d0,0x00430320
 1441,function,,,0x004303c0,0x00430670,0x004303c0
-1442,function,,,0x00430430,0x004306e0,0x00430430
+1442,function,TransactorImpl::SendBlocking,"Inferred name. Slot 1 at 0x00AE484C takes request, response and timeout (ret 12). GOG allocates a transaction at 0x00430490, sets the timeout at 0x004304A2, dispatches and waits with 10 ms sleeps until state 0 or 2 or disconnection (0x00430530..0x00430596). LockerManager passes 10000.",0x00430430,0x004306e0,0x00430430
 1443,function,,,0x004305b0,0x00430860,0x004305b0
 1444,function,,,0x00430720,0x004309d0,0x00430720
 1445,function,TransactorImpl::Nonblock,,0x00430840,0x00430af0,0x00430840
@@ -1794,7 +1794,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 1793,function,,,0x0043a400,0x0043a880,0x0043a400
 1794,function,,,0x0043a470,0x0043a8f0,0x0043a470
 1795,function,,,0x0043a4c0,0x0043a940,0x0043a4c0
-1796,function,,,0x0043a510,0x0043a990,0x0043a510
+1796,function,"eastl::pair<eastl::basic_string<char,eastl::allocator>,Fesl::AchievementDefinitionEntry>::~pair",GOG destroys the entry at +0x10 (including the nested string pairs at +0x14 via 0x00438ED0) then releases the key at +0. Called at 0x00440E26. The VC8 EASTL pair destructor matches all 91 bytes.,0x0043a510,0x0043a990,0x0043a510
 1797,function,,,0x0043a570,0x0043a9f0,0x0043a570
 1798,function,,,0x0043a5d0,0x0043aa50,0x0043a5d0
 1799,function,,,0x0043a630,0x0043aab0,0x0043a630
@@ -1812,7 +1812,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 1811,function,,,0x0043af10,0x0043b390,0x0043af10
 1812,function,,,0x0043af50,0x0043b3d0,0x0043af50
 1813,function,,,0x0043b260,0x0043b6e0,0x0043b260
-1814,function,,,0x0043b2c0,0x0043b740,0x0043b2c0
+1814,function,"eastl::vector<eastl::pair<eastl::basic_string<char,eastl::allocator>,Fesl::AchievementDefinitionEntry>,eastl::allocator>::DoDestroyValues","GOG iterates [first,last) in 0x88-byte steps, inlining the same entry and key destruction as ID 1796. Four direct calls including 0x0043CE87. VC8 matches all 121 bytes.",0x0043b2c0,0x0043b740,0x0043b2c0
 1815,function,,,0x0043b340,0x0043b7c0,0x0043b340
 1816,function,,,0x0043b390,0x0043b810,0x0043b390
 1817,function,,,0x0043b620,0x0043baa0,0x0043b620
@@ -9261,7 +9261,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 9260,function,"std::_Uninit_copy_Unchecked<GraphicsStructures::TriangleIndices16*,GraphicsStructures::TriangleIndices16*>",,0x0058c820,0x00787390,0x0058c820
 9261,function,GraphicsStructures::ModelHierarchyReader::VisitMeshNode,,0x0058c850,0x007873c0,0x0058c850
 9262,function,GraphicsStructures::ModelHierarchyReader::VisitLightProbeNode,,0x0058c940,0x007874b0,0x0058c940
-9263,function,Gff4::ListReader::GetElement,,0x0058c970,0x0052b340,0x0058c970
+9263,function,Gff4::StructReader::ListPointer::GetElement,"GOG reads the data pointer at +0 and byte offset at +4. Calls ReadWString (0x004EBD00) at offset + 4 + index * 4. Seven calls in the model hierarchy, save and head preset readers use this two-word list. VC8 matches all 45 bytes.",0x0058c970,0x0052b340,0x0058c970
 9264,function,"std::fill<GraphicsStructures::TriangleIndices16*,GraphicsStructures::TriangleIndices16>",,0x0058c9a0,0x007874e0,0x0058c9a0
 9265,function,Gff4::StructReader::ReadMatrix4,,0x0058c9d0,0x00787510,0x0058c9d0
 9266,function,"std::_Uninit_fill_n_Unchecked<GraphicsStructures::TriangleIndices16*,unsigned int,GraphicsStructures::TriangleIndices16>",,0x0058ca50,0x00787590,0x0058ca50
@@ -13826,7 +13826,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 13825,function,EffectsHolder::`scalar deleting destructor',,0x00689ab0,0x00566480,0x00689ab0
 13826,function,"SmartData::Attribute<unsigned int,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::Attribute",,0x00689ad0,0x00575880,0x00689ad0
 13827,function,CGameObject::`scalar deleting destructor',,0x00689b00,0x005758b0,0x00689b00
-13828,function,SEffectsHolder::RunEventScript,,0x00689b20,0x00575930,0x00689b20
+13828,function,CCArea::RunEffectEventScript`adjustor{204}',Inferred name. RTTI identifies SEffectsHolder at +0xCC in CCArea and SharedCharacterStage. Slot 10 in tables 0x00B0DE7C and 0x00B15894 adjusts ECX by -204 then jumps to CCArea::RunAreaEventScript at 0x0067D6D0. The slot receives a CScriptEvent pointer at 0x007A006E and 0x007A08BA.,0x00689b20,0x00575930,0x00689b20
 13829,function,std::set<unsigned int>::_Copy,,0x00689b30,0x0059e710,0x00689b30
 13830,function,Catch_All@00689bcd,,0x00689bcd,0x0059e7ad,0x00689bcd
 13831,function,CCArea::RegisterClass,,0x00689bf0,0x00575a30,0x00689bf0
@@ -14210,7 +14210,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 14209,function,CCObject::MeleeRingSpot,,0x0069a0e0,0x0058b3f0,0x0069a0e0
 14210,function,CCObject::GetModelObject,"CCObject's virtual GetModelObject, slot 67 of CCObject's vftable and of 15 subclasses' (CCCreature, CCPlaceable, the triggers, CCWayPoint, Store, ...). Its whole body is a jmp to the non-virtual CCObject::GetCurrentModel 0x006958D0 (ID 14098), which direct calls use instead; DAODecomp builds it byte-identical as a virtual wrapper of a direct function (2026-12-02).",0x0069a100,0x0058b410,0x0069a100
 14211,function,CCObject::SetMouseOver,,0x0069a110,0x0058b420,0x0069a110
-14212,function,CCObject::RunEventScript`adjustor{112}',,0x0069a130,0x0058b440,0x0069a130
+14212,function,CCObject::RunEffectEventScript`adjustor{112}',"Inferred name. SEffectsHolder slot 10 in CCObject (0x00B0ED8C, RTTI offset 112) and its subclasses. Passes the address of the incoming CScriptEvent pointer to CCObject::RunEventScript (0x00698960) after adjusting ECX by -112. The same effect event dispatch as ID 13828.",0x0069a130,0x0058b440,0x0069a130
 14213,function,CCObject::~CCObject,,0x0069a140,0x0058b450,0x0069a140
 14214,function,CCObject::DispatchAnimationEvents,,0x0069a600,0x0058b910,0x0069a600
 14215,function,CCObject::QueueLoopingAnimationRequest,"Queues an AnimationRequest (animId, durationMs, speed, flag; state 0) on the LOOPING queue at CCObject+0x178. Called by CCObject::Play (0x0069B612) with durationMs -1 when IsAnimationLooping(animId) is 1. CCObject::UpdateMovement starts it with PlayAnimationById and stops it with StopAnimationById when its counter (+0x14, copied from durationMs, -1 = never) runs below 0. Same code as 0x0069A740 apart from the queue.",0x0069a6e0,0x0058b9f0,0x0069a6e0
@@ -21689,16 +21689,16 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 21688,function,std::vector<GUI::GUIPaperdoll::TattooEntry>::insert,,0x00800530,0x006ed0d0,0x00800530
 21689,function,std::vector<GUI::GUIPaperdoll::SliderEntry>::insert,,0x008005c0,0x006ed160,0x008005c0
 21690,function,GUI::ComposeMorphTask::ReloadPartModel,,0x00800670,0x006ed210,0x00800670
-21691,function,GUI::MorphMatParamList::operator=,,0x008007c0,0x006ed360,0x008007c0
-21692,function,GUI::MorphMatVecParamList::operator=,,0x008007e0,0x006ed380,0x008007e0
-21693,function,GUI::MorphTextureParamList::operator=,,0x00800800,0x006ed3a0,0x00800800
+21691,function,ECBase::ECDynArray<GUI::HeadPreset::MaterialValue>::operator=,Called at 0x00809CFE in the sequence of three head preset assignments. GOG calls the corresponding vector assignment 0x007FFF10 and returns this. The typed VC8 array operator matches all 19 bytes.,0x008007c0,0x006ed360,0x008007c0
+21692,function,ECBase::ECDynArray<GUI::HeadPreset::MaterialVector>::operator=,Called at 0x00809D0A in the sequence of three head preset assignments. GOG calls the corresponding vector assignment 0x00800060 and returns this. The typed VC8 array operator matches all 19 bytes.,0x008007e0,0x006ed380,0x008007e0
+21693,function,ECBase::ECDynArray<GUI::HeadPreset::Texture>::operator=,Called at 0x00809D16 in the sequence of three head preset assignments. GOG calls the corresponding vector assignment 0x008001D0 and returns this. The typed VC8 array operator matches all 19 bytes.,0x00800800,0x006ed3a0,0x00800800
 21694,function,std::vector<GUI::HeadPreset::MaterialValue>::push_back,,0x00800820,0x006ed3c0,0x00800820
 21695,function,std::vector<GUI::HeadPreset::MaterialVector>::push_back,,0x008008b0,0x006ed450,0x008008b0
 21696,function,std::vector<GUI::HeadPreset::Texture>::push_back,,0x00800950,0x006ed4f0,0x00800950
 21697,function,std::vector<GUI::GUIPaperdoll::TattooEntry>::push_back,,0x008009f0,0x006ed590,0x008009f0
 21698,function,std::vector<GUI::GUIPaperdoll::SliderEntry>::push_back,,0x00800a80,0x006ed620,0x00800a80
 21699,function,GUI::CharGenMorphConfig::HandleElement,,0x00800b20,0x006ed6c0,0x00800b20
-21700,function,WStringVector_DefaultConstruct,,0x00802220,0x006eedc0,0x00802220
+21700,function,ECBase::ECDynArray<ECBase::ECString>::`default constructor closure',GOG pushes zero and calls 0x0040D670. The array construction calls at 0x00802D19 and 0x00802D35 use this closure for six 0x10-byte elements and destructor 0x004072E0. The VC8 closure matches all 8 bytes.,0x00802220,0x006eedc0,0x00802220
 21701,function,"std::vector<std::pair<std::wstring,int>>::resize",,0x00802230,0x006eedd0,0x00802230
 21702,function,GUI::CharGenMorphConfig::StartElementCallback,,0x00802260,0x006eee00,0x00802260
 21703,function,GUI::CharGenMorphConfig::Load,,0x00802290,0x006eee30,0x00802290
