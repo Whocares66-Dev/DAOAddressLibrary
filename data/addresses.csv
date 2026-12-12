@@ -354,8 +354,8 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 353,function,"std::basic_istream<wchar_t,std::char_traits<wchar_t>>::operator>>(int&)",,0x004110f0,0x00411810,0x004110f0
 354,function,Catch_All@004111c4,,0x004111c4,0x004118e4,0x004111c4
 355,retired,,,,,
-356,function,MapWithDescriptor::MapWithDescriptor,,0x00411280,0x004119a0,0x00411280
-357,function,MapWithDescriptor::~MapWithDescriptor,,0x00411340,0x00411a60,0x00411340
+356,function,"Map<int,LocString>::Map","The four key text tables in InputWord use this constructor with a LocString argument at GOG 0x00AD4010 through 0x00AD40A0. The constructor assigns the default value at +0x10. InputMapper::BuildKeyNames calls Map<int,LocString>::Insert on the same tables.",0x00411280,0x004119a0,0x00411280
+357,function,"Map<int,LocString>::~Map","The exit callbacks at GOG 0x00AD8E30 through 0x00AD8E60 tail-call this destructor on the four key text tables. It destroys the default value at +0x10 and then the tree.",0x00411340,0x00411a60,0x00411340
 358,function,,,0x004113d0,0x00411af0,0x004113d0
 359,function,,,0x00411470,0x00411b90,0x00411470
 360,function,,,0x00411510,0x00411c30,0x00411510
@@ -971,8 +971,8 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 970,function,,,0x004211b0,0x00421430,0x004211b0
 971,function,,,0x00421200,0x00421480,0x00421200
 972,function,,,0x004213e0,0x00421660,0x004213e0
-973,function,,,0x00421420,0x004216a0,0x00421420
-974,function,,,0x004214a0,0x00421720,0x004214a0
+973,function,"eastl::hashtable<unsigned int,eastl::pair<unsigned int const,Fesl::StateHandler *>,eastl::allocator,eastl::use_first<eastl::pair<unsigned int const,Fesl::StateHandler *> >,eastl::equal_to<unsigned int>,eastl::hash<unsigned int>,eastl::mod_range_hashing,eastl::default_ranged_hash,eastl::prime_rehash_policy,0,1,1>::DoFreeNodes","StateMachine table at +4. Call at 0x0042A15E. VC8 EASTL body and incoming references match GOG, EA and Steam.",0x00421420,0x004216a0,0x00421420
+974,function,"eastl::hashtable<unsigned int,eastl::pair<unsigned int const,Fesl::StateHandler *>,eastl::allocator,eastl::use_first<eastl::pair<unsigned int const,Fesl::StateHandler *> >,eastl::equal_to<unsigned int>,eastl::hash<unsigned int>,eastl::mod_range_hashing,eastl::default_ranged_hash,eastl::prime_rehash_policy,0,1,1>::DoAllocateBuckets","StateMachine table at +4. Call at 0x004259FB. VC8 EASTL body and incoming references match GOG, EA and Steam.",0x004214a0,0x00421720,0x004214a0
 975,function,"eastl::fixed_node_pool<28,32,4,0,1,eastl::allocator>::fixed_node_pool(const eastl::fixed_node_pool<28,32,4,0,1,eastl::allocator>&)",,0x00421500,0x00421780,0x00421500
 976,function,"eastl::basic_string<char,eastl::allocator>::DoAllocate",,0x00421550,0x004217d0,0x00421550
 977,function,"eastl::VectorBase<int,eastl::fixed_vector_allocator<4,32,4,0,1,eastl::allocator>>::DoFree","if (p && p != mpPoolBegin) deallocate: 0x004215A5 test esi,esi, 0x004215A9 cmp esi,[ecx+0x10], then the allocator expanded in place; one body for every FESL fixed container (the fixed string at 0x0042E792, the PendingTransaction vector at 0x0042EDF3 and 0x0042EF4E, the int vector at 0x0042FE5B) (decomp-agent batch 22, re-read 2026-12-08)",0x004215a0,0x00425e00,0x004215a0
@@ -1103,9 +1103,9 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 1102,function,,,0x00424a80,0x00424ca0,0x00424a80
 1103,function,,,0x00424b90,0x00424db0,0x00424b90
 1104,function,,,0x00424ce0,0x00424f00,0x00424ce0
-1105,function,,,0x00424ec0,0x004250e0,0x00424ec0
+1105,function,TransactorImpl::SendRaw,"Inferred name. TransactorImpl vftable 0x00AE4848 slot +0x10 wraps a plain TxnPacket callback in a six-word MemberCallback and forwards to slot +0x08. The Hello request at 0x0042EAF5 passes 0x0042C2B0, SystemService and a 10000 timeout. EA and Steam agree.",0x00424ec0,0x004250e0,0x00424ec0
 1106,function,,,0x00424f10,0x00425130,0x00424f10
-1107,function,,,0x00424f80,0x004251a0,0x00424f80
+1107,function,TransactorImpl::RegisterCommandHandler,"Inferred name. TransactorImpl vftable 0x00AE4848 slot +0x1C wraps a plain TxnPacket callback and forwards a LegacyCommand, MemberCallback and context to RegisterHandler at slot +0x18. SystemService registers three commands at 0x0042EB10 and OnlineFeatures registers 0x00487730 at 0x0048B84F. EA and Steam agree.",0x00424f80,0x004251a0,0x00424f80
 1108,function,,,0x00424fc0,0x004251e0,0x00424fc0
 1109,function,,,0x00425020,0x00425240,0x00425020
 1110,function,,,0x00425060,0x00425280,0x00425060
@@ -1130,8 +1130,8 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 1129,function,,,0x00425630,0x00425870,0x00425630
 1130,function,"eastl::fixed_node_pool<28,32,4,0,1,eastl::allocator>::fixed_node_pool(void*)",,0x004258f0,0x00425b30,0x004258f0
 1131,function,"eastl::basic_string<char,eastl::allocator>::DeallocateSelf",,0x00425940,0x00425b80,0x00425940
-1132,function,,,0x00425990,0x00425bd0,0x00425990
-1133,function,,,0x004259f0,0x00425c30,0x004259f0
+1132,function,"eastl::hashtable<unsigned int,eastl::pair<unsigned int const,Fesl::StateHandler *>,eastl::allocator,eastl::use_first<eastl::pair<unsigned int const,Fesl::StateHandler *> >,eastl::equal_to<unsigned int>,eastl::hash<unsigned int>,eastl::mod_range_hashing,eastl::default_ranged_hash,eastl::prime_rehash_policy,0,1,1>::DoAllocateNode","StateMachine table at +4. Call at 0x0042E66C. VC8 EASTL body and incoming references match GOG, EA and Steam.",0x00425990,0x00425bd0,0x00425990
+1133,function,"eastl::hashtable<unsigned int,eastl::pair<unsigned int const,Fesl::StateHandler *>,eastl::allocator,eastl::use_first<eastl::pair<unsigned int const,Fesl::StateHandler *> >,eastl::equal_to<unsigned int>,eastl::hash<unsigned int>,eastl::mod_range_hashing,eastl::default_ranged_hash,eastl::prime_rehash_policy,0,1,1>::DoRehash","StateMachine table at +4. Call at 0x0042E689. VC8 EASTL body and incoming references match GOG, EA and Steam.",0x004259f0,0x00425c30,0x004259f0
 1134,function,"eastl::basic_string<char,eastl::allocator>::append(const char*,const char*)",,0x00425ab0,0x00425cf0,0x00425ab0
 1135,function,,,0x00425bc0,0x00425e50,0x00425bc0
 1136,function,,,0x00425c00,0x00425e90,0x00425c00
@@ -1174,8 +1174,8 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 1173,function,,,0x00426fd0,0x00427260,0x00426fd0
 1174,function,,,0x00426fe0,0x00427270,0x00426fe0
 1175,function,,,0x00427080,0x00427310,0x00427080
-1176,function,,,0x00427090,0x00427320,0x00427090
-1177,function,,,0x00427130,0x004273c0,0x00427130
+1176,function,Fesl::SystemService::HandlePing,"Inferred name. SystemService registers the Ping command callback 0x00427480 at 0x0042EB35. The thunk forwards its packet on the stack and its context in ECX to this method, which builds a Ping reply and sends it through the transactor. EA and Steam agree.",0x00427090,0x00427320,0x00427090
+1177,function,Fesl::SystemService::HandleGoodbye,"Inferred name. SystemService registers the Goodbye command callback 0x00427490 at 0x0042EB49. The thunk forwards its packet on the stack and its context in ECX to this method, which reads reason and reports the Goodbye error. EA and Steam agree.",0x00427130,0x004273c0,0x00427130
 1178,function,,,0x004271b0,0x00427440,0x004271b0
 1179,function,,,0x004272a0,0x00427530,0x004272a0
 1180,function,,,0x00427300,0x00427590,0x00427300
@@ -1282,8 +1282,8 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 1281,function,,,0x0042a010,0x0042a290,0x0042a010
 1282,function,,,0x0042a090,0x0042a310,0x0042a090
 1283,function,,,0x0042a0f0,0x0042a370,0x0042a0f0
-1284,function,,,0x0042a150,0x0042a3d0,0x0042a150
-1285,function,,,0x0042a1b0,0x0042a430,0x0042a1b0
+1284,function,"eastl::hashtable<unsigned int,eastl::pair<unsigned int const,Fesl::StateHandler *>,eastl::allocator,eastl::use_first<eastl::pair<unsigned int const,Fesl::StateHandler *> >,eastl::equal_to<unsigned int>,eastl::hash<unsigned int>,eastl::mod_range_hashing,eastl::default_ranged_hash,eastl::prime_rehash_policy,0,1,1>::~hashtable","StateMachine table at +4. Calls at 0x0042C429, 0x0042EB7C. VC8 EASTL body and incoming references match GOG, EA and Steam.",0x0042a150,0x0042a3d0,0x0042a150
+1285,function,"eastl::hashtable<unsigned int,eastl::pair<unsigned int const,Fesl::StateHandler *>,eastl::allocator,eastl::use_first<eastl::pair<unsigned int const,Fesl::StateHandler *> >,eastl::equal_to<unsigned int>,eastl::hash<unsigned int>,eastl::mod_range_hashing,eastl::default_ranged_hash,eastl::prime_rehash_policy,0,1,1>::find","StateMachine table at +4. Call at 0x0042C46A. VC8 EASTL body and incoming references match GOG, EA and Steam.",0x0042a1b0,0x0042a430,0x0042a1b0
 1286,function,"eastl::lower_bound<unsigned int const *,unsigned int>","GOG caller 0x0042E4C3. Computes (last - first) / 4, reads the key through the third argument, uses unsigned jae to retain the lower half and otherwise advances past the midpoint. The VC8 EASTL instantiation matches all 63 bytes.",0x0042a210,0x0042a490,0x0042a210
 1287,function,"eastl::basic_string<char,eastl::allocator>::assign(const char*,const char*)",,0x0042a250,0x0042a4d0,0x0042a250
 1288,function,"eastl::VectorBase<Fesl::PendingTransaction,eastl::fixed_vector_allocator<92,128,4,0,1,eastl::allocator>>::DoAllocate",,0x0042a2d0,0x0042a550,0x0042a2d0
@@ -1386,7 +1386,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 1385,function,,,0x0042e390,0x0042e630,0x0042e390
 1386,function,,,0x0042e400,0x0042e6a0,0x0042e400
 1387,function,"eastl::rbtree<int,eastl::pair<int const,ServiceHubImpl::Registration>,eastl::less<int>,eastl::fixed_node_pool<28,32,4,0,1,eastl::allocator>,eastl::use_first<eastl::pair<int const,ServiceHubImpl::Registration> >,1,1>::DoNukeSubtree","ServiceHubImpl destructor calls it at 0x0042F8AB. Recursive call at 0x0042E5B5, fixed node pool free list at +0x18, bounds +0x20 and +0x24, overflow deallocation through allocator slot 8. VC8 matches all 115 bytes.",0x0042e5a0,0x0042e840,0x0042e5a0
-1388,function,,,0x0042e620,0x0042e8c0,0x0042e620
+1388,function,"eastl::hashtable<unsigned int,eastl::pair<unsigned int const,Fesl::StateHandler *>,eastl::allocator,eastl::use_first<eastl::pair<unsigned int const,Fesl::StateHandler *> >,eastl::equal_to<unsigned int>,eastl::hash<unsigned int>,eastl::mod_range_hashing,eastl::default_ranged_hash,eastl::prime_rehash_policy,0,1,1>::DoInsertValue","StateMachine table at +4. Call at 0x0042EFDC. VC8 EASTL body and incoming references match GOG, EA and Steam.",0x0042e620,0x0042e8c0,0x0042e620
 1389,function,"eastl::basic_string<char,eastl::fixed_vector_allocator<1,256,1,0,1,eastl::allocator>>::append(const char*,const char*)","EASTL's append(pBegin, pEnd) on the eastl::fixed_string<char,256> local of 0x0042F070 (mpPoolBegin at esp+0x18, the buffer from esp+0x1C): DoAllocate 0x00421550, then DoFree 0x004215A0 for the old buffer (decomp-agent batch 22, 2026-12-08)",0x0042e6e0,0x0042e980,0x0042e6e0
 1390,function,"eastl::vector<Fesl::PendingTransaction,eastl::fixed_vector_allocator<92,128,4,0,1,eastl::allocator>>::DoDestroyValues",,0x0042e7f0,0x0042ea90,0x0042e7f0
 1391,function,,,0x0042e8d0,0x0042eb70,0x0042e8d0
@@ -3221,7 +3221,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 3220,function,OnlineFeatures::ClearSavedLogin,,0x00479530,0x00853b10,0x00479530
 3221,function,OnlineFeatures::HandleMessage_ReConnectMessage,,0x00479610,0x00853bf0,0x00479610
 3222,function,OnlineFeatures::ApplyOnlineOptions,,0x00479620,0x00853c00,0x00479620
-3223,function,OpenWebPage,,0x004796b0,0x00853c90,0x004796b0
+3223,function,OnlineFeatures::OpenWebPage,"All five direct callers obtain OnlineFeatures at 0x00402900 and pass it in ECX before this call. GOG and Steam call at 0x004A96DA, 0x004B2B79, 0x00606B97, 0x0060B68E and 0x0060B86B. The ECString argument is passed by value. EA agrees.",0x004796b0,0x00853c90,0x004796b0
 3224,function,ATL::CW2AEX<128>::CW2AEX,,0x00479760,0x00853d40,0x00479760
 3225,function,std::deque<?>::pop_back,,0x00479790,0x00853d70,0x00479790
 3226,function,"std::_Tree<std::pair<std::wstring,std::wstring>>::_Buynode",,0x004797b0,0x00535ca0,0x004797b0
@@ -3275,7 +3275,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 3274,function,OnlineFeatures::SaveProfileOfferList,,0x0047c180,0x008562b0,0x0047c180
 3275,function,OnlineFeatures::BindDefaultProfileToAccount,,0x0047c260,0x00856390,0x0047c260
 3276,function,OnlineFeatures::SaveProfile,,0x0047c410,0x00856540,0x0047c410
-3277,function,std::deque<unsigned int>::~deque,,0x0047c870,0x008569a0,0x0047c870
+3277,function,std::deque<unsigned int>::_Tidy,"The 104-byte VC8 _Tidy body has 12 direct incoming branches including a jump from the 5-byte destructor at ID 3350. MapAbstraction::FloodFindRegion calls it at 0x00A4B9CF and 0x00A4BA12. Task and packet pointer deques share the code in GOG, Steam and EA.",0x0047c870,0x008569a0,0x0047c870
 3278,function,Gff4::BlockRef::GetRawDword,,0x0047c8e0,0x0052c3d0,0x0047c8e0
 3279,function,Gff4::BlockRef::GetListElementByte,,0x0047c940,0x0056a650,0x0047c940
 3280,function,std::vector<unsigned char>::erase,,0x0047c9a0,0x00477820,0x0047c9a0
@@ -3348,7 +3348,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 3347,function,std::vector<Online::HttpRecord>::_Umove,The two VC8 calls in _Insert_n at GOG 0x004827A1 and 0x00482819 select _Umove. The _Ucopy overload produces the same 41 bytes but does not survive the pure link. EA and Steam agree.,0x00480f10,0x0085ab50,0x00480f10
 3348,function,std::vector<OnlineRec24>::_Umove,"The two _Insert_n calls at GOG 0x00482A9B and 0x00482B27 select _Umove. VC8 emits the same bytes for _Ucopy, but only _Umove survives the pure link. Both calls match EA and Steam.",0x00480f40,0x0085ab80,0x00480f40
 3349,function,"std::_Uninitialized_copy<OnlineFeatures::Achievement*,OnlineFeatures::Achievement*,std::allocator<OnlineFeatures::Achievement>>",,0x00480f70,0x00863c10,0x00480f70
-3350,function,std::deque<unsigned int>::~deque,,0x00480fa0,0x0085abb0,0x00480fa0
+3350,function,std::deque<unsigned int>::~deque,The five-byte VC8 destructor jumps to _Tidy at 0x0047C870. The EA jump at 0x0085ABB0 targets 0x008569A0. Four direct branches target it in each edition.,0x00480fa0,0x0085abb0,0x00480fa0
 3351,function,OnlineFeatures::OnLoginFailed,,0x00480fb0,0x0085abc0,0x00480fb0
 3352,function,OnlineFeatures::LoadProfileFile,,0x00481030,0x0085ac40,0x00481030
 3353,function,"std::map<std::wstring,std::wstring>::_Copy(const map&)",,0x00481220,0x0085ae30,0x00481220
@@ -3919,7 +3919,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 3918,function,DADM::FindMessageByRequestId,,0x004a5ba0,0x008697d0,0x004a5ba0
 3919,function,DADM::RestartToInstall,,0x004a5c50,0x00869880,0x004a5c50
 3920,function,DADM::IsOfferKnown,,0x004a5df0,0x00869a20,0x004a5df0
-3921,function,OfferManager::HasOffer,,0x004a5f10,0x00869b40,0x004a5f10
+3921,function,DADM::HasOffer,ContentManager::ValidatePurchase is the sole caller. GOG and Steam 0x004B136D and 0x004B17BF pass the DADM subobject at OnlineFeatures +0x6D2C in ECX and push two string addresses. The function compares the second string with each offer content ID and returns with ret 8. EA 0x0087859D and 0x008789EF call the same 194-byte member.,0x004a5f10,0x00869b40,0x004a5f10
 3922,function,DADM::ApplyPendingInstall,"A function of its own whose whole body is a jmp to DADM::RestartToInstall 0x004A5C50 (ID 3919); 1 calls reach it directly. INFERRED name: the exe holds none, and DAODecomp builds it byte-identical as this (2026-12-02); it had its target's name.",0x004a5fe0,0x00869c10,0x004a5fe0
 3923,function,DADM::IsOfferAvailable,,0x004a5ff0,0x00869c20,0x004a5ff0
 3924,function,DADM::CountMessagesOfKind,,0x004a61a0,0x00869dd0,0x004a61a0
@@ -3963,7 +3963,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 3962,function,DADM::HandleOfferResponses,,0x004a8f70,0x0086c760,0x004a8f70
 3963,function,DADM::Update,,0x004a9060,0x0086c850,0x004a9060
 3964,function,GetProcessMemoryInfo,,0x004a9500,0x0088c740,0x004a9500
-3965,function,OnlineFeatures::RequestWalletBalance,,0x004a9510,0x008707b0,0x004a9510
+3965,function,ContentManager::RequestWalletBalance,GOG and Steam 0x004B0686 pass the ContentManager object from Refresh in ECX. At 0x004B2954 the GUI handler passes OnlineFeatures::contentManager at +0x6D20. EA matches at 0x00877996 and 0x00865F64.,0x004a9510,0x008707b0,0x004a9510
 3966,function,ContentManager::SetWalletBalance,,0x004a9550,0x008707f0,0x004a9550
 3967,function,ContentManager::OpenRedeemCodePage,,0x004a9570,0x00870810,0x004a9570
 3968,function,"SmartData::Attribute<unsigned int,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::Attribute",,0x004a9730,0x004fa750,0x004a9730
@@ -4385,7 +4385,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 4384,function,std::_Tree<?>::_Buynode,,0x004bc040,0x005694d0,0x004bc040
 4385,function,Multithreading::TaskPriorityMap::IsEmpty,,0x004bc080,0x007fe140,0x004bc080
 4386,function,Multithreading::TaskPriorityMap::Front,,0x004bc0f0,0x007fe200,0x004bc0f0
-4387,function,"std::map<unsigned int,std::deque<Multithreading::Task *>,std::greater<unsigned int>>::find",,0x004bc170,0x007fe280,0x004bc170
+4387,function,"std::map<unsigned int,Multithreading::TaskDeque,std::greater<unsigned int>>::find","TaskPriorityMap::Remove at ID 4404 calls this find at +0x2E. The 105-byte VC8 _Tree::find specialization for the unsigned priority map of TaskDeque matches GOG, Steam and EA.",0x004bc170,0x007fe280,0x004bc170
 4388,function,Multithreading::TaskDeque::PopFront,,0x004bc1e0,0x007fe2f0,0x004bc1e0
 4389,function,"std::copy<std::_Deque_iterator<Multithreading::Task *>,std::_Deque_iterator<Multithreading::Task *>>",,0x004bc230,0x007fe340,0x004bc230
 4390,function,Multithreading::ThreadManager::StartAndWait,,0x004bc2f0,0x007fe400,0x004bc2f0
@@ -4397,7 +4397,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 4396,function,"std::_Copy_opt<std::_Deque_iterator<Multithreading::Task *>,std::_Deque_iterator<Multithreading::Task *>>",,0x004bc620,0x007fe730,0x004bc620
 4397,function,Multithreading::ThreadManager::ClearAllQueues,,0x004bc6a0,0x007fe7b0,0x004bc6a0
 4398,function,std::deque<Multithreading::Task *>::erase,,0x004bc770,0x007fe880,0x004bc770
-4399,function,"std::pair<unsigned int const,std::deque<Multithreading::Task *>>::~pair",Adds 4 to this and jumps to the deque destructor (0x0047C870); reached only from an unwind funclet on a local at ebp-0x24. INFERRED that the object is the map's pair of priority and deque.,0x004bc950,0x007fea60,0x004bc950
+4399,function,"std::pair<unsigned int const,Multithreading::TaskDeque>::~pair","Unwind state 1 of ID 4426 destroys the pair at EBP-0x24. The VC8 destructor adds 4 to ECX and jumps to ID 3277, the folded deque _Tidy. The eight bytes and both branch targets match GOG, Steam and EA.",0x004bc950,0x007fea60,0x004bc950
 4400,function,std::deque<Multithreading::Task *>::erase,,0x004bc960,0x007fea70,0x004bc960
 4401,function,Multithreading::TaskDeque::Remove,"Finds a task pointer in the deque (std::find, 0x004BC5C0) and erases it (0x004BC960); returns true if it was there.",0x004bc9d0,0x007feb60,0x004bc9d0
 4402,function,std::deque<Multithreading::Task *>::_Growmap,,0x004bcaa0,0x007fec30,0x004bcaa0
@@ -4420,11 +4420,11 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 4419,function,,,0x004bdcf0,0x007ffe80,0x004bdcf0
 4420,function,,,0x004bdd80,0x007fff10,0x004bdd80
 4421,function,,,0x004bde40,0x007fffd0,0x004bde40
-4422,function,"std::map<unsigned int,std::deque<Multithreading::Task *>,std::greater<unsigned int>>::insert",,0x004bded0,0x00800060,0x004bded0
+4422,function,"std::map<unsigned int,Multithreading::TaskDeque,std::greater<unsigned int>>::insert","ID 4426 calls this insertion at +0x9E. The 444-byte VC8 _Tree::insert specialization takes an iterator hint and a reference to the map's pair of priority and TaskDeque in GOG, Steam and EA.",0x004bded0,0x00800060,0x004bded0
 4423,function,Multithreading::ThreadManager::ThreadManager,,0x004be090,0x00800220,0x004be090
 4424,function,Multithreading::ThreadManager::CreateThread,,0x004be1a0,0x00800330,0x004be1a0
 4425,function,ECBase::ECDynArray<Multithreading::TaskQueue*>::DeleteAll,ThreadManager::~ThreadManager calls DeleteAll(false) on the array at +0x14 at GOG 0x004BE5AB and EA 0x0080073B. The VC8 pointer array template matches all 277 bytes. Its destructor and the worker queue array destructor share 0x0046C760 on normal and unwind paths.,0x004be350,0x008004e0,0x004be350
-4426,function,"std::map<unsigned int,std::deque<Multithreading::Task *>,std::greater<unsigned int>>::operator[]",,0x004be470,0x00800600,0x004be470
+4426,function,"std::map<unsigned int,Multithreading::TaskDeque,std::greater<unsigned int>>::operator[]","ThreadManager::QueueTask at ID 4429 calls this operator at +0x59. Its 230 bytes and 43-byte exception handler match the VC8 map of TaskDeque in GOG, Steam and EA. The second unwind state targets ID 4399.",0x004be470,0x00800600,0x004be470
 4427,function,Multithreading::ThreadManager::~ThreadManager,,0x004be560,0x008006f0,0x004be560
 4428,function,Multithreading::ThreadManager::`scalar deleting destructor',,0x004be5f0,0x00800780,0x004be5f0
 4429,function,Multithreading::ThreadManager::QueueTask,,0x004be610,0x008007a0,0x004be610
@@ -6599,12 +6599,12 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 6598,function,std::set<void*>::_Buynode,,0x00511590,0x005bd730,0x00511590
 6599,function,std::_Copy_opt<wchar_t*>,,0x005115d0,0x00454910,0x005115d0
 6600,function,"std::_Copy_opt<Elem16*,Elem16*>",,0x00511610,0x007d7c80,0x00511610
-6601,function,"std::_Find_if<std::_Tree<?>::const_iterator,GUI::MovieViewEquals>",,0x00511640,0x007b98c0,0x00511640
+6601,function,"std::_Find_if<std::_Tree<GuiMovie *,LayerLess>::iterator,GUI::MovieViewEquals>",Unchecked VC8 search of the GuiMovie pointer set. ID 6606 passes two mutable tree iterators and a GUI::MovieViewEquals predicate by value. The predicate calls ID 6586.,0x00511640,0x007b98c0,0x00511640
 6602,function,"std::_Uninit_copy<wchar_t*,wchar_t*>",,0x00511700,0x00454660,0x00511700
 6603,function,GUI::ScaleformManager::FindMovie,,0x00511730,0x007b9980,0x00511730
 6604,function,GUI::ScaleformManager::HasMovie,,0x005117c0,0x007b9a10,0x005117c0
 6605,function,GPtr<GRefCountBase>::~GPtr,,0x005117e0,0x007b9a30,0x005117e0
-6606,function,"std::find_if<std::_Tree<?>::const_iterator,GUI::MovieViewEquals>",,0x00511810,0x007b9a60,0x00511810
+6606,function,"std::find_if<std::_Tree<GuiMovie *,LayerLess>::iterator,GUI::MovieViewEquals>",ID 6620 passes two mutable iterators of the GuiMovie pointer set and a GUI::MovieViewEquals predicate by value. This checked wrapper calls ID 6601.,0x00511810,0x007b9a60,0x00511810
 6607,function,GUI::ScaleformManager::SetRunning,,0x005118c0,0x007b9b10,0x005118c0
 6608,function,GUI::ScaleformManager::StopMovie,,0x00511940,0x007b9b90,0x00511940
 6609,function,GUI::ScaleformManager::HideMovie,,0x00511990,0x007b9be0,0x00511990
@@ -6618,7 +6618,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 6617,function,"std::_Tree<std::map<std::wstring,?>>::_Ubound",,0x00511f30,0x004657d0,0x00511f30
 6618,function,DefaultSet<GuiMovie*>::DeleteAll,,0x00512000,0x007ba180,0x00512000
 6619,function,ECBase::ECDynArray<GuiMovie*>::Back,,0x005120a0,0x004fd810,0x005120a0
-6620,function,DefaultSet<GuiMovie*>::Find,"One member template with 7122 (0x00528A30), instantiated in each unit: the bodies are the same 72 instructions apart from call targets and share the EH handler 0x00A81F38, whose unwind destroys a by-value GPtr<GFxMovieView> key (0x005109E0); the set's comparator (LayerLess) is left out of the template arguments (decomp-agent batch 7, 2026-12-08).",0x00512100,0x007ba220,0x00512100
+6620,function,DefaultSet<GuiMovie*>::Find,"RemoveUnshownMovies calls this predicate overload at 0x00515449 in GOG and Steam, 0x007BCE29 in EA. It passes GUI::MovieViewEquals by value to ID 6606. The one-word predicate owns a GPtr<GFxMovieView>. The unwind action for the argument at EBP+8 shares the same destructor as ID 7122, ID 6557. The set comparator is LayerLess.",0x00512100,0x007ba220,0x00512100
 6621,function,std::vector<wchar_t>::erase,,0x005121d0,0x00454a90,0x005121d0
 6622,function,std::vector<Elem16>::erase,,0x00512240,0x0063b050,0x00512240
 6623,function,GUI::ScaleformManager::RegisterHandler_StopMovieMessage,,0x005122a0,0x007ba2f0,0x005122a0
@@ -6758,7 +6758,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 6757,function,"std::copy_backward<GFxValue*,GFxValue*>",,0x00519150,0x007c15a0,0x00519150
 6758,function,std::vector<GFxValue>::_Ufill,,0x005191a0,0x007c1630,0x005191a0
 6759,function,GuiMovie::HasTokenObserverWithID,,0x005191e0,0x007c1670,0x005191e0
-6760,function,"Map<unsigned int,?>::DeleteValues","ecx is GuiMovie's observer map at +0x84 (0x0051A380 lea ecx,[esi+0x84], then the call at 0x0051A38C in GuiMovie's reset); walks the map's nodes from [this+4] and deletes each value. A member of that Map, not of GuiMovie; DeleteValues is an INFERRED name. It was named GuiMovie::DeleteTokenObserversByID (decomp-agent, read 2026-11-24)",0x00519230,0x007c16c0,0x00519230
+6760,function,"Map<unsigned int,GUI::ScaleformTokenObserver*>::DeleteValues","GuiMovie::AddTokenObserver constructs the observer at 0x0051A455 in GOG and Steam, then stores the pointer in its label map at +0x3C and ID map at +0x84. GuiMovie::Reset calls this on the ID map at 0x0051A38C in GOG and Steam and 0x007C281C in EA, the only direct caller in each build. The method deletes the values and clears the map. DeleteValues is inferred.",0x00519230,0x007c16c0,0x00519230
 6761,function,std::vector<GFxValue>::erase,,0x005192c0,0x007c1770,0x005192c0
 6762,function,"std::uninitialized_copy<GFxValue*,GFxValue*>",,0x00519310,0x007c17c0,0x00519310
 6763,function,GuiMovie::HasTokenObserver,,0x00519340,0x007c17f0,0x00519340
@@ -6846,8 +6846,8 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 6845,function,GuiExternal::AddTokenObserverWithID,,0x0051cea0,0x007c5d20,0x0051cea0
 6846,function,GuiExternal::GetNumber,,0x0051cfd0,0x007c5e50,0x0051cfd0
 6847,function,GuiExternal::AbilityExists,,0x0051d130,0x007c5fb0,0x0051d130
-6848,function,"std::string::find(const char*, size_t, size_t)",,0x0051d200,0x007c6080,0x0051d200
-6849,function,std::vector<std::wstring>::empty,,0x0051d2c0,0x007fbe60,0x0051d2c0
+6848,function,"std::basic_string<char,std::char_traits<char>,ECMemory::StringAllocator<char>>::find","SetValueUnicode calls this at 0x0051F76E on the same ECBase::PoolCharString it passes to substr at 0x0051F780 and 0x0051F79C. VC8 find(const char *, unsigned int, unsigned int) const matches all 191 bytes, including the calls to memchr and char_traits<char>::compare, in GOG, Steam and EA.",0x0051d200,0x007c6080,0x0051d200
+6849,function,std::vector<ECBase::ECString>::empty,"ListMemberNames at 0x00520431, Console::Update at 0x0084398A and SimpleXMLBuilder::EndElement at 0x00852293 call the ECString vector specialization. Its 51 bytes compute the length with stride 0x1C and return a bool in AL. A vector of pool strings shares the body.",0x0051d2c0,0x007fbe60,0x0051d2c0
 6850,function,GuiFSCommand::PlaySound,,0x0051d300,0x007c6190,0x0051d300
 6851,function,GuiFSCommand::GetValue,,0x0051d3b0,0x007c6240,0x0051d3b0
 6852,function,GuiFSCommand::FormatFloat,,0x0051d4b0,0x007c6340,0x0051d4b0
@@ -6870,7 +6870,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 6869,function,GuiFSCommand::SetValueUnicode,,0x0051f6e0,0x007c8430,0x0051f6e0
 6870,function,GuiFSCommand::EraseVectorRange<std::wstring>,,0x0051f910,0x007c8660,0x0051f910
 6871,function,GuiFSCommand::PopContext,,0x0051fa40,0x007c8790,0x0051fa40
-6872,function,"std::map<std::wstring,?>::insert",,0x0051fb90,0x005f7db0,0x0051fb90
+6872,function,"std::_Tree<std::_Tmap_traits<ECBase::ECString,unsigned int> >::insert","The hinted insert called at GOG and Steam 0x0051FE9E by the ECString map subscript operator, ID 6874. The unsigned mapped type is the representative InputNameTable specialization. Its 508 bytes and 19 relocation targets match EA 0x005F7DB0, also reached there by the signed map.",0x0051fb90,0x005f7db0,0x0051fb90
 6873,function,"std::map<unsigned int,?>::operator[]",,0x0051fd90,0x00455550,0x0051fd90
 6874,function,"std::map<ECBase::ECString,unsigned int>::operator[]","The map operator[] of WStringMap<unsigned int>'""'""'s family; 11 callers. INFERRED element (decomp-agent, 2026-11-24): this family's maps mostly store integers (InputNameTable::GetId, InputNames::Register and WordOf, PhysicsScene's and PhysicsActor's material indices, through operator[] 0x0051FE10), and its tree helper 0x004F6B20 is keyed map<std::wstring,unsigned int>; WStringMap<void*> (0x005B8710) is a separate instantiation whose maps hold object pointers, destroyed through other, byte-identical copies (0x005B8650, 0x005B7F20, 0x005B7C50 against 0x00460330, 0x00460120, 0x0045FDE0). No instruction tells an unsigned int from a pointer",0x0051fe10,0x00898730,0x0051fe10
 6875,function,"std::operator<<(std::wostream&,char const*)",,0x0051fef0,0x00506770,0x0051fef0
@@ -6880,7 +6880,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 6879,function,GuiCommands::RegisterExternalInterface,,0x00520280,0x007c89a0,0x00520280
 6880,function,GuiFSCommand::ListMemberNames,,0x00520340,0x007c8a60,0x00520340
 6881,function,GuiFSCommand::PushContext,,0x005205a0,0x007c8cc0,0x005205a0
-6882,function,"std::operator<<(std::stringstream&,char const*)",,0x00520660,0x00506a40,0x00520660
+6882,function,WideStringStream::operator<<<char const *>,"INFERRED wrapper name. CCObject::StepCommands passes a string literal in a call at 0x0073D3E9 and uses the returned this in ECX for the next insertion at 0x00705A30. This __thiscall specialization clears the stream, calls the free wide stream insertion operator at 0x0051FEF0, returns this in EAX and pops four bytes. Its 55 bytes match GOG, Steam and EA.",0x00520660,0x00506a40,0x00520660
 6883,function,Input::InputNameTable::GetId,,0x005206a0,0x007c8d80,0x005206a0
 6884,function,GuiCommands::~GuiCommands,,0x00520700,0x007cb7c0,0x00520700
 6885,function,GuiFSCommand::RemoveTokenObserverByID,,0x005207a0,0x007c8e80,0x005207a0
@@ -7039,15 +7039,15 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 7038,function,ScaleformAtlasReader::~ScaleformAtlasReader,,0x00526620,0x007cd380,0x00526620
 7039,function,ScaleformAtlasReader::`scalar deleting destructor'`adjustor{16}',,0x00526640,0x007cd3b0,0x00526640
 7040,function,ScaleformAtlasReader::`scalar deleting destructor',,0x00526650,0x007cd3c0,0x00526650
-7041,function,"std::_Construct<std::pair<std::wstring const,GUI::AtlasEntry>,std::pair<std::wstring const,GUI::AtlasEntry>>",,0x00526670,0x007cd3e0,0x00526670
-7042,function,"std::list<std::pair<std::wstring const,GUI::AtlasEntry>>::_Buynode",,0x005266f0,0x007cd460,0x005266f0
+7041,function,"std::_Construct<std::pair<ECBase::ECString const,GUI::AtlasEntry>,std::pair<ECBase::ECString const,GUI::AtlasEntry>>",The 0x38-byte list node allocation in ID 7042 passes the pair at +8 here. This constructs an ECString key with ID 4535 and copies the 0x14-byte GUI::AtlasEntry.,0x00526670,0x007cd3e0,0x00526670
+7042,function,"std::list<std::pair<ECBase::ECString const,GUI::AtlasEntry>>::_Buynode","VC8 list node allocation for the atlas table. ID 7045 calls this overload, which constructs the pair via ID 7041. The allocation is 0x38 bytes and the catch handler is ID 7043.",0x005266f0,0x007cd460,0x005266f0
 7043,function,Catch_All@0052676c,,0x0052676c,0x007cd4dc,0x0052676c
-7044,function,std::list<?>::_Incsize,,0x00526790,0x007cd500,0x00526790
-7045,function,,,0x00526830,0x007cd5a0,0x00526830
+7044,function,"std::list<std::pair<ECBase::ECString const,GUI::AtlasEntry>>::_Incsize",The VC8 list size update called twice by ID 7045. The receiver is the atlas hash table list.,0x00526790,0x007cd500,0x00526790
+7045,function,"stdext::_Hash<stdext::_Hmap_traits<ECBase::ECString,GUI::AtlasEntry>>::insert",The atlas table insert wrapper at ID 7046 passes an ECString and AtlasEntry pair to this VC8 unique insert. It calls IDs 7042 and 7044.,0x00526830,0x007cd5a0,0x00526830
 7046,function,"ECBase::ECHashMap<ECBase::ECString,GUI::AtlasEntry>::Insert",,0x00526de0,0x007cdb50,0x00526de0
 7047,function,ScaleformAtlasReader::StartElement,,0x00526e80,0x007cdbf0,0x00526e80
 7048,function,Messages::GFxValueDataStream::SetValues,,0x00527080,0x007cddf0,0x00527080
-7049,function,Messages::GFxValueDataStream::ReadWString,,0x005270a0,0x007cde10,0x005270a0
+7049,function,Messages::GFxValueDataStream::ReadString,GFxValueDataStream slots 5 and 14 both use this body at 0x005270A0 in GOG and Steam and 0x007CDE10 in EA. ReadString and ReadLine pass the wide string stored at +8 in a 16-byte GFxValue to ECString::Assign.,0x005270a0,0x007cde10,0x005270a0
 7050,function,Messages::GFxValueDataStream::GFxValueDataStream,,0x005270d0,0x007cde70,0x005270d0
 7051,function,Messages::GFxValueDataStream::ReadBool,,0x005270f0,0x007cde90,0x005270f0
 7052,function,Messages::GFxValueDataStream::ReadUInt8,,0x00527110,0x007cdeb0,0x00527110
@@ -8520,9 +8520,9 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 8519,function,GraphicsStructures::ExportValue::Init,INFERRED Init overload. Unaligned four-component target. Called at 0x565ED9. Copies four dwords and leaves the last in EAX. Updates an existing export value. Does not return this in EAX.,0x00565a70,0x0075d520,0x00565a70
 8520,function,"std::fill<GraphicsStructures::ModelExport*,GraphicsStructures::ModelExport>",,0x00565a90,0x0075d540,0x00565a90
 8521,function,"std::_Copy_backward_opt<GraphicsStructures::ModelExport*,GraphicsStructures::ModelExport*>",,0x00565ad0,0x0075d580,0x00565ad0
-8522,function,std::_Med3<?*>,,0x00565b30,0x0075d5e0,0x00565b30
+8522,function,"std::_Med3<GraphicsStructures::Object::ExportCopy*,GraphicsStructures::ExportCopySourceLess>",The 141-byte VC8 body matches the ExportCopy source-pointer sort from ID 8567 in all three editions. The only nonrecursive caller is ID 8533. A call is at 0x00566133 in GOG and Steam and 0x0075DBC3 in EA.,0x00565b30,0x0075d5e0,0x00565b30
 8523,function,"std::_Rotate<GraphicsStructures::ExportValue*,int,GraphicsStructures::ExportValue>",,0x00565bc0,0x0075d670,0x00565bc0
-8524,function,"std::_Push_heap<?*,int,?>",,0x00565cf0,0x0075d7a0,0x00565cf0
+8524,function,"std::_Push_heap<GraphicsStructures::Object::ExportCopy*,int,GraphicsStructures::Object::ExportCopy,GraphicsStructures::ExportCopySourceLess>",The 107-byte VC8 body matches the ExportCopy source-pointer sort from ID 8567 in all three editions. The only nonrecursive caller is ID 8535. A call is at 0x005662EF in GOG and Steam and 0x0075DD7F in EA.,0x00565cf0,0x0075d7a0,0x00565cf0
 8525,function,GraphicsStructures::ExportValue::operator<,,0x00565d60,0x0075d810,0x00565d60
 8526,function,GraphicsStructures::ExportValue::Init,INFERRED Init overload. Aligned vector target and name. Calls 0x565A30 then stores the name at +0x20. Called at 0x5666EC and 0x5720FC. Updates an existing export value. Does not return this in EAX.,0x00565e50,0x0075d900,0x00565e50
 8527,function,GraphicsStructures::ExportValue::Init,,0x00565e90,0x0075d940,0x00565e90
@@ -8531,9 +8531,9 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 8530,function,GraphicsStructures::ObjectBlueprint::GetMemoryFootprint,,0x00565f70,0x0075da20,0x00565f70
 8531,function,Stub::VectorSize_Shift3,,0x00566060,0x00a41040,0x00566060
 8532,function,"std::_Copy_opt<GraphicsStructures::ModelExport*,GraphicsStructures::ModelExport*>",,0x00566080,0x0075db10,0x00566080
-8533,function,std::_Median<?*>,,0x005660e0,0x0075db70,0x005660e0
+8533,function,"std::_Median<GraphicsStructures::Object::ExportCopy*,GraphicsStructures::ExportCopySourceLess>",The 182-byte VC8 body matches the ExportCopy source-pointer sort from ID 8567 in all three editions. The only nonrecursive caller is ID 8544. A call is at 0x005668D9 in GOG and Steam and 0x0075E369 in EA.,0x005660e0,0x0075db70,0x005660e0
 8534,function,std::_Med3<GraphicsStructures::ExportValue*>,,0x005661a0,0x0075dc30,0x005661a0
-8535,function,"std::_Adjust_heap<?*,int,?>",,0x00566250,0x0075dce0,0x00566250
+8535,function,"std::_Adjust_heap<GraphicsStructures::Object::ExportCopy*,int,GraphicsStructures::Object::ExportCopy,GraphicsStructures::ExportCopySourceLess>",The 172-byte VC8 body matches the ExportCopy source-pointer sort from ID 8567 in all three editions. The nonrecursive callers are IDs 8547 and 8556. A call is at 0x00566CA6 in GOG and Steam and 0x0075E736 in EA.,0x00566250,0x0075dce0,0x00566250
 8536,function,"std::_Uninit_copy_Unchecked<GraphicsStructures::ModelExport*,GraphicsStructures::ModelExport*>",,0x00566300,0x0075dd90,0x00566300
 8537,function,Catch_All@00566359,,0x00566359,0x0075dde9,0x00566359
 8538,function,"std::_Push_heap<GraphicsStructures::ExportValue*,int,GraphicsStructures::ExportValue>",,0x00566390,0x0075de20,0x00566390
@@ -8542,10 +8542,10 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 8541,function,"stdext::_Unchecked_move_backward<GraphicsStructures::ModelExport*,GraphicsStructures::ModelExport*>","Its bytes are stdext::_Unchecked_move_backward's (and std::_Move_backward's, the same code) as VC8 compiles them for an element with an out-of-line copy; std::copy_backward's are other code of the same length. Compiled and compared 2026-11-20 (decomp-agent asked: every model's copy_backward was 2 bytes off). Was named std::_Copy_backward<GraphicsStructures::ModelExport*,GraphicsStructures::ModelExport*>.",0x005667e0,0x0075e270,0x005667e0
 8542,function,"std::_Uninit_fill_n_Unchecked<GraphicsStructures::ModelExport*,unsigned int,GraphicsStructures::ModelExport>",,0x00566810,0x0075e2a0,0x00566810
 8543,function,Catch_All@00566869,,0x00566869,0x0075e2f9,0x00566869
-8544,function,std::_Unguarded_partition<?*>,,0x005668a0,0x0075e330,0x005668a0
-8545,function,std::_Insertion_sort<?*>,,0x00566b10,0x0075e5a0,0x00566b10
+8544,function,"std::_Unguarded_partition<GraphicsStructures::Object::ExportCopy*,GraphicsStructures::ExportCopySourceLess>",The 610-byte VC8 body matches the ExportCopy source-pointer sort from ID 8567 in all three editions. The only nonrecursive caller is ID 8561. A call is at 0x005674D4 in GOG and Steam and 0x0075EFB4 in EA.,0x005668a0,0x0075e330,0x005668a0
+8545,function,"std::_Insertion_sort<GraphicsStructures::Object::ExportCopy*,GraphicsStructures::ExportCopySourceLess>",The 113-byte VC8 body matches the ExportCopy source-pointer sort from ID 8567 in all three editions. The only nonrecursive caller is ID 8561. A call is at 0x00567578 in GOG and Steam and 0x0075F058 in EA.,0x00566b10,0x0075e5a0,0x00566b10
 8546,function,std::_Median<GraphicsStructures::ExportValue*>,,0x00566b90,0x0075e620,0x00566b90
-8547,function,std::_Make_heap<?*>,,0x00566c50,0x0075e6e0,0x00566c50
+8547,function,"std::_Make_heap<GraphicsStructures::Object::ExportCopy*,int,GraphicsStructures::Object::ExportCopy,GraphicsStructures::ExportCopySourceLess>",The 103-byte VC8 body matches the ExportCopy source-pointer sort from ID 8567 in all three editions. The only nonrecursive caller is ID 8561. A call is at 0x005675B1 in GOG and Steam and 0x0075F091 in EA.,0x00566c50,0x0075e6e0,0x00566c50
 8548,function,"std::_Adjust_heap<GraphicsStructures::ExportValue*,int,GraphicsStructures::ExportValue>",,0x00566cc0,0x0075e750,0x00566cc0
 8549,function,std::_Unguarded_partition<GraphicsStructures::ExportValue*>,,0x00566d80,0x0075e810,0x00566d80
 8550,function,std::_Insertion_sort<GraphicsStructures::ExportValue*>,,0x00567060,0x0075eaf0,0x00567060
@@ -8554,18 +8554,18 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 8553,function,Core::ListQueue<?>::PopFront,,0x005671e0,0x0074b000,0x005671e0
 8554,function,std::vector<GraphicsStructures::ModelExport>::_Destroy,,0x00567230,0x0075ec70,0x00567230
 8555,function,std::vector<GraphicsStructures::ModelExport>::_Ufill,,0x00567260,0x0075eca0,0x00567260
-8556,function,std::_Sort_heap<?*>,,0x005672a0,0x0075ece0,0x005672a0
+8556,function,"std::_Sort_heap<GraphicsStructures::Object::ExportCopy*,GraphicsStructures::ExportCopySourceLess>",The 145-byte VC8 body matches the ExportCopy source-pointer sort from ID 8567 in all three editions. The only nonrecursive caller is ID 8561. A call is at 0x005675C0 in GOG and Steam and 0x0075F0A0 in EA.,0x005672a0,0x0075ece0,0x005672a0
 8557,function,std::vector<GraphicsStructures::ModelExport>::_Tidy,,0x00567340,0x0075ed80,0x00567340
 8558,function,std::vector<GraphicsStructures::ModelExport>::erase,,0x00567390,0x0075edd0,0x00567390
 8559,function,"std::_Uninit_copy<GraphicsStructures::ModelExport*,GraphicsStructures::ModelExport*>",,0x00567400,0x0075ee40,0x00567400
 8560,function,std::_Sort_heap<GraphicsStructures::ExportValue*>,,0x00567430,0x0075ee70,0x00567430
-8561,function,"std::_Sort<?*,int>",,0x00567490,0x0075ef70,0x00567490
+8561,function,"std::_Sort<GraphicsStructures::Object::ExportCopy*,int,GraphicsStructures::ExportCopySourceLess>",The 320-byte VC8 body matches the ExportCopy source-pointer sort from ID 8567 in all three editions. The only nonrecursive caller is ID 8567. A call is at 0x00567A95 in GOG and Steam and 0x0075F575 in EA.,0x00567490,0x0075ef70,0x00567490
 8562,function,std::vector<GraphicsStructures::ModelExport>::_Tidy,"No code of its own: one jmp to the function of the same name at 0x00567340 (ID 8557), whose callers pass their arguments the same way. Whether the source has it as a function of its own is not known: many such forwarders are (2026-12-02) (decomp-agent, 2026-11-20)",0x005675d0,0x0075f0b0,0x005675d0
 8563,function,std::vector<GraphicsStructures::ModelExport>::_Insert_n,,0x005675e0,0x0075f0c0,0x005675e0
 8564,function,,,0x005677b6,0x0075f296,0x005677b6
 8565,function,,,0x00567863,0x0075f343,0x00567863
 8566,function,"std::_Sort<GraphicsStructures::ExportValue*,int>",,0x00567900,0x0075f3e0,0x00567900
-8567,function,GraphicsStructures::SortVector<?>,,0x00567a50,0x0075f530,0x00567a50
+8567,function,ECBase::ECDynArray<GraphicsStructures::Object::ExportCopy>::Sort<GraphicsStructures::ExportCopySourceLess>,ObjectBlueprint::InstantiateAsCrust passes the array at Object+0x1E4 and a predicate by reference at 0x00568220 in GOG and Steam and 0x0075FE20 in EA. ID 8561 sorts the 12-byte records by the source pointer at +4. The predicate name is inferred.,0x00567a50,0x0075f530,0x00567a50
 8568,function,"std::vector<GraphicsStructures::ModelExport>::resize(unsigned int,GraphicsStructures::ModelExport)",,0x00567ab0,0x0075f590,0x00567ab0
 8569,function,std::vector<int>::resize,"No code of its own: one jmp to the function of the same name at 0x004A66D0 (ID 3930), whose callers pass their arguments the same way. Whether the source has it as a function of its own is not known: many such forwarders are (2026-12-02) (decomp-agent, 2026-11-20)",0x00567bd0,0x0075f7d0,0x00567bd0
 8570,function,GraphicsStructures::ObjectBlueprint::FindNodeByName,,0x00567be0,0x0075f7e0,0x00567be0
@@ -8741,13 +8741,13 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 8740,function,GraphicsStructures::ObjectNodeBlueprint::GetMemoryFootprint,,0x00571990,0x007791c0,0x00571990
 8741,function,GraphicsStructures::ObjectNodeBlueprint::CollectMaterialNames,,0x00571ac0,0x007792f0,0x00571ac0
 8742,function,GraphicsStructures::Morph::HasNode,,0x00571b30,0x00779360,0x00571b30
-8743,function,std::vector<?>::reserve,,0x00571b80,0x007793b0,0x00571b80
+8743,function,std::vector<GraphicsStructures::Object::ExportCopy>::reserve,VC8 emits 263 bytes plus a 22-byte catch block for the 12-byte ExportCopy record. The sole direct transfer is a tail jump from ID 8746 at 0x00571DC8 in GOG and Steam and 0x007795F8 in EA.,0x00571b80,0x007793b0,0x00571b80
 8744,function,,,0x00571c87,0x007794b7,0x00571c87
 8745,function,GraphicsStructures::ObjectNodeBlueprint::~ObjectNodeBlueprint,,0x00571ca0,0x007794d0,0x00571ca0
-8746,function,std::vector<?>::reserve,,0x00571da0,0x007795d0,0x00571da0
+8746,function,ECBase::ECDynArray<GraphicsStructures::Object::ExportCopy>::Reserve,AddExportBinding passes the array at Object+0x1E4 and count + 4 at 0x00571E75 in GOG and Steam and 0x007796A5 in EA. This wrapper jumps to ID 8743 only if the request exceeds (last - first) / 12.,0x00571da0,0x007795d0,0x00571da0
 8747,function,GraphicsStructures::ObjectNodeBlueprint::`scalar deleting destructor',,0x00571dd0,0x00779600,0x00571dd0
-8748,function,std::vector<?>::resize,,0x00571df0,0x00779620,0x00571df0
-8749,function,GraphicsStructures::AddExportBinding,,0x00571e20,0x00779650,0x00571e20
+8748,function,std::vector<GraphicsStructures::Object::ExportCopy>::resize(unsigned int),"AddExportBinding passes count + 1 at 0x00571E80 in GOG and Steam and 0x007796B0 in EA. The wrapper zeroes the byte at +0 and pointers at +4 and +8 of an ExportCopy, then calls the shared two-argument resize (ID 22414).",0x00571df0,0x00779620,0x00571df0
+8749,function,GraphicsStructures::ObjectNodeBlueprint::AddExportBinding,"BindExportValues reloads the saved blueprint into ECX before all three calls at 0x005720E0, 0x00572135 and 0x005721C6 in GOG and Steam and 0x00779910, 0x00779965 and 0x007799F6 in EA. The four stack arguments are the Object, source, destination and byte count. The record is appended to Object+0x1E4.",0x00571e20,0x00779650,0x00571e20
 8750,function,GraphicsStructures::ObjectNodeBlueprint::ObjectNodeBlueprint,,0x00571ed0,0x00779700,0x00571ed0
 8751,function,GraphicsStructures::ObjectNodeBlueprint::BindExportValues,,0x00571f90,0x007797c0,0x00571f90
 8752,function,GraphicsStructures::ObjectNodeBlueprint::InitNode,,0x00572230,0x00779a60,0x00572230
@@ -13455,7 +13455,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 13454,function,ScriptCommand::IsPerceivingOrInAOE,,0x0066e040,0x00559f00,0x0066e040
 13455,function,ScriptCommand::ADDCOMMAND,,0x0066e0e0,0x00559fa0,0x0066e0e0
 13456,function,ScriptCommand::COMMANDSTARTCONVERSATION,,0x0066e1f0,0x0055a0b0,0x0066e1f0
-13457,function,CVirtualMachineCmdImplementer::ReleaseCommand,"Never reads ecx: the pool comes from the globals (g_clientExoApp->aiMaster->commandHandler +4, 0x0066E3AD..0x0066E3BE, jmp CommandPool::Release 0x0066DE30); yet all 30 callers, ScriptCommand and ClientScriptCommand handlers, pass their own this (COMMANDMOVETOMULTILOCATIONS reloads it from a spill slot only for this call, 0x00673486), so a member of their common base (decomp-agent batch 13, checked 2026-12-08).",0x0066e3a0,0x005cbdd0,0x0066e3a0
+13457,function,CVirtualMachineCmdImplementer::ReleaseCommand,"All three editions have 29 direct calls from ScriptCommand and one from CClientVirtualMachineCommands::COMMANDMOVETOOBJECT (GOG 0x006DA474). Both pass this in ECX, as at 0x00673486 and 0x006DA472. The callee ignores incoming ECX, gets the pool at g_clientExoApp->aiMaster->commandHandler +4, and jumps at 0x0066E3BE to ChunkPool<Command>::Release (0x0066DE30). The null path returns with ret 4.",0x0066e3a0,0x005cbdd0,0x0066e3a0
 13458,function,CCArea::GetTeam,,0x0066e3d0,0x0055a260,0x0066e3d0
 13459,function,ScriptCommand::SETLOCALCOMMAND,,0x0066e3f0,0x0055a280,0x0066e3f0
 13460,function,ScriptCommand::GETTEAM,,0x0066e570,0x0055a400,0x0066e570
@@ -13532,7 +13532,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 13531,function,ScriptCommand::SETAPPEARANCETYPE,,0x00674c80,0x00560ce0,0x00674c80
 13532,function,ScriptCommand::READINIENTRY,,0x00674e90,0x00560ef0,0x00674e90
 13533,function,CVirtualMachineCommands::InitializeCommands,,0x00675210,0x00561270,0x00675210
-13534,function,CProjectileManager::NewProjectile,"INFERRED name: operator new(0x510) (0x00679691), CProjectile::CProjectile (0x007E8410) on it, returns it; it never reads ecx. All four callers load ecx with the client app'""'""'s projectile manager ([0x00C327EC]+0x104) just before the call: ScriptCommand::FireProjectile (0x00661D8A), ClientScriptCommand::FIREPROJECTILE (0x006D97CA), CCCreature::OnAnimEventProjectileLoad (0x006B70B6), CCPlaceable::OnAnimEventProjectileLoad (0x00751523). No unit was compiled /GL, so it is a CProjectileManager member with this unused. It was named CProjectile::New (decomp-agent, read 2026-11-24)",0x00679670,0x005656d0,0x00679670
+13534,function,CProjectileManager::NewProjectile,"INFERRED name: operator new(0x510) (0x00679691), CProjectile::CProjectile (0x007E8410) on it, returns it; it never reads ecx. All four callers load ecx with the client app's projectile manager ([0x00C327EC]+0x104) just before the call: ScriptCommand::FireProjectile (0x00661D8A), CClientVirtualMachineCommands::FIREPROJECTILE (0x006D97CA), CCCreature::OnAnimEventProjectileLoad (0x006B70B6), CCPlaceable::OnAnimEventProjectileLoad (0x00751523). No unit was compiled /GL, so it is a CProjectileManager member with this unused. It was named CProjectile::New",0x00679670,0x005656d0,0x00679670
 13535,function,Stub::CallVirtualSlot0,"Folded thunk to vftable slot 0 (mov eax,[ecx]; mov eax,[eax]; jmp eax), shared by unrelated classes; Commands::ReleaseLookAtAndProjectiles calls it as CProjectileManager::RemoveProjectile(id), other callers with no stack argument",0x006796e0,0x0046a6d0,0x006796e0
 13536,function,ProjectileLoadTask::ProjectileLoadTask,,0x006796f0,0x00565740,0x006796f0
 13537,function,ProjectileLoadTask::Execute,,0x00679720,0x00565770,0x00679720
@@ -14032,7 +14032,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 14031,function,GameMode::UpdateIdleCursor,,0x00694880,0x00580900,0x00694880
 14032,function,GetControlledCreature,,0x00694990,0x00580a10,0x00694990
 14033,function,GameMode::ProcessGUIRequest,,0x006949a0,0x00580a20,0x006949a0
-14034,function,GameModeController::RequestCameraReset,,0x006949c0,0x00580a40,0x006949c0
+14034,function,GameMode::RequestCameraReset,"Inferred member. The body sits next to GameMode::ProcessGUIRequest in all three releases. The cutscene and movie Leave methods pass this, while AreaLoadSteps passes the explore mode in ecx. The callee updates the camera through the global controller.",0x006949c0,0x00580a40,0x006949c0
 14035,function,GameMode::RegisterHandler_NextPageMessage,,0x006949e0,0x00580a60,0x006949e0
 14036,function,GameMode::RegisterHandler_PrevPageMessage,,0x00694a60,0x00580ae0,0x00694a60
 14037,function,GameMode::Enter,"Sets SaveLoadProxy +0x58 (savingAllowed) to 0 if the mode's +0x68 is set, else to 1 if its +0x69 is, then calls SaveLoadProxy::PublishSavingEnabled; also stamps +0x70 with the enter time",0x00694ae0,0x00580b60,0x00694ae0
@@ -14059,7 +14059,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 14058,function,CCObject::RequestAILevelUpdate,,0x00695170,0x00586040,0x00695170
 14059,function,CCObject::Area,,0x00695180,0x00586050,0x00695180
 14060,function,CCObject::SetModelRoom,,0x006951a0,0x00586070,0x006951a0
-14061,function,CCObject::GetShownInRoom,"Returns the object's shown-in-room flag (+0x23C), which SetShownInRoom writes and ClientScriptCommand::GETISVISIBLE answers; vtable +0x138, which CCCreature overrides",0x006951c0,0x00586090,0x006951c0
+14061,function,CCObject::GetShownInRoom,"Returns the object's shown-in-room flag (+0x23C), which SetShownInRoom writes and CClientVirtualMachineCommands::GETISVISIBLE answers; vtable +0x138, which CCCreature overrides",0x006951c0,0x00586090,0x006951c0
 14062,function,CCObject::ResetFade,,0x006951d0,0x005860a0,0x006951d0
 14063,function,CCObject::SetModelLodMask,,0x00695200,0x005860d0,0x00695200
 14064,function,CCObject::SetUnavailableLevels,,0x00695220,0x005860f0,0x00695220
@@ -14182,7 +14182,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 14181,function,CCObject::SetActive,,0x00698cd0,0x00589fc0,0x00698cd0
 14182,function,CCObject::SetSceneControlled,,0x00698e50,0x0058a140,0x00698e50
 14183,function,CCObject::LoadFromStruct,,0x00698ed0,0x0058a1c0,0x00698ed0
-14184,function,ECBase::ECDynArray<unk_ptr>::DeleteAll,,0x00699560,0x0058a850,0x00699560
+14184,function,ECBase::ECDynArray<AnimationEvent*>::DeleteAll,"CCObject::DispatchAnimationEvents and VfxManager::DispatchAnimationEvents each pass an ECDynArray<AnimationEvent*> and call this with false. GOG and Steam call at 0x0069A6BB and 0x0079EBF5. EA calls at 0x0058B9CB and 0x00670155.",0x00699560,0x0058a850,0x00699560
 14185,function,CCObject::CCObject,"+0x140..+0x14C is the identity quaternion (0,0,0,1) (0x006997E3..0x006997F7)",0x00699670,0x0058a960,0x00699670
 14186,function,CCObject::SetFacingAngle,,0x00699eb0,0x0058b1a0,0x00699eb0
 14187,function,CCObject::CallAttributeVfunction15,,0x00699f20,0x0058b210,0x00699f20
@@ -14246,7 +14246,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 14245,function,std::_Allocate<std::wstring>,,0x0069bbf0,0x007fbdf0,0x0069bbf0
 14246,function,CScriptEvent::WriteToResGFF,,0x0069bc60,0x0058cf00,0x0069bc60
 14247,function,CScriptEvent::ReadFromResGFF,,0x0069bcd0,0x0058cf70,0x0069bcd0
-14248,function,ECBase::ECDynArray<std::wstring>::GetOrDefault,,0x0069bd60,0x0058d000,0x0069bd60
+14248,function,ECBase::ECDynArray<CScriptEvent::ResourceName>::GetOrDefault,GetResource calls this at 0x0069C140. The 28-byte resource entries use the same default 0x00C35388 as the two save methods.,0x0069bd60,0x0058d000,0x0069bd60
 14249,function,CScriptEvent::GetAttachedEffect,"Name inferred. The getter reads the pointer at event +0x4C via ECDynArray<void*>::At. GETCURRENTEFFECT at 0x00660551 and SETISCURRENTEFFECTVALID at 0x0066062B use index 0 for events 0x21 and 0x22. RaiseApplyEffect and RaiseRemoveEffect store a CGameEffect * via SetEffect at 0x007A0061 and 0x007A08AD.",0x0069bdb0,0x0058d050,0x0069bdb0
 14250,function,Gff4::BlockRef::GetListElementString,,0x0069bde0,0x0058d080,0x0069bde0
 14251,function,Gff4::BlockRef::SetListElementString,,0x0069be50,0x0058d0f0,0x0069be50
@@ -14266,13 +14266,13 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 14265,function,,,0x0069c5cd,0x0058d77d,0x0069c5cd
 14266,function,,,0x0069c687,0x0058d837,0x0069c687
 14267,function,CScriptEvent::~CScriptEvent,,0x0069c720,0x0058d8d0,0x0069c720
-14268,function,std::vector<std::wstring>::operator=,,0x0069c7d0,0x0058d980,0x0069c7d0
-14269,function,std::vector<std::wstring>::resize,,0x0069c960,0x0058db10,0x0069c960
+14268,function,std::vector<CScriptEvent::ResourceName>::operator=,Called at 0x0069CAEC by the ResourceName array copy constructor. VC8 emits the 386-byte assignment from the same specialization.,0x0069c7d0,0x0058d980,0x0069c7d0
+14269,function,std::vector<CScriptEvent::ResourceName>::resize,Called with a count and a ResourceName value at 0x0069CC51 and 0x0069CC89 by the array constructor and the one-argument resize.,0x0069c960,0x0058db10,0x0069c960
 14270,function,CScriptEvent::`scalar deleting destructor',,0x0069ca90,0x0058dc40,0x0069ca90
-14271,function,std::vector<std::wstring>::vector,,0x0069cab0,0x0058dcc0,0x0069cab0
+14271,function,ECBase::ECDynArray<CScriptEvent::ResourceName>::ECDynArray,"The CScriptEvent copy constructor at 0x0069CB10 calls this at 0x0069CBA1 to copy its resourceNames field at +0x48, then copies attachedPointers at +0x4C via 0x00610000.",0x0069cab0,0x0058dcc0,0x0069cab0
 14272,function,CScriptEvent::CScriptEvent(const CScriptEvent&),,0x0069cb10,0x0058dd20,0x0069cb10
-14273,function,ECBase::ECDynArray<std::wstring>::ECDynArray(unsigned int),,0x0069cc00,0x0058de10,0x0069cc00
-14274,function,std::vector<std::wstring>::resize,,0x0069cc70,0x0058de80,0x0069cc70
+14273,function,ECBase::ECDynArray<CScriptEvent::ResourceName>::ECDynArray(unsigned int),Constructs the array of resource names in CScriptEvent::ReadFromSave at 0x0069CEB2. The resulting 108 bytes include a call to 0x0069C960.,0x0069cc00,0x0058de10,0x0069cc00
+14274,function,std::vector<CScriptEvent::ResourceName>::resize,The count-only overload at 0x0069CEC5 in CScriptEvent::ReadFromSave constructs a ResourceName and forwards to 0x0069C960.,0x0069cc70,0x0058de80,0x0069cc70
 14275,function,CScriptEvent::DefineSaveStruct,,0x0069cca0,0x0058deb0,0x0069cca0
 14276,function,CScriptEvent::ReadFromSave,,0x0069cdc0,0x0058dfd0,0x0069cdc0
 14277,function,CScriptEvent::ForScript_SetEventResource,,0x0069cf90,0x0058e1a0,0x0069cf90
@@ -15264,164 +15264,164 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 15263,function,Stub::ReturnZero_12,,0x006d27e0,0x008f7680,0x006d27e0
 15264,function,CClientVirtualMachineCommands::GetGameDefinedStructureName,,0x006d27f0,0x005c4070,0x006d27f0
 15265,function,CClientVirtualMachineCommands::DescribeGameDefinedStructure,,0x006d2820,0x005c40a0,0x006d2820
-15266,function,ClientScriptCommand::CONSOLECOMMAND,,0x006d2830,0x005c40b0,0x006d2830
-15267,function,ClientScriptCommand::UNEQUIPITEM,,0x006d2950,0x005c41d0,0x006d2950
-15268,function,ClientScriptCommand::STRINGTOINT,,0x006d2980,0x005c4200,0x006d2980
-15269,function,ClientScriptCommand::SETWAITTIMEOUT,,0x006d2a40,0x005c42c0,0x006d2a40
-15270,function,ClientScriptCommand::GETANIMATIONLENGTH,,0x006d2a90,0x005c4310,0x006d2a90
-15271,function,ClientScriptCommand::GETANIMATIONEVENTTIME,,0x006d2b70,0x005c43f0,0x006d2b70
-15272,function,ClientScriptCommand::INTTOSTRING,,0x006d2c60,0x005c44e0,0x006d2c60
-15273,function,ClientScriptCommand::PRINTTOCONSOLE,,0x006d2d20,0x005c45a0,0x006d2d20
-15274,function,ClientScriptCommand::PROBE,,0x006d2de0,0x005c4660,0x006d2de0
-15275,function,ClientScriptCommand::INTTOFLOAT,,0x006d2e90,0x005c4710,0x006d2e90
-15276,function,ClientScriptCommand::FLOATTOINT,,0x006d2ee0,0x005c4760,0x006d2ee0
-15277,function,ClientScriptCommand::SUBSTRING,,0x006d2f30,0x005c47b0,0x006d2f30
-15278,function,ClientScriptCommand::GETWAITUNTILRESULT,,0x006d3090,0x005c4910,0x006d3090
-15279,function,ClientScriptCommand::RANDOM,,0x006d3130,0x005c49b0,0x006d3130
-15280,function,ClientScriptCommand::OBJECTTOSTRING,,0x006d3190,0x005c4a10,0x006d3190
-15281,function,ClientScriptCommand::FINDSUBSTRING,,0x006d3270,0x005c4af0,0x006d3270
-15282,function,ClientScriptCommand::STRINGUPPERCASE,,0x006d33a0,0x005c4c20,0x006d33a0
-15283,function,ClientScriptCommand::SENDTPMMESSAGE,,0x006d34c0,0x005c4d40,0x006d34c0
-15284,function,ClientScriptCommand::STRINGTOFLOAT,,0x006d3550,0x005c4dd0,0x006d3550
-15285,function,ClientScriptCommand::COS,,0x006d3620,0x005c4ea0,0x006d3620
-15286,function,ClientScriptCommand::SIN,,0x006d3680,0x005c4f00,0x006d3680
-15287,function,ClientScriptCommand::TAN,,0x006d36e0,0x005c4f60,0x006d36e0
-15288,function,ClientScriptCommand::ACOS,,0x006d3740,0x005c4fc0,0x006d3740
-15289,function,ClientScriptCommand::ASIN,,0x006d37a0,0x005c5020,0x006d37a0
-15290,function,ClientScriptCommand::ATAN,,0x006d3810,0x005c5090,0x006d3810
-15291,function,ClientScriptCommand::GETHASACHIEVEMENTBYID,,0x006d3880,0x005c5100,0x006d3880
+15266,function,CClientVirtualMachineCommands::CONSOLECOMMAND,,0x006d2830,0x005c40b0,0x006d2830
+15267,function,CClientVirtualMachineCommands::UNEQUIPITEM,,0x006d2950,0x005c41d0,0x006d2950
+15268,function,CClientVirtualMachineCommands::STRINGTOINT,,0x006d2980,0x005c4200,0x006d2980
+15269,function,CClientVirtualMachineCommands::SETWAITTIMEOUT,,0x006d2a40,0x005c42c0,0x006d2a40
+15270,function,CClientVirtualMachineCommands::GETANIMATIONLENGTH,,0x006d2a90,0x005c4310,0x006d2a90
+15271,function,CClientVirtualMachineCommands::GETANIMATIONEVENTTIME,,0x006d2b70,0x005c43f0,0x006d2b70
+15272,function,CClientVirtualMachineCommands::INTTOSTRING,,0x006d2c60,0x005c44e0,0x006d2c60
+15273,function,CClientVirtualMachineCommands::PRINTTOCONSOLE,,0x006d2d20,0x005c45a0,0x006d2d20
+15274,function,CClientVirtualMachineCommands::PROBE,,0x006d2de0,0x005c4660,0x006d2de0
+15275,function,CClientVirtualMachineCommands::INTTOFLOAT,,0x006d2e90,0x005c4710,0x006d2e90
+15276,function,CClientVirtualMachineCommands::FLOATTOINT,,0x006d2ee0,0x005c4760,0x006d2ee0
+15277,function,CClientVirtualMachineCommands::SUBSTRING,,0x006d2f30,0x005c47b0,0x006d2f30
+15278,function,CClientVirtualMachineCommands::GETWAITUNTILRESULT,,0x006d3090,0x005c4910,0x006d3090
+15279,function,CClientVirtualMachineCommands::RANDOM,,0x006d3130,0x005c49b0,0x006d3130
+15280,function,CClientVirtualMachineCommands::OBJECTTOSTRING,,0x006d3190,0x005c4a10,0x006d3190
+15281,function,CClientVirtualMachineCommands::FINDSUBSTRING,,0x006d3270,0x005c4af0,0x006d3270
+15282,function,CClientVirtualMachineCommands::STRINGUPPERCASE,,0x006d33a0,0x005c4c20,0x006d33a0
+15283,function,CClientVirtualMachineCommands::SENDTPMMESSAGE,,0x006d34c0,0x005c4d40,0x006d34c0
+15284,function,CClientVirtualMachineCommands::STRINGTOFLOAT,,0x006d3550,0x005c4dd0,0x006d3550
+15285,function,CClientVirtualMachineCommands::COS,,0x006d3620,0x005c4ea0,0x006d3620
+15286,function,CClientVirtualMachineCommands::SIN,,0x006d3680,0x005c4f00,0x006d3680
+15287,function,CClientVirtualMachineCommands::TAN,,0x006d36e0,0x005c4f60,0x006d36e0
+15288,function,CClientVirtualMachineCommands::ACOS,,0x006d3740,0x005c4fc0,0x006d3740
+15289,function,CClientVirtualMachineCommands::ASIN,,0x006d37a0,0x005c5020,0x006d37a0
+15290,function,CClientVirtualMachineCommands::ATAN,,0x006d3810,0x005c5090,0x006d3810
+15291,function,CClientVirtualMachineCommands::GETHASACHIEVEMENTBYID,,0x006d3880,0x005c5100,0x006d3880
 15292,function,ClientAIMaster::AppendCommaText,,0x006d3970,0x005c51f0,0x006d3970
 15293,function,CClientVirtualMachineCommands::CClientVirtualMachineCommands,,0x006d3a00,0x005c5460,0x006d3a00
 15294,function,CClientVirtualMachineCommands::~CClientVirtualMachineCommands,,0x006d3a20,0x005c5480,0x006d3a20
 15295,function,CVirtualMachineCommands::GetGameDefinedStructureDisplayName,,0x006d3a50,0x005c54b0,0x006d3a50
 15296,function,CClientVirtualMachineCommands::WaitFor,,0x006d3b70,0x005c55d0,0x006d3b70
 15297,function,CClientVirtualMachineCommands::WaitUntil,,0x006d3bd0,0x005c5630,0x006d3bd0
-15298,function,ClientScriptCommand::SHUTDOWN,,0x006d3c30,0x005c5690,0x006d3c30
-15299,function,ClientScriptCommand::PERFORMWALKTO,,0x006d3c70,0x005c56d0,0x006d3c70
-15300,function,ClientScriptCommand::VECTOR,,0x006d3d00,0x005c5760,0x006d3d00
-15301,function,ClientScriptCommand::EQUIPITEM,,0x006d3d80,0x005c57e0,0x006d3d80
-15302,function,ClientScriptCommand::GETISOBJECTVALID,,0x006d3e10,0x005c5870,0x006d3e10
-15303,function,ClientScriptCommand::GETOBJECTBYTAG,,0x006d3e70,0x005c58d0,0x006d3e70
-15304,function,ClientScriptCommand::GETDISTANCEBETWEENOBJECTS,,0x006d3f60,0x005c59c0,0x006d3f60
-15305,function,ClientScriptCommand::GETCURRENTANIMATION,,0x006d4030,0x005c5a90,0x006d4030
-15306,function,ClientScriptCommand::SETANIMATION,,0x006d40a0,0x005c5b00,0x006d40a0
-15307,function,ClientScriptCommand::PLAYFIREANDFORGETANIMATION,,0x006d4120,0x005c5b80,0x006d4120
-15308,function,ClientScriptCommand::PERFORMUSEOBJECT,,0x006d41a0,0x005c5c00,0x006d41a0
-15309,function,ClientScriptCommand::PRINTTOLOGWINDOW,,0x006d4230,0x005c5c90,0x006d4230
-15310,function,ClientScriptCommand::EXIT,,0x006d4380,0x005c5de0,0x006d4380
-15311,function,ClientScriptCommand::PERFORMATTACK,,0x006d4420,0x005c5e80,0x006d4420
-15312,function,ClientScriptCommand::PERFORMABILITY,,0x006d4480,0x005c5ee0,0x006d4480
-15313,function,ClientScriptCommand::GETINTTOKEN,,0x006d4560,0x005c5fc0,0x006d4560
-15314,function,ClientScriptCommand::GETFLOATTOKEN,,0x006d4660,0x005c60c0,0x006d4660
-15315,function,ClientScriptCommand::GETSTRINGTOKEN,,0x006d4770,0x005c61d0,0x006d4770
-15316,function,ClientScriptCommand::SETFLOATTOKEN,,0x006d48b0,0x005c6310,0x006d48b0
-15317,function,ClientScriptCommand::SETINTTOKEN,,0x006d49f0,0x005c6450,0x006d49f0
-15318,function,ClientScriptCommand::SETSTRINGTOKEN,,0x006d4b30,0x005c6590,0x006d4b30
-15319,function,ClientScriptCommand::SENDDIALOGREPLY,,0x006d4c70,0x005c66d0,0x006d4c70
-15320,function,ClientScriptCommand::ISINDIALOG,,0x006d4ce0,0x005c6740,0x006d4ce0
-15321,function,ClientScriptCommand::SETCOMBATSTATE,,0x006d4d20,0x005c6780,0x006d4d20
-15322,function,ClientScriptCommand::GETCOMBATSTATE,,0x006d4d90,0x005c67f0,0x006d4d90
-15323,function,ClientScriptCommand::GETAREANAME,,0x006d4e00,0x005c6860,0x006d4e00
-15324,function,ClientScriptCommand::VECTORTOSTRING,,0x006d4f60,0x005c69c0,0x006d4f60
-15325,function,ClientScriptCommand::GETSTRINGLENGTH,,0x006d5060,0x005c6ac0,0x006d5060
-15326,function,ClientScriptCommand::GET2DARESOURCE,,0x006d5120,0x005c6b80,0x006d5120
-15327,function,ClientScriptCommand::GET2DASTRING,,0x006d52f0,0x005c6d50,0x006d52f0
-15328,function,ClientScriptCommand::GET2DAINT,,0x006d54c0,0x005c6f20,0x006d54c0
-15329,function,ClientScriptCommand::GET2DAFLOAT,,0x006d5650,0x005c70b0,0x006d5650
-15330,function,ClientScriptCommand::GET2DAROWS,,0x006d57e0,0x005c7240,0x006d57e0
-15331,function,ClientScriptCommand::GET2DACOLUMNS,,0x006d5850,0x005c72b0,0x006d5850
-15332,function,ClientScriptCommand::GETARRAYSIZE,,0x006d58c0,0x005c7320,0x006d58c0
-15333,function,ClientScriptCommand::GETISVISIBLE,,0x006d59e0,0x005c7440,0x006d59e0
-15334,function,ClientScriptCommand::SQRT,,0x006d5a40,0x005c74a0,0x006d5a40
-15335,function,ClientScriptCommand::GETROOMID,,0x006d5ab0,0x005c7510,0x006d5ab0
-15336,function,ClientScriptCommand::GETROOMVISIBILITY,,0x006d5b50,0x005c75b0,0x006d5b50
-15337,function,ClientScriptCommand::GETOBJECTTAG,,0x006d5bd0,0x005c7630,0x006d5bd0
-15338,function,ClientScriptCommand::GETTIME,,0x006d5cb0,0x005c7710,0x006d5cb0
-15339,function,ClientScriptCommand::GETISLEVELLOADED,,0x006d5cf0,0x005c7750,0x006d5cf0
-15340,function,ClientScriptCommand::GETACTIVEWEAPONSET,,0x006d5d40,0x005c77a0,0x006d5d40
-15341,function,ClientScriptCommand::SWITCHWEAPONSET,,0x006d5db0,0x005c7810,0x006d5db0
-15342,function,ClientScriptCommand::PERFORMLOOTOBJECT,,0x006d5e20,0x005c7880,0x006d5e20
-15343,function,ClientScriptCommand::GUIPRINTHIERARCHY,,0x006d5ed0,0x005c7930,0x006d5ed0
-15344,function,ClientScriptCommand::GUIFINDELEMENT,,0x006d5f90,0x005c79f0,0x006d5f90
-15345,function,ClientScriptCommand::GUICALLFUNCTION,,0x006d60d0,0x005c7b30,0x006d60d0
-15346,function,ClientScriptCommand::GETLOCALSTRING,,0x006d6210,0x005c7c70,0x006d6210
-15347,function,ClientScriptCommand::SETLOCALSTRING,,0x006d6500,0x005c7f60,0x006d6500
-15348,function,ClientScriptCommand::SETOBJECTACTIVE,,0x006d67a0,0x005c8200,0x006d67a0
-15349,function,ClientScriptCommand::CLEARPERCEPTIONLIST,,0x006d6ab0,0x005c8510,0x006d6ab0
-15350,function,ClientScriptCommand::GETM2DASTRING,,0x006d6af0,0x005c8550,0x006d6af0
-15351,function,ClientScriptCommand::GETM2DAROWS,,0x006d6fd0,0x005c8a30,0x006d6fd0
-15352,function,ClientScriptCommand::GETM2DACOLUMNS,,0x006d70e0,0x005c8b40,0x006d70e0
-15353,function,ClientScriptCommand::GETPOSITION,,0x006d7150,0x005c8bb0,0x006d7150
-15354,function,ClientScriptCommand::SETORIENTATION,,0x006d7210,0x005c8c70,0x006d7210
-15355,function,ClientScriptCommand::GETCURRENTSCRIPTNAME,,0x006d73c0,0x005c8e20,0x006d73c0
-15356,function,ClientScriptCommand::GETRESREF,,0x006d73f0,0x005c8e50,0x006d73f0
-15357,function,ClientScriptCommand::GETATTACKTARGET,,0x006d75b0,0x005c9010,0x006d75b0
-15358,function,ClientScriptCommand::RANDOMFLOAT,,0x006d7640,0x005c90a0,0x006d7640
-15359,function,ClientScriptCommand::ISSTRINGEMPTY,,0x006d76a0,0x005c9100,0x006d76a0
-15360,function,ClientScriptCommand::GETOBJECTACTIVE,,0x006d7760,0x005c91c0,0x006d7760
-15361,function,ClientScriptCommand::SETSTEALTHENABLED,,0x006d7840,0x005c92a0,0x006d7840
-15362,function,ClientScriptCommand::SETPLACEABLESTATE,,0x006d78c0,0x005c9320,0x006d78c0
-15363,function,ClientScriptCommand::GETPLACEABLESTATE,,0x006d7920,0x005c9380,0x006d7920
-15364,function,ClientScriptCommand::GETEFFECTID,,0x006d7980,0x005c93e0,0x006d7980
-15365,function,ClientScriptCommand::ISEFFECTVALID,,0x006d79e0,0x005c9440,0x006d79e0
-15366,function,ClientScriptCommand::GETCREATUREGORELEVEL,,0x006d7a50,0x005c94b0,0x006d7a50
-15367,function,ClientScriptCommand::GETHERO,,0x006d7ad0,0x005c9530,0x006d7ad0
-15368,function,ClientScriptCommand::ENGINE_SETIMMORTAL,,0x006d7b10,0x005c9570,0x006d7b10
-15369,function,ClientScriptCommand::GETPLACEABLETREASURERANK,,0x006d7b80,0x005c95e0,0x006d7b80
-15370,function,ClientScriptCommand::GETOBJECTVISIBILITY,,0x006d7be0,0x005c9640,0x006d7be0
-15371,function,ClientScriptCommand::GETVISUALEFFECTID,,0x006d7c50,0x005c96b0,0x006d7c50
-15372,function,ClientScriptCommand::SETTACTICENTRY,,0x006d7cb0,0x005c9710,0x006d7cb0
-15373,function,ClientScriptCommand::SETPRIMARYCONTROLLED,,0x006d7de0,0x005c9840,0x006d7de0
-15374,function,ClientScriptCommand::GETCREATUREBODYBAG,,0x006d7e60,0x005c98c0,0x006d7e60
-15375,function,ClientScriptCommand::GETOBJECTTYPE,,0x006d7ec0,0x005c9920,0x006d7ec0
-15376,function,ClientScriptCommand::GETPLACEABLEBASETYPE,,0x006d7f30,0x005c9990,0x006d7f30
-15377,function,ClientScriptCommand::GETBASEITEMTYPE,,0x006d7f90,0x005c99f0,0x006d7f90
-15378,function,ClientScriptCommand::GETCREATURETREASURECATEGORY,,0x006d8000,0x005c9a60,0x006d8000
-15379,function,ClientScriptCommand::GETPLACEABLETREASURECATEGORY,,0x006d8060,0x005c9ac0,0x006d8060
-15380,function,ClientScriptCommand::GETCREATURERACIALTYPE,,0x006d80c0,0x005c9b20,0x006d80c0
+15298,function,CClientVirtualMachineCommands::SHUTDOWN,,0x006d3c30,0x005c5690,0x006d3c30
+15299,function,CClientVirtualMachineCommands::PERFORMWALKTO,,0x006d3c70,0x005c56d0,0x006d3c70
+15300,function,CClientVirtualMachineCommands::VECTOR,,0x006d3d00,0x005c5760,0x006d3d00
+15301,function,CClientVirtualMachineCommands::EQUIPITEM,,0x006d3d80,0x005c57e0,0x006d3d80
+15302,function,CClientVirtualMachineCommands::GETISOBJECTVALID,,0x006d3e10,0x005c5870,0x006d3e10
+15303,function,CClientVirtualMachineCommands::GETOBJECTBYTAG,,0x006d3e70,0x005c58d0,0x006d3e70
+15304,function,CClientVirtualMachineCommands::GETDISTANCEBETWEENOBJECTS,,0x006d3f60,0x005c59c0,0x006d3f60
+15305,function,CClientVirtualMachineCommands::GETCURRENTANIMATION,,0x006d4030,0x005c5a90,0x006d4030
+15306,function,CClientVirtualMachineCommands::SETANIMATION,,0x006d40a0,0x005c5b00,0x006d40a0
+15307,function,CClientVirtualMachineCommands::PLAYFIREANDFORGETANIMATION,,0x006d4120,0x005c5b80,0x006d4120
+15308,function,CClientVirtualMachineCommands::PERFORMUSEOBJECT,,0x006d41a0,0x005c5c00,0x006d41a0
+15309,function,CClientVirtualMachineCommands::PRINTTOLOGWINDOW,,0x006d4230,0x005c5c90,0x006d4230
+15310,function,CClientVirtualMachineCommands::EXIT,,0x006d4380,0x005c5de0,0x006d4380
+15311,function,CClientVirtualMachineCommands::PERFORMATTACK,,0x006d4420,0x005c5e80,0x006d4420
+15312,function,CClientVirtualMachineCommands::PERFORMABILITY,,0x006d4480,0x005c5ee0,0x006d4480
+15313,function,CClientVirtualMachineCommands::GETINTTOKEN,,0x006d4560,0x005c5fc0,0x006d4560
+15314,function,CClientVirtualMachineCommands::GETFLOATTOKEN,,0x006d4660,0x005c60c0,0x006d4660
+15315,function,CClientVirtualMachineCommands::GETSTRINGTOKEN,,0x006d4770,0x005c61d0,0x006d4770
+15316,function,CClientVirtualMachineCommands::SETFLOATTOKEN,,0x006d48b0,0x005c6310,0x006d48b0
+15317,function,CClientVirtualMachineCommands::SETINTTOKEN,,0x006d49f0,0x005c6450,0x006d49f0
+15318,function,CClientVirtualMachineCommands::SETSTRINGTOKEN,,0x006d4b30,0x005c6590,0x006d4b30
+15319,function,CClientVirtualMachineCommands::SENDDIALOGREPLY,,0x006d4c70,0x005c66d0,0x006d4c70
+15320,function,CClientVirtualMachineCommands::ISINDIALOG,,0x006d4ce0,0x005c6740,0x006d4ce0
+15321,function,CClientVirtualMachineCommands::SETCOMBATSTATE,,0x006d4d20,0x005c6780,0x006d4d20
+15322,function,CClientVirtualMachineCommands::GETCOMBATSTATE,,0x006d4d90,0x005c67f0,0x006d4d90
+15323,function,CClientVirtualMachineCommands::GETAREANAME,,0x006d4e00,0x005c6860,0x006d4e00
+15324,function,CClientVirtualMachineCommands::VECTORTOSTRING,,0x006d4f60,0x005c69c0,0x006d4f60
+15325,function,CClientVirtualMachineCommands::GETSTRINGLENGTH,,0x006d5060,0x005c6ac0,0x006d5060
+15326,function,CClientVirtualMachineCommands::GET2DARESOURCE,,0x006d5120,0x005c6b80,0x006d5120
+15327,function,CClientVirtualMachineCommands::GET2DASTRING,,0x006d52f0,0x005c6d50,0x006d52f0
+15328,function,CClientVirtualMachineCommands::GET2DAINT,,0x006d54c0,0x005c6f20,0x006d54c0
+15329,function,CClientVirtualMachineCommands::GET2DAFLOAT,,0x006d5650,0x005c70b0,0x006d5650
+15330,function,CClientVirtualMachineCommands::GET2DAROWS,,0x006d57e0,0x005c7240,0x006d57e0
+15331,function,CClientVirtualMachineCommands::GET2DACOLUMNS,,0x006d5850,0x005c72b0,0x006d5850
+15332,function,CClientVirtualMachineCommands::GETARRAYSIZE,,0x006d58c0,0x005c7320,0x006d58c0
+15333,function,CClientVirtualMachineCommands::GETISVISIBLE,,0x006d59e0,0x005c7440,0x006d59e0
+15334,function,CClientVirtualMachineCommands::SQRT,,0x006d5a40,0x005c74a0,0x006d5a40
+15335,function,CClientVirtualMachineCommands::GETROOMID,,0x006d5ab0,0x005c7510,0x006d5ab0
+15336,function,CClientVirtualMachineCommands::GETROOMVISIBILITY,,0x006d5b50,0x005c75b0,0x006d5b50
+15337,function,CClientVirtualMachineCommands::GETOBJECTTAG,,0x006d5bd0,0x005c7630,0x006d5bd0
+15338,function,CClientVirtualMachineCommands::GETTIME,,0x006d5cb0,0x005c7710,0x006d5cb0
+15339,function,CClientVirtualMachineCommands::GETISLEVELLOADED,,0x006d5cf0,0x005c7750,0x006d5cf0
+15340,function,CClientVirtualMachineCommands::GETACTIVEWEAPONSET,,0x006d5d40,0x005c77a0,0x006d5d40
+15341,function,CClientVirtualMachineCommands::SWITCHWEAPONSET,,0x006d5db0,0x005c7810,0x006d5db0
+15342,function,CClientVirtualMachineCommands::PERFORMLOOTOBJECT,,0x006d5e20,0x005c7880,0x006d5e20
+15343,function,CClientVirtualMachineCommands::GUIPRINTHIERARCHY,,0x006d5ed0,0x005c7930,0x006d5ed0
+15344,function,CClientVirtualMachineCommands::GUIFINDELEMENT,,0x006d5f90,0x005c79f0,0x006d5f90
+15345,function,CClientVirtualMachineCommands::GUICALLFUNCTION,,0x006d60d0,0x005c7b30,0x006d60d0
+15346,function,CClientVirtualMachineCommands::GETLOCALSTRING,,0x006d6210,0x005c7c70,0x006d6210
+15347,function,CClientVirtualMachineCommands::SETLOCALSTRING,,0x006d6500,0x005c7f60,0x006d6500
+15348,function,CClientVirtualMachineCommands::SETOBJECTACTIVE,,0x006d67a0,0x005c8200,0x006d67a0
+15349,function,CClientVirtualMachineCommands::CLEARPERCEPTIONLIST,,0x006d6ab0,0x005c8510,0x006d6ab0
+15350,function,CClientVirtualMachineCommands::GETM2DASTRING,,0x006d6af0,0x005c8550,0x006d6af0
+15351,function,CClientVirtualMachineCommands::GETM2DAROWS,,0x006d6fd0,0x005c8a30,0x006d6fd0
+15352,function,CClientVirtualMachineCommands::GETM2DACOLUMNS,,0x006d70e0,0x005c8b40,0x006d70e0
+15353,function,CClientVirtualMachineCommands::GETPOSITION,,0x006d7150,0x005c8bb0,0x006d7150
+15354,function,CClientVirtualMachineCommands::SETORIENTATION,,0x006d7210,0x005c8c70,0x006d7210
+15355,function,CClientVirtualMachineCommands::GETCURRENTSCRIPTNAME,,0x006d73c0,0x005c8e20,0x006d73c0
+15356,function,CClientVirtualMachineCommands::GETRESREF,,0x006d73f0,0x005c8e50,0x006d73f0
+15357,function,CClientVirtualMachineCommands::GETATTACKTARGET,,0x006d75b0,0x005c9010,0x006d75b0
+15358,function,CClientVirtualMachineCommands::RANDOMFLOAT,,0x006d7640,0x005c90a0,0x006d7640
+15359,function,CClientVirtualMachineCommands::ISSTRINGEMPTY,,0x006d76a0,0x005c9100,0x006d76a0
+15360,function,CClientVirtualMachineCommands::GETOBJECTACTIVE,,0x006d7760,0x005c91c0,0x006d7760
+15361,function,CClientVirtualMachineCommands::SETSTEALTHENABLED,,0x006d7840,0x005c92a0,0x006d7840
+15362,function,CClientVirtualMachineCommands::SETPLACEABLESTATE,,0x006d78c0,0x005c9320,0x006d78c0
+15363,function,CClientVirtualMachineCommands::GETPLACEABLESTATE,,0x006d7920,0x005c9380,0x006d7920
+15364,function,CClientVirtualMachineCommands::GETEFFECTID,,0x006d7980,0x005c93e0,0x006d7980
+15365,function,CClientVirtualMachineCommands::ISEFFECTVALID,,0x006d79e0,0x005c9440,0x006d79e0
+15366,function,CClientVirtualMachineCommands::GETCREATUREGORELEVEL,,0x006d7a50,0x005c94b0,0x006d7a50
+15367,function,CClientVirtualMachineCommands::GETHERO,,0x006d7ad0,0x005c9530,0x006d7ad0
+15368,function,CClientVirtualMachineCommands::ENGINE_SETIMMORTAL,,0x006d7b10,0x005c9570,0x006d7b10
+15369,function,CClientVirtualMachineCommands::GETPLACEABLETREASURERANK,,0x006d7b80,0x005c95e0,0x006d7b80
+15370,function,CClientVirtualMachineCommands::GETOBJECTVISIBILITY,,0x006d7be0,0x005c9640,0x006d7be0
+15371,function,CClientVirtualMachineCommands::GETVISUALEFFECTID,,0x006d7c50,0x005c96b0,0x006d7c50
+15372,function,CClientVirtualMachineCommands::SETTACTICENTRY,,0x006d7cb0,0x005c9710,0x006d7cb0
+15373,function,CClientVirtualMachineCommands::SETPRIMARYCONTROLLED,,0x006d7de0,0x005c9840,0x006d7de0
+15374,function,CClientVirtualMachineCommands::GETCREATUREBODYBAG,,0x006d7e60,0x005c98c0,0x006d7e60
+15375,function,CClientVirtualMachineCommands::GETOBJECTTYPE,,0x006d7ec0,0x005c9920,0x006d7ec0
+15376,function,CClientVirtualMachineCommands::GETPLACEABLEBASETYPE,,0x006d7f30,0x005c9990,0x006d7f30
+15377,function,CClientVirtualMachineCommands::GETBASEITEMTYPE,,0x006d7f90,0x005c99f0,0x006d7f90
+15378,function,CClientVirtualMachineCommands::GETCREATURETREASURECATEGORY,,0x006d8000,0x005c9a60,0x006d8000
+15379,function,CClientVirtualMachineCommands::GETPLACEABLETREASURECATEGORY,,0x006d8060,0x005c9ac0,0x006d8060
+15380,function,CClientVirtualMachineCommands::GETCREATURERACIALTYPE,,0x006d80c0,0x005c9b20,0x006d80c0
 15381,function,Console::Command_RunScript,,0x006d8130,0x005c9c00,0x006d8130
 15382,function,CClientVirtualMachineCommands::`scalar deleting destructor',,0x006d8490,0x005c9f60,0x006d8490
 15383,function,CClientVirtualMachineCommands::ReportMessage,,0x006d84b0,0x005c9f80,0x006d84b0
-15384,function,ClientScriptCommand::ISCAMPAIGNLOADED,,0x006d84e0,0x005c9fb0,0x006d84e0
-15385,function,ClientScriptCommand::GETITEMINEQUIPSLOT,,0x006d8560,0x005ca030,0x006d8560
-15386,function,ClientScriptCommand::GETSELECTEDCHARACTER,,0x006d86f0,0x005ca1c0,0x006d86f0
-15387,function,ClientScriptCommand::GETCONTROLLEDCHARACER,,0x006d8780,0x005ca250,0x006d8780
-15388,function,ClientScriptCommand::PERFORMDIALOG,,0x006d8810,0x005ca2e0,0x006d8810
-15389,function,ClientScriptCommand::GETISDEAD,,0x006d8900,0x005ca3d0,0x006d8900
-15390,function,ClientScriptCommand::GETPARTYSIZE,,0x006d89a0,0x005ca470,0x006d89a0
-15391,function,ClientScriptCommand::FLOATTOSTRING,,0x006d89f0,0x005ca4c0,0x006d89f0
-15392,function,ClientScriptCommand::ISHOSTILETOPLAYER,,0x006d8ba0,0x005ca670,0x006d8ba0
-15393,function,ClientScriptCommand::GETMODULE,,0x006d8c10,0x005ca6e0,0x006d8c10
-15394,function,ClientScriptCommand::SETCREATUREPROPERTY,,0x006d8c50,0x005ca720,0x006d8c50
-15395,function,ClientScriptCommand::SETOBJECTTAG,,0x006d8d80,0x005ca850,0x006d8d80
-15396,function,ClientScriptCommand::CHECKLINEOFSIGHTOBJECT,,0x006d8ef0,0x005ca9c0,0x006d8ef0
-15397,function,ClientScriptCommand::ADDABILITY,,0x006d9070,0x005cab40,0x006d9070
-15398,function,ClientScriptCommand::GETREMAININGCOOLDOWN,,0x006d9200,0x005cacd0,0x006d9200
-15399,function,ClientScriptCommand::GETITEMMATERIALTYPE,,0x006d9330,0x005cae00,0x006d9330
-15400,function,ClientScriptCommand::DOAREATRANSITION,,0x006d93a0,0x005cae70,0x006d93a0
-15401,function,ClientScriptCommand::GETCREATURERANK,,0x006d9570,0x005cb040,0x006d9570
-15402,function,ClientScriptCommand::GETMONEY,,0x006d95e0,0x005cb0b0,0x006d95e0
-15403,function,ClientScriptCommand::FIREPROJECTILE,,0x006d96b0,0x005cb180,0x006d96b0
-15404,function,ClientScriptCommand::GETITEMVALUE,,0x006d9890,0x005cb360,0x006d9890
+15384,function,CClientVirtualMachineCommands::ISCAMPAIGNLOADED,,0x006d84e0,0x005c9fb0,0x006d84e0
+15385,function,CClientVirtualMachineCommands::GETITEMINEQUIPSLOT,,0x006d8560,0x005ca030,0x006d8560
+15386,function,CClientVirtualMachineCommands::GETSELECTEDCHARACTER,,0x006d86f0,0x005ca1c0,0x006d86f0
+15387,function,CClientVirtualMachineCommands::GETCONTROLLEDCHARACER,,0x006d8780,0x005ca250,0x006d8780
+15388,function,CClientVirtualMachineCommands::PERFORMDIALOG,,0x006d8810,0x005ca2e0,0x006d8810
+15389,function,CClientVirtualMachineCommands::GETISDEAD,,0x006d8900,0x005ca3d0,0x006d8900
+15390,function,CClientVirtualMachineCommands::GETPARTYSIZE,,0x006d89a0,0x005ca470,0x006d89a0
+15391,function,CClientVirtualMachineCommands::FLOATTOSTRING,,0x006d89f0,0x005ca4c0,0x006d89f0
+15392,function,CClientVirtualMachineCommands::ISHOSTILETOPLAYER,,0x006d8ba0,0x005ca670,0x006d8ba0
+15393,function,CClientVirtualMachineCommands::GETMODULE,,0x006d8c10,0x005ca6e0,0x006d8c10
+15394,function,CClientVirtualMachineCommands::SETCREATUREPROPERTY,,0x006d8c50,0x005ca720,0x006d8c50
+15395,function,CClientVirtualMachineCommands::SETOBJECTTAG,,0x006d8d80,0x005ca850,0x006d8d80
+15396,function,CClientVirtualMachineCommands::CHECKLINEOFSIGHTOBJECT,,0x006d8ef0,0x005ca9c0,0x006d8ef0
+15397,function,CClientVirtualMachineCommands::ADDABILITY,,0x006d9070,0x005cab40,0x006d9070
+15398,function,CClientVirtualMachineCommands::GETREMAININGCOOLDOWN,,0x006d9200,0x005cacd0,0x006d9200
+15399,function,CClientVirtualMachineCommands::GETITEMMATERIALTYPE,,0x006d9330,0x005cae00,0x006d9330
+15400,function,CClientVirtualMachineCommands::DOAREATRANSITION,,0x006d93a0,0x005cae70,0x006d93a0
+15401,function,CClientVirtualMachineCommands::GETCREATURERANK,,0x006d9570,0x005cb040,0x006d9570
+15402,function,CClientVirtualMachineCommands::GETMONEY,,0x006d95e0,0x005cb0b0,0x006d95e0
+15403,function,CClientVirtualMachineCommands::FIREPROJECTILE,,0x006d96b0,0x005cb180,0x006d96b0
+15404,function,CClientVirtualMachineCommands::GETITEMVALUE,,0x006d9890,0x005cb360,0x006d9890
 15405,function,CClientVirtualMachineCommands::LogScriptOutput,,0x006d9900,0x005cb3d0,0x006d9900
-15406,function,ClientScriptCommand::PRINTTOLOG,,0x006d99f0,0x005cb630,0x006d99f0
-15407,function,ClientScriptCommand::ASSERT,,0x006d9ac0,0x005cb4c0,0x006d9ac0
-15408,function,ClientScriptCommand::GETCURRENTHEALTH,,0x006d9c30,0x005cb700,0x006d9c30
-15409,function,ClientScriptCommand::GETARMOUR,,0x006d9d20,0x005cb7f0,0x006d9d20
+15406,function,CClientVirtualMachineCommands::PRINTTOLOG,,0x006d99f0,0x005cb630,0x006d99f0
+15407,function,CClientVirtualMachineCommands::ASSERT,,0x006d9ac0,0x005cb4c0,0x006d9ac0
+15408,function,CClientVirtualMachineCommands::GETCURRENTHEALTH,,0x006d9c30,0x005cb700,0x006d9c30
+15409,function,CClientVirtualMachineCommands::GETARMOUR,,0x006d9d20,0x005cb7f0,0x006d9d20
 15410,function,CClientVirtualMachineCommands::PopCreaturePropertyValue,,0x006d9e10,0x005cb8e0,0x006d9e10
-15411,function,ClientScriptCommand::GETCREATUREPROPERTY,,0x006d9f50,0x005cba20,0x006d9f50
-15412,function,ClientScriptCommand::GETCOMMANDQUEUESIZE,,0x006d9f90,0x005cba60,0x006d9f90
-15413,function,ClientScriptCommand::SETNUMTACTICS,,0x006da000,0x005cbad0,0x006da000
-15414,function,ClientScriptCommand::INTRIGGER,,0x006da0d0,0x005cbba0,0x006da0d0
-15415,function,ClientScriptCommand::ISPERCEIVING,,0x006da160,0x005cbc30,0x006da160
+15411,function,CClientVirtualMachineCommands::GETCREATUREPROPERTY,,0x006d9f50,0x005cba20,0x006d9f50
+15412,function,CClientVirtualMachineCommands::GETCOMMANDQUEUESIZE,,0x006d9f90,0x005cba60,0x006d9f90
+15413,function,CClientVirtualMachineCommands::SETNUMTACTICS,,0x006da000,0x005cbad0,0x006da000
+15414,function,CClientVirtualMachineCommands::INTRIGGER,,0x006da0d0,0x005cbba0,0x006da0d0
+15415,function,CClientVirtualMachineCommands::ISPERCEIVING,,0x006da160,0x005cbc30,0x006da160
 15416,function,CClientVirtualMachineCommands::AddCommand,,0x006da1f0,0x005cbcc0,0x006da1f0
-15417,function,ClientScriptCommand::COMMANDMOVETOOBJECT,,0x006da300,0x005cbe00,0x006da300
-15418,function,ClientScriptCommand::GETITEMSININVENTORY,,0x006da490,0x005cbf90,0x006da490
-15419,function,ClientScriptCommand::GETPERCEIVEDCREATURELIST,,0x006da8f0,0x005cc3f0,0x006da8f0
-15420,function,ClientScriptCommand::GETPARTYLIST,,0x006daa60,0x005cc560,0x006daa60
-15421,function,ClientScriptCommand::GETNEARESTOBJECTBYTAG,,0x006dab80,0x005cc680,0x006dab80
-15422,function,ClientScriptCommand::GETOBJECTSINAREA,,0x006db040,0x005ccb40,0x006db040
-15423,function,ClientScriptCommand::GETEFFECTS,,0x006db1f0,0x005cccf0,0x006db1f0
+15417,function,CClientVirtualMachineCommands::COMMANDMOVETOOBJECT,,0x006da300,0x005cbe00,0x006da300
+15418,function,CClientVirtualMachineCommands::GETITEMSININVENTORY,,0x006da490,0x005cbf90,0x006da490
+15419,function,CClientVirtualMachineCommands::GETPERCEIVEDCREATURELIST,,0x006da8f0,0x005cc3f0,0x006da8f0
+15420,function,CClientVirtualMachineCommands::GETPARTYLIST,,0x006daa60,0x005cc560,0x006daa60
+15421,function,CClientVirtualMachineCommands::GETNEARESTOBJECTBYTAG,,0x006dab80,0x005cc680,0x006dab80
+15422,function,CClientVirtualMachineCommands::GETOBJECTSINAREA,,0x006db040,0x005ccb40,0x006db040
+15423,function,CClientVirtualMachineCommands::GETEFFECTS,,0x006db1f0,0x005cccf0,0x006db1f0
 15424,function,CClientVirtualMachineCommands::InitializeCommands,,0x006db420,0x005ccf20,0x006db420
 15425,function,CClientVirtualMachineCommands::CopyGameDefinedStructure,,0x006dbc50,0x005cd750,0x006dbc50
 15426,function,GameModeMovie::Enter,,0x006dbda0,0x005cd8a0,0x006dbda0
@@ -17307,7 +17307,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 17306,function,SmartData::CustomPolicyHelpers::GetterFunctor<float>::`scalar deleting destructor',,0x00734540,0x00640270,0x00734540
 17307,function,GUI::GUIPaperdoll::SliderEntry::SliderEntry,"Inferred copy constructor. GUICharGen uses GUIPaperdoll slider entries. Calls at 0x00738186, 0x00738B58 and 0x007391DA. Constructs the string at +12 through 0x004C2510.",0x00734560,0x00640290,0x00734560
 17308,function,GUI::GUIPaperdoll::SliderEntry::operator=,Inferred assignment. GUICharGen calls the GUIPaperdoll slider assignment at 0x007360C7 and 0x00738116. Assigns the string at +12 through 0x004C2AB0.,0x007345d0,0x00640360,0x007345d0
-17309,function,"std::_Copy_backward_opt<GUI::GUIPaperdoll::SliderEntry *,GUI::GUIPaperdoll::SliderEntry *>",Inferred SliderEntry specialization from the typed calls at 0x0073610E. VC8 matches 152 bytes. forward_iterator_tag.,0x00734640,0x006403d0,0x00734640
+17309,function,"std::_Copy_backward_opt<GUI::GUIPaperdoll::SliderEntry *,GUI::GUIPaperdoll::SliderEntry *,std::forward_iterator_tag>",The random_access_iterator_tag overload at 0x007360E0 calls the forward_iterator_tag overload at 0x0073610E. VC8 matches all 152 bytes.,0x00734640,0x006403d0,0x00734640
 17310,function,CharGenResetCreatureMessage::GetType,,0x007346e0,0x00640470,0x007346e0
 17311,function,CharGenResetCreatureMessage::InitType,,0x00734720,0x006404b0,0x00734720
 17312,function,CharGenResetCreatureMessage::GetName,,0x00734780,0x00640510,0x00734780
@@ -17340,7 +17340,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 17339,function,CharGenSelectAppearanceAndSoundSetMessage::Read,,0x00735020,0x00640db0,0x00735020
 17340,function,CharGenSelectAppearanceAndSoundSetMessage::GetName,,0x00735060,0x00640df0,0x00735060
 17341,function,CharGenSelectAppearanceAndSoundSetMessage::CharGenSelectAppearanceAndSoundSetMessage(const CharGenSelectAppearanceAndSoundSetMessage&),,0x007350d0,0x00640e60,0x007350d0
-17342,function,Stub::MessageDtor_WString_0xC,,0x00735140,0x004be830,0x00735140
+17342,function,CharGenSelectAppearanceAndSoundSetMessage::~CharGenSelectAppearanceAndSoundSetMessage,The scalar deleting destructor at 0x00736510 calls this at 0x00736513. It destroys ECString at +0xC then Messages::Message. Shared with SaveGameMessage.,0x00735140,0x004be830,0x00735140
 17343,function,CharGenSelectNameMessage::GetType,,0x007351a0,0x00640ed0,0x007351a0
 17344,function,CharGenSelectNameMessage::InitType,,0x007351e0,0x00640f10,0x007351e0
 17345,function,CharGenSelectNameMessage::GetName,,0x00735240,0x00640f70,0x00735240
@@ -17389,7 +17389,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 17388,function,"SmartData::CustomPolicyHelpers::MemberSetterFunctor<float,GUI::GUIPaperdoll>::Call",,0x00736050,0x00641c40,0x00736050
 17389,function,SmartData::CustomPolicyHelpers::SetterFunctor<float>::`scalar deleting destructor',,0x00736070,0x00641c60,0x00736070
 17390,function,"std::_Copy_opt<GUI::GUIPaperdoll::SliderEntry *,GUI::GUIPaperdoll::SliderEntry *>",Inferred SliderEntry specialization from the typed calls at 0x007390FF. VC8 matches 74 bytes.,0x00736090,0x00641c80,0x00736090
-17391,function,"std::_Copy_backward_opt<GUI::GUIPaperdoll::SliderEntry *,GUI::GUIPaperdoll::SliderEntry *,std::random_access_iterator_tag>",Inferred SliderEntry specialization from the typed calls at 0x00738AF2. VC8 matches 92 bytes. random_access_iterator_tag.,0x007360e0,0x00641cd0,0x007360e0
+17391,function,"std::_Copy_backward_opt<GUI::GUIPaperdoll::SliderEntry *,GUI::GUIPaperdoll::SliderEntry *>",The 92-byte overload called at 0x00738AF2 passes forward_iterator_tag to 0x00734640 at 0x0073610E. In VC8 xutility the random_access_iterator_tag overload has two template parameters. The tag is a fixed fourth function argument.,0x007360e0,0x00641cd0,0x007360e0
 17392,function,CharGenResetCreatureMessage::Clone,,0x00736140,0x00641d30,0x00736140
 17393,function,CharGenSelectGenderMessage::Clone,,0x007361b0,0x00641da0,0x007361b0
 17394,function,CharGenSelectRaceMessage::Clone,,0x00736230,0x00641e20,0x00736230
@@ -17398,7 +17398,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 17397,function,CharGenSelectBackgroundMessage::Clone,,0x007363b0,0x00641fa0,0x007363b0
 17398,function,CharGenStartAppearanceSceneMessage::Clone,,0x00736430,0x00642020,0x00736430
 17399,function,CharGenSelectAppearanceAndSoundSetMessage::Clone,,0x007364a0,0x00642090,0x007364a0
-17400,function,Stub::MessageDeletingDtor_WString_0xC,,0x00736510,0x004bf860,0x00736510
+17400,function,CharGenSelectAppearanceAndSoundSetMessage::`scalar deleting destructor',CharGenSelectAppearanceAndSoundSetMessage vtable slot 4 at 0x00B1AED4 and SaveGameMessage slot 4 at 0x00B000A8 both point here. Their EA slots at 0x00B038A4 and 0x00AE6044 both select 0x004BF860.,0x00736510,0x004bf860,0x00736510
 17401,function,CharGenSelectNameMessage::Clone,,0x00736530,0x00642100,0x00736530
 17402,function,CharGenUploadInfoMessage::Clone,,0x007365a0,0x00642170,0x007365a0
 17403,function,CharGenSaveInfoMessage::Clone,,0x00736610,0x006421e0,0x00736610
@@ -17459,10 +17459,10 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 17458,function,"SmartData::Attribute<ECBase::ECDynArray<GUI::AppearanceSliderGroup*>,SmartData::IndexedPointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::GetMemberName",,0x00738d20,0x00644900,0x00738d20
 17459,function,"SmartData::Attribute<ECBase::ECDynArray<GUI::AppearanceSliderGroup*>,SmartData::IndexedPointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::CreateMemberIterator",,0x00738d40,0x00644920,0x00738d40
 17460,function,SmartData::PointerArrayMemberIteratorImpl<ECBase::ECDynArray<GUI::AppearanceSliderGroup*>>::GetValue,,0x00738d70,0x00644950,0x00738d70
-17461,function,"std::equal<GUI::AppearanceSliderGroup* const*,GUI::AppearanceSliderGroup* const*>",,0x00738db0,0x006932f0,0x00738db0
+17461,function,"std::_Equal<GUI::AppearanceSliderGroup * const *,std::_Vector_const_iterator<GUI::AppearanceSliderGroup *,std::allocator<GUI::AppearanceSliderGroup *> > >","The vector equality operator at 0x00738E10 calls this at 0x00738E81. VC8 passes the second range as a checked iterator occupying two words, with two tag arguments.",0x00738db0,0x006932f0,0x00738db0
 17462,function,"std::operator==<GUI::AppearanceSliderGroup*,std::allocator<GUI::AppearanceSliderGroup*>>",,0x00738e10,0x00693350,0x00738e10
 17463,function,"SmartData::Attribute<ECBase::ECDynArray<GUI::AppearanceSlider<float>*>,SmartData::IndexedPointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::~Attribute",,0x00738ea0,0x00644990,0x00738ea0
-17464,function,"SmartData::Attribute<ECBase::ECDynArray<GUI::AppearanceSlider<float>*>,SmartData::IndexedPointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::`scalar deleting destructor'",,0x00738f10,0x00644a00,0x00738f10
+17464,function,"SmartData::Attribute<ECBase::ECDynArray<GUI::AppearanceSlider<float>*>,SmartData::IndexedPointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::`scalar deleting destructor'`adjustor{4}'","Vtable ID 68385 at 0x00B1B440 points to this 8-byte thunk, which subtracts 4 from ECX and jumps to 0x00739050. Vtable ID 68386 slot 1 at 0x00B1B458 points directly to 0x00739050.",0x00738f10,0x00644a00,0x00738f10
 17465,function,SmartData::IndexedPointerMemberLookup<ECBase::ECDynArray<GUI::AppearanceSlider<float>*>>::GetMemberName,,0x00738f20,0x00644a10,0x00738f20
 17466,function,"SmartData::Attribute<ECBase::ECDynArray<GUI::AppearanceSlider<float>*>,SmartData::IndexedPointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::GetMemberName",,0x00738fa0,0x00644a90,0x00738fa0
 17467,function,"SmartData::Attribute<ECBase::ECDynArray<GUI::AppearanceSlider<float>*>,SmartData::IndexedPointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::CreateMemberIterator",,0x00738fc0,0x00644ab0,0x00738fc0
@@ -20588,7 +20588,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 20587,function,MeleeRing::ClearClaimMargin,,0x007cb1c0,0x006b2560,0x007cb1c0
 20588,function,MeleeRing::ClearBodyMargin,Clears a body's guard: every place whose guard (+0x14) is the id gets -1,0x007cb200,0x006b25a0,0x007cb200
 20589,function,MeleeRing::MarkDisabledArc,,0x007cb240,0x006b25e0,0x007cb240
-20590,function,FixedArray<unsigned int>::Resize,"One folded body for every 4-byte FixedArray: CProjectileManager::InitTargetHookTables (FixedArray<int>, default 0x00C34BCC) and CCTriggerAudioVolume::ReadSoundList (0x0079A06F, FixedArray<unsigned int>, default 0x00C34AA0) both call it, so a call to it says nothing of the element type (decomp-agent batch 30, 2026-12-08)",0x007cb2f0,0x0053e3a0,0x007cb2f0
+20590,function,FixedArray<Math::Vector4f*>::Resize,"MeleeRing::BuildPlaces resizes corners at GOG 0x007CB45C and places at 0x007CB558. Both pointer arrays use this 128-byte body. All 18 callers share it across GOG, Steam and EA.",0x007cb2f0,0x0053e3a0,0x007cb2f0
 20591,function,"FixedArray<std::pair<unsigned int,float>>::Resize",,0x007cb370,0x006b2690,0x007cb370
 20592,function,MeleeRing::BuildPlaces,,0x007cb400,0x006b27a0,0x007cb400
 20593,function,MeleeRing::PlaceMiddle,,0x007cb620,0x006b29c0,0x007cb620
@@ -20659,7 +20659,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 20658,function,"std::_Tree<std::_Tmap_traits<ECBase::ECString,EC::Cutscene::Actor::ActionFrameBufferEffect::ParameterValue> >::_Max",VC8 call at 0x007D49C1 in ID 20840.,0x007cd680,0x006b4ae0,0x007cd680
 20659,function,"std::_Tree<std::_Tmap_traits<ECBase::ECString,EC::Cutscene::Actor::ActionFrameBufferEffect::ParameterValue> >::const_iterator::_Dec","VC8 calls at 0x007D675A, 0x007D6CF2 in IDs 20871, 20878.",0x007cd6a0,0x006b4b00,0x007cd6a0
 20660,function,std::vector<CutscenePlayer::BindRecord>::size,VC8 call at 0x007DFA6A in ID 21024. The BindRecord caller uses 76-byte elements. Other 76-byte element types fold here.,0x007cd730,0x0068f6d0,0x007cd730
-20661,function,WStringArray::WStringArray,,0x007cd750,0x006b4bb0,0x007cd750
+20661,function,FixedArray<ECBase::ECString>::FixedArray,Inferred from the 28-byte ECString element constructor and array cookie. ActionPlayAnimation stores this field at +0x78 beside FixedArray<double>. VisualEffectEntry stores it at +0xB4 beside FixedArray<float>.,0x007cd750,0x006b4bb0,0x007cd750
 20662,function,EC::Cutscene::Actor::ClipRecord::ClipRecord,,0x007cd7f0,0x006b4c50,0x007cd7f0
 20663,function,GetDoubleAtOffset,,0x007cd860,0x004b2a50,0x007cd860
 20664,function,std::_Allocate<CutscenePlayer::BindRecord>,VC8 call at 0x007DFA76 in ID 21024. The BindRecord caller uses 76-byte elements. Other 76-byte element types fold here.,0x007cd870,0x006ac170,0x007cd870
@@ -20704,12 +20704,12 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 20703,function,"std::_Tree<std::_Tmap_traits<ECBase::ECString,EC::Cutscene::Actor::ActionFrameBufferEffect::ParameterValue> >::_Lrotate","VC8 calls at 0x007D4A62, 0x007D4AAB, 0x007D4B06, 0x007D54D5 in IDs 20840, 20854.",0x007cebd0,0x006b5fc0,0x007cebd0
 20704,function,"std::_Tree_nod<std::_Tmap_traits<ECBase::ECString,EC::Cutscene::Actor::ActionFrameBufferEffect::ParameterValue> >::_Node::_Node",VC8 call at 0x007CFFB2 in ID 20741.,0x007cec20,0x006b6010,0x007cec20
 20705,function,Gff4::StructReader::ReadDouble,,0x007cec90,0x004b2b20,0x007cec90
-20706,function,WStringArray::Clear,,0x007cece0,0x006b6080,0x007cece0
-20707,function,WStringArray::Resize,,0x007ced20,0x006b60c0,0x007ced20
+20706,function,FixedArray<ECBase::ECString>::Clear,,0x007cece0,0x006b6080,0x007cece0
+20707,function,FixedArray<ECBase::ECString>::Resize,,0x007ced20,0x006b60c0,0x007ced20
 20708,function,ECBase::ECDynArray<EC::Cutscene::Actor::Action*>::At,,0x007cee30,0x006b61d0,0x007cee30
 20709,function,FixedArray<double>::Resize,,0x007cee60,0x006b6200,0x007cee60
 20710,function,std::list<EC::Cutscene::Actor*>::_Const_iterator<1>::operator!=,"VC8 calls at 0x007D6011, 0x007D6052 in ID 20867.",0x007cef80,0x007609f0,0x007cef80
-20711,function,WStringArray::~WStringArray,"Jumps to WStringArray::Clear (0x007CECE0, destroys 0x1C-byte ECString elements). Called on ActionPlayAnimation+0x78 at 0x007D9617 and VisualEffectEntry+0xB4 at 0x007EAED1 during destruction, also reached from unwind code at 0x00ABA5BF. Inferred from GOG and VC8.",0x007cefb0,0x006b6320,0x007cefb0
+20711,function,FixedArray<ECBase::ECString>::~FixedArray,"Jumps to FixedArray<ECBase::ECString>::Clear (0x007CECE0, destroys 0x1C-byte ECString elements). Called on ActionPlayAnimation+0x78 at 0x007D9617 and VisualEffectEntry+0xB4 at 0x007EAED1 during destruction, also reached from unwind code at 0x00ABA5BF. Inferred from GOG and VC8.",0x007cefb0,0x006b6320,0x007cefb0
 20712,function,"std::_Copy_opt<EC::Cutscene::Actor::ClipRecord*,EC::Cutscene::Actor::ClipRecord*>",VC8 call at 0x007D4BBF in ID 20841.,0x007cefc0,0x006b6330,0x007cefc0
 20713,function,"std::_Fill<EC::Cutscene::Actor::ClipRecord*,EC::Cutscene::Actor::ClipRecord>",,0x007cf020,0x006b6390,0x007cf020
 20714,function,"std::_Fill<EC::Cutscene::Actor::BlendGadRecord*,EC::Cutscene::Actor::BlendGadRecord>",,0x007cf070,0x006b63e0,0x007cf070
@@ -21839,7 +21839,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 21838,function,"std::_Tree<std::wstring,RefHandle>::const_iterator::_Dec",,0x0080e1f0,0x004b2980,0x0080e1f0
 21839,function,Animation::AnimationManager::Update,,0x0080e280,0x004b2a60,0x0080e280
 21840,function,Animation::AnimationManager::FlushCache,,0x0080e2e0,0x004b2b70,0x0080e2e0
-21841,function,Core::ListQueue<?>::DeleteAll,"Deletes each node's value (+8) with operator delete, then empties the list. Its one caller, AnimationManager::ClearEvents, passes ecx = this+0xA0 or this+0xB0 (0x0080E3BD, 0x0080E3C5), one of the manager's two event queues, so it is the queue's member. It was named Animation::AnimationManager::DeleteEventList (decomp-agent, read 2026-11-24)",0x0080e2f0,0x004b2be0,0x0080e2f0
+21841,function,Core::ListQueue<AnimationEvent*>::DeleteAll,"Deletes each node's value (+8) with operator delete, then empties the list. Its one caller, AnimationManager::ClearEvents, passes ecx = this+0xA0 or this+0xB0 (0x0080E3BD, 0x0080E3C5), one of the manager's two event queues, so it is the queue's member. It was named Animation::AnimationManager::DeleteEventList. Element type inferred from the event producer and consumer. ModelAnimation::SweepEvents allocates 32-byte records with owner at +0x14 and calls AnimationManager slot 14. AddEvent appends these to +0xA0 and +0xB0. TakeEventsFor checks +0x14 on the same payloads. ClearEvents provides the only call, at 0x0080E3D2 (GOG and Steam) or 0x004B2D02 (EA).",0x0080e2f0,0x004b2be0,0x0080e2f0
 21842,function,Clip::EventKey::GetId,,0x0080e360,0x004b2c90,0x0080e360
 21843,function,Animation::AnimationManager::ClearEvents,,0x0080e3a0,0x004b2cd0,0x0080e3a0
 21844,function,Animation::AnimationManager::GetEventTime,,0x0080e3f0,0x004b2d20,0x0080e3f0
@@ -22209,7 +22209,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 22208,function,NxCapsuleShapeDesc::setToDefault,,0x0081cde0,0x00497410,0x0081cde0
 22209,function,Physics::PhysicsActor::IsDynamic,,0x0081ce50,0x004a9920,0x0081ce50
 22210,function,Physics::PhysicsActor::GetRandomPointInShape,"Every direct caller sets ECX to the PhysicsActor and passes the output and NxShape pointers on the stack. GOG and Steam call from 0x0081EA14, 0x005845B0, 0x005532C1 and 0x00553A91. The emitter callers then load 16 aligned bytes from EAX. EA 0x004A9930 has the same four callers and 814-byte body. The member name from folds.csv supersedes Physics::GetRandomPointInShape.",0x0081ce60,0x004a9930,0x0081ce60
-22211,function,Physics::GetRandomPointAndNormalInShape,,0x0081d190,0x004a9c60,0x0081d190
+22211,function,Physics::PhysicsActor::GetRandomPointAndNormalInShape,"The three emitter callers load ECX with the PhysicsActor and push three pointers for the NxShape, the output point and the output normal. GOG and Steam call at 0x005532A9, 0x00553A79 and 0x0058459A. EA calls at 0x007740C9, 0x00774899 and 0x007B604A. All 2316 bytes match in all three builds after relocation. The callee does not read the receiver and pops 12 bytes. The member name from folds.csv supersedes Physics::GetRandomPointAndNormalInShape.",0x0081d190,0x004a9c60,0x0081d190
 22212,retired,,,,,
 22213,function,NxShapeDesc::~NxShapeDesc,,0x0081daa0,0x004986b0,0x0081daa0
 22214,function,NxCapsuleShapeDesc::isValid,,0x0081dab0,0x00498430,0x0081dab0
@@ -22654,7 +22654,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 22653,function,,,0x00837750,0x004a8f80,0x00837750
 22654,function,,,0x00837760,0x004a8f90,0x00837760
 22655,function,NxSpringAndDamperEffectorDesc::setToDefault,,0x00837770,0x004a8fa0,0x00837770
-22656,function,Math::Vector4f::Copy,,0x008377b0,0x004a8fe0,0x008377b0
+22656,function,Physics::ToNxGroupsMask,,0x008377b0,0x004a8fe0,0x008377b0
 22657,function,Physics::FromNxControllersHit,,0x008377d0,0x004a9000,0x008377d0
 22658,function,NxEffectorDesc::`scalar deleting destructor',,0x00837800,0x004a9030,0x00837800
 22659,function,Physics::ToNxJointLimitDesc,,0x00837820,0x004a9050,0x00837820
@@ -22722,7 +22722,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 22721,function,Physics::IPhysicsTrigger::`scalar deleting destructor',,0x00838cd0,0x004ae9e0,0x00838cd0
 22722,function,Physics::TriggerEventObjImp::ReadShape,,0x00838cf0,0x004aea00,0x00838cf0
 22723,function,Physics::PhysicsTriggerReport::PhysicsTriggerReport,,0x00838dc0,0x004aead0,0x00838dc0
-22724,function,Physics::TriggerEventObj::~TriggerEventObj,,0x00838dd0,0x004aeae0,0x00838dd0
+22724,function,Physics::TriggerEventObjImp::~TriggerEventObjImp,,0x00838dd0,0x004aeae0,0x00838dd0
 22725,function,Physics::PhysicsTrigger::PhysicsTrigger,,0x00838de0,0x004aeaf0,0x00838de0
 22726,function,Physics::PhysicsTrigger::~PhysicsTrigger,,0x00838e00,0x004aeb10,0x00838e00
 22727,function,NxUserTriggerReport::`scalar deleting destructor',,0x00838e60,0x004aeb70,0x00838e60
@@ -23163,7 +23163,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 23162,function,XMLParser2::SimpleXMLBuilderHelper::SimpleXMLBuilderHelper,,0x00852080,0x00a58a70,0x00852080
 23163,function,XMLParser2::SimpleXMLBuilderHelper::`scalar deleting destructor',,0x008521b0,0x00a58ba0,0x008521b0
 23164,function,XMLParser2::SimpleXMLBuilder::~SimpleXMLBuilder,,0x008521d0,0x00a58bc0,0x008521d0
-23165,function,XMLParser2::SimpleXMLBuilder::`scalar deleting destructor',,0x00852270,0x00a58c60,0x00852270
+23165,function,XMLParser2::SimpleXMLBuilder::`scalar deleting destructor'`adjustor{16}',"The secondary XMLBuilderBase vtable points here. This subtracts 0x10 from ECX and jumps to ID 23167, which destroys the builder and conditionally frees it.",0x00852270,0x00a58c60,0x00852270
 23166,function,XMLParser2::SimpleXMLBuilder::EndElement,,0x00852280,0x00a58c70,0x00852280
 23167,function,XMLParser2::SimpleXMLBuilder::`scalar deleting destructor',,0x008522c0,0x00a58cb0,0x008522c0
 23168,function,XMLParser2::SimpleXMLBuilder::SimpleXMLBuilder,,0x008522e0,0x00a58cd0,0x008522e0
@@ -23862,7 +23862,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 23861,function,"stdext::_Unchecked_move_backward<D3DDriver::ShaderParameter*,D3DDriver::ShaderParameter*>","Its bytes are stdext::_Unchecked_move_backward's (and std::_Move_backward's, the same code) as VC8 compiles them for an element with an out-of-line copy; std::copy_backward's are other code of the same length. Compiled and compared 2026-11-20 (decomp-agent asked: every model's copy_backward was 2 bytes off). Was named std::copy_backward<D3DDriver::ShaderParameter*,D3DDriver::ShaderParameter*>.",0x00873240,0x00479f90,0x00873240
 23862,function,"std::_Uninit_fill_n<D3DDriver::ShaderParameter*,unsigned int,D3DDriver::ShaderParameter,std::allocator<D3DDriver::ShaderParameter>>",,0x00873270,0x00479fc0,0x00873270
 23863,function,"std::_Uninit_fill_n<D3DDriver::ShaderParameter*,unsigned int,D3DDriver::ShaderParameter,std::allocator<D3DDriver::ShaderParameter>>::Catch_All@008732DB",,0x008732db,0x0047a02b,0x008732db
-23864,function,std::vector<D3DDriver::ShaderParameter>::_Tidy,Only a jmp to std::vector<D3DDriver::ShaderParameter>::_Tidy (0x00873010); the unwind funclets use this entry.,0x00873320,0x0047a070,0x00873320
+23864,function,D3DDriver::ShaderConstantTable::~ShaderConstantTable,The six unwind paths for D3DPixelShader and D3DVertexShader call this destructor. It jumps to the 63-byte ShaderParameter array destructor at 0x00873010 in GOG and Steam or 0x00479E70 in EA. The two normal shader destructors call that target directly.,0x00873320,0x0047a070,0x00873320
 23865,function,D3DDriver::D3DPixelShader::~D3DPixelShader,"Releases the native shader and compiled-code references (+0x14, +0x18) until their counts reach zero, frees the bytecode copy (+0x90), the strings, the constant list and parameter table, and deregisters the resetable.",0x00873330,0x0047a080,0x00873330
 23866,function,D3DDriver::D3DPixelShader::`scalar deleting destructor'`adjustor{8}',Adjusts this by -8 and jumps to the scalar deleting destructor.,0x00873460,0x0047a1b0,0x00873460
 23867,function,D3DDriver::D3DPixelShader::`scalar deleting destructor',Runs ~D3DPixelShader and frees the object if the delete flag is set.,0x00873470,0x0047a1c0,0x00873470
@@ -24050,13 +24050,13 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 24049,function,D3DDriver::ShaderConstantTable::GetRegisterCount,,0x0087a080,0x00481270,0x0087a080
 24050,function,D3DDriver::ShaderConstantTable::FindParameterByName,,0x0087a0a0,0x00481290,0x0087a0a0
 24051,function,std::swap<D3DDriver::ShaderConstant>,,0x0087a160,0x00481390,0x0087a160
-24052,function,"std::_Push_heap<D3DDriver::ShaderConstant*,int,D3DDriver::ShaderConstant>",,0x0087a270,0x004814a0,0x0087a270
+24052,function,"std::_Push_heap<D3DDriver::ShaderConstant*,int,D3DDriver::ShaderConstant>","Direct caller sites in GOG and Steam at 0x0087A713. VC8 uses the predicate overload with iterator, difference type, value type and comparator in that template argument order. See ID 24066 for the inferred comparator.",0x0087a270,0x004814a0,0x0087a270
 24053,function,"std::_Rotate<D3DDriver::ShaderConstant*,int,D3DDriver::ShaderConstant>",,0x0087a370,0x004815a0,0x0087a370
 24054,function,"std::_Med3<D3DDriver::ShaderConstant*,std::less<D3DDriver::ShaderConstant>>",,0x0087a560,0x00481790,0x0087a560
-24055,function,"std::_Adjust_heap<D3DDriver::ShaderConstant*,int,D3DDriver::ShaderConstant>",,0x0087a5d0,0x00481800,0x0087a5d0
-24056,function,"std::_Pop_heap<D3DDriver::ShaderConstant*,int,D3DDriver::ShaderConstant>",,0x0087a750,0x00481980,0x0087a750
+24055,function,"std::_Adjust_heap<D3DDriver::ShaderConstant*,int,D3DDriver::ShaderConstant>","Direct caller sites in GOG and Steam at 0x0087A815 and 0x0087A998. VC8 uses the predicate overload with iterator, difference type, value type and comparator in that template argument order. See ID 24066 for the inferred comparator.",0x0087a5d0,0x00481800,0x0087a5d0
+24056,function,"std::_Pop_heap<D3DDriver::ShaderConstant*,int,D3DDriver::ShaderConstant>","Direct caller sites in GOG and Steam at 0x0087AE38. VC8 uses the predicate overload with iterator, difference type, value type and comparator in that template argument order. See ID 24066 for the inferred comparator.",0x0087a750,0x00481980,0x0087a750
 24057,function,"std::_Median<D3DDriver::ShaderConstant*,std::less<D3DDriver::ShaderConstant>>",,0x0087a850,0x00481a80,0x0087a850
-24058,function,"std::_Make_heap<D3DDriver::ShaderConstant*,std::less<D3DDriver::ShaderConstant>,int,D3DDriver::ShaderConstant>",,0x0087a910,0x00481b40,0x0087a910
+24058,function,"std::_Make_heap<D3DDriver::ShaderConstant*,std::less<D3DDriver::ShaderConstant>,int,D3DDriver::ShaderConstant>","Direct caller sites in GOG and Steam at 0x0087B1B6. VC8 uses the predicate overload with iterator, difference type, value type and comparator in that template argument order. See ID 24066 for the inferred comparator.",0x0087a910,0x00481b40,0x0087a910
 24059,function,std::vector<D3DDriver::ShaderMember>::insert,,0x0087a9b0,0x00481be0,0x0087a9b0
 24060,function,"std::_Unguarded_partition<D3DDriver::ShaderConstant*,std::less<D3DDriver::ShaderConstant>>",,0x0087aa70,0x00481ca0,0x0087aa70
 24061,function,"std::_Insertion_sort<D3DDriver::ShaderConstant*,std::less<D3DDriver::ShaderConstant>>",,0x0087ac70,0x00481ea0,0x0087ac70
@@ -24064,7 +24064,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 24063,function,"std::_Sort_heap<D3DDriver::ShaderConstant*,std::less<D3DDriver::ShaderConstant>>",,0x0087adb0,0x00481ff0,0x0087adb0
 24064,function,D3DDriver::ShaderConstantTable::ReadMembers,,0x0087ae70,0x004820b0,0x0087ae70
 24065,function,std::vector<D3DDriver::ShaderConstant>::insert,,0x0087afe0,0x00482220,0x0087afe0
-24066,function,"std::_Sort<D3DDriver::ShaderConstant*,int,std::less<D3DDriver::ShaderConstant>>",,0x0087b090,0x004822d0,0x0087b090
+24066,function,"std::_Sort<D3DDriver::ShaderConstant*,int,std::less<D3DDriver::ShaderConstant>>","ReadConstants calls the sort at 0x0087B3F1 in GOG and Steam and 0x00482631 in EA. The two other callers are recursive. ReadConstants is used by the pixel and vertex shader loaders at 0x00873F3A and 0x0087494C. The comparator checks equal kinds at +0x1C before comparing register indices at +0x20. DAODecomp infers ShaderConstantByRegister. The ten helpers also match with std::less but ReadConstants changes, so the original comparator name is uncertain.",0x0087b090,0x004822d0,0x0087b090
 24067,function,std::vector<D3DDriver::ShaderConstant>::push_back,,0x0087b1e0,0x00482420,0x0087b1e0
 24068,function,D3DDriver::ShaderConstantTable::ReadConstants,"From an ID3DXConstantTable: for every constant skips samplers (RegisterSet 3), makes a 0x2C-byte ShaderConstant (name, register-set value from the table at 0x00B2ECFC, RegisterIndex, RegisterCount, a column-major byte from Class == D3DXPC_MATRIX_COLUMNS) and push_backs it, then sorts the vector (0x0087B090). Callers: the vertex and pixel shader loaders (0x00873E40, 0x00874870).",0x0087b280,0x004824c0,0x0087b280
 24069,function,std::vector<D3DDriver::ShaderParameter>::resize,,0x0087b420,0x00482660,0x0087b420
@@ -27655,7 +27655,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 27654,function,,,0x009287f0,0x008ffee0,0x009287f0
 27655,function,,,0x00928aa0,0x00900190,0x00928aa0
 27656,function,,,0x00928ad0,0x009001c0,0x00928ad0
-27657,function,,,0x00928b10,0x00900200,0x00928b10
+27657,function,"GASGlobalContext::AddBuiltinClassRegistry<33,GASStyleSheetCtorFunction>",Called at 0x0092A08C for GASBuiltin_StyleSheet. Supplies GASStyleSheetCtorFunction::Register at 0x009AE590 to the lazy class table.,0x00928b10,0x00900200,0x00928b10
 27658,function,,,0x00928bb0,0x009002b0,0x00928bb0
 27659,function,GFxEditTextCharacter::AddIdImageDescAssoc,,0x00928fd0,0x009006d0,0x00928fd0
 27660,function,GFxEditTextCharacter::ProceedImageSubstitution,,0x00929080,0x00900780,0x00929080
@@ -28051,31 +28051,31 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 28050,function,,,0x0093a890,0x00911ff0,0x0093a890
 28051,function,GASEnvironment::OperatorNew,,0x0093a8f0,0x00912050,0x0093a8f0
 28052,function,GASEnvironment::OperatorNew,,0x0093acf0,0x00912450,0x0093acf0
-28053,function,,,0x0093ad80,0x009124e0,0x0093ad80
-28054,function,,,0x0093ae20,0x00912580,0x0093ae20
-28055,function,,,0x0093aec0,0x00912620,0x0093aec0
-28056,function,,,0x0093af60,0x009126c0,0x0093af60
-28057,function,,,0x0093b000,0x00912760,0x0093b000
-28058,function,,,0x0093b0a0,0x00912800,0x0093b0a0
-28059,function,,,0x0093b140,0x009128a0,0x0093b140
-28060,function,,,0x0093b1e0,0x00912940,0x0093b1e0
-28061,function,,,0x0093b280,0x009129e0,0x0093b280
-28062,function,,,0x0093b320,0x00912a80,0x0093b320
-28063,function,,,0x0093b3c0,0x00912b20,0x0093b3c0
-28064,function,,,0x0093b460,0x00912bc0,0x0093b460
-28065,function,,,0x0093b500,0x00912c60,0x0093b500
-28066,function,,,0x0093b5a0,0x00912d00,0x0093b5a0
-28067,function,,,0x0093b640,0x00912da0,0x0093b640
-28068,function,,,0x0093b6e0,0x00912e40,0x0093b6e0
-28069,function,,,0x0093b780,0x00912ee0,0x0093b780
-28070,function,,,0x0093b820,0x00912f80,0x0093b820
-28071,function,,,0x0093b8c0,0x00913020,0x0093b8c0
-28072,function,,,0x0093b960,0x009130c0,0x0093b960
-28073,function,,,0x0093ba00,0x00913160,0x0093ba00
-28074,function,,,0x0093baa0,0x00913200,0x0093baa0
-28075,function,,,0x0093bb40,0x009132a0,0x0093bb40
-28076,function,,,0x0093bbe0,0x00913340,0x0093bbe0
-28077,function,,,0x0093bc80,0x009133e0,0x0093bc80
+28053,function,"GASGlobalContext::AddBuiltinClassRegistry<2,GASArrayCtorFunction>",Called at 0x0093C911 for GASBuiltin_Array. Supplies GASArrayCtorFunction::Register at 0x009B8FB0 to the lazy class table.,0x0093ad80,0x009124e0,0x0093ad80
+28054,function,"GASGlobalContext::AddBuiltinClassRegistry<4,GASNumberCtorFunction>",Called at 0x0093C924 for GASBuiltin_Number. Supplies GASNumberCtorFunction::Register at 0x009B3880 to the lazy class table.,0x0093ae20,0x00912580,0x0093ae20
+28055,function,"GASGlobalContext::AddBuiltinClassRegistry<3,GASStringCtorFunction>",Called at 0x0093C937 for GASBuiltin_String. Supplies GASStringCtorFunction::Register at 0x009B5AB0 to the lazy class table.,0x0093aec0,0x00912620,0x0093aec0
+28056,function,"GASGlobalContext::AddBuiltinClassRegistry<5,GASBooleanCtorFunction>",Called at 0x0093C94A for GASBuiltin_Boolean. Supplies GASBooleanCtorFunction::Register at 0x009B9870 to the lazy class table.,0x0093af60,0x009126c0,0x0093af60
+28057,function,"GASGlobalContext::AddBuiltinClassRegistry<8,GASSoundCtorFunction>",Called at 0x0093C95D for GASBuiltin_Sound. Supplies GASSoundCtorFunction::Register at 0x009B9CE0 to the lazy class table.,0x0093b000,0x00912760,0x0093b000
+28058,function,"GASGlobalContext::AddBuiltinClassRegistry<11,GASColorCtorFunction>",Called at 0x0093C970 for GASBuiltin_Color. Supplies GASColorCtorFunction::Register at 0x009BABA0 to the lazy class table.,0x0093b0a0,0x00912800,0x0093b0a0
+28059,function,"GASGlobalContext::AddBuiltinClassRegistry<9,GASButtonCtorFunction>",Called at 0x0093C983 for GASBuiltin_Button. Supplies GASButtonCtorFunction::Register at 0x00972340 to the lazy class table.,0x0093b140,0x009128a0,0x0093b140
+28060,function,"GASGlobalContext::AddBuiltinClassRegistry<29,GASMovieClipLoaderCtorFunction>",Called at 0x0093C996 for GASBuiltin_MovieClipLoader. Supplies GASMovieClipLoaderCtorFunction::Register at 0x009BC050 to the lazy class table.,0x0093b1e0,0x00912940,0x0093b1e0
+28061,function,"GASGlobalContext::AddBuiltinClassRegistry<31,GASLoadVarsLoaderCtorFunction>",Called at 0x0093C9A9 for GASBuiltin_LoadVars. Supplies GASLoadVarsLoaderCtorFunction::Register at 0x009BD150 to the lazy class table.,0x0093b280,0x009129e0,0x0093b280
+28062,function,"GASGlobalContext::AddBuiltinClassRegistry<18,GASStageCtorFunction>",Called at 0x0093C9BC for GASBuiltin_Stage. Supplies GASStageCtorFunction::Register at 0x009BE0C0 to the lazy class table.,0x0093b320,0x00912a80,0x0093b320
+28063,function,"GASGlobalContext::AddBuiltinClassRegistry<21,GASSelectionCtorFunction>",Called at 0x0093C9CF for GASBuiltin_Selection. Supplies GASSelectionCtorFunction::Register at 0x009BF360 to the lazy class table.,0x0093b3c0,0x00912b20,0x0093b3c0
+28064,function,"GASGlobalContext::AddBuiltinClassRegistry<19,GASAsBroadcasterCtorFunction>",Called at 0x0093C9E2 for GASBuiltin_AsBroadcaster. Supplies GASAsBroadcasterCtorFunction::Register at 0x009A4D40 to the lazy class table.,0x0093b460,0x00912bc0,0x0093b460
+28065,function,"GASGlobalContext::AddBuiltinClassRegistry<27,GASMouseCtorFunction>",Called at 0x0093C9F5 for GASBuiltin_Mouse. Supplies GASMouseCtorFunction::Register at 0x009C0A90 to the lazy class table.,0x0093b500,0x00912c60,0x0093b500
+28066,function,"GASGlobalContext::AddBuiltinClassRegistry<10,GASTextFieldCtorFunction>",Called at 0x0093CA08 for GASBuiltin_TextField. Supplies GASTextFieldCtorFunction::Register at 0x00929F30 to the lazy class table.,0x0093b5a0,0x00912d00,0x0093b5a0
+28067,function,"GASGlobalContext::AddBuiltinClassRegistry<32,GASTextFormatCtorFunction>",Called at 0x0093CA1B for GASBuiltin_TextFormat. Supplies GASTextFormatCtorFunction::Register at 0x009A3FA0 to the lazy class table.,0x0093b640,0x00912da0,0x0093b640
+28068,function,"GASGlobalContext::AddBuiltinClassRegistry<20,GASDateCtorFunction>",Called at 0x0093CA2E for GASBuiltin_Date. Supplies GASDateCtorFunction::Register at 0x009C36A0 to the lazy class table.,0x0093b6e0,0x00912e40,0x0093b6e0
+28069,function,"GASGlobalContext::AddBuiltinClassRegistry<12,GASTransformCtorFunction>",Called at 0x0093CA5F for GASBuiltin_Transform. Supplies GASTransformCtorFunction::Register at 0x009C49B0 to the lazy class table.,0x0093b780,0x00912ee0,0x0093b780
+28070,function,"GASGlobalContext::AddBuiltinClassRegistry<13,GASMatrixCtorFunction>",Called at 0x0093CA72 for GASBuiltin_Matrix. Supplies GASMatrixCtorFunction::Register at 0x009C6570 to the lazy class table.,0x0093b820,0x00912f80,0x0093b820
+28071,function,"GASGlobalContext::AddBuiltinClassRegistry<14,GASPointCtorFunction>",Called at 0x0093CA85 for GASBuiltin_Point. Supplies GASPointCtorFunction::Register at 0x009C7C90 to the lazy class table.,0x0093b8c0,0x00913020,0x0093b8c0
+28072,function,"GASGlobalContext::AddBuiltinClassRegistry<15,GASRectangleCtorFunction>",Called at 0x0093CA98 for GASBuiltin_Rectangle. Supplies GASRectangleCtorFunction::Register at 0x009A8930 to the lazy class table.,0x0093b960,0x009130c0,0x0093b960
+28073,function,"GASGlobalContext::AddBuiltinClassRegistry<16,GASColorTransformCtorFunction>",Called at 0x0093CAAB for GASBuiltin_ColorTransform. Supplies GASColorTransformCtorFunction::Register at 0x009C95B0 to the lazy class table.,0x0093ba00,0x00913160,0x0093ba00
+28074,function,"GASGlobalContext::AddBuiltinClassRegistry<17,GASCapabilitiesCtorFunction>",Called at 0x0093CADC for GASBuiltin_Capabilities. Supplies GASCapabilitiesCtorFunction::Register at 0x009CA9B0 to the lazy class table.,0x0093baa0,0x00913200,0x0093baa0
+28075,function,"GASGlobalContext::AddBuiltinClassRegistry<22,GASImeCtorFunction>",Called at 0x0093CAEF for GASBuiltin_IME. Supplies GASImeCtorFunction::Register at 0x009CB160 to the lazy class table.,0x0093bb40,0x009132a0,0x0093bb40
+28076,function,"GASGlobalContext::AddBuiltinClassRegistry<28,GASExternalInterfaceCtorFunction>",Called at 0x0093CB20 for GASBuiltin_ExternalInterface. Supplies GASExternalInterfaceCtorFunction::Register at 0x009CBBF0 to the lazy class table.,0x0093bbe0,0x00913340,0x0093bbe0
+28077,function,"GASGlobalContext::AddBuiltinClassRegistry<30,GASBitmapDataCtorFunction>",Called at 0x0093CB51 for GASBuiltin_BitmapData. Supplies GASBitmapDataCtorFunction::Register at 0x009A5DC0 to the lazy class table.,0x0093bc80,0x009133e0,0x0093bc80
 28078,function,,,0x0093bd20,0x00913480,0x0093bd20
 28079,function,GASSuperObject::`scalar deleting destructor',,0x0093bd50,0x009134b0,0x0093bd50
 28080,function,,,0x0093bd70,0x00991580,0x0093bd70
@@ -28181,8 +28181,8 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 28180,function,,,0x009475d0,0x0091ed00,0x009475d0
 28181,function,,,0x00947650,0x0091ed80,0x00947650
 28182,function,GFxSwfPathData::EdgesIterator::GetEdgesCount,,0x00947680,0x0091edb0,0x00947680
-28183,function,,,0x009476b0,0x0091ede0,0x009476b0
-28184,function,,,0x00947750,0x0091ee80,0x00947750
+28183,function,"GFxVirtualPathIterator<GFxShapeNoStyles,GFxPathData>::GFxVirtualPathIterator",Called by GetPathsIterator at 0x00948CA0. Installs the RTTI-backed vtable at 0x00B4C0FC and stores terminal state 4 at +0x5C for an empty path.,0x009476b0,0x0091ede0,0x009476b0
+28184,function,"GFxVirtualPathIterator<GFxShapeNoStyles,GFxPathData>::GetNext","Slot 1 of 0x00B4C0FC. Copies the iterator state at +0x5C to the output, advances the path and returns false when the copied state is 4.",0x00947750,0x0091ee80,0x00947750
 28185,function,std::garray<GFxFillStyle>::resize_impl,"INFERRED from shape (medium): constructs/destroys GFxFillStyle; void __thiscall(uint) (decomp-agent, 2026-12-02)",0x009478a0,0x0091efd0,0x009478a0
 28186,function,std::garray<GFxLineStyle>::resize_impl,"INFERRED from shape (medium): constructs GFxLineStyle; void __thiscall(uint) (decomp-agent, 2026-12-02)",0x00947970,0x0091f0a0,0x00947970
 28187,function,,,0x00947a50,0x0091f180,0x00947a50
@@ -28206,8 +28206,8 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 28205,function,,,0x00948cf0,0x00920420,0x00948cf0
 28206,function,,,0x00948d10,0x00920440,0x00948d10
 28207,function,,,0x00948d20,0x00920450,0x00948d20
-28208,function,,,0x00948d40,0x00920470,0x00948d40
-28209,function,,,0x00948df0,0x00920520,0x00948df0
+28208,function,"GFxVirtualPathIterator<GFxConstShapeNoStyles,GFxSwfPathData>::GFxVirtualPathIterator",Called by GetPathsIterator at 0x0094A1E0. Installs the RTTI-backed vtable at 0x00B4C160 and stores terminal state 4 at +0x8C for an empty path.,0x00948d40,0x00920470,0x00948d40
+28209,function,"GFxVirtualPathIterator<GFxConstShapeNoStyles,GFxSwfPathData>::GetNext","Slot 1 of 0x00B4C160. Copies the iterator state at +0x8C to the output, advances the path and returns false when the copied state is 4.",0x00948df0,0x00920520,0x00948df0
 28210,function,,,0x00948f80,0x009206b0,0x00948f80
 28211,function,GFx_ReadFillStyles,,0x009494e0,0x00920c10,0x009494e0
 28212,function,GFx_ReadLineStyles,,0x009495e0,0x00920d10,0x009495e0
@@ -33447,7 +33447,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 33446,function,AnimBase::SetOrientation,,0x00a5ccc0,0x00703460,0x00a5ccc0
 33447,function,AnimBase::GetOrientation,,0x00a5cd00,0x007034a0,0x00a5cd00
 33448,function,AnimBase::SetPosition(Math::Vector4f*),,0x00a5cd50,0x007034f0,0x00a5cd50
-33449,function,AnimBase::SetPosition(Vector3*),,0x00a5cdf0,0x00703590,0x00a5cdf0
+33449,function,AnimBase::SetPosition(const Math::Vector4f&),INFERRED reference spelling. Both callers pass aligned Math::Vector4f positions (0x007E8217 and 0x007E9A43). GOG 0x00A5CE52 loads 16 bytes with movaps and 0x00A5CE35 invokes IBaseObject slot 6 SetPlaceTeleport. The pointer overload at 0x00A5CD50 delegates to slot 5 SetPlaceXYZ. Both callers and the aligned load are present in all three editions.,0x00a5cdf0,0x00703590,0x00a5cdf0
 33450,function,AnimBase::LoadModel,,0x00a5ceb0,0x00703650,0x00a5ceb0
 33451,function,AnimBase::LoadModels,,0x00a5cf90,0x00703730,0x00a5cf90
 33452,function,AnimBase::AddModelByName,,0x00a5d070,0x00703810,0x00a5d070
@@ -58216,15 +58216,15 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 58215,function,,,0x00acef80,0x00ace880,0x00acef80
 58216,function,,,0x00acefa0,0x00ace8a0,0x00acefa0
 58217,function,,,0x00acefc0,0x00ace8c0,0x00acefc0
-58218,function,,,0x00acefe0,0x00aceae0,0x00acefe0
+58218,function,`dynamic initializer for 'Graphics::MaterialSemantic::s_idsByName'',The startup table points here. The routine initializes the semantic ID map with the fallback value -1 and registers ID 58927. The constructor call at 0x00ACEFE7 in GOG and Steam and 0x00ACEAE7 in EA resolves to ID 5871.,0x00acefe0,0x00aceae0,0x00acefe0
 58219,function,,,0x00acf000,0x00aceac0,0x00acf000
 58220,function,,,0x00acf020,0x00ace760,0x00acf020
 58221,function,,,0x00acf040,0x00ace780,0x00acf040
 58222,function,,,0x00acf060,0x00acea60,0x00acf060
 58223,function,,,0x00acf0c0,0x00ace9f0,0x00acf0c0
 58224,function,,,0x00acf0e0,0x00acea10,0x00acf0e0
-58225,function,,,0x00acf100,0x00acea30,0x00acf100
-58226,function,,,0x00acf120,0x00acea50,0x00acf120
+58225,function,`dynamic initializer for 'ECBase::ECDynArray<Multithreading::SynchSafePointer<Graphics::MaterialState>>::s_default'',Startup slot 0x00ADAE24 in GOG and Steam and 0x00AD72D4 in EA. Constructs the null MaterialState handle at ID 100361 and registers ID 58937. Two zero slots precede ID 58226.,0x00acf100,0x00acea30,0x00acf100
+58226,function,`dynamic initializer for 'ECBase::ECDynArray<Graphics::DeviceStatePair>::s_default'',Startup slot 0x00ADAE30 in GOG and Steam and 0x00AD72E0 in EA. The 13-byte initializer zeroes both fields of ID 100359. The pair precedes ID 100361 in storage and follows it in startup order.,0x00acf120,0x00acea50,0x00acf120
 58227,function,,,0x00acf130,0x00ace970,0x00acf130
 58228,function,,,0x00acf150,0x00ace990,0x00acf150
 58229,function,,,0x00acf170,0x00ace9b0,0x00acf170
@@ -58336,7 +58336,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 58335,function,,,0x00acfe60,0x00ace190,0x00acfe60
 58336,function,,,0x00acfe80,0x00acdfe0,0x00acfe80
 58337,function,,,0x00acfea0,0x00ace000,0x00acfea0
-58338,function,,,0x00acfec0,0x00ace3b0,0x00acfec0
+58338,function,`dynamic initializer for 's_unlimited'',Loads float positive infinity from 0x00C14FC8 into 0x00C32394 before ReadPHYJoint reads the value at ten sites.,0x00acfec0,0x00ace3b0,0x00acfec0
 58339,function,,,0x00acfed0,0x00ace3e0,0x00acfed0
 58340,function,,,0x00acfee0,,0x00acfee0
 58341,function,,,0x00acfef0,,0x00acfef0
@@ -58378,9 +58378,9 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 58377,function,,,0x00ad03a0,0x00ac9e50,0x00ad03a0
 58378,function,,,0x00ad03c0,0x00ac9e90,0x00ad03c0
 58379,function,,,0x00ad03e0,0x00ac9eb0,0x00ad03e0
-58380,function,,,0x00ad0420,0x00ac9f10,0x00ad0420
-58381,function,,,0x00ad0460,,0x00ad0460
-58382,function,,,0x00ad0480,0x00ac9f70,0x00ad0480
+58380,function,`dynamic initializer for 'ECBase::ECDynArray<CCModule::TagIndexEntry>::s_default'',Copies a zeroed 0x88-byte element to ID 100897 in GOG and Steam at 0x00C33128 and EA at 0x00C1BBC0. First of three consecutive CCModule defaults in the CRT table.,0x00ad0420,0x00ac9f10,0x00ad0420
+58381,function,`dynamic initializer for 'ECBase::ECDynArray<WStringMap<int> >::s_default'',Passes zero to the folded WStringMap constructor at 0x005B8710 for ID 100896 and registers 0x00AD64D0 in GOG and Steam. EA has the corresponding initializer at ID 103589.,0x00ad0460,,0x00ad0460
+58382,function,`dynamic initializer for 'ECBase::ECDynArray<Resources>::s_default'',Initializes ID 100894 through 0x00451780 and registers 0x00AD64C0 in GOG and Steam. EA uses 0x009E91C0 and registers 0x00AD0490.,0x00ad0480,0x00ac9f70,0x00ad0480
 58383,function,,,0x00ad04a0,0x00ac9f90,0x00ad04a0
 58384,function,,,0x00ad04d0,0x00ac9fc0,0x00ad04d0
 58385,function,,,0x00ad0500,0x00ac9ff0,0x00ad0500
@@ -58406,23 +58406,23 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 58405,function,,,0x00ad0900,,0x00ad0900
 58406,function,,,0x00ad0930,,0x00ad0930
 58407,function,,,0x00ad0960,,0x00ad0960
-58408,function,,,0x00ad0990,0x00aca290,0x00ad0990
-58409,function,,,0x00ad09b0,0x00aca2b0,0x00ad09b0
-58410,function,,,0x00ad09d0,0x00aca2d0,0x00ad09d0
-58411,function,,,0x00ad09f0,0x00aca2f0,0x00ad09f0
-58412,function,,,0x00ad0a10,0x00aca310,0x00ad0a10
-58413,function,,,0x00ad0a30,0x00aca330,0x00ad0a30
+58408,function,`dynamic initializer for 'FloatyLayer::s_statsFloatyPool'',"Constructs the pool with capacity 12 and registers 0x00AD6BF0 with atexit. The GOG and Steam startup slot is 0x00ADB7F8, EA 0x00AD4FB4.",0x00ad0990,0x00aca290,0x00ad0990
+58409,function,`dynamic initializer for 'FloatyLayer::s_messageFloatyPool'',"Constructs the pool with capacity 12 and registers 0x00AD6C00 with atexit. The GOG and Steam startup slot is 0x00ADB7FC, EA 0x00AD4FB8.",0x00ad09b0,0x00aca2b0,0x00ad09b0
+58410,function,`dynamic initializer for 'FloatyLayer::s_iconFloatyPool'',"Constructs the pool with capacity 5 and registers 0x00AD6C10 with atexit. The GOG and Steam startup slot is 0x00ADB800, EA 0x00AD4FBC.",0x00ad09d0,0x00aca2d0,0x00ad09d0
+58411,function,`dynamic initializer for 'FloatyLayer::s_actionBarFloatyPool'',"Constructs the pool with capacity 5 and registers 0x00AD6C20 with atexit. The GOG and Steam startup slot is 0x00ADB804, EA 0x00AD4FC0.",0x00ad09f0,0x00aca2f0,0x00ad09f0
+58412,function,`dynamic initializer for 'FloatyLayer::s_offscreenIndicatorFloatyPool'',"Constructs the pool with capacity 5 and registers 0x00AD6C30 with atexit. The GOG and Steam startup slot is 0x00ADB808, EA 0x00AD4FC4.",0x00ad0a10,0x00aca310,0x00ad0a10
+58413,function,`dynamic initializer for 'FloatyLayer::s_debugWorldSpaceTextFloatyPool'',"Constructs the pool with capacity 2 and registers 0x00AD6C40 with atexit. The GOG and Steam startup slot is 0x00ADB80C, EA 0x00AD4FC8.",0x00ad0a30,0x00aca330,0x00ad0a30
 58414,function,,,0x00ad0a50,,0x00ad0a50
 58415,function,,,0x00ad0a80,,0x00ad0a80
 58416,function,,,0x00ad0ab0,,0x00ad0ab0
 58417,function,,,0x00ad0ae0,,0x00ad0ae0
-58418,function,,,0x00ad0b10,0x00aca500,0x00ad0b10
-58419,function,,,0x00ad0b30,0x00aca520,0x00ad0b30
+58418,function,`dynamic initializer for 'GameModeController::s_screenshotPrefix'',The CRT slot at 0x00ADB938 constructs the Screenshot prefix and registers 0x00AD6C90 with atexit. EA slot 0x00AD5194.,0x00ad0b10,0x00aca500,0x00ad0b10
+58419,function,`dynamic initializer for 'g_screenshotJpgExtension'',The CRT slot at 0x00ADB93C constructs the .jpg extension and registers 0x00AD6CA0 with atexit. EA slot 0x00AD5198.,0x00ad0b30,0x00aca520,0x00ad0b30
 58420,function,,,0x00ad0b50,0x00aca350,0x00ad0b50
 58421,function,,,0x00ad0b80,0x00aca380,0x00ad0b80
 58422,function,,,0x00ad0bb0,0x00aca3b0,0x00ad0bb0
 58423,function,,,0x00ad0be0,0x00aca3e0,0x00ad0be0
-58424,function,,,0x00ad0c10,0x00aca420,0x00ad0c10
+58424,function,`dynamic initializer for 'DirtyFlaggable::s_registry'',Initializes the empty registry at GOG 0x00C348A4 with 0x005D27A0 and registers 0x00AD6D40 with atexit.,0x00ad0c10,0x00aca420,0x00ad0c10
 58425,function,,,0x00ad0c30,,0x00ad0c30
 58426,function,,,0x00ad0c60,,0x00ad0c60
 58427,function,,,0x00ad0c90,,0x00ad0c90
@@ -58461,7 +58461,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 58460,function,,,0x00ad1260,0x00acac70,0x00ad1260
 58461,function,,,0x00ad1290,0x00acaca0,0x00ad1290
 58462,function,,,0x00ad12c0,0x00acacd0,0x00ad12c0
-58463,function,,,0x00ad12f0,0x00acad00,0x00ad12f0
+58463,function,`dynamic initializer for 'ECBase::ECDynArray<CScriptEvent::ResourceName>::s_default'',CRT slot 0x00ADBF68. Constructs the default ResourceName at 0x00C35388 and registers 0x00AD7080 with atexit.,0x00ad12f0,0x00acad00,0x00ad12f0
 58464,function,,,0x00ad1310,0x00acad20,0x00ad1310
 58465,function,,,0x00ad1390,0x00acada0,0x00ad1390
 58466,function,,,0x00ad13c0,0x00acadd0,0x00ad13c0
@@ -58499,18 +58499,18 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 58498,function,,,0x00ad1b80,0x00acb590,0x00ad1b80
 58499,function,,,0x00ad1bb0,0x00acb5c0,0x00ad1bb0
 58500,function,,,0x00ad1be0,0x00acb5f0,0x00ad1be0
-58501,function,,,0x00ad1c10,0x00acb620,0x00ad1c10
-58502,function,,,0x00ad1c30,0x00acb640,0x00ad1c30
-58503,function,,,0x00ad1c60,0x00acb670,0x00ad1c60
-58504,function,,,0x00ad1c90,0x00acb6a0,0x00ad1c90
-58505,function,,,0x00ad1cb0,0x00acb6c0,0x00ad1cb0
-58506,function,,,0x00ad1ce0,0x00acb6f0,0x00ad1ce0
-58507,function,,,0x00ad1d10,0x00acb720,0x00ad1d10
-58508,function,,,0x00ad1d40,0x00acb750,0x00ad1d40
-58509,function,,,0x00ad1d70,0x00acb780,0x00ad1d70
-58510,function,,,0x00ad1da0,0x00acb7b0,0x00ad1da0
-58511,function,,,0x00ad1dd0,0x00acb7e0,0x00ad1dd0
-58512,function,,,0x00ad1e00,0x00acb810,0x00ad1e00
+58501,function,`dynamic initializer for 'GameModeExplore::g_abilityTargeting'',Initializes GameModeExplore::g_abilityTargeting at 0x00C35F60. GOG and Steam startup slot 0x00ADC390. Registers 0x00AD7570 with atexit.,0x00ad1c10,0x00acb620,0x00ad1c10
+58502,function,`dynamic initializer for 'GameModeExplore::s_guiTargetedPlayer'',Initializes GameModeExplore::s_guiTargetedPlayer at 0x00C35FF0. GOG and Steam startup slot 0x00ADC394. Registers 0x00AD74D0 with atexit.,0x00ad1c30,0x00acb640,0x00ad1c30
+58503,function,`dynamic initializer for 'GameModeExplore::s_targetRadius'',Initializes GameModeExplore::s_targetRadius at 0x00C36000. GOG and Steam startup slot 0x00ADC398. Registers 0x00AD74E0 with atexit.,0x00ad1c60,0x00acb670,0x00ad1c60
+58504,function,`dynamic initializer for 'GameModeExplore::s_dragSelection'',Initializes GameModeExplore::s_dragSelection at 0x00C36018. GOG and Steam startup slot 0x00ADC39C. Registers 0x00AD7580 with atexit.,0x00ad1c90,0x00acb6a0,0x00ad1c90
+58505,function,`dynamic initializer for 'GameModeExplore::s_crossHairPosX'',Initializes GameModeExplore::s_crossHairPosX at 0x00C36028. GOG and Steam startup slot 0x00ADC3A0. Registers 0x00AD74F0 with atexit.,0x00ad1cb0,0x00acb6c0,0x00ad1cb0
+58506,function,`dynamic initializer for 'GameModeExplore::s_crossHairPosY'',Initializes GameModeExplore::s_crossHairPosY at 0x00C36038. GOG and Steam startup slot 0x00ADC3A4. Registers 0x00AD7500 with atexit.,0x00ad1ce0,0x00acb6f0,0x00ad1ce0
+58507,function,`dynamic initializer for 'GameModeExplore::s_pendingTargetId'',Initializes GameModeExplore::s_pendingTargetId at 0x00C36048. GOG and Steam startup slot 0x00ADC3A8. Registers 0x00AD7510 with atexit.,0x00ad1d10,0x00acb720,0x00ad1d10
+58508,function,`dynamic initializer for 'GameModeExplore::s_cameraPositionX'',Initializes GameModeExplore::s_cameraPositionX at 0x00C36058. GOG and Steam startup slot 0x00ADC3AC. Registers 0x00AD7520 with atexit.,0x00ad1d40,0x00acb750,0x00ad1d40
+58509,function,`dynamic initializer for 'GameModeExplore::s_cameraPositionY'',Initializes GameModeExplore::s_cameraPositionY at 0x00C36068. GOG and Steam startup slot 0x00ADC3B0. Registers 0x00AD7530 with atexit.,0x00ad1d70,0x00acb780,0x00ad1d70
+58510,function,`dynamic initializer for 'GameModeExplore::s_cameraOrientationY'',Initializes GameModeExplore::s_cameraOrientationY at 0x00C36078. GOG and Steam startup slot 0x00ADC3B4. Registers 0x00AD7540 with atexit.,0x00ad1da0,0x00acb7b0,0x00ad1da0
+58511,function,`dynamic initializer for 'GameModeExplore::s_cameraPivotPositionX'',Initializes GameModeExplore::s_cameraPivotPositionX at 0x00C36088. GOG and Steam startup slot 0x00ADC3B8. Registers 0x00AD7550 with atexit.,0x00ad1dd0,0x00acb7e0,0x00ad1dd0
+58512,function,`dynamic initializer for 'GameModeExplore::s_cameraPivotPositionY'',Initializes GameModeExplore::s_cameraPivotPositionY at 0x00C36098. GOG and Steam startup slot 0x00ADC3BC. Registers 0x00AD7560 with atexit.,0x00ad1e00,0x00acb810,0x00ad1e00
 58513,function,,,0x00ad1e30,0x00acb840,0x00ad1e30
 58514,function,,,0x00ad1e60,0x00acb870,0x00ad1e60
 58515,function,,,0x00ad1e90,0x00acb8a0,0x00ad1e90
@@ -58521,8 +58521,8 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 58520,function,,,0x00ad1f80,0x00acb990,0x00ad1f80
 58521,function,`dynamic initializer for 'GameModeCharGen::s_charGenScreenName'',The startup table points here at 0x00ADC660 in GOG and Steam and 0x00AD5E94 in EA. Constructs the ECString for CharGen and registers its destructor with atexit.,0x00ad1fb0,0x00acb9c0,0x00ad1fb0
 58522,function,,,0x00ad1fd0,0x00acbaa0,0x00ad1fd0
-58523,function,,,0x00ad1ff0,0x00acbac0,0x00ad1ff0
-58524,function,,,0x00ad20c0,0x00acbb90,0x00ad20c0
+58523,function,`dynamic initializer for 's_equipmentPartNames'',Builds 7 ECStrings at 0x00C36D18 during startup. CAppearance reads this array at 0x00748120. Registers 0x00AD79D0.,0x00ad1ff0,0x00acbac0,0x00ad1ff0
+58524,function,`dynamic initializer for 's_headPartNames'',Builds 6 ECStrings at 0x00C36DE0 during startup. CAppearance reads this array at 0x00748160. Registers 0x00AD79F0.,0x00ad20c0,0x00acbb90,0x00ad20c0
 58525,function,`dynamic initializer for 'g_appearanceCache'',,0x00ad2180,0x00acbc50,0x00ad2180
 58526,function,,,0x00ad2210,0x00acbce0,0x00ad2210
 58527,function,,,0x00ad2230,,0x00ad2230
@@ -58568,7 +58568,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 58567,function,,,0x00ad2950,,0x00ad2950
 58568,function,,,0x00ad2980,,0x00ad2980
 58569,function,,,0x00ad29b0,,0x00ad29b0
-58570,function,,,0x00ad29e0,0x00acc450,0x00ad29e0
+58570,function,`dynamic initializer for 'GameModePartyPicker::s_mouseOverTint'',Initializes GameModePartyPicker::s_mouseOverTint at 0x00C3759C. GOG and Steam startup slot 0x00ADCBDC. Copies the three glow color components from 0x00C02218.,0x00ad29e0,0x00acc450,0x00ad29e0
 58571,function,,,0x00ad2a10,0x00acc480,0x00ad2a10
 58572,function,,,0x00ad2a30,,0x00ad2a30
 58573,function,,,0x00ad2a60,,0x00ad2a60
@@ -58592,7 +58592,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 58591,function,,,0x00ad2dc0,,0x00ad2dc0
 58592,function,,,0x00ad2df0,0x00acc0c0,0x00ad2df0
 58593,function,,,0x00ad2e10,0x00acc0e0,0x00ad2e10
-58594,function,,,0x00ad2e30,0x00acc370,0x00ad2e30
+58594,function,`dynamic initializer for 'ECBase::ECDynArray<EquipmentSet>::s_default'',Constructs the default EquipmentSet at GOG 0x00C3897C with 0x0080D390 and registers 0x00AD85F0 with atexit.,0x00ad2e30,0x00acc370,0x00ad2e30
 58595,function,,,0x00ad2e50,0x00acc860,0x00ad2e50
 58596,function,,,0x00ad2e70,0x00acc880,0x00ad2e70
 58597,function,,,0x00ad2e90,0x00acc8a0,0x00ad2e90
@@ -58607,12 +58607,12 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 58606,function,`dynamic initializer for 'ECBase::ECDynArray<MapTrail>::s_default'',"Initializes MapTrail at GOG 0x00C38DA0 by calling 0x0080DE40, then registers 0x00AD8790 with atexit.",0x00ad3240,0x00accce0,0x00ad3240
 58607,function,ExploredAreaMap::InitExploreRadius,Startup (dynamic) initialiser: fld float [0x00B1A72C] (36.0); fstp [0x00C38DF0] = ExploredAreaMap::s_exploreRadius. Three instructions.,0x00ad3260,0x00accd00,0x00ad3260
 58608,function,ExploredAreaMap::InitNoExploredCellRadius,Startup (dynamic) initialiser: s_noExploredCellRadius (0x00C38DF4) = s_exploreRadius (0x00C38DF0) times the double 0.95 at 0x00B1CEF0 = 34.2. Four instructions.,0x00ad3270,0x00accd10,0x00ad3270
-58609,function,,,0x00ad3290,0x00accd30,0x00ad3290
-58610,function,,,0x00ad32c0,0x00accd60,0x00ad32c0
-58611,function,,,0x00ad32e0,0x00accd80,0x00ad32e0
+58609,function,`dynamic initializer for 's_followerAniHackEntries'',,0x00ad3290,0x00accd30,0x00ad3290
+58610,function,`dynamic initializer for 'FixedArray<ECBase::ECString>::s_default'',Constructs the shared empty element at GOG 0x00C38EF8 and registers 0x00AD87B0. It follows the follower animation map and precedes the BindRecord default in all three startup tables.,0x00ad32c0,0x00accd60,0x00ad32c0
+58611,function,`dynamic initializer for 'ECBase::ECDynArray<CutscenePlayer::BindRecord>::s_default'',,0x00ad32e0,0x00accd80,0x00ad32e0
 58612,function,`dynamic initializer for 'ECBase::ECDynArray<EC::Cutscene::Actor::ActionFrameBufferEffect::Key>::s_default'',,0x00ad3300,0x00accda0,0x00ad3300
 58613,function,`dynamic initializer for 'ECBase::ECDynArray<EC::Cutscene::Actor::ActionFrameBufferEffect::ParameterValue>::s_default'',,0x00ad3320,0x00accdc0,0x00ad3320
-58614,function,,,0x00ad3350,0x00accdf0,0x00ad3350
+58614,function,`dynamic initializer for 'ECBase::ECDynArray<EC::Cutscene::Actor::ClipRecord>::s_default'',,0x00ad3350,0x00accdf0,0x00ad3350
 58615,function,`dynamic initializer for 'g_projectileCache'',,0x00ad3370,0x00acce10,0x00ad3370
 58616,function,`dynamic initializer for 'g_visualEffectCache'',,0x00ad3400,0x00accea0,0x00ad3400
 58617,function,,,0x00ad3490,0x00acb9e0,0x00ad3490
@@ -58632,15 +58632,15 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 58631,function,,,0x00ad3670,0x00ac9af0,0x00ad3670
 58632,function,,,0x00ad36f0,,0x00ad36f0
 58633,function,,,0x00ad3700,,0x00ad3700
-58634,function,,,0x00ad3710,0x00ac9980,0x00ad3710
-58635,function,,,0x00ad3720,0x00ac9990,0x00ad3720
-58636,function,,,0x00ad3740,0x00ac99b0,0x00ad3740
-58637,function,,,0x00ad3760,0x00ac99d0,0x00ad3760
-58638,function,,,0x00ad3780,0x00ac99f0,0x00ad3780
-58639,function,,,0x00ad37a0,0x00ac9a10,0x00ad37a0
-58640,function,,,0x00ad37c0,0x00ac9a30,0x00ad37c0
-58641,function,,,0x00ad37d0,0x00ac9a40,0x00ad37d0
-58642,function,,,0x00ad37f0,0x00ac9a60,0x00ad37f0
+58634,function,`dynamic initializer for 'Physics::PhysicsScene::s_actorPairFiltering'',CRT slot 0x00ADD264 registers 0x00AD89E0. The image already contains the PhysicsActorPairFiltering vftable at 0x00C12810.,0x00ad3710,0x00ac9980,0x00ad3710
+58635,function,`dynamic initializer for 'Physics::PhysicsScene::s_nxMat34VariableSetPool'',Constructs the 30-entry pool at 0x00C398E8 and registers 0x00AD8A20 for teardown.,0x00ad3720,0x00ac9990,0x00ad3720
+58636,function,`dynamic initializer for 'Physics::PhysicsScene::s_nxQuatVariableSetPool'',Constructs the 30-entry pool at 0x00C39A08 and registers 0x00AD8A30 for teardown.,0x00ad3740,0x00ac99b0,0x00ad3740
+58637,function,`dynamic initializer for 'Physics::PhysicsScene::s_nxVec3VariableSetPool'',Constructs the 30-entry pool at 0x00C39978 and registers 0x00AD8A40 for teardown.,0x00ad3760,0x00ac99d0,0x00ad3760
+58638,function,`dynamic initializer for 'Physics::PhysicsScene::s_nxUnknown16VariableSetPool'',Constructs the 30-entry pool at 0x00C399C0 and registers 0x00AD8A50 for teardown.,0x00ad3780,0x00ac99f0,0x00ad3780
+58639,function,`dynamic initializer for 'Physics::PhysicsScene::s_nxClothFloatVariableSetPool'',Constructs the 30-entry pool at 0x00C39930 and registers 0x00AD8A60 for teardown.,0x00ad37a0,0x00ac9a10,0x00ad37a0
+58640,function,`dynamic initializer for 'ECBase::ECDynArray<NxGroupsMask>::s_default'',The only empty exit in PhysicsScene. CRT slot 0x00ADD29C registers 0x00AD8A10 before the actor and shape defaults. EA and Steam preserve that order. VC8 emits this pair for the mask default returned by Back at 0x00823A00.,0x00ad37c0,0x00ac9a30,0x00ad37c0
+58641,function,`dynamic initializer for 'ECBase::ECDynArray<Physics::ActorUserRecord>::s_default'',Constructs the default element at 0x00C39A8C and registers 0x00AD8A00 for teardown.,0x00ad37d0,0x00ac9a40,0x00ad37d0
+58642,function,`dynamic initializer for 'ECBase::ECDynArray<Physics::ShapeUserRecord>::s_default'',Constructs the default element at 0x00C39A70 and registers 0x00AD89F0 for teardown.,0x00ad37f0,0x00ac9a60,0x00ad37f0
 58643,function,,,0x00ad3810,0x00ac9a90,0x00ad3810
 58644,function,,,0x00ad3830,0x00acf950,0x00ad3830
 58645,function,,,0x00ad3840,,0x00ad3840
@@ -58667,13 +58667,13 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 58666,function,,,0x00ad3af0,0x00ac9850,0x00ad3af0
 58667,function,,,0x00ad3b00,,0x00ad3b00
 58668,function,,,0x00ad3b10,,0x00ad3b10
-58669,function,,,0x00ad3b20,0x00ac9660,0x00ad3b20
-58670,function,,,0x00ad3b40,0x00ac9680,0x00ad3b40
+58669,function,`dynamic initializer for 'FacialAnimation::FacialAnimationManager::s_fxaExtension'',GOG startup slot 0x00ADD420. Builds the .fxa string at 0x00C39EF0 and registers 0x00AD8BC0 with atexit.,0x00ad3b20,0x00ac9660,0x00ad3b20
+58670,function,`dynamic initializer for 'FacialAnimation::FacialAnimationManager::s_fxeExtension'',GOG startup slot 0x00ADD424. Builds the .fxe string at 0x00C39F0C and registers 0x00AD8BD0 with atexit.,0x00ad3b40,0x00ac9680,0x00ad3b40
 58671,function,,,0x00ad3b60,,0x00ad3b60
 58672,function,,,0x00ad3b70,,0x00ad3b70
 58673,function,,,0x00ad3b80,,0x00ad3b80
 58674,function,,,0x00ad3b90,0x00ac94f0,0x00ad3b90
-58675,function,,,0x00ad3bb0,0x00ac9510,0x00ad3bb0
+58675,function,`dynamic initializer for 'ECBase::ECDynArray<D3DDriver::ShaderMember>::s_default'',"Clears the 28-byte element at ID 102697. In all editions this runs after the display mode default and before the graphics adapter description. The element follows the driver's D3DResetable pointer default in GOG/Steam and the driver's VertexStreamEntry default in EA.",0x00ad3bb0,0x00ac9510,0x00ad3bb0
 58676,function,,,0x00ad3bf0,0x00ac9570,0x00ad3bf0
 58677,function,,,0x00ad3c10,0x00ac9590,0x00ad3c10
 58678,function,`dynamic initializer for 'D3DDriver::g_scratchTextureCache'',Initializes the scratch texture map at 0x00C3A1A0 and installs its atexit destructor at 0x00AD8C30.,0x00ad3c40,0x00ac95c0,0x00ad3c40
@@ -58699,10 +58699,10 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 58698,function,,,0x00ad3f80,0x00ac9020,0x00ad3f80
 58699,function,,,0x00ad3fb0,0x00ac9050,0x00ad3fb0
 58700,function,,,0x00ad3fe0,0x00ac9080,0x00ad3fe0
-58701,function,,,0x00ad4010,0x00ac90b0,0x00ad4010
-58702,function,,,0x00ad4040,0x00ac90e0,0x00ad4040
-58703,function,,,0x00ad4070,0x00ac9110,0x00ad4070
-58704,function,,,0x00ad40a0,0x00ac9140,0x00ad40a0
+58701,function,`dynamic initializer for 'g_keyboardKeyTexts'',"Constructs the Map<int,LocString> at 0x00C3B654 in InputWord.cpp via 0x00411280. Registers 0x00AD8E30.",0x00ad4010,0x00ac90b0,0x00ad4010
+58702,function,`dynamic initializer for 'g_mouseKeyTexts'',"Constructs the Map<int,LocString> at 0x00C3B68C in InputWord.cpp via 0x00411280. Registers 0x00AD8E40.",0x00ad4040,0x00ac90e0,0x00ad4040
+58703,function,`dynamic initializer for 'g_axisTexts'',"Constructs the Map<int,LocString> at 0x00C3B6C4 in InputWord.cpp via 0x00411280. Registers 0x00AD8E50.",0x00ad4070,0x00ac9110,0x00ad4070
+58704,function,`dynamic initializer for 'g_triggerTexts'',"Constructs the Map<int,LocString> at 0x00C3B6FC in InputWord.cpp via 0x00411280. Registers 0x00AD8E60.",0x00ad40a0,0x00ac9140,0x00ad40a0
 58705,function,,,0x00ad40d0,0x00ac9170,0x00ad40d0
 58706,function,,,0x00ad40f0,0x00ac9190,0x00ad40f0
 58707,function,,,0x00ad4110,0x00ac91b0,0x00ad4110
@@ -58731,26 +58731,26 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 58730,function,,,0x00ad44be,0x00acf51e,0x00ad44be
 58731,function,,,0x00ad44ca,0x00acf52a,0x00ad44ca
 58732,function,,,0x00ad44e0,0x00acf540,0x00ad44e0
-58733,function,,,0x00ad44f0,0x00acf550,0x00ad44f0
-58734,function,,,0x00ad4510,0x00acf590,0x00ad4510
-58735,function,,,0x00ad4520,0x00acf5a0,0x00ad4520
-58736,function,,,0x00ad4530,0x00acf5b0,0x00ad4530
-58737,function,,,0x00ad4540,0x00acf5c0,0x00ad4540
-58738,function,,,0x00ad4550,0x00acf570,0x00ad4550
-58739,function,,,0x00ad4560,0x00acf580,0x00ad4560
-58740,function,,,0x00ad4570,0x00acf5d0,0x00ad4570
-58741,function,,,0x00ad4580,0x00acf5e0,0x00ad4580
-58742,function,,,0x00ad4590,0x00acf5f0,0x00ad4590
-58743,function,,,0x00ad45a0,0x00acf600,0x00ad45a0
-58744,function,,,0x00ad4600,0x00acf660,0x00ad4600
-58745,function,,,0x00ad4610,0x00acf670,0x00ad4610
-58746,function,,,0x00ad4620,0x00acf680,0x00ad4620
-58747,function,,,0x00ad4650,0x00acf6b0,0x00ad4650
-58748,function,,,0x00ad4660,0x00acf6c0,0x00ad4660
-58749,function,,,0x00ad4670,0x00acf6d0,0x00ad4670
-58750,function,,,0x00ad4680,0x00acf6e0,0x00ad4680
-58751,function,,,0x00ad46b0,0x00acf710,0x00ad46b0
-58752,function,,,0x00ad46c0,0x00acf720,0x00ad46c0
+58733,function,`dynamic initializer for 'g_jpegSystemInstance'',GOG startup slot 0x00ADD5E8. Initializes the JPEG system at 0x00C3FAD8. Registers 0x00AD9020 with atexit.,0x00ad44f0,0x00acf550,0x00ad44f0
+58734,function,`dynamic initializer for 'GFxMovieDataDefFileKeyInterface_Instance'',GOG startup slot 0x00ADD5EC. Registers 0x00AD9040 with atexit.,0x00ad4510,0x00acf590,0x00ad4510
+58735,function,`dynamic initializer for 'GFxMovieDefImplKeyInterface_Instance'',GOG startup slot 0x00ADD5F0. Registers 0x00AD9050 with atexit.,0x00ad4520,0x00acf5a0,0x00ad4520
+58736,function,`dynamic initializer for 'g_gfxFontResourceCreator'',GOG startup slot 0x00ADD5F4. Registers 0x00AD9060 with atexit.,0x00ad4530,0x00acf5b0,0x00ad4530
+58737,function,`dynamic initializer for 'g_GFxSystemFontResourceKeyInterface'',GOG startup slot 0x00ADD5F8. Registers 0x00AD90C0 with atexit.,0x00ad4540,0x00acf5c0,0x00ad4540
+58738,function,`dynamic initializer for 'GMatrix2D::Identity'',GOG startup slot 0x00ADD5FC. Passes 0x00C3FB38 in ECX to 0x009779B0.,0x00ad4550,0x00acf570,0x00ad4550
+58739,function,`dynamic initializer for 'GRenderer::Cxform::Identity'',GOG startup slot 0x00ADD600. Passes 0x00C3FB50 in ECX to 0x009791D0.,0x00ad4560,0x00acf580,0x00ad4560
+58740,function,`dynamic initializer for 'g_GFxImageFileKeyInterface'',GOG startup slot 0x00ADD604. Registers 0x00AD90D0 with atexit.,0x00ad4570,0x00acf5d0,0x00ad4570
+58741,function,`dynamic initializer for 'UnsetValue'',GOG startup slot 0x00ADD608. Registers 0x00AD9100 with atexit.,0x00ad4580,0x00acf5e0,0x00ad4580
+58742,function,`dynamic initializer for 'GFxRectangle_DefaultParams'',GOG startup slot 0x00ADD60C. Registers 0x00AD9150 with atexit.,0x00ad4590,0x00acf5f0,0x00ad4590
+58743,function,`dynamic initializer for 'GFxRectangle_NanParams'',GOG startup slot 0x00ADD610. Calls GASNumberUtil::NaN 4 times. Registers 0x00AD9180 with atexit.,0x00ad45a0,0x00acf600,0x00ad45a0
+58744,function,`dynamic initializer for 'g_gfxRandomGenerator'',GOG startup slot 0x00ADD614. Passes 0x00C3FBE4 in ECX to 0x009B3B10.,0x00ad4600,0x00acf660,0x00ad4600
+58745,function,`dynamic initializer for 'GASPointDefaults'',GOG startup slot 0x00ADD618. Registers 0x00AD91B0 with atexit.,0x00ad4610,0x00acf670,0x00ad4610
+58746,function,`dynamic initializer for 'GFxPoint_NanParams'',GOG startup slot 0x00ADD61C. Calls GASNumberUtil::NaN 2 times. Registers 0x00AD91E0 with atexit.,0x00ad4620,0x00acf680,0x00ad4620
+58747,function,`dynamic initializer for 'g_gfxGradientImageResourceCreator'',GOG startup slot 0x00ADD620. Registers 0x00AD9210 with atexit.,0x00ad4650,0x00acf6b0,0x00ad4650
+58748,function,`dynamic initializer for 'g_GFxGradientImageResourceKey'',GOG startup slot 0x00ADD624. Registers 0x00AD9220 with atexit.,0x00ad4660,0x00acf6c0,0x00ad4660
+58749,function,OC3Ent::Face::`dynamic initializer for 'gAllocationPolicy'',GOG startup slot 0x00ADD628. Registers the no-op cleanup at 0x00AD9290 immediately before the pool initializer. The policy at 0x00C3FC50 starts zeroed.,0x00ad4670,0x00acf6d0,0x00ad4670
+58750,function,OC3Ent::Face::`dynamic initializer for 'gMemoryPools'',GOG startup slot 0x00ADD62C. Constructs 16 memory pools at 0x00C3FC68 with a 12-byte stride and registers 0x00AD92A0 with atexit.,0x00ad4680,0x00acf6e0,0x00ad4680
+58751,function,`dynamic initializer for 'OC3Ent::Face::FxName::NullName'',GOG startup slot 0x00ADD630. Registers 0x00AD92C0 for the name at 0x00C3FD2C before the name hash table is constructed.,0x00ad46b0,0x00acf710,0x00ad46b0
+58752,function,OC3Ent::Face::`dynamic initializer for 'g_fxNameHashTable'',GOG startup slot 0x00ADD634. Constructs 4096 buckets at 0x00C3FD40 in the hash table at 0x00C3FD30 and registers 0x00AD92D0 with atexit.,0x00ad46c0,0x00acf720,0x00ad46c0
 58753,function,,,0x00ad46f0,0x00acf750,0x00ad46f0
 58754,function,,,0x00ad4710,0x00acf770,0x00ad4710
 58755,function,,,0x00ad4730,,0x00ad4730
@@ -58925,7 +58925,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 58924,function,,,0x00ad5970,0x00ad3430,0x00ad5970
 58925,function,,,0x00ad5980,0x00ad3440,0x00ad5980
 58926,function,,,0x00ad5990,0x00ad3450,0x00ad5990
-58927,function,,,0x00ad59a0,0x00ad3580,0x00ad59a0
+58927,function,`dynamic atexit destructor for 'Graphics::MaterialSemantic::s_idsByName'',Registered by ID 58218. The cleanup loads the semantic ID map and jumps to the WStringMap destructor at 0x00461370 in GOG and Steam and 0x008998C0 in EA.,0x00ad59a0,0x00ad3580,0x00ad59a0
 58928,function,,,0x00ad59b0,0x00ad3550,0x00ad59b0
 58929,function,`dynamic atexit destructor for 'Graphics::MaterialObjectManager::Get::s_instance'',"Get's function-local singleton MaterialObjectManager, built on first call and returned.",0x00ad59c0,0x00ad3560,0x00ad59c0
 58930,function,,,0x00ad59d0,0x00ad3370,0x00ad59d0
@@ -58935,7 +58935,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 58934,function,,,0x00ad5a10,0x00ad3530,0x00ad5a10
 58935,function,,,0x00ad5a20,0x00ad3500,0x00ad5a20
 58936,function,,,0x00ad5a30,0x00ad3510,0x00ad5a30
-58937,function,,,0x00ad5a40,0x00ad3520,0x00ad5a40
+58937,function,`dynamic atexit destructor for 'ECBase::ECDynArray<Multithreading::SynchSafePointer<Graphics::MaterialState>>::s_default'',The cleanup registered by ID 58225 passes the fallback MaterialState handle at ID 100361 to 0x00538F30 in GOG and Steam and 0x007DEC80 in EA.,0x00ad5a40,0x00ad3520,0x00ad5a40
 58938,function,`dynamic atexit destructor for 'Graphics::MaterialStateManager::Get::s_instance'',"Get's function-local singleton MaterialStateManager, built on first call and returned.",0x00ad5a50,0x00ad3540,0x00ad5a50
 58939,function,,,0x00ad5a60,0x00ad34b0,0x00ad5a60
 58940,function,,,0x00ad5a70,0x00ad34c0,0x00ad5a70
@@ -59097,8 +59097,8 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 59096,function,,,0x00ad6490,0x00ad0460,0x00ad6490
 59097,function,,,0x00ad64a0,0x00ad0470,0x00ad64a0
 59098,function,`dynamic atexit destructor for 'g_moduleResourcesMutex'',,0x00ad64b0,0x00ad0480,0x00ad64b0
-59099,function,,,0x00ad64c0,0x00ad0490,0x00ad64c0
-59100,function,,,0x00ad64d0,,0x00ad64d0
+59099,function,`dynamic atexit destructor for 'ECBase::ECDynArray<Resources>::s_default'',Registered by ID 58382. Loads the default Resources element at ID 100894 and jumps to Resources::~Resources at 0x004D5890 in GOG and Steam or 0x008171D0 in EA.,0x00ad64c0,0x00ad0490,0x00ad64c0
+59100,function,`dynamic atexit destructor for 'ECBase::ECDynArray<WStringMap<int> >::s_default'',Registered by ID 58381. Loads ID 100896 and jumps to the folded WStringMap destructor at 0x005B8790 in GOG and Steam. EA has the corresponding destructor at ID 103727.,0x00ad64d0,,0x00ad64d0
 59101,function,`dynamic atexit destructor for 'GUI::InvokeCallbackMessage::GetName::s_name'',,0x00ad64e0,0x00ad04b0,0x00ad64e0
 59102,function,`dynamic atexit destructor for 'GUI::ShowInventoryGUIMessage::GetName::s_name'',,0x00ad64f0,0x00ad04c0,0x00ad64f0
 59103,function,`dynamic atexit destructor for 'GUI::HideInventoryGUIMessage::GetName::s_name'',,0x00ad6500,0x00ad04d0,0x00ad6500
@@ -59205,18 +59205,18 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 59204,function,,,0x00ad6bc0,,0x00ad6bc0
 59205,function,,,0x00ad6bd0,,0x00ad6bd0
 59206,function,,,0x00ad6be0,,0x00ad6be0
-59207,function,,,0x00ad6bf0,0x00ad10c0,0x00ad6bf0
-59208,function,,,0x00ad6c00,0x00ad10d0,0x00ad6c00
-59209,function,,,0x00ad6c10,0x00ad10e0,0x00ad6c10
-59210,function,,,0x00ad6c20,0x00ad10f0,0x00ad6c20
-59211,function,,,0x00ad6c30,0x00ad1100,0x00ad6c30
-59212,function,,,0x00ad6c40,0x00ad1110,0x00ad6c40
+59207,function,`dynamic atexit destructor for 'FloatyLayer::s_statsFloatyPool'',Registered by 0x00AD0990 for the pool at 0x00C344A8. Calls its typed FloatyPool destructor at 0x0063CEA0.,0x00ad6bf0,0x00ad10c0,0x00ad6bf0
+59208,function,`dynamic atexit destructor for 'FloatyLayer::s_messageFloatyPool'',Registered by 0x00AD09B0 for the pool at 0x00C344F0. Calls its typed FloatyPool destructor at 0x0063CF50.,0x00ad6c00,0x00ad10d0,0x00ad6c00
+59209,function,`dynamic atexit destructor for 'FloatyLayer::s_iconFloatyPool'',Registered by 0x00AD09D0 for the pool at 0x00C34538. Calls its typed FloatyPool destructor at 0x0063D000.,0x00ad6c10,0x00ad10e0,0x00ad6c10
+59210,function,`dynamic atexit destructor for 'FloatyLayer::s_actionBarFloatyPool'',Registered by 0x00AD09F0 for the pool at 0x00C34580. Calls its typed FloatyPool destructor at 0x0063D0B0.,0x00ad6c20,0x00ad10f0,0x00ad6c20
+59211,function,`dynamic atexit destructor for 'FloatyLayer::s_offscreenIndicatorFloatyPool'',Registered by 0x00AD0A10 for the pool at 0x00C345C8. Calls its typed FloatyPool destructor at 0x0063D160.,0x00ad6c30,0x00ad1100,0x00ad6c30
+59212,function,`dynamic atexit destructor for 'FloatyLayer::s_debugWorldSpaceTextFloatyPool'',Registered by 0x00AD0A30 for the pool at 0x00C34610. Calls its typed FloatyPool destructor at 0x0063D210.,0x00ad6c40,0x00ad1110,0x00ad6c40
 59213,function,,,0x00ad6c50,,0x00ad6c50
 59214,function,,,0x00ad6c60,,0x00ad6c60
 59215,function,,,0x00ad6c70,,0x00ad6c70
 59216,function,,,0x00ad6c80,,0x00ad6c80
-59217,function,,,0x00ad6c90,0x00ad11d0,0x00ad6c90
-59218,function,,,0x00ad6ca0,0x00ad11e0,0x00ad6ca0
+59217,function,`dynamic atexit destructor for 'GameModeController::s_screenshotPrefix'',Registered by 0x00AD0B10 for the ECString at 0x00C34770.,0x00ad6c90,0x00ad11d0,0x00ad6c90
+59218,function,`dynamic atexit destructor for 'g_screenshotJpgExtension'',Registered by 0x00AD0B30 for the ECString at 0x00C3478C.,0x00ad6ca0,0x00ad11e0,0x00ad6ca0
 59219,function,,,0x00ad6cb0,,0x00ad6cb0
 59220,function,,,0x00ad6cc0,,0x00ad6cc0
 59221,function,,,0x00ad6cd0,,0x00ad6cd0
@@ -59226,7 +59226,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 59225,function,,,0x00ad6d10,0x00ad1190,0x00ad6d10
 59226,function,,,0x00ad6d20,0x00ad11a0,0x00ad6d20
 59227,function,,,0x00ad6d30,0x00ad11b0,0x00ad6d30
-59228,function,,,0x00ad6d40,0x00ad11c0,0x00ad6d40
+59228,function,`dynamic atexit destructor for 'DirtyFlaggable::s_registry'',Registered at GOG 0x00AD0C10. Calls 0x0046C760 on the registry at 0x00C348A4 used by DirtyFlaggable::~DirtyFlaggable at 0x0079804F.,0x00ad6d40,0x00ad11c0,0x00ad6d40
 59229,function,,,0x00ad6d50,,0x00ad6d50
 59230,function,,,0x00ad6d60,,0x00ad6d60
 59231,function,,,0x00ad6d70,,0x00ad6d70
@@ -59278,7 +59278,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 59277,function,,,0x00ad7050,0x00ad15c0,0x00ad7050
 59278,function,,,0x00ad7060,0x00ad15d0,0x00ad7060
 59279,function,,,0x00ad7070,0x00ad15e0,0x00ad7070
-59280,function,,,0x00ad7080,0x00ad15f0,0x00ad7080
+59280,function,`dynamic atexit destructor for 'ECBase::ECDynArray<CScriptEvent::ResourceName>::s_default'',Registered at 0x00AD12F0. Destroys the default ResourceName at 0x00C35388 via the folded string destructor.,0x00ad7080,0x00ad15f0,0x00ad7080
 59281,function,`dynamic atexit destructor for 'CScriptEvent::GetResource::s_emptyString'',Static empty wstring returned by reference when the event's resource list is missing or the index is past its end.,0x00ad7090,0x00ad1600,0x00ad7090
 59282,function,`dynamic atexit destructor for 'CCCreature::s_tintMaskColoursParamName'',Destroys CCCreature::s_tintMaskColoursParamName (0x00C3549C) through 0x004C0DB0 at exit,0x00ad70a0,0x00ad1610,0x00ad70a0
 59283,function,`dynamic atexit destructor for 'CCCreature::s_coarseSelectionActorName'',Destroys CCCreature::s_coarseSelectionActorName (0x00C354B8) through 0x004C0DB0 at exit,0x00ad70b0,0x00ad1620,0x00ad70b0
@@ -59345,18 +59345,18 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 59344,function,`dynamic atexit destructor for 'SetQuickslotMessage::GetName::s_name'',,0x00ad74a0,0x00ad19a0,0x00ad74a0
 59345,function,`dynamic atexit destructor for 'EnableObjectGlowMessage::GetName::s_name'',,0x00ad74b0,0x00ad1020,0x00ad74b0
 59346,function,`dynamic atexit destructor for 'DisableObjectGlowMessage::GetName::s_name'',,0x00ad74c0,0x00ad1030,0x00ad74c0
-59347,function,,,0x00ad74d0,0x00ad19b0,0x00ad74d0
-59348,function,,,0x00ad74e0,0x00ad19c0,0x00ad74e0
-59349,function,,,0x00ad74f0,0x00ad19d0,0x00ad74f0
-59350,function,,,0x00ad7500,0x00ad19e0,0x00ad7500
-59351,function,,,0x00ad7510,0x00ad19f0,0x00ad7510
-59352,function,,,0x00ad7520,0x00ad1a00,0x00ad7520
-59353,function,,,0x00ad7530,0x00ad1a10,0x00ad7530
-59354,function,,,0x00ad7540,0x00ad1a20,0x00ad7540
-59355,function,,,0x00ad7550,0x00ad1a30,0x00ad7550
-59356,function,,,0x00ad7560,0x00ad1a40,0x00ad7560
-59357,function,,,0x00ad7570,0x00ad1a50,0x00ad7570
-59358,function,,,0x00ad7580,0x00ad1a60,0x00ad7580
+59347,function,`dynamic atexit destructor for 'GameModeExplore::s_guiTargetedPlayer'',Registered by 0x00AD1C30 for GameModeExplore::s_guiTargetedPlayer at 0x00C35FF0.,0x00ad74d0,0x00ad19b0,0x00ad74d0
+59348,function,`dynamic atexit destructor for 'GameModeExplore::s_targetRadius'',Registered by 0x00AD1C60 for GameModeExplore::s_targetRadius at 0x00C36000.,0x00ad74e0,0x00ad19c0,0x00ad74e0
+59349,function,`dynamic atexit destructor for 'GameModeExplore::s_crossHairPosX'',Registered by 0x00AD1CB0 for GameModeExplore::s_crossHairPosX at 0x00C36028.,0x00ad74f0,0x00ad19d0,0x00ad74f0
+59350,function,`dynamic atexit destructor for 'GameModeExplore::s_crossHairPosY'',Registered by 0x00AD1CE0 for GameModeExplore::s_crossHairPosY at 0x00C36038.,0x00ad7500,0x00ad19e0,0x00ad7500
+59351,function,`dynamic atexit destructor for 'GameModeExplore::s_pendingTargetId'',Registered by 0x00AD1D10 for GameModeExplore::s_pendingTargetId at 0x00C36048.,0x00ad7510,0x00ad19f0,0x00ad7510
+59352,function,`dynamic atexit destructor for 'GameModeExplore::s_cameraPositionX'',Registered by 0x00AD1D40 for GameModeExplore::s_cameraPositionX at 0x00C36058.,0x00ad7520,0x00ad1a00,0x00ad7520
+59353,function,`dynamic atexit destructor for 'GameModeExplore::s_cameraPositionY'',Registered by 0x00AD1D70 for GameModeExplore::s_cameraPositionY at 0x00C36068.,0x00ad7530,0x00ad1a10,0x00ad7530
+59354,function,`dynamic atexit destructor for 'GameModeExplore::s_cameraOrientationY'',Registered by 0x00AD1DA0 for GameModeExplore::s_cameraOrientationY at 0x00C36078.,0x00ad7540,0x00ad1a20,0x00ad7540
+59355,function,`dynamic atexit destructor for 'GameModeExplore::s_cameraPivotPositionX'',Registered by 0x00AD1DD0 for GameModeExplore::s_cameraPivotPositionX at 0x00C36088.,0x00ad7550,0x00ad1a30,0x00ad7550
+59356,function,`dynamic atexit destructor for 'GameModeExplore::s_cameraPivotPositionY'',Registered by 0x00AD1E00 for GameModeExplore::s_cameraPivotPositionY at 0x00C36098.,0x00ad7560,0x00ad1a40,0x00ad7560
+59357,function,`dynamic atexit destructor for 'GameModeExplore::g_abilityTargeting'',Registered by 0x00AD1C10 for GameModeExplore::g_abilityTargeting at 0x00C35F60.,0x00ad7570,0x00ad1a50,0x00ad7570
+59358,function,`dynamic atexit destructor for 'GameModeExplore::s_dragSelection'',Registered by 0x00AD1C90 for GameModeExplore::s_dragSelection at 0x00C36018.,0x00ad7580,0x00ad1a60,0x00ad7580
 59359,function,,,0x00ad7590,0x00ad1a70,0x00ad7590
 59360,function,,,0x00ad75a0,0x00ad1a80,0x00ad75a0
 59361,function,,,0x00ad75b0,0x00ad1a90,0x00ad75b0
@@ -59425,8 +59425,8 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 59424,function,,,0x00ad79a0,0x00ad20f0,0x00ad79a0
 59425,function,`dynamic atexit destructor for 'SmartData::IndexedPointerMemberLookup<PlotItems*>::GetMemberName::s_name'',Loads the address of the static ECBase::ECString (ID 101886) into ECX and jumps to the destructor at 0x004C0DB0.,0x00ad79b0,0x00ad2100,0x00ad79b0
 59426,function,`dynamic atexit destructor for 'SmartData::IndexedPointerMemberLookup<Backpack*>::GetMemberName::s_name'',Loads the address of the static ECBase::ECString (ID 101884) into ECX and jumps to the destructor at 0x004C0DB0.,0x00ad79c0,0x00ad2110,0x00ad79c0
-59427,function,,,0x00ad79d0,0x00ad2120,0x00ad79d0
-59428,function,,,0x00ad79f0,0x00ad2140,0x00ad79f0
+59427,function,`dynamic atexit destructor for 's_equipmentPartNames'',Registered at 0x00AD1FF0. Destroys 7 elements of size 0x1C at 0x00C36D18 with ECString::~ECString at 0x004C0DB0.,0x00ad79d0,0x00ad2120,0x00ad79d0
+59428,function,`dynamic atexit destructor for 's_headPartNames'',Registered at 0x00AD20C0. Destroys 6 elements of size 0x1C at 0x00C36DE0 with ECString::~ECString at 0x004C0DB0.,0x00ad79f0,0x00ad2140,0x00ad79f0
 59429,function,,,0x00ad7a10,0x00ad2160,0x00ad7a10
 59430,function,`dynamic atexit destructor for 'g_appearanceCache'',,0x00ad7a20,0x00ad2170,0x00ad7a20
 59431,function,`dynamic atexit destructor for 'SmartData::IndexedPointerMemberLookup<ItemRepository*>::GetMemberName::s_name'',Destroys the function-static ECBase::ECString (ID 101905) at exit.,0x00ad7a30,0x00ad2180,0x00ad7a30
@@ -59614,7 +59614,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 59613,function,`dynamic atexit destructor for 'OpenConsoleMessage::GetName::s_name'',,0x00ad85c0,0x00ad10b0,0x00ad85c0
 59614,function,,,0x00ad85d0,0x00ad2350,0x00ad85d0
 59615,function,,,0x00ad85e0,0x00ad2360,0x00ad85e0
-59616,function,,,0x00ad85f0,0x00ad23f0,0x00ad85f0
+59616,function,`dynamic atexit destructor for 'ECBase::ECDynArray<EquipmentSet>::s_default'',Registered at GOG 0x00AD2E30. Calls 0x0080D400 on the default EquipmentSet at 0x00C3897C.,0x00ad85f0,0x00ad23f0,0x00ad85f0
 59617,function,`dynamic atexit destructor for 'SmartData::IndexedPointerMemberLookup<ECBase::ECDynArray<PartyTacticEntry*>>::GetMemberName::s_name'',Static wstring assigned the decimal text of the index parameter on each call and returned as the member name.,0x00ad8600,0x00ad25a0,0x00ad8600
 59618,function,`dynamic atexit destructor for 'DirtyPresetMessage::GetName::s_name'',,0x00ad8610,0x00ad25b0,0x00ad8610
 59619,function,`dynamic atexit destructor for 'LoadPresetMessage::GetName::s_name'',,0x00ad8620,0x00ad25c0,0x00ad8620
@@ -59641,10 +59641,10 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 59640,function,`dynamic atexit destructor for 'SmartData::IndexedPointerMemberLookup<ECBase::ECDynArray<MapTravelPoint*>>::GetMemberName::s_name'',Static wstring assigned the decimal text of the index parameter on each call and returned as the member name.,0x00ad8770,0x00ad2760,0x00ad8770
 59641,function,`dynamic atexit destructor for 'SmartData::IndexedPointerMemberLookup<ECBase::ECDynArray<MapLocation*>>::GetMemberName::s_name'',Static wstring assigned the decimal text of the index parameter on each call and returned as the member name.,0x00ad8780,0x00ad2770,0x00ad8780
 59642,function,`dynamic atexit destructor for 'ECBase::ECDynArray<MapTrail>::s_default'',Calls MapTrail::~MapTrail at GOG 0x0080D700 on the default element at 0x00C38DA0.,0x00ad8790,0x00ad2780,0x00ad8790
-59643,function,,,0x00ad87a0,0x00ad2790,0x00ad87a0
-59644,function,,,0x00ad87b0,0x00ad27a0,0x00ad87b0
-59645,function,,,0x00ad87c0,0x00ad27b0,0x00ad87c0
-59646,function,,,0x00ad87d0,0x00ad27c0,0x00ad87d0
+59643,function,`dynamic atexit destructor for 'ECBase::ECDynArray<EC::Cutscene::Actor::ClipRecord>::s_default'',,0x00ad87a0,0x00ad2790,0x00ad87a0
+59644,function,`dynamic atexit destructor for 'FixedArray<ECBase::ECString>::s_default'',,0x00ad87b0,0x00ad27a0,0x00ad87b0
+59645,function,`dynamic atexit destructor for 'ECBase::ECDynArray<CutscenePlayer::BindRecord>::s_default'',,0x00ad87c0,0x00ad27b0,0x00ad87c0
+59646,function,`dynamic atexit destructor for 's_followerAniHackEntries'',,0x00ad87d0,0x00ad27c0,0x00ad87d0
 59647,function,`dynamic atexit destructor for 'CProjectile::SetWeaponTrailsActive::s_trailObjects'',"Static array of object pointers filled by a virtual call (id 0x15) on the projectile's linked object, walked to set the active bytes of each weapon-trail object; the table's registering function 0x7e7f20 is GetLaunchRotation, the push is in SetWeaponTrailsActive (0x7e7fc0).",0x00ad87e0,0x00ad27d0,0x00ad87e0
 59648,function,`dynamic atexit destructor for 'g_projectileCache'',,0x00ad87f0,0x00ad27e0,0x00ad87f0
 59649,function,`dynamic atexit destructor for 'g_visualEffectCache'',,0x00ad8800,0x00ad27f0,0x00ad8800
@@ -59675,17 +59675,17 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 59674,function,`dynamic atexit destructor for 'Animation::GetNeutralVector4::s_zero'',Static all-zero Vector4 built with fldz and returned by reference as the neutral vector; trivial destructor.,0x00ad8990,0x00ad3ec0,0x00ad8990
 59675,function,,,0x00ad89a0,0x00ad0270,0x00ad89a0
 59676,function,`dynamic atexit destructor for 'Physics::GetGeodesicSphere::s_sphere'',Static GeodesicSphere constructed with 2 (INFERRED: the subdivision level) and returned by reference as the shared sphere mesh.,0x00ad89b0,0x00ad0160,0x00ad89b0
-59677,function,,,0x00ad89c0,0x00ad0170,0x00ad89c0
+59677,function,`dynamic atexit destructor for 'Physics::PhysicsAllocator::Get::s_instance'',"Registered at 0x008192F4, 0x00819478 and 0x0082DC6C for the engine allocator singleton at 0x00C397D8. Stores the NxUserAllocator base vftable.",0x00ad89c0,0x00ad0170,0x00ad89c0
 59678,function,`dynamic atexit destructor for 'Physics::PhysicsManager::Get::s_instance'',,0x00ad89d0,0x00ad0180,0x00ad89d0
-59679,function,,,0x00ad89e0,0x00ad0190,0x00ad89e0
-59680,function,,,0x00ad89f0,0x00ad01a0,0x00ad89f0
-59681,function,,,0x00ad8a00,0x00ad01b0,0x00ad8a00
-59682,function,,,0x00ad8a10,0x00ad01c0,0x00ad8a10
-59683,function,,,0x00ad8a20,0x00ad01d0,0x00ad8a20
-59684,function,,,0x00ad8a30,0x00ad01e0,0x00ad8a30
-59685,function,,,0x00ad8a40,0x00ad01f0,0x00ad8a40
-59686,function,,,0x00ad8a50,0x00ad0200,0x00ad8a50
-59687,function,,,0x00ad8a60,0x00ad0210,0x00ad8a60
+59679,function,`dynamic atexit destructor for 'Physics::PhysicsScene::s_actorPairFiltering'',Registered by 0x00AD3710. Writes the NxUserActorPairFiltering base vftable to the scene filter at 0x00C12810.,0x00ad89e0,0x00ad0190,0x00ad89e0
+59680,function,`dynamic atexit destructor for 'ECBase::ECDynArray<Physics::ShapeUserRecord>::s_default'',Registered by 0x00AD37F0. Passes 0x00C39A70 to the record destructor.,0x00ad89f0,0x00ad01a0,0x00ad89f0
+59681,function,`dynamic atexit destructor for 'ECBase::ECDynArray<Physics::ActorUserRecord>::s_default'',Registered by 0x00AD37D0. Passes 0x00C39A8C to the record destructor.,0x00ad8a00,0x00ad01b0,0x00ad8a00
+59682,function,`dynamic atexit destructor for 'ECBase::ECDynArray<NxGroupsMask>::s_default'',The only empty exit in PhysicsScene. CRT slot 0x00ADD29C registers 0x00AD8A10 before the actor and shape defaults. EA and Steam preserve that order. VC8 emits this pair for the mask default returned by Back at 0x00823A00.,0x00ad8a10,0x00ad01c0,0x00ad8a10
+59683,function,`dynamic atexit destructor for 'Physics::PhysicsScene::s_nxMat34VariableSetPool'',Registered by 0x00AD3720. Passes 0x00C398E8 to the pool destructor.,0x00ad8a20,0x00ad01d0,0x00ad8a20
+59684,function,`dynamic atexit destructor for 'Physics::PhysicsScene::s_nxQuatVariableSetPool'',Registered by 0x00AD3740. Passes 0x00C39A08 to the pool destructor.,0x00ad8a30,0x00ad01e0,0x00ad8a30
+59685,function,`dynamic atexit destructor for 'Physics::PhysicsScene::s_nxVec3VariableSetPool'',Registered by 0x00AD3760. Passes 0x00C39978 to the pool destructor.,0x00ad8a40,0x00ad01f0,0x00ad8a40
+59686,function,`dynamic atexit destructor for 'Physics::PhysicsScene::s_nxUnknown16VariableSetPool'',Registered by 0x00AD3780. Passes 0x00C399C0 to the pool destructor.,0x00ad8a50,0x00ad0200,0x00ad8a50
+59687,function,`dynamic atexit destructor for 'Physics::PhysicsScene::s_nxClothFloatVariableSetPool'',Registered by 0x00AD37A0. Passes 0x00C39930 to the pool destructor.,0x00ad8a60,0x00ad0210,0x00ad8a60
 59688,function,,,0x00ad8a70,0x00ad0220,0x00ad8a70
 59689,function,,,0x00ad8a80,0x00ad00f0,0x00ad8a80
 59690,function,`dynamic atexit destructor for 'Console::Console::PrintAt::s_line'',"Static wstring holding one line of the text, cut at each newline (or the end) and appended to the console's line list.",0x00ad8a90,0x00ad0100,0x00ad8a90
@@ -59705,8 +59705,8 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 59704,function,`dynamic atexit destructor for 'TexManager::TextureManager::Load::s_extensions'',Static array of four wstrings copied from the four image-format extension globals TexManager::GetImageFormat matches against; tried in turn as the suffix when a texture name has no dot.,0x00ad8b80,0x00ad00b0,0x00ad8b80
 59705,function,,,0x00ad8ba0,0x00ad00d0,0x00ad8ba0
 59706,function,,,0x00ad8bb0,0x00ad00e0,0x00ad8bb0
-59707,function,,,0x00ad8bc0,0x00acffe0,0x00ad8bc0
-59708,function,,,0x00ad8bd0,0x00acfff0,0x00ad8bd0
+59707,function,`dynamic atexit destructor for 'FacialAnimation::FacialAnimationManager::s_fxaExtension'',Registered by the GOG initializer at 0x00AD3B20. Destroys the .fxa string at 0x00C39EF0.,0x00ad8bc0,0x00acffe0,0x00ad8bc0
+59708,function,`dynamic atexit destructor for 'FacialAnimation::FacialAnimationManager::s_fxeExtension'',Registered by the GOG initializer at 0x00AD3B40. Destroys the .fxe string at 0x00C39F0C.,0x00ad8bd0,0x00acfff0,0x00ad8bd0
 59709,function,FacialAnimationManager_Instance_atexit,,0x00ad8be0,0x00ad0000,0x00ad8be0
 59710,function,,,0x00ad8bf0,,0x00ad8bf0
 59711,function,`dynamic atexit destructor for 'D3DDriver::D3DGraphicsDriverManager::Get::s_instance'',destroys the graphics driver manager's singleton at exit,0x00ad8c00,0x00acff10,0x00ad8c00
@@ -59737,10 +59737,10 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 59736,function,,,0x00ad8e00,0x00acfd90,0x00ad8e00
 59737,function,,,0x00ad8e10,0x00acfda0,0x00ad8e10
 59738,function,,,0x00ad8e20,0x00acfdb0,0x00ad8e20
-59739,function,,,0x00ad8e30,0x00acfdc0,0x00ad8e30
-59740,function,,,0x00ad8e40,0x00acfdd0,0x00ad8e40
-59741,function,,,0x00ad8e50,0x00acfde0,0x00ad8e50
-59742,function,,,0x00ad8e60,0x00acfdf0,0x00ad8e60
+59739,function,`dynamic atexit destructor for 'g_keyboardKeyTexts'',"Registered at 0x00AD4010. Tail-calls Map<int,LocString>::~Map at 0x00411340 with ECX = 0x00C3B654.",0x00ad8e30,0x00acfdc0,0x00ad8e30
+59740,function,`dynamic atexit destructor for 'g_mouseKeyTexts'',"Registered at 0x00AD4040. Tail-calls Map<int,LocString>::~Map at 0x00411340 with ECX = 0x00C3B68C.",0x00ad8e40,0x00acfdd0,0x00ad8e40
+59741,function,`dynamic atexit destructor for 'g_axisTexts'',"Registered at 0x00AD4070. Tail-calls Map<int,LocString>::~Map at 0x00411340 with ECX = 0x00C3B6C4.",0x00ad8e50,0x00acfde0,0x00ad8e50
+59742,function,`dynamic atexit destructor for 'g_triggerTexts'',"Registered at 0x00AD40A0. Tail-calls Map<int,LocString>::~Map at 0x00411340 with ECX = 0x00C3B6FC.",0x00ad8e60,0x00acfdf0,0x00ad8e60
 59743,function,,,0x00ad8e70,,0x00ad8e70
 59744,function,`dynamic atexit destructor for 'InputNames::Get::s_instance'',,0x00ad8e80,0x00acfe10,0x00ad8e80
 59745,function,,,0x00ad8e90,,0x00ad8e90
@@ -59769,34 +59769,34 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 59768,function,,,0x00ad8ffe,0x00ad3ab4,0x00ad8ffe
 59769,function,,,0x00ad9008,0x00ad3abe,0x00ad9008
 59770,function,,,0x00ad9012,0x00ad3ac8,0x00ad9012
-59771,function,,,0x00ad9020,0x00ad3ae0,0x00ad9020
-59772,function,,,0x00ad9040,0x00ad3b00,0x00ad9040
-59773,function,,,0x00ad9050,0x00ad3b10,0x00ad9050
-59774,function,,,0x00ad9060,0x00ad3b20,0x00ad9060
-59775,function,,,0x00ad9070,0x00ad3b30,0x00ad9070
-59776,function,,,0x00ad9080,0x00ad3b40,0x00ad9080
-59777,function,,,0x00ad9090,0x00ad3b50,0x00ad9090
-59778,function,,,0x00ad90c0,0x00ad3b80,0x00ad90c0
-59779,function,,,0x00ad90d0,0x00ad3b90,0x00ad90d0
-59780,function,,,0x00ad90e0,0x00ad3ba0,0x00ad90e0
-59781,function,,,0x00ad9100,0x00ad3bc0,0x00ad9100
+59771,function,`dynamic atexit destructor for 'g_jpegSystemInstance'',Registered by the GOG initializer at 0x00AD44F0. Cleans the object at 0x00C3FAD8.,0x00ad9020,0x00ad3ae0,0x00ad9020
+59772,function,`dynamic atexit destructor for 'GFxMovieDataDefFileKeyInterface_Instance'',Registered by the GOG initializer at 0x00AD4510. Restores the vtable at 0x00B48EBC on the object at 0x00C17B80.,0x00ad9040,0x00ad3b00,0x00ad9040
+59773,function,`dynamic atexit destructor for 'GFxMovieDefImplKeyInterface_Instance'',Registered by the GOG initializer at 0x00AD4520. Restores the vtable at 0x00B48EBC on the object at 0x00C17B84.,0x00ad9050,0x00ad3b10,0x00ad9050
+59774,function,`dynamic atexit destructor for 'g_gfxFontResourceCreator'',Registered by the GOG initializer at 0x00AD4530. Restores the vtable at 0x00B491C4 on the object at 0x00C17D28.,0x00ad9060,0x00ad3b20,0x00ad9060
+59775,function,`GFxImageFileResourceCreator::CreateImageFileResourceData'::`2'::`dynamic atexit destructor for 'creator'',Local static cleanup referenced at GOG 0x0091E474. Restores the vtable at 0x00B491C4 on the object at 0x00C3FAF0.,0x00ad9070,0x00ad3b30,0x00ad9070
+59776,function,`GFxImageResourceCreator::CreateImageResourceData'::`2'::`dynamic atexit destructor for 'creator'',Local static cleanup referenced at GOG 0x0091E5C4. Restores the vtable at 0x00B491C4 on the object at 0x00C3FAF8.,0x00ad9080,0x00ad3b40,0x00ad9080
+59777,function,`GFxTextureGlyphData::GetTextureGlyph'::`5'::`dynamic atexit destructor for 'dummyTextureGlyph'',Local static cleanup referenced at GOG 0x00960029. Cleans the object at 0x00C3FB04.,0x00ad9090,0x00ad3b50,0x00ad9090
+59778,function,`dynamic atexit destructor for 'g_GFxSystemFontResourceKeyInterface'',Registered by the GOG initializer at 0x00AD4540. Restores the vtable at 0x00B48EBC on the object at 0x00C193A0.,0x00ad90c0,0x00ad3b80,0x00ad90c0
+59779,function,`dynamic atexit destructor for 'g_GFxImageFileKeyInterface'',Registered by the GOG initializer at 0x00AD4570. Restores the vtable at 0x00B48EBC on the object at 0x00C19848.,0x00ad90d0,0x00ad3b90,0x00ad90d0
+59780,function,`GASObject::SetMember'::`2'::`dynamic atexit destructor for 'notsetVal'',Local static cleanup referenced at GOG 0x0099D7EA. Cleans the object at 0x00C3FB84.,0x00ad90e0,0x00ad3ba0,0x00ad90e0
+59781,function,`dynamic atexit destructor for 'UnsetValue'',Registered by the GOG initializer at 0x00AD4580. Cleans the object at 0x00C1A0C0.,0x00ad9100,0x00ad3bc0,0x00ad9100
 59782,function,,,0x00ad9120,0x00ad3be0,0x00ad9120
-59783,function,,,0x00ad9150,0x00ad3c10,0x00ad9150
-59784,function,,,0x00ad9180,0x00ad3c40,0x00ad9180
-59785,function,,,0x00ad91b0,0x00ad3c70,0x00ad91b0
-59786,function,,,0x00ad91e0,0x00ad3ca0,0x00ad91e0
-59787,function,,,0x00ad9210,0x00ad3cd0,0x00ad9210
-59788,function,,,0x00ad9220,0x00ad3ce0,0x00ad9220
-59789,function,,,0x00ad9230,0x00ad3cf0,0x00ad9230
-59790,function,,,0x00ad9240,0x00ad3d00,0x00ad9240
-59791,function,,,0x00ad9250,0x00ad3d10,0x00ad9250
-59792,function,,,0x00ad9260,0x00ad3d20,0x00ad9260
-59793,function,,,0x00ad9270,0x00ad3d30,0x00ad9270
-59794,function,,,0x00ad9280,0x00ad3d40,0x00ad9280
-59795,function,,,0x00ad9290,0x00ad3d50,0x00ad9290
-59796,function,,,0x00ad92a0,0x00ad3d60,0x00ad92a0
-59797,function,,,0x00ad92c0,0x00ad3d80,0x00ad92c0
-59798,function,,,0x00ad92d0,0x00ad3d90,0x00ad92d0
+59783,function,`dynamic atexit destructor for 'GFxRectangle_DefaultParams'',Registered by the GOG initializer at 0x00AD4590. Cleans 4 GASValue elements at 0x00C1A410 in reverse order via DropRefs at 0x00983360.,0x00ad9150,0x00ad3c10,0x00ad9150
+59784,function,`dynamic atexit destructor for 'GFxRectangle_NanParams'',Registered by the GOG initializer at 0x00AD45A0. Cleans 4 GASValue elements at 0x00C3FBA0 in reverse order via DropRefs at 0x00983360.,0x00ad9180,0x00ad3c40,0x00ad9180
+59785,function,`dynamic atexit destructor for 'GASPointDefaults'',Registered by the GOG initializer at 0x00AD4610. Cleans 2 GASValue elements at 0x00C1B470 in reverse order via DropRefs at 0x00983360.,0x00ad91b0,0x00ad3c70,0x00ad91b0
+59786,function,`dynamic atexit destructor for 'GFxPoint_NanParams'',Registered by the GOG initializer at 0x00AD4620. Cleans 2 GASValue elements at 0x00C3FC0C in reverse order via DropRefs at 0x00983360.,0x00ad91e0,0x00ad3ca0,0x00ad91e0
+59787,function,`dynamic atexit destructor for 'g_gfxGradientImageResourceCreator'',Registered by the GOG initializer at 0x00AD4650. Restores the vtable at 0x00B491C4 on the object at 0x00C1B7AC.,0x00ad9210,0x00ad3cd0,0x00ad9210
+59788,function,`dynamic atexit destructor for 'g_GFxGradientImageResourceKey'',Registered by the GOG initializer at 0x00AD4660. Restores the vtable at 0x00B48EBC on the object at 0x00C1B7B0.,0x00ad9220,0x00ad3ce0,0x00ad9220
+59789,function,`GFxVertexArray::GetFormatDesc'::`2'::`dynamic atexit destructor for 'viNone'',Local static cleanup referenced at GOG 0x009E3624. Restores the vtable at 0x00B554C4 on the object at 0x00C3FC44.,0x00ad9230,0x00ad3cf0,0x00ad9230
+59790,function,`GFxVertexArray::AppendVertex'::`7'::`dynamic atexit destructor for 'viNone'',Local static cleanup referenced at GOG 0x009E35E4. Restores the vtable at 0x00B554C4 on the object at 0x00C3FC2C.,0x00ad9240,0x00ad3d00,0x00ad9240
+59791,function,`GFxVertexArray::GetFormatDesc'::`2'::`dynamic atexit destructor for 'viXY16iCF32'',Local static cleanup referenced at GOG 0x009E36C9. Restores the vtable at 0x00B554C4 on the object at 0x00C3FC34.,0x00ad9250,0x00ad3d10,0x00ad9250
+59792,function,`GFxVertexArray::GetFormatDesc'::`2'::`dynamic atexit destructor for 'viXY16iC32'',Local static cleanup referenced at GOG 0x009E369F. Restores the vtable at 0x00B554C4 on the object at 0x00C3FC38.,0x00ad9260,0x00ad3d20,0x00ad9260
+59793,function,`GFxVertexArray::GetFormatDesc'::`2'::`dynamic atexit destructor for 'viXY32f'',Local static cleanup referenced at GOG 0x009E3675. Restores the vtable at 0x00B554C4 on the object at 0x00C3FC3C.,0x00ad9270,0x00ad3d30,0x00ad9270
+59794,function,`GFxVertexArray::GetFormatDesc'::`2'::`dynamic atexit destructor for 'viXY16i'',Local static cleanup referenced at GOG 0x009E364E. Restores the vtable at 0x00B554C4 on the object at 0x00C3FC40.,0x00ad9280,0x00ad3d40,0x00ad9280
+59795,function,OC3Ent::Face::`dynamic atexit destructor for 'gAllocationPolicy'',Registered by the GOG initializer at 0x00AD4670. Empty policy cleanup immediately before the pool cleanup at 0x00AD92A0.,0x00ad9290,0x00ad3d50,0x00ad9290
+59796,function,OC3Ent::Face::`dynamic atexit destructor for 'gMemoryPools'',Registered by the GOG initializer at 0x00AD4680. Destroys 16 memory pools at 0x00C3FC68.,0x00ad92a0,0x00ad3d60,0x00ad92a0
+59797,function,`dynamic atexit destructor for 'OC3Ent::Face::FxName::NullName'',Registered by the GOG initializer at 0x00AD46B0. Calls the FxName destructor at 0x00A09A90 on 0x00C3FD2C.,0x00ad92c0,0x00ad3d80,0x00ad92c0
+59798,function,OC3Ent::Face::`dynamic atexit destructor for 'g_fxNameHashTable'',Registered by the GOG initializer at 0x00AD46C0. Calls the hash table destructor at 0x00A09D00 on 0x00C3FD30.,0x00ad92d0,0x00ad3d90,0x00ad92d0
 59799,function,,,0x00ad92e0,0x00ad3da0,0x00ad92e0
 59800,function,,,0x00ad92f0,0x00ad3db0,0x00ad92f0
 59801,function,,,0x00ad9300,,0x00ad9300
@@ -95228,7 +95228,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 95227,data,,,0x00bf148c,0x00beb48c,0x00bf148c
 95228,data,,,0x00bf1490,0x00beb490,0x00bf1490
 95229,data,,,0x00bf1494,0x00beb494,0x00bf1494
-95230,data,,,0x00bf149c,0x00beb49c,0x00bf149c
+95230,data,eastl::gpEmptyBucketArray,Shared EASTL bucket array. The StateMachine constructor loads it at 0x0042EF92 (EA 0x0042F232). The two entries are null and the all-ones iterator sentinel.,0x00bf149c,0x00beb49c,0x00bf149c
 95231,data,,,0x00bf14a4,0x00beb4a4,0x00bf14a4
 95232,data,,,0x00bf14a8,0x00beb4a8,0x00bf14a8
 95233,data,,,0x00bf14ac,0x00beb4ac,0x00bf14ac
@@ -100327,7 +100327,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 100326,data,Graphics::ParseMaterialCategories::s_buffer,"A wchar_t[512] scratch (0x400 bytes): ParseMaterialCategories 0x004F6B70 copies a category list into it, terminates it (0x004F6B84) and tokenises it with the delimiters at 0x00AF0C98.",0x00c30488,0x00c24650,0x00c30488
 100327,data,Graphics::MaterialSemantic::s_nextInstanceId,Dword: the MaterialSemantic constructor 0x004F6C0B gives each instance the current value (stored at +0x28) and adds 1 (0x004F6C21).,0x00c30888,0x00c24a50,0x00c30888
 100328,data,Graphics::MaterialSemantic::s_nextNameId,"Dword: the next free semantic id; the name-to-id function 0x004F6DA0 (NameToId) looks a name up in s_idsByName and, for a new one, inserts the pair (the address of this dword is the value source, 0x004F6E10) and adds 1 (0x004F6E3C).",0x00c3088c,0x00c24a54,0x00c3088c
-100329,data,Graphics::MaterialSemantic::s_idsByName,,0x00c30890,0x00c24a58,0x00c30890
+100329,data,Graphics::MaterialSemantic::s_idsByName,Inferred WStringMap<unsigned int> with a fallback value of -1. The initializer and cleanup call IDs 5871 and 2604. MaterialSemantic::NameToId passes the address of s_nextNameId to ID 2589 at 0x004F6E1F in GOG and Steam and 0x007F090F in EA. The two Insert instantiations share a body in EA.,0x00c30890,0x00c24a58,0x00c30890
 100330,data,Graphics::MaterialObjectManager::Get::s_instance,The MaterialObjectManager singleton (0x54 bytes) made on the first call of Get 0x004F77C0; destroyed by 0x00AD59C0 through ~MaterialObjectManager 0x004F7730; GetMemoryFootprint adds 0x54 for it (0x004F7032).,0x00c308c0,0x00c245c0,0x00c308c0
 100331,data,Graphics::MaterialObjectManager::Get::s_guard,guard of the singleton,0x00c30914,0x00c24614,0x00c30914
 100332,data,Graphics::MaterialObjectManager::GetDefaultMaterialName::s_defaultMaterialName,,0x00c30918,0x00c24618,0x00c30918
@@ -100357,9 +100357,9 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 100356,data,,,0x00c30a00,0x00c24570,0x00c30a00
 100357,data,Graphics::MaterialStateManager::Get::s_instance,"The MaterialStateManager singleton (0x5F4 bytes, constructor 0x004FCA90) made on the first call of Get 0x004FCBA3; destroyed by 0x00AD5A50 through ~MaterialStateManager 0x004FC310. LoadDefaults 0x004FBC26 clears its tables.",0x00c30a08,0x00c23f38,0x00c30a08
 100358,data,Graphics::MaterialStateManager::Get::s_guard,guard of the singleton,0x00c30ffc,0x00c2452c,0x00c30ffc
-100359,data,"ECBase::ECDynArray<std::pair<int,int>>::s_default","An 8-byte default pair of ints (zeroed at start-up by 0x00ACF120) for an out-of-range element of the {device-state id, value} list MaterialStateManager::LoadDefaults 0x004FBCB8 walks; the id indexes the table at +0x9C (0x004FBCE8). Type INFERRED INFERRED",0x00c31000,0x00c24574,0x00c31000
+100359,data,ECBase::ECDynArray<Graphics::DeviceStatePair>::s_default,Inferred DeviceStatePair of two integers. ID 58226 zeroes the eight bytes. MaterialStateManager::LoadDefaults uses this fallback at 0x004FBCB8 and 0x004FBCD5 in GOG and Steam and 0x007EC938 and 0x007EC955 in EA.,0x00c31000,0x00c24574,0x00c31000
 100360,data,,,0x00c31004,0x00c24578,0x00c31004
-100361,data,ECBase::ECDynArray<Multithreading::SynchSafePointer<Graphics::MaterialState>>::s_default,"Not General::SafePointer: the vector the manager builds is the table's vector<SynchSafePointer<MaterialState>> (resize 0x4fc550 and ctor 0x4fc640 are named for it), 8-byte stride. The table's name std::vector<General::SafePointer>::back for 0x4fbf90 looks like this vector's At (it returns 0xc31008 out of range).",0x00c31008,0x00c2457c,0x00c31008
+100361,data,ECBase::ECDynArray<Multithreading::SynchSafePointer<Graphics::MaterialState>>::s_default,The null MaterialState handle constructed by ID 58225 and released by ID 58937. Back (ID 5983) returns this address on the empty path at 0x004FBFDF in GOG and Steam and 0x007ECC5F in EA.,0x00c31008,0x00c2457c,0x00c31008
 100362,data,s_fileExtension,,0x00c31010,0x00c24584,0x00c31010
 100363,data,,,0x00c31024,0x00c24598,0x00c31024
 100364,data,Graphics::MaterialStateManager::s_defaultStateName,"A std::wstring (0x1C bytes) 'DefaultState.sta' (wide string 0x00AF4024, built by 0x00ACF0E0): the default state file the manager loads; used by Load 0x004FC7D8 and the constructor 0x004FCB1C.",0x00c3102c,0x00c245a0,0x00c3102c
@@ -100442,7 +100442,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 100441,data,ECBase::ECDynArray<unsigned int>::s_default,,0x00c313c0,0x00c1908c,0x00c313c0
 100442,data,,,0x00c313c4,0x00c1ad5c,0x00c313c4
 100443,data,GuiMovie::BindRenderTargetImage::s_nameCounter,"Int counter (4 bytes, 0 in the file); BindRenderTargetImage 0x0051A5D0 loads it, stores value+1 back (0x0051A716-0x0051A734) and formats the old value with the wide format L""%s%d"" (0x00AF5808, call 0x004C3030 at 0x0051A768) after a string from 0x004C3AE0, the name the render-target image gets; a unique-name counter [C for the arithmetic, I for the purpose].",0x00c313c8,0x00c23a38,0x00c313c8
-100444,data,GuiMovie::ProcessAddTokenObserverBatch::s_defaultValue,"Out-of-range slot of a vector of 16-byte values (tag at +0 compared with 4, double at +8), walked three values per 0x30. All four refs are in 0x51a8b0; no named call shows T. Static stands.",0x00c313d0,0x00c23a40,0x00c313d0
+100444,data,ECBase::ECDynArray<GFxValue>::s_default,"The 16-byte default GFxValue for GuiMovie::ProcessAddTokenObserverBatch. Four out-of-range accesses use it in GOG, Steam and EA. The array is filled by GetVariableArray with SA_Value. Each triple holds a numeric ID, a string (type 4) and a numeric delay. The value is at +8.",0x00c313d0,0x00c23a40,0x00c313d0
 100445,data,PushGUIScreenMessage::GetType::s_guard,"Bit 0 guard of GetType's one-time write of PushGUIScreenMessage::s_classInfo.parent; the same bit is tested by InitType, RegisterHandler_PushGUIScreenMessage, which inline the same link. It is also the outer guard of the nested GameMessage link (Messages::GameMessage::s_classInfoParentSet).",0x00c313e0,0x00c1bc70,0x00c313e0
 100446,data,PlayMovieMessage::GetName::s_name,"The function-static string (0x1c bytes, an ECString) GetName builds once from its literal and returns by address; an atexit destructor frees it",0x00c313e4,0x00c23a6c,0x00c313e4
 100447,data,PlayMovieMessage::GetName::s_guard,Bit 0 guard of GetName's function-static string PlayMovieMessage::GetName::s_name; the atexit destructor clears it,0x00c31400,0x00c23a88,0x00c31400
@@ -100750,7 +100750,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 100749,data,,,0x00c32358,0x00c23404,0x00c32358
 100750,data,g_morphBuilderMorExtension,,0x00c3235c,0x00c23408,0x00c3235c
 100751,data,g_morphNameAttribute,,0x00c32378,0x00c23424,0x00c32378
-100752,data,ReadPHYJoint::s_unlimited,"float copied at startup from 0xc14fc8 (+infinity, 0x7f800000): the default value of PHY joint limit fields when absent",0x00c32394,0x00c23820,0x00c32394
+100752,data,s_unlimited,File-scope float in PHYLoader.cpp. CRT initializer 0x00ACFEC0 writes positive infinity here. ReadPHYJoint reads this joint limit default at ten sites.,0x00c32394,0x00c23820,0x00c32394
 100753,data,,,0x00c32398,0x00c1f9c4,0x00c32398
 100754,data,,,0x00c3239c,0x00c23844,0x00c3239c
 100755,data,g_jointLimitInfinity,"Float +infinity copied from the constant at 0x00C14FC8 by dynamic initialiser 0x00ACFED0; ReadXMLJointD6 0x0059A400 loads it as the third value of the limit triples it builds for the D6 joint (0x0059A9CB, 0x0059AD2D, 0x0059ADF5; the joint limit use is INFERRED); ReadXMLJointPulley and ReadXMLJointRevolute read it too (11 references).",0x00c323a0,0x00c23848,0x00c323a0
@@ -100894,7 +100894,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 100893,data,ECBase::ECDynArray<EventListener*>::s_default,"The null slot for an out-of-range index of the EventListener* vectors of module (+0x184), area (+0x3B4) and object (+0x298): the six functions reading it are the three FindEventListener and three RegisterEventListener (4 bytes; was ECDynArray<EventListenerEntry*>, decomp-agent 2026-12-07)",0x00c330e0,0x00c1bb78,0x00c330e0
 100894,data,ECBase::ECDynArray<Resources>::s_default,,0x00c330e4,0x00c1bb7c,0x00c330e4
 100895,data,ECBase::ECDynArray<Gff4::ListReader>::s_default,"The out-of-range element of CCModule's +0x32C array (ReadCifAreaLists, GetAreaRowByTag): the element, or this, is the this of Gff4::ListReader::GetStructElement (0x00604C7F..0x00604C8A, 0x00600DB2..0x00600DBD), so the elements are ListReaders. It was named ECDynArray<Gff4::StructReader>::s_default, an inferred type that the StructReader array's own default (0x00C30240) contradicts (2026-11-24)",0x00c330e8,0x00c1bb80,0x00c330e8
-100896,data,ECBase::ECDynArray<CCModule::AreaRow>::s_default,"0x2c-byte out-of-range element of the module area rows (stride 0x2c, holding strings), constructed by a dynamic initializer; real size 0x2c; element type name (inferred)",0x00c330f8,0x00c1bb90,0x00c330f8
+100896,data,ECBase::ECDynArray<WStringMap<int> >::s_default,Default 0x2C-byte element of CCModule::addInAreaMaps used by GetAreaRowByTag. GOG and Steam initialize it at 0x00AD0460 and destroy it at 0x00AD64D0. EA uses 0x00AC9F50 and 0x00AD04A0. The signed index type is inferred from the CCModule area lookup and retained VC8 specialization.,0x00c330f8,0x00c1bb90,0x00c330f8
 100897,data,ECBase::ECDynArray<CCModule::TagIndexEntry>::s_default,,0x00c33128,0x00c1bbc0,0x00c33128
 100898,data,RotatePaperdollLeftMessage::GetType::s_guard,"Bit 0 guard of GetType's one-time write of RotatePaperdollLeftMessage::s_classInfo.parent; the same bit is tested by InitType, RegisterHandler_RotatePaperdollLeftMessage, which inline the same link.",0x00c331b0,0x00c1bc48,0x00c331b0
 100899,data,RotatePaperdollRightMessage::GetType::s_guard,"Bit 0 guard of GetType's one-time write of RotatePaperdollRightMessage::s_classInfo.parent; the same bit is tested by InitType, RegisterHandler_RotatePaperdollRightMessage, which inline the same link.",0x00c331b4,0x00c1bc4c,0x00c331b4
@@ -101258,7 +101258,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 101257,data,,,0x00c34700,,0x00c34700
 101258,data,,,0x00c34738,,0x00c34738
 101259,data,GameModeController::s_screenshotPrefix,"It was GameModeController::HandleMessage_TakeScreenshotMessage::s_screenshotPrefix (decomp-agent): CRT-startup global ECString initialized at 0x00ADB938->0x00AD0B10 with atexit dtor 0x00AD6C90 and NO function-local static guard in GameModeController::HandleMessage_TakeScreenshotMessage (0x00642050, 2551B, 0 bytes differ) (2026-11-26)",0x00c34770,0x00c1dd00,0x00c34770
-101260,data,,,0x00c3478c,0x00c1dd1c,0x00c3478c
+101260,data,g_screenshotJpgExtension,The .jpg ECString constructed at 0x00AD0B30 and used in both filename formats in GameModeController::HandleMessage(const TakeScreenshotMessage&).,0x00c3478c,0x00c1dd1c,0x00c3478c
 101261,data,,,0x00c34790,0x00c1dd20,0x00c34790
 101262,data,,,0x00c347a4,0x00c1dd34,0x00c347a4
 101263,data,SaveGame::IsSupportedVersion::s_acceptOldBuilds,,0x00c347a8,0x00c1dafc,0x00c347a8
@@ -101406,7 +101406,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 101405,data,CScriptEvent::InitStaticOnce::s_staticInitialized,,0x00c35364,0x00c1e898,0x00c35364
 101406,data,CScriptEvent::GetResource::s_emptyString,"std::wstring (0x1C bytes) built empty under guard 0x00C35384 in CScriptEvent::GetResource (0x0069C0F0) and destroyed by the atexit function 0x00AD7090, whose name is `dynamic atexit destructor for 'CScriptEvent::GetResource::s_emptyString''.",0x00c35368,0x00c1e89c,0x00c35368
 101407,data,CScriptEvent::GetResource::s_guard,function-static guard word for s_emptyString,0x00c35384,0x00c1e8b8,0x00c35384
-101408,data,ECBase::ECDynArray<std::wstring>::s_default,,0x00c35388,0x00c1e8bc,0x00c35388
+101408,data,ECBase::ECDynArray<CScriptEvent::ResourceName>::s_default,The GOG resource-name fallback at 0x0069BDA1 is also used by CScriptEvent::WriteToSave and ReadFromSave. Startup at 0x00AD12F0 and atexit at 0x00AD7080 reference it.,0x00c35388,0x00c1e8bc,0x00c35388
 101409,data,CCCreature::UpdateController::s_noControllerMove,,0x00c353b5,0x00c1e8e5,0x00c353b5
 101410,data,CCCreature::EnterCombat::s_weaponDrawDelayMinMs,,0x00c353b8,0x00c1e8e8,0x00c353b8
 101411,data,,,0x00c353bc,0x00c1e8ec,0x00c353bc
@@ -101481,7 +101481,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 101480,data,SmartData::IndexedPointerMemberLookup<ECBase::ECDynArray<HeroInfo*>>::GetMemberName::s_name,"std::wstring (0x1c) function static: the decimal string of the index, built by ScriptBackend::ForScript_IntToString 0x004c2b10 at 0x006cdadf and returned by SmartData::IndexedPointerMemberLookup<ECBase::ECDynArray<HeroInfo*>>::GetMemberName (ID 15194) as the member's name; constructed on first call by std::wstring::wstring at 0x006cdab3 (under the guard dword of the row beside), destroyed at exit by the atexit stub 0x00ad7210.",0x00c357ec,0x00c1ecd4,0x00c357ec
 101481,data,SmartData::IndexedPointerMemberLookup<ECBase::ECDynArray<HeroInfo*>>::GetMemberName::s_guard,"4-byte (a dword whose bit 0 is the flag) MSVC guard for the function static s_name (ID 101480) of SmartData::IndexedPointerMemberLookup<ECBase::ECDynArray<HeroInfo*>>::GetMemberName: tested at 0x006cdaa5, set at 0x006cdaad on the first call, cleared by the exception funclet 0x00aa4360 if the constructor throws.",0x00c35808,0x00c1ecf0,0x00c35808
 101482,data,ECBase::ECDynArray<SaveLoadProxy::SaveEntry>::s_default,static default SaveEntry (0x50 bytes) for out-of-range access of the hero save list,0x00c35810,0x00c1ecf8,0x00c35810
-101483,data,ClientScriptCommand::RANDOMFLOAT::s_randomSeed,,0x00c35860,0x00c1ed48,0x00c35860
+101483,data,CClientVirtualMachineCommands::RANDOMFLOAT::s_randomSeed,,0x00c35860,0x00c1ed48,0x00c35860
 101484,data,,,0x00c35868,0x00c1ed50,0x00c35868
 101485,data,,,0x00c358a0,0x00c1ed88,0x00c358a0
 101486,data,,,0x00c358d8,0x00c1edc0,0x00c358d8
@@ -102428,7 +102428,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 102427,data,ECBase::ECDynArray<EC::Cutscene::Actor::ActionFrameBufferEffect::Key>::s_default,zero-initialised 0xc-byte empty element for an out-of-range index of the effect's 0xc-byte key vector,0x00c38eec,0x00c21934,0x00c38eec
 102428,data,,,0x00c38ef0,0x00c21938,0x00c38ef0
 102429,data,,,0x00c38ef4,0x00c2193c,0x00c38ef4
-102430,data,g_emptyWString,,0x00c38ef8,0x00c21940,0x00c38ef8
+102430,data,FixedArray<ECBase::ECString>::s_default,Out-of-range element shared by ActionPlayAnimation and VisualEffectEntry. The constructors and indexing sites use 28-byte ECString elements in all three editions.,0x00c38ef8,0x00c21940,0x00c38ef8
 102431,data,CProjectile::SetWeaponTrailsActive::s_trailObjects,"ECDynArray of pointers (0x10 bytes) built under guard 0x00C38F24 in SetWeaponTrailsActive (0x007E7FC0) and destroyed by the atexit function 0x00AD87E0 named for it: filled by the projectile's graphics object (vslot 0x68 with type 0x15, 0x007E8052) with its trail nodes, each given its on-byte at +0x1C0.",0x00c38f14,0x00c21974,0x00c38f14
 102432,data,,,0x00c38f18,0x00c21978,0x00c38f18
 102433,data,,,0x00c38f1c,0x00c2197c,0x00c38f1c
@@ -102604,7 +102604,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 102603,data,ECBase::ECDynArray<Physics::PhysicsNxActorVariableSet_Unknown16*>::s_default,"4-byte null pointer for out-of-range indexes in the Unknown16 pool's pointer array (Release, Grow, ReleaseAll). INFERRED for the element type",0x00c39a68,0x00c1aa78,0x00c39a68
 102604,data,ECBase::ECDynArray<Physics::PhysicsNxClothVariableSet<float>*>::s_default,4-byte null pointer for out-of-range indexes in the cloth-float pool's pointer array. INFERRED for the element type,0x00c39a6c,0x00c1aa7c,0x00c39a6c
 102605,data,ECBase::ECDynArray<Physics::ShapeUserRecord>::s_default,,0x00c39a70,0x00c1aa80,0x00c39a70
-102606,data,,,0x00c39a7c,0x00c1aa8c,0x00c39a7c
+102606,data,ECBase::ECDynArray<NxGroupsMask>::s_default,Returned for the empty array by Back at 0x00823A00 in GOG and Steam and 0x0049B120 in EA.,0x00c39a7c,0x00c1aa8c,0x00c39a7c
 102607,data,ECBase::ECDynArray<Physics::ActorUserRecord>::s_default,,0x00c39a8c,0x00c1aa9c,0x00c39a8c
 102608,data,,,0x00c39a9c,0x00c1aaac,0x00c39a9c
 102609,data,ECBase::ECDynArray<Physics::PhysicsActor*>::s_default,,0x00c39aa8,0x00c1ab38,0x00c39aa8
@@ -102695,7 +102695,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 102694,data,,,0x00c3a0d4,0x00c1915c,0x00c3a0d4
 102695,data,,,0x00c3a0d8,0x00c19160,0x00c3a0d8
 102696,data,ECBase::ECDynArray<D3DDriver::D3DResetable*>::s_default,default null D3DResetable* of the driver's lost-device list,0x00c3a0dc,0x00c19164,0x00c3a0dc
-102697,data,,,0x00c3a0e0,0x00c19178,0x00c3a0e0
+102697,data,ECBase::ECDynArray<D3DDriver::ShaderMember>::s_default,"The 0x1C-byte default descriptor. PackData at GOG/Steam 0x00871690 or EA 0x004775A0 selects it at +0xA2 for an invalid index into ShaderParameter::members. ID 58675 clears its seven dwords at startup. These are its only two absolute references in all three executables.",0x00c3a0e0,0x00c19178,0x00c3a0e0
 102698,data,CD3DEnumeration::Get::s_instance,"The one CD3DEnumeration (0x6C bytes, built by 0x0086D630 on first call under guard 0x00C3A16C; atexit 0x00AD8C10 calls ~CD3DEnumeration 0x0086DEF0), returned by CD3DEnumeration::Get 0x0086DF60.",0x00c3a100,0x00c19198,0x00c3a100
 102699,data,CD3DEnumeration::Get::s_guard,guard word of Get's static instance,0x00c3a16c,0x00c19204,0x00c3a16c
 102700,data,D3DDriver::D3DGraphicsCapabilitiesDriver::Initialize::s_adapterDescription,,0x00c3a170,0x00c19208,0x00c3a170

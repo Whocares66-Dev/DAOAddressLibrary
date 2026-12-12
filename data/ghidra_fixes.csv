@@ -1324,7 +1324,7 @@ address,what,value,why
 0x0058C7B0,signature,"void* __cdecl f(void* first, void* last, void* dest)",0x0058C7B0: ret
 0x0058C820,signature,"void* __cdecl f(void* first, void* last, void* dest)",0x0058C820: ret
 0x0058C850,signature,"bool __thiscall f(void* this, void* meshNode)",__thiscall: 0x0058C850
-0x0058C940,signature,"bool __thiscall f(void* this, void* probeNode)",__thiscall: 0x0058C940
+0x0058C940,signature,"bool __thiscall f(void *this, GraphicsStructures::ObjectNodeLightProbeBlueprint *probeNode)",Both callers at 0x0058CCB3 and 0x00596725 pass the result from slot +0x7C. Only the light probe returns this in that slot. Reads the name length at +0x144 and sends the string at +0x130 to LoadEnvMap.
 0x0058C970,signature,"void* __thiscall f(void* this, void* out, unsigned int index)",__thiscall: 0x0058C970
 0x0058C9A0,signature,"void __cdecl f(void* first, void* last, void* value)",0x0058C9A0: ret
 0x0058C9D0,signature,"void* __thiscall f(void* this, void* out, void* field, void* defaultValue)",__thiscall: 0x0058C9D0 via 0x00880550 and 0x0058C660
@@ -4699,7 +4699,7 @@ address,what,value,why
 0x004E0B30,signature,void __thiscall f(void *this),ecx kept in esi and the two member lists at +4 and +0x14 destroyed (0x004E0B56-0x004E0BCC); plain ret
 0x004EADB0,signature,"float __cdecl f(const Math::Vector4f *vec)","LengthSquared2D reads x and y from the sole argument and returns in ST0. All three callers pass aligned Vector4f differences at GOG/Steam 0x006555DC, 0x007A424D and 0x007AA98F or EA 0x0054153C, 0x0067577D and 0x0067BB2F."
 0x004EB100,signature,"bool __cdecl f(float *point, void *polygon)","plain ret, caller adds esp 8 at 0x74DF6B, al result"
-0x00520660,signature,"void * __thiscall f(void *this, char *text)","ecx = stringstream, ret 4 (0x520660), returns this"
+0x00520660,signature,"void * __thiscall f(void *this, const char *text)","WideStringStream insertion of a narrow string, returning the stream wrapper by reference. GOG 0x0073D3E9 chains the next insertion on EAX."
 0x005B80B0,signature,"bool __thiscall f(void *this, void *projectName, void *groupName, void *propertyName, int *out)","ret 0x10 with ecx read (0x5B80B0), al result"
 0x005CA860,signature,"bool __cdecl f(int table, int row, float *partnerPos, float *partnerOrient, float *outPos, float *outFacing)","six stack args, caller add esp 0x18 at 0x743751, al result"
 0x005CAAF0,signature,bool __cdecl f(int animId),"plain ret, caller add esp 4 at 0x7A43D4"
@@ -4985,7 +4985,7 @@ address,what,value,why
 0x004027E0,signature,"void __thiscall f(void *this, int width, int height, bool fullscreen)","tail-jumps to a slot that returns with ret 0xC, 0x004027E0"
 0x004027F0,signature,bool __thiscall f(void *this),"returns al=1, 0x004027F0-0x00402895; thiscall: the body never reads ecx, but its one caller loads it with EclipseGame::Get's result (0x006534AF mov ecx,eax)"
 0x004028A0,signature,bool __thiscall f(void *this),"callers set ecx=this (EclipseGame::Update 0x00412F3B) though it is unread, returns al"
-0x004028C0,signature,"void __thiscall f(void *this, void *scene)","ret 4 through tail jumps, ecx read at 0x004028CD"
+0x004028C0,signature,"void __thiscall f(void *this, Graphics::ISceneInstance *scene)","The scene pointer or mainScene at +0x4C is passed through graphics virtual slot +0x20. CCArea and Cutscene use the typed member at 0x0067C3CE, 0x007E1736 and 0x007E4215."
 0x004028F0,signature,void * __thiscall f(void *this),callers set ecx = the game (0x005DACAD); returns an address
 0x00402900,signature,void * __thiscall f(void *this),callers set ecx = the game (0x005DACA8 side); returns an address
 0x00402910,signature,unsigned short * __thiscall f(void *this),ecx read at 0x00402910
@@ -5024,7 +5024,7 @@ address,what,value,why
 0x00406180,signature,"void * __cdecl f(void *dest, unsigned int count, void *value)","[ebp+8],[ebp+0xC],[ebp+0x10], plain ret, 0x00406180"
 0x004062D0,signature,void __thiscall f(void *this),"plain ret, ecx to esi"
 0x00406880,signature,void __thiscall f(void *this),"plain ret, ecx to edi"
-0x004068C0,signature,"void __thiscall f(void *this, void *scene)","ret 4 at 0x0040696B, ecx to esi at 0x004068C6"
+0x004068C0,signature,"void __thiscall f(void *this, Graphics::ISceneInstance *scene)","Compares the scene with the typed queue at +0x3C and pops four bytes. The CCArea, GUIPaperdollScene and Cutscene calls use the same pointer type."
 0x00407230,signature,"bool __thiscall f(void *this, unsigned int id)","vftable slot 2, ret 4"
 0x004072F0,signature,"void * __cdecl f(void *map, unsigned int id)",plain ret at 0x0040734C; the caller adds esp 8 at 0x00408250
 0x00407350,signature,"void * __stdcall f(void *unused, unsigned int id)",ret 8 at 0x004073A4
@@ -5252,7 +5252,7 @@ address,what,value,why
 0x00694800,signature,"void __thiscall f(void *this, float dt)",ret 4 at 0x00694873
 0x00694880,signature,"void __thiscall f(void *this, float dt)","ret 4 at 0x00694989, dt added at 0x00694911"
 0x006949A0,signature,void __cdecl f(void),"uses the app global only, tail jmp 0x0060BA80"
-0x006949C0,signature,void __cdecl f(void),"uses the app global only, plain ret"
+0x006949C0,signature,void __thiscall f(void *this),"Mode receiver in ecx at 0x0069269D, 0x006C8FA7 and 0x006DBE46. The body uses the global controller and returns without stack arguments."
 0x00694AE0,signature,void __thiscall f(void *this),plain ret at 0x00694C1D
 0x00694C20,signature,void __thiscall f(void *this),tail jmp 0x00694A60
 0x0069D450,signature,void __thiscall f(void *this),"plain ret at 0x0069D539, ecx to edi at 0x0069D454"
@@ -5724,8 +5724,8 @@ address,what,value,why
 0x0051AB70,signature,"void __thiscall GuiMovie_RemoveTokenObserver(void* this, void* label)",ret 4.
 0x0051ABC0,signature,"void __thiscall GuiMovie_RemoveTokenObserverByID(void* this, unsigned int id)",ret 4.
 0x0051C580,signature,"void __cdecl Gui_Get2DACellAsString(GuiTable *table, ScriptBackend *out, int row, int column)","Plain ret; four stack arguments (0x0051C582 ebx=row, 0x0051C587 esi=table, 0x0051C591 edi=column, [esp+0x18] out).; a void * here is the class DAODecomp's matching definition gives"
-0x0051D200,signature,"unsigned int __thiscall StdString_find(void* this, char* s, unsigned int pos, unsigned int count)",ret 0xC.
-0x0051D2C0,signature,bool __thiscall StdVectorWstring_empty(void* this),Plain ret.
+0x0051D200,signature,"unsigned int __thiscall f(void *this, const char *s, unsigned int pos, unsigned int count)","Pool string find called at 0x0051F76E, ret 0xC."
+0x0051D2C0,signature,bool __thiscall f(void *this),"Vector of 0x1C-byte elements, result in AL."
 0x00524A80,signature,"void* __thiscall ScaleformTokenObserver_ctor(void* this, GuiMovie *movie, std::wstring *label, unsigned int id, std::wstring *tokenPath, std::wstring *extra, float delay)","ret 0x18 (0x00524B0D); read for this batch: Ghidra's param_4 TokenStringObserver* is the token path wstring*; +0x60 movie, +0x64 extra, +0x80 label, +0x9C id.; a void * here is the class DAODecomp's matching definition gives"
 0x00518340,clear,vfunction5,Generic slot label; it is the scalar deleting destructor (slot 4).
 0x005186A0,clear,vfunction3,"Generic slot label; it is slot 2, GetParentClassIdPtr."
@@ -5762,7 +5762,7 @@ address,what,value,why
 0x00523A60,convention,__thiscall,"Vtable slot 73; ret 8, ecx not read."
 0x00523A60,signature,"void __thiscall GUI_GUISystem_PlayGUISound(void* this, int row, void* column)","GUIManager::PlayGUISound(row, column)."
 0x005239B0,signature,"void __thiscall GUI_GUISystem_SetDefaultCursorName(void* this, void* name)",Vtable slot 69; jmp to std::wstring::operator= on this+0x104 (ret 4 there); SetCursor 0x00523960 reads the field.
-0x0051F0D0,convention,__cdecl,"No arguments, plain ret, returns the node."
+0x0051F0D0,convention,__thiscall,GuiCommands::GuiCommands passes the first map in ECX at 0x00521B23 and the second at this+0x14 in ECX at 0x00521B55. The VC8 _Buynode() member does not read this.
 0x00522B70,signature,bool __thiscall GUI_GUIManager_Initialize(void* this),"Plain ret, returns 1 in al."
 0x00522B50,signature,"void* __thiscall GUI_GUIManager_scalar_deleting_dtor(void* this, unsigned int flags)",ret 4.
 0x00523120,signature,"void* __thiscall GUI_ScaleformResourceFile_scalar_deleting_dtor(void* this, unsigned int flags)",ret 4.
@@ -7348,7 +7348,7 @@ address,what,value,why
 0x00698400,signature,void __thiscall f(void *this),0x00698400
 0x00698460,signature,unsigned int __thiscall f(void *this),0x00698460
 0x00698E50,signature,"void __thiscall f(void *this, unsigned char scene)",0x00698E50
-0x00699560,signature,"void __thiscall f(void *this, char freeStorage)",0x00699560
+0x00699560,signature,"void __thiscall f(void *this, bool release)",CCObject and VfxManager call ECDynArray<AnimationEvent*>::DeleteAll with false at GOG 0x0069A6BB and 0x0079EBF5. The release flag is tested as a byte at 0x006995D6. The function returns with ret 4 at 0x0069966A.
 0x00699EB0,signature,"void __thiscall f(void *this, float angle)",0x00699EB0
 0x00699F30,signature,"void __thiscall f(void *this, unsigned int animId)",0x00699F30
 0x00699F60,signature,"void __thiscall f(void *this, float value)",0x00699F60
@@ -8266,7 +8266,7 @@ address,what,value,why
 0x00734170,convention,__thiscall,ecx = the registry from 0x00489BC0 (0x00734327); ret 4.
 0x00734170,signature,"void __thiscall Messages::RegisterText<CharGenSelectLevelupClassMessage>(void * this, void * name)","name is a std::wstring by pointer (+4 data, +0x14 length, +0x18 capacity read at 0x0073419B-0x007341A9)."
 0x007396C0,convention,__thiscall,ecx = the vector (zeroes +4/+8/+0xC); ret 4.
-0x007396C0,signature,"void * __thiscall std::vector<GUI::GUIPaperdoll::SliderEntry>::vector(void * this, uint count)",Returns this; count 0 from the only caller 0x0073A090.
+0x007396C0,signature,"void * __thiscall f(void *this, unsigned int count)",ECBase::ECDynArray<GUI::GUIPaperdoll::SliderEntry> constructor. The call at 0x0073A096 passes a zero count. Its destructor runs at 0x0073A52D.
 0x00737460,signature,"void * __thiscall GUI::AppearanceSlider<float>::AppearanceSlider(void * this, uint group, void * name, float value, bool integral, float min, float max)","ret 0x18; arguments at esp+0x44..0x58 go to +0x58 Group, +0x68 Name, (+0x9C Value, ignored by 0x00735950), +0xE0 Integral, +0xB0 Min, +0xC0 Max; the caller pushes them at 0x00739C07-0x00739C23."
 0x007381D0,signature,"void * __thiscall GUI::AppearanceSliderGroup::AppearanceSliderGroup(void * this, void * name)","ret 4; the TlkString goes to +0x58 Name, +0x8C Enabled = true."
 0x00733CB0,signature,"void * __thiscall GUI::GUILevelUp::GUILevelUp(void * this, const GUILevelUp * src)",The copy constructor; it reads src+0xC0 (0x00733CD9) and passes src to the GUIScene copy constructor 0x0061C9D0; ret 4.
@@ -8519,7 +8519,7 @@ address,what,value,why
 0x00738BD0,signature,"void * __thiscall f(void *this, void *first, unsigned int count, const void *value)","a std::vector member, the vector in ecx at every caller (decomp-agent, 2026-11-22); 0x00738BD0: ret 0xC"
 0x00739070,signature,void __thiscall f(void *this),"0x00739070: ecx to ebx, plain ret"
 0x007390C0,signature,"void * __thiscall f(void *this, void *outIterator, void *dbgA, void *first, void *dbgB, void *last)","0x007390C0: ecx to ebp, ret 0x14"
-0x00739140,signature,"void * __stdcall f(void *first, void *last, void *dest)",0x00739140: ret 0xC
+0x00739140,signature,"void * __thiscall f(void *this, void *first, void *last, void *dest)","VC8 vector<SliderEntry>::_Umove receives this in ECX at 0x007393C0 and 0x0073944A, reads it at 0x00739156 and pops 12 bytes."
 0x00739170,signature,"bool __thiscall f(void *this, const void *other)","0x00739170: push ecx, ret 4"
 0x00739190,signature,void __thiscall f(void *this),0x00739190: bare jmp to a thiscall function
 0x0073AFA0,signature,"void __cdecl f(void *string, unsigned char *out)","0x0073AFA0: plain ret, two stack arguments"
@@ -12086,7 +12086,7 @@ address,what,value,why
 0x0051FE10,signature,"void* __thiscall f(void* this, void* key)",0x0051FE10-0x0051FEE1
 0x0051FEF0,signature,"void* __cdecl f(void* stream, void* text)",plain ret at 0x0052013C
 0x00526670,signature,"void __cdecl f(void* dst, void* src)",ret and argument reads at 0x00526670
-0x005266F0,signature,"void* __stdcall f(void* next, void* prev, void* val)",ret and argument reads at 0x005266F0
+0x005266F0,signature,"void * __thiscall f(void *this, void *next, void *prev, const void *value)",The atlas hash table insert at GOG 0x00526D22 passes its list at +4 in ECX. This _Buynode overload takes three stack arguments and calls _Construct at 0x00526670. Ret 0xC.
 0x00527080,signature,"void __thiscall f(void* this, void* values, unsigned int count)",ret and argument reads at 0x00527080
 0x005287B0,signature,bool __thiscall f(void* this),ret and argument reads at 0x005287B0
 0x00528890,convention,__cdecl,stack args and ret at 0x00528890; wrapper of a library template
@@ -12245,7 +12245,7 @@ address,what,value,why
 0x00480F10,signature,"void * __thiscall f(void *this, void *first, void *last, void *dest)",ret 0xC; ecx is pushed on as the empty allocator argument; forwards to the _Uninit_copy cdecl function
 0x00480F40,signature,"void * __thiscall f(void *this, void *first, void *last, void *dest)",ret 0xC; ecx is pushed on as the empty allocator argument; forwards to the _Uninit_copy cdecl function
 0x00480F70,signature,"void * __thiscall f(void *this, void *first, void *last, void *dest)",ret 0xC; ecx is pushed on as the empty allocator argument; forwards to the _Uninit_copy cdecl function
-0x00480FA0,convention,__thiscall,"jmp to the deque destructor 0x0047C870, which reads ecx"
+0x00480FA0,convention,__thiscall,Jumps to std::deque<unsigned int>::_Tidy at 0x0047C870 with this in ECX.
 0x00481030,signature,"unsigned char __thiscall f(void *this, ECFileAccess::FileAccess *file, const ECBase::ECString *path)","0x00481D72 constructs the path at ESP+0x90 and 0x00481E4C constructs FileAccess at ESP+0x48. The sole caller pushes their addresses in that order at 0x00481E51â€“0x00481E5D, restores ECX at 0x00481E5E and calls at 0x00481E68. 0x00481098 calls FileAccess::Size. The second argument is unused. 0x00481153 ret 8."
 0x00481220,signature,"void __thiscall f(void *this, void *other)","ret 4 (0x00481284), ecx moved to esi at 0x0048122A"
 0x00483BE0,signature,void __thiscall f(void *this),"plain ret, ecx moved to esi at 0x00483BE1"
@@ -12433,7 +12433,7 @@ address,what,value,why
 0x0081CC30,signature,"ECBase::ECString * __thiscall f(Physics::ShapeRef *this, ECBase::ECString *out)",Object::BindEmittersToPhysics and PhysicsActor::FindShapeByName pass a ShapeRef and an ECString output buffer. The method loads the shape at 0x0081CC54 and returns the output pointer on both paths.
 0x0081CCF0,signature,void * __thiscall f(void *this),"ID 22203 Physics::MaterialPrototype::MaterialPrototype: ret and ecx read in daoexe --disasm, two readings reconciled (batch 20)"
 0x0081CDD0,signature,"void __thiscall f(void *this, int value)","ID 22207 Stub::SetDword_0x1C: ret and ecx read in daoexe --disasm, two readings reconciled (batch 20)"
-0x0081CE60,signature,"float * __stdcall f(float *out, NxShape *shape)","0x0081CEBF/0x0081CED4 [shape vtable+0x6c] NxShape::is(2) then 0x0081CEDF slot 0x44 getGlobalPosition, 0x0081CEF8 slot 0xa0 NxBoxShape::getDimensions; 0x0081CFD4 is(3) then 0x0081CFF0 slot 0xb0 NxCapsuleShape::getWorldCapsule; 0x0081D0E0 is(1) then 0x0081D0EB slot 0xa4 NxSphereShape::getWorldSphere"
+0x0081CE60,signature,"Vector3f * __thiscall f(void *this, Vector3f *out, NxShape *shape)","0x005532C1, 0x00553A91, 0x005845B0 and 0x0081EA14 load ECX with a PhysicsActor and pass the output vector and shape. The callee returns the output pointer in EAX and pops eight bytes. 0x0081CEBF/0x0081CED4 [shape vtable+0x6c] NxShape::is(2) then 0x0081CEDF slot 0x44 getGlobalPosition, 0x0081CEF8 slot 0xa0 NxBoxShape::getDimensions; 0x0081CFD4 is(3) then 0x0081CFF0 slot 0xb0 NxCapsuleShape::getWorldCapsule; 0x0081D0E0 is(1) then 0x0081D0EB slot 0xa4 NxSphereShape::getWorldSphere"
 0x00823370,signature,void * __thiscall f(void *this),"ID 22339 std::_Vb_const_iterator::_Getptr: ret and ecx read in daoexe --disasm, two readings reconciled (batch 20)"
 0x008233C0,signature,"void * __thiscall f(void *this, void *out, int n)","ID 22340 std::_Vb_iterator::operator+: ret and ecx read in daoexe --disasm, two readings reconciled (batch 20)"
 0x00823430,signature,"unsigned int * __stdcall f(unsigned int *dst, unsigned int count, const unsigned int *val)","ID 22341 std::fill_n<unsigned int *,unsigned int,unsigned int>: ret and ecx read in daoexe --disasm, two readings reconciled (batch 20)"
@@ -12656,7 +12656,7 @@ address,what,value,why
 0x00564D10,signature,"void* __thiscall f(void* thisVec, void* result, void* whereCont, void* wherePtr, void* value)",read at 0x00564D10 (both readings agree on the arguments)
 0x00564DA0,signature,"void __thiscall f(void* thisVec, void* value)",read at 0x00564DA0 (both readings agree on the arguments)
 0x00564E30,signature,"void* __thiscall f(void* thisVec, unsigned int count)",read at 0x00564E30 (both readings agree on the arguments)
-0x0081D190,signature,"void __stdcall f(NxShape *shape, void *outPoint, void *outNormal)","0x0081D21C/0x0081D231 [shape vtable+0x6c] NxShape::is(2) then 0x0081D23C slot 0x44 getGlobalPosition, 0x0081D255 slot 0xa0 NxBoxShape::getDimensions; 0x0081D5FC is(3) then 0x0081D618 slot 0xb0 NxCapsuleShape::getWorldCapsule; 0x0081D9B0 is(1)"
+0x0081D190,signature,"void __thiscall f(void *this, NxShape *shape, Vector3f *outPoint, Vector3f *outNormal)","0x005532A9, 0x00553A79 and 0x0058459A pass the PhysicsActor in ECX and three pointers on the stack. ECX is unused and the callee pops twelve bytes. 0x0081D21C/0x0081D231 [shape vtable+0x6c] NxShape::is(2) then 0x0081D23C slot 0x44 getGlobalPosition, 0x0081D255 slot 0xa0 NxBoxShape::getDimensions; 0x0081D5FC is(3) then 0x0081D618 slot 0xb0 NxCapsuleShape::getWorldCapsule; 0x0081D9B0 is(1)"
 0x008495B0,signature,"void * __thiscall f(void *this, int cmp0, int cmp1, int cmp2, int cmp3)",ret and arguments read in daoexe --disasm at 0x008495b0
 0x00849650,signature,void __thiscall f(void *this),ret and arguments read in daoexe --disasm at 0x00849650
 0x00849690,signature,"void * __thiscall f(void *this, const void *key)",ret and arguments read in daoexe --disasm at 0x00849690
@@ -12856,7 +12856,7 @@ address,what,value,why
 0x00878070,convention,__thiscall,ret and ecx use read in daoexe --disasm at 0x00878070
 0x00878160,signature,"void * __thiscall f(void *this, int a1, int a2, int a3, int a4)",ret and arguments read in daoexe --disasm at 0x00878160
 0x00878E60,signature,"void * __thiscall f(void *this, int a1, int a2, int a3, int a4, int a5)",ret and arguments read in daoexe --disasm at 0x00878e60
-0x0087A080,signature,"unsigned int __stdcall f(int a1, int a2, int a3, int a4)",ret and arguments read in daoexe --disasm at 0x0087a080
+0x0087A080,signature,"unsigned int __thiscall f(void *this, unsigned int rows, unsigned int columns, unsigned int elements, unsigned int bytes)",ReadMembers saves this from ECX at 0x0087AE7B and reloads it at 0x0087AF12 before the only call at 0x0087AF1D. EA calls at 0x0048215D. The four UINT arguments come from D3DXCONSTANT_DESC. Both returns pop 0x10.
 0x0087A160,convention,__cdecl,ret and ecx use read in daoexe --disasm at 0x0087a160
 0x0087A270,convention,__cdecl,ret and ecx use read in daoexe --disasm at 0x0087a270
 0x0087A370,convention,__cdecl,ret and ecx use read in daoexe --disasm at 0x0087a370
@@ -13111,7 +13111,7 @@ address,what,value,why
 0x00478700,signature,"void __cdecl f(void *first, void *last, void *value)",plain ret (0x00478700)
 0x00478740,signature,"void __cdecl f(void *first, void *last, void *value)",plain ret (0x00478740)
 0x00479620,signature,void __thiscall f(void *this),"ecx in esi (0x0047962C), ends in jmp 0x004794B0 with this"
-0x004796B0,convention,__stdcall,"ret 0x1C (a wstring by value), ecx never read (0x004796B0)"
+0x004796B0,convention,__thiscall,OnlineFeatures::OpenWebPage receives the OnlineFeatures object in ECX from GetOnlineFeatures at all five calls. The by-value ECString occupies 0x1C bytes on the stack.
 0x00479790,signature,void __thiscall f(void *this),"ecx read at 0x00479790, plain ret"
 0x004797B0,signature,"void * __stdcall f(void *left, void *parent, void *right, void *value, unsigned char color)","ebp frame, five arguments at [ebp+8]..[ebp+0x18], ret 0x14, ecx unused (0x00479836)"
 0x00479850,signature,void * __cdecl f(void),"no arguments, plain ret (0x00479850)"
@@ -13777,8 +13777,8 @@ address,what,value,why
 0x0058E340,signature,"void __thiscall f(void* this, unsigned int n)",ret 4
 0x0058E370,signature,"void __thiscall f(void* this, unsigned int n)",ret 4
 0x0058E460,signature,void* __thiscall f(void* this),"constructor, ecx = block"
-0x0058E5D0,signature,"bool __thiscall f(void* this, void* structReader, void* blueprint)","ret 8, ecx + 0x10 = state stack"
-0x0058E6B0,signature,"bool __thiscall f(void* this, void* structReader, void* blueprint)","ret 8; returns true (mov al, 1)"
+0x0058E5D0,signature,"bool __thiscall f(void *this, Gff4::StructReader *structReader, GraphicsStructures::ObjectNodeLightProbeBlueprint *blueprint)",ReadLightProbeBlueprint passes the newly constructed 0x220-byte node. This sets its environment map name at +0x130.
+0x0058E6B0,signature,"bool __thiscall f(void *this, Gff4::StructReader *structReader, GraphicsStructures::ObjectNodeLightProbeBlueprint *blueprint)",ReadLightProbeBlueprint passes the newly constructed 0x220-byte node. This reads its irradiance matrices.
 0x0058E8F0,signature,"bool __thiscall f(void* this, void* structReader, void* node)",ret 8
 0x0058EB90,signature,"bool __thiscall f(void* this, void* structReader, void* unused, void* ageMapVector)",ret 0xC
 0x0058ECE0,signature,"bool __thiscall f(void* this, void* structReader, void* clothBlueprint)","ret size, ecx and argument reads at 0x0058ECE0; callers load ecx where __thiscall"
@@ -14814,7 +14814,7 @@ address,what,value,why
 0x004A5BA0,signature,"void * __thiscall f(void *this, int id)","ecx = DADM, ret 4 (0x004A5BA0-0x004A5C45)"
 0x004A5C50,signature,void __thiscall f(void *this),"ecx = DADM kept in esi, plain ret at 0x004A5DE4"
 0x004A5DF0,signature,"bool __thiscall f(void *this, void *a, void *b, void *c)","ecx = DADM, ret 0xC"
-0x004A5F10,signature,"bool __stdcall f(void *name, int unused)","ret 8, ecx never read 0x004A5F10-0x004A5FCF"
+0x004A5F10,signature,"bool __thiscall f(void *this, const ECBase::ECString *region, const ECBase::ECString *name)",Both calls from ContentManager::ValidatePurchase pass the DADM object in ECX and two string addresses on the stack. GOG 0x004B136D and 0x004B17BF test AL after the call. Ret 8.
 0x004A5FF0,signature,"bool __thiscall f(void *this, void *offer)","ecx = DADM, ret 4"
 0x004A61A0,signature,"int __thiscall f(void *this, int kind, bool onlyUnknown)","ecx = DADM, ret 8"
 0x004A62E0,signature,"void __thiscall f(void *this, unsigned int index)","ecx = array, ret 4"
@@ -14850,7 +14850,7 @@ address,what,value,why
 0x004A8F50,signature,void __thiscall f(void *this),"ecx = DADM kept in esi/ebx, plain ret"
 0x004A8F70,signature,"void __thiscall f(void *this, void *responses)","ecx = DADM, ret 4"
 0x004A9500,signature,"int __stdcall f(void *process, void *counters, unsigned int size)","jmp [0x00ADA330], psapi GetProcessMemoryInfo"
-0x004A9510,signature,void __cdecl f(void),"no ecx read, plain ret"
+0x004A9510,signature,void __thiscall f(void *this),ContentManager::Refresh passes this from ESI at GOG 0x004B0686. The GUI handler passes the content manager from OnlineFeatures +0x6D20 in ECX at 0x004B2954. Plain ret.
 0x004A9550,signature,"void __thiscall f(void *this, int value)",tail jmp to attribute slot 21 with the stack argument 0x004A955F
 0x004AA890,signature,void __cdecl f(void *dateText),"plain ret, caller adds esp 4 at 0x004AB26D"
 0x004AA940,signature,void __thiscall f(void *this),"ecx = ContentManager, tail-jumps vslot 9"
@@ -15516,7 +15516,7 @@ address,what,value,why
 0x007E90B0,signature,"void __thiscall f(void *this, void *position)","REPLACES the row of the same address (int arg1): ret 4 at 0x007E9167 as before; the argument is the pointer UpdateFlying pushes at 0x007E9617..0x007E961E (lea ecx,[esp+0x70], the step's end position), handed to the target's slot 54 at 0x007E9143"
 0x007E9B50,signature,"undefined4 __thiscall f(void* this, void* rgba)",read at 0x007E9B50; ecx use and stack arguments checked in the disassembly
 0x007EBCF0,signature,undefined4 __thiscall f(void* this),read at 0x007EBCF0; ecx use and stack arguments checked in the disassembly
-0x007EC2C0,signature,"undefined4 __thiscall f(void* this, void* creature, void* item, int count)","ret 0xC at 0x007EC4EC; creature, item, count passed to 0x007EBD00"
+0x007EC2C0,signature,"bool __thiscall f(void *this, void *creature, void *item, int count)","Store::SellItem loads creature and item at GOG 0x007EC2FB and 0x007EC304. It passes item, creature and count to Store::WillBuy. The result is set in AL at 0x007EC4BF or 0x007EC4C3 before ret 0xC at 0x007EC4EC."
 0x007ECF00,signature,"undefined4 __thiscall f(void* this, void* creature, void* item, int count)","ret 0xC at 0x007ED207; creature, item, count passed to 0x007EB770"
 0x007ED530,signature,"undefined4 __thiscall f(void* this, void* name)",read at 0x007ED530; ecx use and stack arguments checked in the disassembly
 0x007ED5F0,signature,"undefined4 __thiscall f(void* this, void* name)",read at 0x007ED5F0; ecx use and stack arguments checked in the disassembly
@@ -16663,7 +16663,7 @@ address,what,value,why
 0x00814FA0,signature,"bool __thiscall Animation::ModelAnimationTree::AppendCachedRoot(void* this, void* normalNodes)",ret 4
 0x0081B2C0,convention,__thiscall,returns this+0xFC
 0x0081B2C0,signature,void* __thiscall Physics::MeshShapePrototype::GetMesh(void* this),returns this+0xFC
-0x0081D190,convention,__stdcall,ret 0xC; ecx not read
+0x0081D190,convention,__thiscall,"0x005532A9, 0x00553A79 and 0x0058459A pass the PhysicsActor in ECX and three pointers on the stack. ECX is unused and the callee pops twelve bytes."
 0x008302B0,convention,__thiscall,tail jump to the NxCloth vftable
 0x008302B0,signature,void __thiscall Physics::PhysicsCloth::PutToSleep(void* this),tail jump to the NxCloth vftable
 0x008302C0,convention,__thiscall,plain ret
@@ -16805,7 +16805,7 @@ address,what,value,why
 0x0055B9E0,signature,"void * __thiscall f(void *this, void *owner, void *blueprint)","ret 8, returns this (0x0055BA40)"
 0x0055BA50,signature,"void * __thiscall f(void *this, void **decl, unsigned int *byte_size)","ret 8, eax returned from the driver's Lock (0x0055BB26)"
 0x0055BB30,signature,"void * __thiscall f(void *this, unsigned int *a, unsigned int *byte_size)","ret 8, eax returned from the driver's Lock (0x0055BC09)"
-0x0055BC10,signature,"void __thiscall f(void *this, void *name)","ret 4, ecx = node+0x1AC (0x0055BF99)"
+0x0055BC10,signature,"void __thiscall GraphicsStructures::ObjectNodeMesh::ReplaceMesh(GraphicsStructures::IObjectNodeMesh *this, ECBase::ECString *resourceName)","Slot 7 of the IObjectNodeMesh at ObjectNodeMesh +0x1AC. ReplaceFirstMeshNode calls this slot at 0x005725EE with the resource name. The implementation checks its suffix before loading the replacement."
 0x0055CAC0,signature,void __thiscall f(void *this),"destructor body, plain ret (0x0055CB54)"
 0x0055CB60,signature,void __thiscall f(void *this),plain ret (0x0055CB95)
 0x0055CBA0,signature,void __thiscall f(void *this),plain ret (0x0055CBC2)
@@ -16947,7 +16947,7 @@ address,what,value,why
 0x00562760,convention,__thiscall,ret 0xC at 0x00562a91
 0x00562AA0,signature,void __thiscall GraphicsStructures::SplatObjectVertexPool::~SplatObjectVertexPool(void* this),plain ret 0x00562b37
 0x00562AA0,convention,__thiscall,plain ret 0x00562b37
-0x00562B40,signature,"void* __thiscall GraphicsStructures::SplatObjectVertexPool::AllocateSlot(void* this, unsigned int* outId)",ret 4 at 0x00562c88
+0x00562B40,signature,"GraphicsStructures::SplatVertex * __thiscall f(void *this, unsigned int *outId)",SpawnSplat at 0x00540CC5 uses EAX as the start of the slot in the pool of 0x20-byte SplatVertex elements allocated at 0x00562922. The callee returns with ret 4 at 0x00562C88.
 0x00562B40,convention,__thiscall,ret 4 at 0x00562c88
 0x00562C90,signature,"void __thiscall GraphicsStructures::SplatObjectVertexPool::SetSlotColour(void* this, unsigned int id, unsigned int argb, float frame)",ret 0xC at 0x00562d9f
 0x00562C90,convention,__thiscall,ret 0xC at 0x00562d9f
@@ -17076,9 +17076,9 @@ address,what,value,why
 0x005724A0,signature,"void __thiscall f(void *this, int a, void *s1, void *s2, int b, int c, int d, int e, int f, int g)",0x005724A0 SetFields_0x1C_0x58_0x5C_0x60_0x64_0x68_0x6C
 0x00572510,signature,void __cdecl f(void),0x00572510 Destroy
 0x00572530,signature,"bool __thiscall f(void *this, void *objectIface, int batched)",0x00572530 DestroyObject
-0x00572590,signature,"void * __thiscall f(void *this, int handle)",0x00572590 GetObject
-0x005725B0,signature,"void * __thiscall f(void *this, int handle)",0x005725B0 GetRenderable
-0x005725D0,signature,"void __stdcall f(void *objectIface, void *mesh)",0x005725D0 ReplaceFirstMeshNode
+0x00572590,signature,"GraphicsStructures::Object * __thiscall GraphicsStructures::GraphicsStructuresManager::GetObject(GraphicsStructures::GraphicsStructuresManager *this, ECBase::ECString *handle)","Manager slot 20 forwards the string to FindByName in slot 10 at 0x0057259A. It returns null or subtracts 8 from the IBaseObject pointer to recover the complete Object."
+0x005725B0,signature,"Graphics::IRenderable * __thiscall GraphicsStructures::GraphicsStructuresManager::GetRenderable(GraphicsStructures::GraphicsStructuresManager *this, ECBase::ECString *handle)","Manager slot 21 forwards the string to FindByName in slot 10 at 0x005725BA. It subtracts 8 from the IBaseObject pointer and adds 4 to reach IRenderable, preserving null."
+0x005725D0,signature,"void __thiscall GraphicsStructures::GraphicsStructuresManager::ReplaceFirstMeshNode(GraphicsStructures::GraphicsStructuresManager *this, Graphics::IBaseObject *objectIface, ECBase::ECString *mesh)","CreateObjectDirect pushes the string and Object +8, restores the manager to ECX at 0x0057B531 and calls this member. It dispatches IBaseObject slot 25 then IObjectNodeMesh slot 7. Ret 8."
 0x00572610,signature,"void __thiscall f(void *this, int flag)",0x00572610 SetMaterialGlobalFlag
 0x0057B9A0,signature,"void __thiscall f(void *this, int *a, int *b)",0x0057B9A0 GetMemoryFootprint
 0x0057B9E0,signature,"void * __thiscall f(void *this, unsigned char flags)",0x0057B9E0 `scalar deleting destructor'_thunk4
@@ -17195,7 +17195,7 @@ address,what,value,why
 0x00573740,signature,"void * __cdecl f(void *first, void *last, void *dest)","plain ret, args from the stack, SEH frame"
 0x005737E0,signature,"void * __cdecl f(void *first, void *last, void *dest)","plain ret, args from the stack, SEH frame"
 0x00573880,signature,"void __thiscall f(void *this, void *object, void *block, int a3, int pool)","manager slot 14, ret 0x10"
-0x005738F0,signature,"void * __thiscall f(void *this, void *name)","manager slot 10, ret 4"
+0x005738F0,signature,"Graphics::IBaseObject * __thiscall GraphicsStructures::GraphicsStructuresManager::FindByName(GraphicsStructures::GraphicsStructuresManager *this, ECBase::ECString *name)","Manager slot 10 walks the IBaseObject pointer array at +0x78 under the mutex. It compares the supplied string with the object name through ECString::EqualsNoCase at 0x0057398C."
 0x00573A00,signature,"void __thiscall f(void *this, unsigned int *a, unsigned int *b)","manager slot 1, ret 8"
 0x00573F20,signature,"void * __thiscall f(void *this, unsigned int capacity)",ret 4
 0x00574CB0,signature,void * __thiscall f(void *this),"plain ret, ecx read"
@@ -17354,7 +17354,7 @@ address,what,value,why
 0x00554050,signature,"void* __thiscall GraphicsStructures::PhysicsSpriteParticle::CopyActorFrom(void* this, void* other)",Copies only the actor and scene pointers from another particle and rebinds the actor's user data; used by the array's reallocation (name INFERRED).
 0x00554080,signature,"void __thiscall GraphicsStructures::PhysicsSpriteParticle::CreatePhysicsActor(void* this, void* physicsScene, void* emitter)","Makes the particle a PhysX sphere body: 0.1 m sphere with the emitter's material, type 6 if the emitter splats else 1, created at the particle's position and velocity with the emitter's gravity."
 0x00554220,signature,"void __thiscall GraphicsStructures::PhysicsSpriteParticle::UpdateFromPhysics(void* this, void* updateContext, void* emitterParams, float dt)",Per frame: adds the emitter's acceleration to the actor as a force (mode 5) and copies the actor's pose translation into the particle's position.
-0x00554280,signature,"void __thiscall GraphicsStructures::PhysicsSpriteParticle::OnContact(void* this, void* contactPoint, void* contactNormal)","A splat-capable particle's contact response: marks it hit, lays it flat on the surface facing the normal, moves it 1 cm off the surface and releases its actor."
+0x00554280,signature,"void __thiscall f(void *this, const NxVec3 &contactPoint, const NxVec3 &contactNormal)",EmitterManager::BeginUpdate at 0x0046E1EE passes the point and normal of a contact record as two addresses. OnContact reads the three float coordinates of each and writes the particle.
 0x00554430,signature,void* __thiscall Graphics::LockedRect::LockedRect(void* this),"Zeroes a two-dword {bits pointer, pitch} pair (name INFERRED)."
 0x00554440,signature,void __thiscall Graphics::TextureInternal::RegisterTextureMemory(void* this),Asks the texture for its byte size through the +4 interface and adds it to the running texture-memory total (name INFERRED).
 0x00554470,signature,void __thiscall Graphics::TextureInternal::LockMutex(void* this),Creates the texture's mutex on first use and locks it with an infinite wait (name INFERRED).
@@ -18273,7 +18273,7 @@ address,what,value,why
 0x00A5CCC0,signature,"bool __thiscall f(void *this, void *orientation)",ret 4
 0x00A5CD00,signature,"void * __thiscall f(void *this, void *outQuat)","ret 4, returns the out pointer"
 0x00A5CD50,signature,"bool __thiscall f(void *this, Math::Vector4f *position)",ret 4; a void * here is the class DAODecomp's matching definition gives
-0x00A5CDF0,signature,"bool __thiscall f(void *this, void *position3)",ret 4
+0x00A5CDF0,signature,"bool __thiscall f(void *this, const Math::Vector4f *position)",AnimBase::SetPosition reads the aligned 16-byte input with movaps at 0x00A5CE52. Calls at GOG 0x007E8217 and 0x007E9A43 pass Math::Vector4f positions. Ret 4.
 0x00A5D2B0,convention,__thiscall,"ret, ecx = AnimBase read at once (0x00A5D2B0); jumped to from EC::Cutscene::Actor::ResetModelAnimation"
 0x00A5D360,signature,"bool __thiscall f(void *this, bool deleteEmitter, bool cancelFade)","ret 8; al = result of the face player stop (0x00A5D398 and bl,1)"
 0x00A5D9B0,signature,"void * __thiscall f(void *this, void *outPosition)","ret 4, returns the out pointer"
@@ -18310,8 +18310,8 @@ address,what,value,why
 0x005426E0,signature,"void* __thiscall GraphicsStructures::Object::FindRootNodeByName(void* this, const void* name)",ret 4 at 0x005426EE; this is the Object base
 0x00542720,signature,"void __thiscall GraphicsStructures::Object::SetPhysicsObject(void* this, Physics::PhysicsObject *physicsObject)",ret 4 at 0x0054276D and the tail jump at 0x00542769 reaches a ret 4; a void * here is the class DAODecomp's matching definition gives
 0x00542770,signature,void* __thiscall GraphicsStructures::Object::DetachPhysicsObject(void* this),plain ret at 0x0054277E and 0x005427AE; returns the old body in eax; this is the Object base
-0x005427B0,signature,"bool __thiscall GraphicsStructures::Object::AttachToObjectNodeByHandle(void* this, unsigned int handle, const void* nodeName)",ret 8 at 0x005427EC and 0x00542805; this is the Object+8 interface
-0x00542810,signature,"bool __thiscall GraphicsStructures::Object::DetachFromObjectNodeByHandle(void* this, unsigned int handle, const void* nodeName)",ret 8 at 0x0054282D and 0x00542850; this is the Object+8 interface
+0x005427B0,signature,"bool __thiscall GraphicsStructures::Object::AttachToObjectNodeByHandle(Graphics::IBaseObject *this, ECBase::ECString *handle, const ECBase::ECString *nodeName)","IBaseObject slot 59 calls GraphicsStructures::GetManager at 0x005427B4, then manager slot 20 at 0x005427C5 with the string handle. Ret 8."
+0x00542810,signature,"bool __thiscall GraphicsStructures::Object::DetachFromObjectNodeByHandle(Graphics::IBaseObject *this, ECBase::ECString *handle, const ECBase::ECString *nodeName)","IBaseObject slot 61 passes the handle to GraphicsStructuresManager slot 20 at 0x00542824, then the node name to FindNodeByName. Ret 8."
 0x005428B0,signature,void __thiscall GraphicsStructures::Object::SetKinematic(void* this),plain ret at 0x005428C6; tail jump to the physics body's slot; this is the Object+8 interface
 0x005428D0,signature,void __thiscall GraphicsStructures::Object::SetDynamic(void* this),plain ret at 0x005428E6; tail jump; this is the Object+8 interface
 0x005428F0,signature,"void __thiscall GraphicsStructures::Object::AddGroupsMaskBits(void* this, unsigned int bits)",ret 4 at 0x00542911; this is the Object+0xC interface
@@ -18345,7 +18345,7 @@ address,what,value,why
 0x00543440,signature,"void* __thiscall GraphicsStructures::Object::GetModelNameCopy(void* this, void* outName)",ret 4 at 0x00543465; this is the Object base
 0x00543470,signature,"void __thiscall GraphicsStructures::Object::SetPlace(void* this, const void* place)",ret 4 at 0x00543581; this is the Object+8 interface
 0x00543590,signature,"void __thiscall GraphicsStructures::Object::SetPlaceXYZ(void* this, const float* xyz)",ret 4 at 0x005435C3; this is the Object+8 interface
-0x00542860,signature,"bool __thiscall GraphicsStructures::Object::AttachEmitterTargetToObjectNode(void* this, void* ownNodeName, int targetObjectId, void* targetNodeName)",ret 0xC at 0x005428AB
+0x00542860,signature,"bool __thiscall GraphicsStructures::Object::AttachEmitterTargetToObjectNode(Graphics::IBaseObject *this, const ECBase::ECString *emitterNodeName, ECBase::ECString *targetHandle, const ECBase::ECString *targetNodeName)","IBaseObject slot 66 passes targetHandle to GraphicsStructuresManager slot 20 at 0x00542875 and targetNodeName to FindNodeByName. Ret 0xC."
 0x00413310,signature,"int __thiscall f(void *this, float step)",Task slot 2 Execute: ret 4 for the float RunInline passes (0x00401C70).
 0x004BE610,signature,"bool __thiscall f(void *this, Multithreading::Task *waiter, Multithreading::Task *task)",ret 8; ecx is the ThreadManager (0x004BE62C reads [ecx+eax*4+0x24]).; a void * here is the class DAODecomp's matching definition gives
 0x004C2770,signature,"void * __thiscall f(void *this, long value, const wchar_t *format)",ret 8; the %ld twin.
@@ -18397,7 +18397,7 @@ address,what,value,why
 0x00545830,signature,"void __thiscall GraphicsStructures::Object::ShowBoundsBox(void* this, bool show, void* scene)",read at 0x00545844 g_graphics slot 9
 0x005459E0,signature,"void __thiscall GraphicsStructures::Object::SetTextureVariant(void* this, const void* variantName)","read at 0x005459e9 lea esi,[edi+0x158]"
 0x00545A90,signature,"void __thiscall GraphicsStructures::Object::SetLightmapOnMeshNodes(void* this, void* textures, const void* offsetScale, const wchar_t* meshName)",read at 0x00545ad2 sete (name empty)
-0x00545C90,signature,void* __thiscall GraphicsStructures::Object::GetSingleMeshInterface(void* this),"read at 0x00545cde cmp eax,1"
+0x00545C90,signature,"GraphicsStructures::IObjectNodeMesh * __thiscall GraphicsStructures::Object::GetSingleMeshInterface(Graphics::IBaseObject *this)","IBaseObject slot 25 subtracts 0x180 from the sole renderable node of kind 1 at 0x00545CEA, then returns ObjectNodeMesh +0x1AC at 0x00545D06. ReplaceFirstMeshNode calls slot 7 on that interface."
 0x00545D20,signature,"bool __thiscall GraphicsStructures::Object::HasNodeOfKind(void* this, int kind)",read at 0x00545d66 call [edx+0x1c]
 0x00545D90,signature,"void* __thiscall GraphicsStructures::Object::FindRenderableNodeByName(void* this, const void* name)",read at 0x00545dd6 call [edx+0x10]
 0x00545E30,signature,void __thiscall GraphicsStructures::Object::BakeStatic(void* this),read at 0x00545e45 test eax
@@ -18471,7 +18471,7 @@ address,what,value,why
 0x0054F720,signature,"void __thiscall GraphicsStructures::Object::GetOrientation(void* this, float* out)",ret 4 at 0x0054F747; this is the Object+4 interface; out is four floats
 0x0054F760,signature,unsigned char __thiscall GraphicsStructures::Object::GetByte_0xEF(void* this),plain ret at 0x0054F766; this is the Object base
 0x0054F770,signature,void* __thiscall GraphicsStructures::Object::AsSimulatable(void* this),plain ret at 0x0054F77A and 0x0054F77D; this is the Object+8 interface
-0x0054F780,signature,void* __thiscall GraphicsStructures::Object::AsRenderable(void* this),plain ret at 0x0054F78A and 0x0054F78D; this is the Object+8 interface
+0x0054F780,signature,"Graphics::IRenderable * __thiscall GraphicsStructures::Object::AsRenderable(Graphics::IBaseObject *this)","IBaseObject slots 22 and 23 share this body. Object +8 converts to the IRenderable at Object +4 via lea eax,[ecx-4] at 0x0054F787. Nonconst slot 23 shown."
 0x0054F790,signature,void* __thiscall GraphicsStructures::Object::AsAnimatable(void* this),plain ret at 0x0054F793; this is the Object+8 interface
 0x0054F7A0,signature,void* __thiscall GraphicsStructures::Object::AsFaceAnimatable(void* this),plain ret at 0x0054F7AA and 0x0054F7AD; this is the Object+8 interface
 0x0054F7B0,signature,float __thiscall Stub::GetFloat_0x5C(void* this),plain ret at 0x0054F7B3; float result in st(0)
@@ -18573,7 +18573,7 @@ address,what,value,why
 0x0054EB20,signature,"bool __thiscall GraphicsStructures::Object::SetMorph(void* this, void* morphPointer, int unused)",ret 8 at 0x0054EC99; this is Object+8; the second argument is only passed on to the nodes
 0x0054ECA0,signature,bool __thiscall GraphicsStructures::Object::ClearMorph(void* this),plain ret at 0x0054ED14 and 0x0054EE3E; this is Object+8
 0x0054EE40,signature,"bool __thiscall GraphicsStructures::Object::AddMorphTargets(void* this, const void* name, const void* preset)",ret 8 at 0x0054F225; this is Object+8; al set to 1 at 0x0054F210
-0x0040AE60,signature,"void* __thiscall EclipseGame::CreateScene(void* this, bool createGuiScene, bool arg2)",ret 8 at 0x0040AFD3; ecx saved to edi at 0x0040AE87; returns the scene instance (ebp)
+0x0040AE60,signature,"Graphics::ISceneInstance * __thiscall EclipseGame::CreateScene(void *this, bool createGuiScene, bool arg2)",The member passes the scene to push_back at 0x0040AFB9 and returns it in EAX at 0x0040AFBE. The two bool arguments are on the stack. Returns with ret 8.
 0x004D29A0,signature,"void* __thiscall std::basic_istream<wchar_t,std::char_traits<wchar_t>>::get(void* this, wchar_t* ch)",ret 4 at 0x004D29BB; returns this
 0x004D33C0,signature,Math::Matrix4x4f * __cdecl Math::Matrix4x4f::GetZero(void),The static getter returns 0x00C2BF60 in eax at 0x004D33E2. On first use 0x004D33DD calls 0x004D3360 to copy 16 dwords from 0x00AF0DF8. Plain ret at 0x004D33E7. DAODecomp matches all 40 bytes.
 0x004D3940,signature,"void __cdecl Math::Matrix4x4f::FromQuaternion(void* out, const float* quaternion)","plain ret at 0x004D3A53; out [esp+0x24], quaternion [esp+0x28] after sub esp,0x20"
@@ -19149,7 +19149,8 @@ address,what,value,why
 0x004EAC60,signature,void * __thiscall f(void *this),proven by DAODecomp: its definition `InputStringDataStream::InputStringDataStream() : InputStringDataStream_data(3)` (member) compiles to this function's bytes; ret plain read in the code
 0x004EAE30,signature,"float * __cdecl f(float *out, float angle)",Vector3::FromAngle loads out into eax at 0x004EAE65 and writes its three components. It returns that pointer at 0x004EAE7E. InCone2D calls it at 0x004EB438 and 0x004EB487 and reads [eax] immediately after both calls. DAODecomp matches all 79 bytes.
 0x004EB010,signature,"int __cdecl f(Vec4f *a, Vec4f *b, float r)","proven by DAODecomp: its definition `int Geometry::PointWithinRadius2D(const Vec4f* a, const Vec4f* b, float r)` (static) compiles to this function's bytes; ret plain read in the code"
-0x004EB340,signature,"int __cdecl f(Vec4f *a, float ra, Vec4f *b, float rb)","proven by DAODecomp: its definition `int Geometry::WithinRadius2D(const Vec4f* a, float ra, const Vec4f* b, float rb)` (static) compiles to this function's bytes; ret plain read in the code"
+0x004EB340,signature,"int __cdecl Geometry::WithinRadius2D(const Math::Vector4f *a, float ra, const Math::Vector4f *b, float rb)","The two aligned vector inputs are loaded at 0x004EB34F and 0x004EB352. The result is 0 or 1 in EAX. InCone2D passes the same point and origin to this function at 0x004EB3F9."
+0x004EB3B0,signature,"bool __cdecl Geometry::InCone2D(const Math::Vector4f *point, float radius, const Math::Vector4f *origin, const Math::Vector4f *facing, float angle, float reach)","All three calls (0x00671173, 0x00710D13 and 0x00710EEA) pass CCObject +0x120, its personal space from slot 39, the origin, the direction, the angle and the reach. MarkAimedArea supplies CursorTarget +0x20 as the origin and negates the direction at +0x30. All callers clean up 24 bytes and use AL. The VC8 definition differs only in the placement of two argument loads."
 0x004EBB50,signature,int __thiscall f(void *this),proven by DAODecomp: its definition `int Multithreading::AtomicInt::PostDecrement()` (member) compiles to this function's bytes; ret plain read in the code
 0x004EDC90,signature,"void * __cdecl f(void *stream, int *value)","proven by DAODecomp: its definition `void* StreamReadInt2(std::basic_istream<wchar_t, std::char_traits<wchar_t> >* stream, int* value)` (free) compiles to this function's bytes; ret plain read in the code"
 0x004EDCC0,signature,"void * __cdecl f(void *stream, int *values)","proven by DAODecomp: its definition `void* StreamReadInt4(std::basic_istream<wchar_t, std::char_traits<wchar_t> >* stream, int* values)` (free) compiles to this function's bytes; ret plain read in the code"
@@ -19980,7 +19981,7 @@ address,what,value,why
 0x00838580,signature,"bool __thiscall f(void *this, float *extents)",proven by DAODecomp: its definition `bool PhysicsControllerBox::SetExtents(float* extents)` (member) compiles to this function's bytes; ret 0x4 read in the code
 0x008385F0,signature,"void __thiscall f(void *this, int trigger)",proven by DAODecomp: its definition `void Physics::PhysicsControllerCapsule::SetTrigger(int trigger)` (virtual) compiles to this function's bytes; ret 0x4 read in the code
 0x00838DC0,signature,void * __thiscall f(void *this),proven by DAODecomp: its definition `Physics::PhysicsTriggerReport::PhysicsTriggerReport()` (member) compiles to this function's bytes; ret plain read in the code
-0x00838DE0,signature,"void * __thiscall f(void *this, int p)",proven by DAODecomp: its definition `Physics::PhysicsTrigger::PhysicsTrigger(int p)` (member) compiles to this function's bytes; ret 0x4 read in the code
+0x00838DE0,signature,"void * __thiscall f(void *this, void *actor)",PhysicsScene::CreateTrigger calls CreateActor at 0x00821B16 and passes the returned PhysicsActor pointer to this constructor at 0x00821B1E. The constructor stores it at this+4 and returns with ret 4 at 0x00838DEF.
 0x00838E00,signature,void __thiscall f(void *this),proven by DAODecomp: its definition `Physics::PhysicsTrigger::~PhysicsTrigger()` (virtual) compiles to this function's bytes; ret plain read in the code
 0x00838E90,signature,"Physics::PhysicsTrigger * __thiscall f(void *this, unsigned char flags)",proven by DAODecomp: its definition `Physics::PhysicsTrigger* Physics::PhysicsTrigger::ScalarDelete(unsigned char flags)` (member) compiles to this function's bytes; ret 0x4 read in the code
 0x008398A0,signature,"void __thiscall f(void *this, unsigned int mask)",proven by DAODecomp: its definition `void Physics::PhysicsObject::SetGroupsMask(unsigned int mask)` (member) compiles to this function's bytes; ret 0x4 read in the code
@@ -21115,7 +21116,7 @@ address,what,value,why
 0x007CB790,signature,"bool __thiscall f(void *this, unsigned int *idx, void *circle, float radius)","proven by DAODecomp: its definition `bool MeleeRing::PlaceCoveredByCircle(unsigned int* idx, void* circle, float radius)` (member) compiles to this function's bytes; ret 0xC read in the code"
 0x007DA820,signature,"void * __thiscall f(void *this, Gff4::StructReader *reader, void *actor)","proven by DAODecomp: its definition `EC::Cutscene::Actor::ActionHeadtracking::ActionHeadtracking(Gff4::StructReader* reader, void* actor)` (member) compiles to this function's bytes; ret 0x8 read in the code"
 0x007E7120,signature,"Math::Vector4f * __thiscall f(void *this, Math::Vector4f *out)",proven by DAODecomp: its definition `Math::Vector4f* CProjectile::GetDestination(Math::Vector4f* out)` (member) compiles to this function's bytes; ret 0x4 read in the code
-0x007EBD00,signature,"int __thiscall f(void *this, void *item, int unused, int arg3)","proven by DAODecomp: its definition `int Store::WillBuy(void* item, int unused, int arg3)` (member) compiles to this function's bytes; ret 0xC read in the code"
+0x007EBD00,signature,"bool __thiscall f(void *this, void *item, void *creature, int count)","Store::SellItem passes count in EBP, creature in EAX and item in ESI with pushes at GOG 0x007EC326..0x007EC328. It tests AL at 0x007EC32E. The typed WillBuy member matches 175 bytes, including ret 0xC."
 0x007EE680,signature,"void __thiscall f(void *this, float param_1)",proven by DAODecomp: its definition `void CameraControllerBase::OnZoomChanged(float param_1)` (virtual) compiles to this function's bytes; ret 0x4 read in the code
 0x007F0210,signature,"unsigned int __thiscall f(void *this, unsigned int lineIndex)",proven by DAODecomp: its definition `unsigned int Conversation::LineSpeaker(unsigned int lineIndex)` (member) compiles to this function's bytes; ret 0x4 read in the code
 0x007F02F0,signature,"unsigned int __thiscall f(void *this, unsigned int index)",proven by DAODecomp: its definition `unsigned int Conversation::LineListener(unsigned int index)` (member) compiles to this function's bytes; ret 0x4 read in the code
@@ -21148,7 +21149,7 @@ address,what,value,why
 0x00836E80,signature,Physics::JointPrototype * __thiscall f(void *this),proven by DAODecomp: its definition `Physics::JointPrototype* Physics::PointInPlaneJointPrototype::Clone()` (virtual) compiles to this function's bytes; ret plain read in the code
 0x00836F30,signature,Physics::JointPrototype * __thiscall f(void *this),proven by DAODecomp: its definition `JointPrototype* PointOnLineJointPrototype::Clone()` (virtual) compiles to this function's bytes; ret plain read in the code
 0x00836FE0,signature,Physics::JointPrototype * __thiscall f(void *this),proven by DAODecomp: its definition `JointPrototype* PrismaticJointPrototype::Clone()` (virtual) compiles to this function's bytes; ret plain read in the code
-0x008377B0,signature,"Math::Vector4f * __cdecl f(void *dst, void *src)","proven by DAODecomp: its definition `Math::Vector4f* Math::Vector4f::Copy(Math::Vector4f* __restrict dst, const Math::Vector4f* __restrict src)` (static) compiles to this function's bytes; ret plain read in the code"
+0x008377B0,signature,"void * __cdecl f(void *out, const void *mask)",Physics::ToNxGroupsMask returns NxGroupsMask by value. The caller at 0x00830BFB supplies a hidden result buffer and a mask initialized from ClothDescription::groupsMaskBits. The callee copies four dwords and returns the result pointer in EAX.
 0x00838240,signature,"void __thiscall f(void *this, float *p, unsigned int a2, float a3, unsigned char *a4, float a5, unsigned int *a6)","proven by DAODecomp: its definition `void Physics::PhysicsControllerCapsule::Move(float* p, unsigned int a2, float a3, unsigned char* a4, float a5, unsigned int* a6)` (member) compiles to this function's bytes; ret 0x18 read in the code"
 0x00838C50,signature,void __thiscall f(void *this),proven by DAODecomp: its definition `void Physics::PhysicsNxActorVariableSet<NxMat34>::Apply()` (member) compiles to this function's bytes; ret plain read in the code
 0x0084BFA0,signature,"void * __cdecl f(int *header, int a2, int a3, int a4)","proven by DAODecomp: its definition `void* TexManager::MakeTexture(int* header, int a2, int a3, int a4)` (static) compiles to this function's bytes; ret plain read in the code"
@@ -21670,8 +21671,8 @@ address,what,value,why
 0x006BC4B0,signature,"void __thiscall f(void *this, float oldHealth, bool playEffects)","proven by DAODecomp: its definition `void CCCreature::OnHealthChanged(float oldHealth, bool playEffects)` (member) compiles to this function's bytes; ret 0x8 read in the code"
 0x006BE330,signature,"bool __thiscall f(void *this, EquipMessage *msg)",proven by DAODecomp: its definition `bool CCCreature::HandleMessage_EquipItemMessage(EquipMessage* msg)` (member) compiles to this function's bytes; ret 0x4 read in the code
 0x006D15E0,signature,"bool __thiscall f(void *this, int message)",proven by DAODecomp: its definition `bool SaveLoadProxy::HandleMessage_ResumeGameMessage(int message)` (member) compiles to this function's bytes; ret 0x4 read in the code
-0x006D67A0,signature,"int __stdcall f(int id, int nArgs)","proven by DAODecomp: its definition `int ClientScriptCommand::SETOBJECTACTIVE(int id, int nArgs)` (member) compiles to this function's bytes; ret 0x8 read in the code"
-0x006DA1F0,signature,"int __stdcall f(int a, int paramCount)","proven by DAODecomp: its definition `int __stdcall CClientVirtualMachineCommands::AddCommand(int a, int paramCount)` (static) compiles to this function's bytes; ret 0x8 read in the code"
+0x006D67A0,signature,"int __thiscall f(void *this, int id, int nArgs)",SETOBJECTACTIVE is the typed two-argument member at command slot 95. The immediate at 0x006DB8A3 installs it. ExecuteCommand restores this in ECX at 0x006D27BA and calls through EDX at 0x006D27BC.
+0x006DA1F0,signature,"int __thiscall f(void *this, int commandId, int paramCount)",AddCommand is the typed two-argument member at command slot 114. The immediate at 0x006DB989 installs it. ExecuteCommand restores this in ECX at 0x006D27BA and calls through EDX at 0x006D27BC.
 0x006FC480,signature,"bool __thiscall f(void *this, PlotActionMessage *msg)",proven by DAODecomp: its definition `bool ArmyControl::HandleMessage_UsePlotActionMessage(PlotActionMessage* msg)` (member) compiles to this function's bytes; ret 0x4 read in the code
 0x006FECA0,signature,"int __cdecl f(Gff4::Template *param_1, Gff4::RootedFile *param_2)","proven by DAODecomp: its definition `int CAmbientDialogManager::DefineSaveStruct(Gff4::Template* param_1, Gff4::RootedFile* param_2)` (static) compiles to this function's bytes; ret plain read in the code"
 0x007000A0,signature,void __cdecl f(void),proven by DAODecomp: its definition `void ScriptBackend::ForScript_OpenFadeMap()` (member) compiles to this function's bytes; ret plain read in the code
@@ -22287,7 +22288,6 @@ address,what,value,why
 0x004D9E70,convention,__thiscall,"Gff4::File::StructTypesMatch (5135): Library row is a free function (signature row: bool __stdcall f(void *fileA, unsigned int typeA, void *fileB, unsigned int typeB)); its body never reads ecx (ret 16), yet every call site loads ecx wit"
 0x004DA870,convention,__thiscall,"Gff4::File::TranslateStructType (5152): Library row is a free function (signature row: bool __stdcall f(void *srcFile, unsigned int typeWord, void *dstFile, unsigned int *out)); its body never reads ecx (ret 16), yet every call site loads e"
 0x004DA8E0,convention,__thiscall,"Gff4::File::GetTypeLayout (5153): Library row is a free function (signature row: bool __stdcall f(void *file, unsigned int typeWord, unsigned int count, unsigned int offset, unsigned int *outSize, unsigned int *outPadded, unsigned int"
-0x005725D0,convention,__thiscall,"GraphicsStructures::GraphicsStructuresManager::ReplaceFirstMeshNode (8760): Library row is a free function (signature row: void __stdcall f(void *objectIface, void *mesh)); its body never reads ecx (ret 8), yet every call site loads ecx with the calling member's own this righ"
 0x00402100,convention,__thiscall,"EclipseGame::LoadCoreRimFiles (69): Library row is a free function (signature row: void __cdecl f(void)); its body never reads ecx (ret 0), yet every call site loads ecx with the calling member's own this right before the call (callers:"
 0x005D4550,convention,__thiscall,"CClientExoApp::BuildModulePath (10464): Library row is a free function (signature row: void* __stdcall f(void* out, void* name, unsigned char forWrite)); its body never reads ecx (ret 12), yet every call site loads ecx with the calling memb"
 0x006454D0,convention,__thiscall,"SaveGame::HasPcV40Header (12670): Library row is a free function (signature row: bool __stdcall f(const void *data, unsigned int size)); its body never reads ecx (ret 8), yet every call site loads ecx with the calling member's own thi"
