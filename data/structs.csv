@@ -1735,7 +1735,7 @@ D3DDriver::D3DGraphicsCapabilitiesDriver,0x20,0x4,D3DDriver::D3DGraphicsDriver*,
 D3DDriver::D3DGraphicsCapabilitiesDriver,0x28,0x130,D3DCAPS9,caps,0x0086E157 rep movsd 0x4c dwords from the argument to [ebp+0x28]
 D3DDriver::D3DGraphicsCapabilitiesDriverManager,0x0,0x8,struct,sizeof,0x008653D5 push 8 before operator new 0x00413660 in D3DDriver::D3DGraphicsDriverManager::Initialize (0x008653C0)
 D3DDriver::D3DGraphicsCapabilitiesDriverManager,0x0,0x4,void*,vftable,"0x008653E6 mov dword [eax],0xB2DAD8"
-D3DDriver::D3DGraphicsCapabilitiesDriverManager,0x4,0x4,void*,direct3D9,"0x008653EC mov [eax+4],ecx with ecx = [esi+0x2C], the IDirect3D9 that Direct3DCreate9 (0x0090A338 called at 0x008653C5) returned; no method of the class reads it (its two slots are the deleting destructor and Stub::ReturnTrue)"
+D3DDriver::D3DGraphicsCapabilitiesDriverManager,0x4,0x4,IDirect3D9*,direct3D9,"0x008653EC mov [eax+4],ecx with ecx = [esi+0x2C], the IDirect3D9 that Direct3DCreate9 (0x0090A338 called at 0x008653C5) returned; no method of the class reads it (its two slots are the deleting destructor and Stub::ReturnTrue)"
 D3DDriver::D3DGraphicsDriver,0x4,0xCC,int[51],renderStateValueTable,"0x00868EB4 mov eax,[ecx+eax*4+4] (translation of a value index); filled by 0x00868210 (e.g. 0x008682AB [ecx+8]=1); cleared by 0x008681B0 rep stosd 0x33"
 D3DDriver::D3DGraphicsDriver,0xD0,0x2C,int[11],samplerStateValueTable,"0x00868F33 mov eax,[ecx+eax*4+0xd0]; filled by 0x00868210 (0x00868356 [ecx+0xd0]=1 ... 0x00868378 [ecx+0xf4]=6, 0x00868285 [ecx+0xf8]=7)"
 D3DDriver::D3DGraphicsDriver,0xFC,0x4,D3DDriver::D3DGraphicsCapabilitiesDriver*,capsDriver,"0x0086BC63 mov [ebp+0xfc],eax (object allocated with push 0x15c at 0x0086BC35, constructor 0x00867FB0); 0x00868390 passes it as ecx to Initialize"
@@ -1761,7 +1761,7 @@ D3DDriver::D3DGraphicsDriver,0x735C,0x1,bool,inScene,"0x0086874D mov [esi+0x735C
 D3DDriver::D3DGraphicsDriver,0x7360,0x4,int,textureLoadWidth,"0x00869227 read for the next texture load (a negative value becomes -2, D3DX_DEFAULT_NONPOW2); 0x0086B4E8 mov [ecx+0x7360],eax (slot 47); initialised -1 at 0x0086BB46"
 D3DDriver::D3DGraphicsDriver,0x7364,0x4,int,textureLoadHeight,"0x00869238 read for the next texture load (a negative value becomes -2, D3DX_DEFAULT_NONPOW2); 0x0086B4EE mov [ecx+0x7364],edx (slot 47); initialised -1 at 0x0086BB4C"
 D3DDriver::D3DGraphicsDriver,0x736C,0x4,D3DDriver::D3DUmbraRenderer*,umbraRenderer,"0x00869D1A mov [esi+0x736C],eax (slot 89 makes it on first use, 0x00869CED push 0x70); freed by slot 90 at 0x00869D55"
-D3DDriver::D3DGraphicsDriverManager,0x2C,0x4,void*,direct3D9,"0x008653C5 call 0x0090A338 with 0x20 (Direct3DCreate9); 0x008653CC mov [esi+0x2C],eax; released at 0x00865398"
+D3DDriver::D3DGraphicsDriverManager,0x2C,0x4,IDirect3D9*,direct3D9,"0x008653C5 call 0x0090A338 with 0x20 (Direct3DCreate9); 0x008653CC mov [esi+0x2C],eax; Shutdown loads it at 0x00865398 and calls Release at 0x008653A1"
 D3DDriver::D3DGraphicsDriverManager,0x30,0x4,D3DDriver::D3DGraphicsCapabilitiesDriverManager*,capabilitiesManager,"0x008653EF mov [esi+0x30],eax (8-byte object, vftable 0xB2DAD8, d3d pointer at +4); deleted in Shutdown 0x0086537A"
 D3DDriver::D3DGraphicsDriverManager,0x34,0x1,bool,initialized,"0x008653F4 mov [esi+0x34],al in Initialize; 0x00867E8A cmp byte [0xC3A054],0 tests it on the global manager 0x00C3A020"
 D3DDriver::D3DGraphicsDriverManager,0x38,0x4,void*,enumeration,"0x00865B10 mov [edi+0x38],eax in GetEnumeration: the CD3DEnumeration (adapter list at +0x5C, begin +0x60, end +0x64, read at 0x00867953)"

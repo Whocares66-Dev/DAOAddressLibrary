@@ -1317,7 +1317,7 @@ address,what,value,why
 0x0058C600,signature,"unsigned short __cdecl f(unsigned char* base, int offset)",__cdecl: 0x0058C600 four instructions
 0x0058C610,signature,"void* __cdecl f(void* first, void* last, void* dest)",0x0058C610: ret
 0x0058C660,signature,"void* __cdecl f(void* out, unsigned char* base, int offset)","__cdecl: 0x0058C660 calls 0x0058C320 (rep movsd 0x10 dwords, offset -1 test)"
-0x0058C680,signature,"void __cdecl f(void* out, unsigned char* base, int offset)","__cdecl: 0x0058C680 reads [ecx+edx+0..0xC], writes [eax+0..0xC]"
+0x0058C680,signature,"Math::VectorUA4f * __cdecl f(Math::VectorUA4f *out, const char *base, int offset)","CopyVector4At (9255). GOG and Steam 0x0058C688 load the first argument into EAX. Four dword copies fill out+0/4/8/12 from base+offset and return with EAX unchanged. EA 0x0070D400 has the same 41 bytes. VectorUA4f inferred from the unaligned GFF4 vector storage and nine callers of 9280."
 0x0058C6B0,signature,"void* __cdecl f(void* first, void* last, void* dest)",0x0058C6B0: ret
 0x0058C700,signature,"void* __cdecl f(void* first, void* last, void* dest)",0x0058C700: ret
 0x0058C760,signature,"void __cdecl f(void* first, void* last, void* value)",0x0058C760: ret
@@ -1329,20 +1329,20 @@ address,what,value,why
 0x0058C9A0,signature,"void __cdecl f(void* first, void* last, void* value)",0x0058C9A0: ret
 0x0058C9D0,signature,"void* __thiscall f(void* this, void* out, void* field, void* defaultValue)",__thiscall: 0x0058C9D0 via 0x00880550 and 0x0058C660
 0x0058CA50,signature,"void __cdecl f(void* dest, unsigned int count, void* value)",0x0058CA50: ret
-0x0058CA80,signature,"void* __cdecl f(void* out, unsigned char* base, int offset)",__cdecl: 0x0058CA80 calls 0x0058C680
+0x0058CA80,signature,"Math::VectorUA4f * __cdecl f(Math::VectorUA4f *out, const char *base, int offset)","ReadVector4At (9267). Calls 9255 at GOG and Steam 0x0058CA90 or EA 0x0070D4D0 with all three arguments, restores out from ESI to EAX and returns with plain ret. VectorUA4f inferred as for 9255."
 0x0058CAA0,convention,__cdecl,0x0058CAA0 calls the copy constructor 0x0058C230 with a try level
 0x0058CB09,convention,__cdecl,"0x0058CB09 calls std::wstring::~wstring in a loop, then _CxxThrowException 0x008E1202(0,0)"
 0x0058CB40,signature,"bool __stdcall f(void* reader, void* node)",__stdcall: 0x0058CB40 push 0x179F
 0x0058CBD0,signature,"bool __thiscall f(void* this, GraphicsStructures::ObjectNodeBlueprint *node)",parameter node: VisitNodeChildren reads the ECDynArray<ObjectNodeBlueprint*> at node+0xFC and recurses with its elements (0x0058CDCD); ObjectNodeBlueprint's table 0x00AF9F04 has the 0x30..0xA0 slots it calls
 0x0058CDF0,signature,"void* __cdecl f(void* first, void* last, void* dest)",0x0058CDF0: ret
-0x0058CE20,signature,"void* __thiscall f(void* this, void* out, void* field, void* defaultValue)",__thiscall: 0x0058CE20 via 0x00880550 and 0x0058CA80
+0x0058CE20,signature,"Math::VectorUA4f * __thiscall f(void *this, Math::VectorUA4f *out, Gff4::Field *field, const float *defaultValue)","StructReader::ReadVector4 (9273). Field+8 supplies the offset for 9267 via GOG and Steam 0x0058CE4F or EA 0x0070D54F. Null field copies 16 bytes from defaultValue. Returns out in EAX, ret 12. Unaligned vector and float fallback inferred from the nine color sites of 9280."
 0x0058CE90,signature,"void* __cdecl f(void* first, void* last, void* dest)",0x0058CE90: ret
 0x0058CEC0,convention,__cdecl,0x0058CEC0 loop with 0x0058C230
 0x0058CF2B,convention,__cdecl,0x0058CF2B std::wstring::~wstring loop then 0x008E1202
 0x0058CF60,signature,"bool __stdcall f(void* reader, void* node)",__stdcall: 0x0058CF60 push 0x17A0
 0x0058CFB0,signature,"bool __stdcall f(void* reader, void* node)",__stdcall: 0x0058CFB0 push 0x1886
 0x0058D020,signature,"void* __thiscall f(void *this, void* dest, unsigned int count, void* value)","a std::vector member, the vector in ecx at every caller (decomp-agent, 2026-11-22); 0x0058D020: ret 0xc"
-0x0058D060,signature,"void* __thiscall f(void* this, void* out, unsigned int fieldId, void* defaultValue)","__thiscall: 0x0058D060 calls 0x004D54D0, 0x004D5230 then 0x0058CE20"
+0x0058D060,signature,"Math::VectorUA4f * __thiscall f(void *this, Math::VectorUA4f *out, unsigned int fieldId, const float *defaultValue)","StructReader::ReadVector4ById (9280). Six MMH and three area-light color reads in each edition. Calls 9273 after FindFieldById at GOG and Steam 0x0058D08C or EA 0x0070D72C. Returns out in EAX, ret 12. VectorUA4f and four-float fallback inferred from the nine callers and dword copies."
 0x0058D0A0,signature,"bool __stdcall f(void* reader, void* element)","__stdcall: 0x0058D0A0 pushes 0x1798, 0x1799, 0x179A, 0x179B"
 0x0058D180,signature,"void* __thiscall f(void* this, void* out, void* cont1, void* first, void* cont2, void* last)",0x0058D180: ret 0x14
 0x0058D1E0,signature,void* __thiscall f(void* this),0x0058D1E0: ret
@@ -1736,7 +1736,7 @@ address,what,value,why
 0x005B5B80,signature,"void __thiscall f(void* this, void* attributeList)","ret 4, ecx this; 0x005B5B80"
 0x005B5BF0,signature,"void* __thiscall f(void* this, const wchar_t* name, void* attributeList)","ret 8, ecx this, returns the child; 0x005B5BF0"
 0x005BB040,signature,bool __thiscall f(void* this),"plain ret, ecx manager, bool in al; 0x005BB040"
-0x005CAA60,signature,"bool __thiscall f(void* this, const unsigned int* key)","ret 4, ecx this; 0x005CAA60"
+0x005CAA60,signature,"bool __thiscall f(void* this, const int* key)",GdaTables::GetAnimName passes s_animNameById and the animation ID at 0x005CB754. Checks the nonempty table for this key. The same map takes integer keys and ECString values at 0x005CB360.
 0x005D8290,signature,void __thiscall f(void* this),"plain ret, ecx this; 0x005D8290"
 0x005D8320,signature,"void* __thiscall f(void* this, unsigned int flags)","ret 4, ecx this; 0x005D8320"
 0x005DAEB0,signature,void* __thiscall f(void* this),"plain ret, ecx this, returns this; 0x005DAEB0"
@@ -4696,7 +4696,7 @@ address,what,value,why
 0x004D4D40,signature,"void * __cdecl f(void *stream, float *vec)","cdecl, two stack args and the caller's add esp 8 at 0x746FDD; returns arg1"
 0x004D6760,signature,"unsigned int __thiscall f(void *this, unsigned int id, void *obj)","ecx = WorldDatabase, two stack args, ret 8 (0x4D6760; AddObject 0xA580E0 pushes id and object)"
 0x004E0B30,signature,void __thiscall f(void *this),ecx kept in esi and the two member lists at +4 and +0x14 destroyed (0x004E0B56-0x004E0BCC); plain ret
-0x004EADB0,signature,float __cdecl f(float *vec),"plain ret, caller adds esp 4 at 0x7A424D, result in st0"
+0x004EADB0,signature,"float __cdecl f(const Math::Vector4f *vec)","LengthSquared2D reads x and y from the sole argument and returns in ST0. All three callers pass aligned Vector4f differences at GOG/Steam 0x006555DC, 0x007A424D and 0x007AA98F or EA 0x0054153C, 0x0067577D and 0x0067BB2F."
 0x004EB100,signature,"bool __cdecl f(float *point, void *polygon)","plain ret, caller adds esp 8 at 0x74DF6B, al result"
 0x00520660,signature,"void * __thiscall f(void *this, char *text)","ecx = stringstream, ret 4 (0x520660), returns this"
 0x005B80B0,signature,"bool __thiscall f(void *this, void *projectName, void *groupName, void *propertyName, int *out)","ret 0x10 with ecx read (0x5B80B0), al result"
@@ -4790,7 +4790,7 @@ address,what,value,why
 0x00679C80,signature,void * __thiscall f(void *this),"constructor, returns this, plain ret"
 0x00679D20,signature,"void __thiscall f(void *this, float dt)","vtable slot 3, ret 4 (0x00679E9D), dt at [esp+0x4C] 0x00679DBD"
 0x00679EA0,signature,"void __thiscall f(void *this, void *projectile, void *arg)",ret 8; the second argument at [esp+0x28] is not written before it reaches the task (0x00679F52) or StartProjectile (0x00679F83)
-0x00679FB0,signature,float __cdecl f(float *v),"plain ret, pointer at [ebp+8], result in ST0"
+0x00679FB0,signature,"float __cdecl f(const Math::Vector4f *v)","Length2D receives HandleCreaturesInTheWay's direction vector at GOG/Steam 0x007A3855 and EA 0x00674D85. It reads x and y through the first stack argument and returns in ST0."
 0x0067AB40,signature,"int __thiscall f(void *this, void *effect)","ret 4, slot 15 of SEffectsHolder, returns the slot 16 result (0x0067ABD9)"
 0x0067C700,signature,"bool __cdecl f(Combat *obj, float *point, unsigned int ignoreId)","plain ret, three stack args (0x0067C701-0x0067C71F); a void * here is the class DAODecomp's matching definition gives"
 0x0067D0F0,signature,"void __thiscall f(void *this, void *creature)","ret 4, ecx = CCArea ([ecx+0x584] root)"
@@ -7364,7 +7364,7 @@ address,what,value,why
 0x0069BC60,signature,"int __thiscall f(void *this, void *resGff, unsigned int structId)","""0x0069BC60 (ret 8, strings """"EventType"""", """"Creator"""", """"Target"""")"
 0x0069BCD0,signature,"int __thiscall f(void *this, void *resGff, unsigned int structId)",0x0069BCD0 (ret 8)
 0x0069BD60,signature,"void * __thiscall f(void *this, unsigned int index)",0x0069BD60 (/0x1C by 0x92492493)
-0x0069BDB0,signature,"unsigned int __thiscall f(void *this, unsigned int index)",0x0069BDB0
+0x0069BDB0,signature,"CGameEffect * __thiscall f(void *this, unsigned int index)",ID 14249: attached effect pointer used by GETCURRENTEFFECT and SETISCURRENTEFFECTVALID
 0x0069BDE0,signature,"void * __thiscall f(void *this, void *out, int index)","0x0069BDE0 (0x004D9DB0, 0x004DAB10, 0x004784F0)"
 0x0069BE50,signature,"void __thiscall f(void *this, int index, void *str)",0x0069BE50
 0x0069BEA0,signature,"void __cdecl f(void *first, void *last, void *value)",0x0069BEA0
@@ -10504,7 +10504,8 @@ address,what,value,why
 0x007C39C0,signature,"void __thiscall f(void *this, int w0, int w1, int w2, int w3, int w4, int w5, int w6, int w7, int w8, int w9)","0x007c39c0: CCWayPoint::SetMapNoteLocString, convention and arguments read at the entry and the ret"
 0x007C4970,signature,unsigned char __cdecl f(void *object),"0x007c4970: Lod::IsModelLevelAtMost2OrNull, convention and arguments read at the entry and the ret"
 0x007C4990,signature,unsigned char __cdecl f(void *object),"0x007c4990: Lod::IsModelLevelAtMost2, convention and arguments read at the entry and the ret"
-0x007C4A10,signature,float __cdecl f(void *position),"0x007c4a10: GameModes::DistanceToFocus2D, convention and arguments read at the entry and the ret"
+0x0076EC30,signature,"Math::Vector4f * __thiscall f(void *this, Math::Vector4f *out)","GetFocus, CameraControllerExplore slot 12. Sole reference at GOG/Steam 0x00B1D984 or EA 0x00B07544. Copies xyz from this+0x70 through this+0x78, leaves w untouched, returns the caller buffer in EAX with ret 4. Caller-owned Vector4f inferred from the four aligned slots and the movaps loads in GetOffscreenIndicatorPosition and Distance2D. The ABI also permits a hidden return buffer."
+0x007C4A10,signature,"float __cdecl f(Math::Vector4f *position)","DistanceToFocus2D passes position and the camera focus to Distance2D (GOG/Steam 0x007C4A4C, EA 0x006AB70C). Each argument supplies a 16-byte movaps load."
 0x007C4A60,signature,"unsigned char __cdecl f(void *effect, void *target)","0x007c4a60: EffectsHolder::ShouldStartEffectVisual, convention and arguments read at the entry and the ret"
 0x007C4A80,signature,unsigned char __cdecl f(Creature *creature),"0x007c4a80: Audio::ShouldPlayMovementSound, convention and arguments read at the entry and the ret; a void * here is the class DAODecomp's matching definition gives"
 0x007C4BD0,signature,int __cdecl f(),"0x007c4bd0: CClientOptions::GetCorpseLimit, convention and arguments read at the entry and the ret"
@@ -15448,7 +15449,7 @@ address,what,value,why
 0x00662DB0,convention,__stdcall,"ret 8 (0x00662E93), ecx not read before written"
 0x006A73E0,signature,"bool __thiscall CCCreature::HandleMessage_DisplayFloatyMessage(CCCreature* this, DisplayFloatyMessage* msg)",ret 4
 0x0074BE30,signature,"bool __thiscall CCPlaceable::HandleMessage_DisplayFloatyMessage(CCPlaceable* this, DisplayFloatyMessage* msg)",ret 4 (0x0074BE54)
-0x007C4AE0,signature,bool __cdecl IsObjectInFloatyRange(CCObject* obj),"plain ret; callers add esp,4 (0x00662292, 0x006A535D)"
+0x007C4AE0,signature,"bool __cdecl IsObjectNearCameraFocus(CCObject *obj)","ID 20389. GOG/Steam 0x007C4B47 and EA 0x006AB807 call DistanceSquaredXY on the aligned copy of the chunk manager stream point and obj+0x120. Caller pops one pointer. Previously named IsObjectInFloatyRange here."
 0x0074CA80,signature,"void __thiscall CCPlaceable::UpdateInteractionMarker(CCPlaceable* this, bool highlightHeld, bool highlightHeld2)","ret 8 (0x0074CB28); only the second argument is read ([esp+8] before any push, 0x0074CA80); callers pass the same value twice"
 0x006FE4A0,signature,"bool __thiscall CAmbientDialogManager::PlayLine(CAmbientDialogManager* this, void* entry)",ret 4 (0x006FE894); callers test al (0x006FF6CC)
 0x006FF570,signature,"void __thiscall CAmbientDialogManager::Update(CAmbientDialogManager* this, float dt)",dt read at [esp+0x6c] (0x006FF6EB)
@@ -15932,7 +15933,7 @@ address,what,value,why
 0x004C7700,signature,"void* __thiscall f(void* this, void* key)",ret 4 at 0x004C77EC
 0x004C77F0,signature,"void* __thiscall f(void* this, unsigned int a, unsigned int b, unsigned int c, unsigned int d, unsigned int e)",ret 0x14 at 0x004C786E
 0x004CC0A0,signature,unsigned int __thiscall f(void* this),plain ret returns the entry count
-0x004CD610,signature,void* __stdcall f(void* insertResult),"ret 4, ecx unused"
+0x004CD610,signature,"void** __thiscall f(void* this, void* cursor)",RIMSource::LoadTextures passes the resource map in ecx and a cursor at 0x004CE85B. Returns the address of the mapped Resource pointer at node +0xC or defaultValue at this +0x2C if the cursor is invalid.
 0x004CD7B0,signature,void __thiscall f(void* this),"0x4CD7B0 jmp 0x4CD6C0: loop Resource::~Resource 0x4BEAC0, step 0x40, operator delete"
 0x004CDA60,signature,"void __thiscall f(void* this, unsigned int count, unsigned int v0, unsigned int v1, unsigned int v2, unsigned int v3, unsigned int v4, unsigned int v5, unsigned int v6, unsigned int v7, unsigned int v8, unsigned int v9, unsigned int v10, unsigned int v11, unsigned int v12, unsigned int v13, unsigned int v14, unsigned int v15)",ret 0x44 at 0x004CDB49
 0x004D5890,signature,void __thiscall f(void* this),jump to Release
@@ -17841,7 +17842,7 @@ address,what,value,why
 0x0086E0F0,clear,D3DDriver::D3DGraphicsCapabilitiesDriver::vfunction5_for_GraphicsCapabilitiesDriver,"outside the batch: mov eax,[ecx+0xC0], used here as the scene's camera"
 0x004FCB70,clear,_AfxAygshellState,"outside the batch: a singleton getter over 0x00C30A08, not MFC's"
 0x005283E0,convention,__cdecl,"plain ret at 0052844D; arguments on the stack, result in EAX"
-0x00529C30,signature,void __thiscall std::vector<?>::_Tidy(void* this),plain ret at 00529C6E; it passes this+4/+8 to 00528FC0 and reads no argument of its own (the [esp+4] load at 00529C3B is an uninitialised saved slot)
+0x00529C30,signature,void __thiscall f(void *this),The vector base destructor and the ECDynArray destructor fold at 0x00529C30. ECX holds this at 0x00529C32 and the plain ret at 0x00529C6E pops no arguments.
 0x00527E00,convention,__thiscall,thunk: loads ecx=[ecx+0x58] and jumps; callee 005387B0 does ret 4
 0x00527E90,convention,__thiscall,jmp thunk to [[this+0x5C]+0x18]; caller's args pass through unchanged
 0x0052A210,signature,void __thiscall Eclipse::IGraphicsInternal::HandleDeviceEvents(void* this),plain ret at 0052A304
@@ -18367,7 +18368,7 @@ address,what,value,why
 0x004D5EB0,signature,"void * __thiscall f(void *this, unsigned int id, bool take)","ret 8; the id is -1 for none (0x004D5EB0 cmp [esp+4],-1)."
 0x004D67E0,signature,"void __thiscall f(void *this, unsigned int id)",ret 4 (0x004D6830).
 0x004D68B0,signature,"void __thiscall f(void *this, unsigned int *slot)",ret 4; clears *slot (0x004D68C3).
-0x004EADF0,signature,"float __cdecl f(float *a, float *b)","plain ret, result on the x87 stack, arguments at [ebp+8],[ebp+0xC]."
+0x004EADF0,signature,"float __cdecl f(const Math::Vector4f *a, const Math::Vector4f *b)","DistanceSquaredXY loads both arguments with movaps at 0x004EADFF and 0x004EAE02. MoveUpdate and IsObjectNearCameraFocus call it at GOG/Steam 0x007A97B8 and 0x007C4B47 or EA 0x0067A958 and 0x006AB807."
 0x005D4540,signature,"int __stdcall f(int a, int b, int c, int d)","ret 0x10, ecx unread."
 0x005435D0,signature,"void __thiscall GraphicsStructures::Object::SetOrientation(void* this, const void* orientation)",read at 0x005435d9 fstp [esi+0x118]
 0x00543660,signature,"bool __thiscall GraphicsStructures::Object::AttachEmitterTargetToObjectNode(void* this, const void* emitterNodeName, void* targetObject, void* targetNode)",read at 0x0054368e call FindRootNodeByName
@@ -19536,7 +19537,7 @@ address,what,value,why
 0x0066D0E0,signature,"int __thiscall f(void *this, int param_1, int param_2)","proven by DAODecomp: its definition `int ScriptCommand::GETCREATUREPROPERTY(int, int)` (member) compiles to this function's bytes; ret 0x8 read in the code"
 0x00670BA0,signature,"void __thiscall f(void *this, int n)",proven by DAODecomp: its definition `void ThreatTable::Resize(int n)` (member) compiles to this function's bytes; ret 0x4 read in the code
 0x00673030,signature,"int __thiscall f(void *this, int param_1, int param_2)","proven by DAODecomp: its definition `int ScriptCommand::CLEARTHREATTABLE(int, int)` (member) compiles to this function's bytes; ret 0x8 read in the code"
-0x0067A000,signature,"float __cdecl f(Vector4f *a, Vector4f *b)","proven by DAODecomp: its definition `float Math::Vector4f::Distance2D(const Vector4f* a, const Vector4f* b)` (static) compiles to this function's bytes; ret plain read in the code"
+0x0067A000,signature,"float __cdecl f(const Math::Vector4f *a, const Math::Vector4f *b)","Distance2D uses aligned movaps reads of both arguments. GOG/Steam 0x007C4A4C and EA 0x006AB70C pass the aligned focus output as argument two. Plain ret, result in ST0."
 0x0067A2D0,signature,"void __thiscall f(void *this, int *outAxis, float *outSplit)","proven by DAODecomp: its definition `void KDCreatureBranch::GetSplit(int* outAxis, float* outSplit) const` (member) compiles to this function's bytes; ret 0x8 read in the code"
 0x0067A370,signature,"bool __thiscall f(void *this, MinimapScaleChangedMessage *msg)",proven by DAODecomp: its definition `bool CCArea::HandleMessage_OnMinimapScaleChangedMessage(const MinimapScaleChangedMessage* msg)` (member) compiles to this function's bytes; ret 0x4 read in the code
 0x0067A670,signature,int __thiscall f(void *this),proven by DAODecomp: its definition `int CCPlaceable::BlocksSight()` (member) compiles to this function's bytes; ret plain read in the code
