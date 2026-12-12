@@ -29,7 +29,8 @@ id,name,evidence
 9880,std::vector<Math::CollisionOutputParameter>::~vector,"VC8 folds the vector and ECDynArray destructors for Math::CollisionOutputParameter. Both are five-byte jumps to vector::_Tidy as at GOG 0x005B8190, targeting 0x005B7A70. RaycastAllSegmentWalk constructs the hit array at 0x00685239 and destroys it here at 0x006853DD or 0x00685405. GroundHeight also calls at 0x00685711. The target destroys 0x40-byte elements."
 10822,std::_Tree<?>::_Tidy,decomp-agent's matched callers call it so (2026-11-22)
 10968,std::vector<AddInXmlEntry>::~vector,"VC8 folds the vector and ECDynArray destructors for AddInXmlEntry. Both are five-byte jumps to vector::_Tidy as at GOG 0x005F7F60, targeting 0x005F7DE0. AddInsManager destroys the member at +0x20 at 0x005F8B30. The target calls the element destructor at 0x005F7DF5 with 0x2C4-byte stride."
-11091,std::_Tree<?>::_Tidy,decomp-agent's matched callers call it so (2026-11-22)
+11091,std::multiset<int>::~multiset,DefaultSet<int> owns a multiset at offset zero. Unwind state 0 of its constructor jumps here at 0x00AA45B3 in GOG and Steam and 0x00A85E53 in EA. The SaveLoadProxy object references the multiset destructor.
+11091,std::_Tree<std::_Tset_traits<int>>::_Tidy,The catch block of the set tree copy constructor calls _Tidy at 0x0068A1DF in GOG and Steam and 0x0057609F in EA. Its VC8 relocation in CCArea and all 52 bytes match the shared destructor body.
 13555,CCArea::StageEntry::~StageEntry,decomp-agent's matched callers call it so (2026-11-22)
 15191,std::vector<?>::_Destroy,decomp-agent's matched callers call it so (2026-11-22)
 15488,std::allocator<?>::destroy,decomp-agent's matched callers call it so (2026-11-22)
@@ -86,7 +87,9 @@ id,name,evidence
 7202,GraphicsStructures::SpeedTreeModel::EnsureSptExtension,"its sole exe call site in SpeedTreeModel::LoadTree (0x00531BEF) sets ecx=this before calling 0x0052BFA0 (decomp-agent, 2026-11-26)"
 5746,Graphics::MaterialTextureDeclaration::MaterialTextureDeclaration,"all 4 exe callers (0x00500BB0, 0x00500C20, 0x00500DF0 AddTextureRequest, 0x00ACEFA0 s_default init) construct MaterialTextureDeclaration via 0x004F26B0 (decomp-agent, 2026-11-26)"
 4751,SlerpImpl,"internal-linkage static helper called from Quaternion::Slerp (0x004CBC10) with VC8 intra-TU register convention (edx, ecx, esi) at 0x004CBAA0 (decomp-agent, 2026-11-26)"
-13840,std::_Tree<std::_Tset_traits<unsigned int>>::_Tree(const std::_Tree<std::_Tset_traits<unsigned int>>&),"VC8 std::set declares no copy constructor, so its implicit copy constructor is _Tree's; CCArea::CCArea(const CCArea&) (0x0068C1E0) calls it at +0x368 (decomp-agent, 2026-11-26)"
+11067,"std::multiset<int>::erase(iterator,iterator)",DefaultSet<int>::~DefaultSet calls this range erase at 0x006CF4C2 in GOG and Steam and 0x005C0D52 in EA. All 201 bytes and six relocations agree.
+11067,"std::multiset<unsigned long>::erase(iterator,iterator)",DefaultSet<unsigned long>::operator= calls this range erase at 0x006B10CF in GOG and Steam and 0x005A2B3F in EA. All 201 bytes and six relocations agree.
+13840,std::_Tree<std::_Tset_traits<int>>::_Tree(const std::_Tree<std::_Tset_traits<int>>&),Both disabledEvents copies call the VC8 tree copy constructor for std::set<int>. The CCObject call is at 0x00751A05 in GOG and Steam and 0x0065D8F5 in EA. All 142 bytes including the catch block agree after relocation.
 15406,ClientScriptCommand::PRINTTOLOGANDFLUSH,"commandTable[0x13] in CClientVirtualMachineCommands::InitializeCommands (0x006DB420) stores 0x006D99F0 via a separate immediate from commandTable[8] (PRINTTOLOG), proving /OPT:ICF folded both"
 27919,std::garray<?>::resize_impl,"Scaleform 2.1 GTL::garray<T>::resize_impl (#define GTL std in GTypes.h); byte-identical GFxMovieBindProcess::BindNextFrame (0x0091C8D0, 2047B) and GFx_GetCompactedFontCharRanges (0x00962080, 457B) call it at 0x00934DA0 (2026-11-26)"
 8607,GASFunctionRefBase::operator==,"Identical 9-byte pointer equality body COMDAT-folded with Multithreading::SynchSafePointer<?>::operator== at 0x00569130; byte-identical GASEnvironment::OperatorNew (0x0093A8F0, 1011B) calls it (2026-11-26)"
@@ -116,9 +119,8 @@ id,name,evidence
 5316,IniFile::WriteIniString,"Sibling to IniFile::ReadIniString (0x004e1bf0); call sites at 0x00895B5B and 0x00895C45 in GroupedInputMappings::SaveToConfig (0x00895980, 1073B, 0 bytes differ) pass &ini in ecx (2026-11-26)"
 12009,ECBase::ECList<ECFileAccess::DirectoryEntry>::ECList,"Paired with 0x00408320 (ECBase::ECList<ECFileAccess::DirectoryEntry>::~ECList) in __ehvec_ctor for lists[3] in GUI::GUICommunityFeatures::RefreshData (0x00625830, 922B, 0 bytes differ) (2026-11-26)"
 10397,EC::RoomBoundsMap::Insert,"Takes (const int*, const EC::RoomBounds*) at 0x005D1290+0x645/+0x6db/+0x9db in IAreaLayout::Load (not std::map::insert) (2026-11-26)"
-15210,DefaultSet<int>::Insert,ret 4 void insert on DefaultSet<int> in SaveLoadProxy::GatherSaves (0x006D0A50) (2026-11-26)
-15181,DefaultSet<int>::Contains,ret 4 bool membership test on DefaultSet<int> in SaveLoadProxy::GatherSaves (0x006D0A50) (2026-11-26)
-15220,DefaultSet<int>::~DefaultSet,Destroys DefaultSet<int> including defaultValue at +0xC in SaveLoadProxy::GatherSaves (0x006D0A50) (2026-11-26)
+15219,DefaultSet<unsigned long>::DefaultSet,Two CCParty and three CCCreature calls use unsigned long. CCParty calls this constructor at 0x0063A82F in GOG and Steam and 0x006161FF in EA. Both VC8 instantiations match all 129 bytes and four relocations.
+15220,DefaultSet<unsigned long>::~DefaultSet,CCParty and CCCreature use unsigned long. The CCParty destructor calls this at 0x0063BD0E in GOG and Steam and 0x006176DE in EA. Both VC8 instantiations match all 64 bytes and three relocations.
 21662,std::reverse_iterator<std::vector<unsigned int>::iterator>::operator*,"VC8 reverse_iterator::operator* called on vector<unsigned int>::rbegin() in GUI::CharGenMorphConfig::HandleElement (0x00800B20, 5886B) (2026-11-26)"
 21675,std::vector<unsigned int>::rbegin,"VC8 std::vector<unsigned int>::rbegin() returning reverse_iterator in GUI::CharGenMorphConfig::HandleElement (0x00800B20, 5886B) (2026-11-26)"
 10986,ECBase::ECDynArray<AddInXmlEntry>::Clear,0x005F8ED0 is ECBase::ECDynArray<AddInXmlEntry>::Clear matching _ehhandler$?Clear (0x00a930f8) and _ehfuncinfo$?Clear (0x00bb478c) in AddInsManager::ReleaseAllResources 0x005F9070 (4119B) (2026-11-26)

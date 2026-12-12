@@ -6677,7 +6677,7 @@ address,what,value,why
 0x00605430,signature,void __fastcall f(void *this),prototype from ret N and the reads of ecx/stack at 0x00605430 (ID 11135)
 0x00607D30,signature,void * __cdecl f(void),prototype from ret N and the reads of ecx/stack at 0x00607D30 (ID 11243)
 0x0060C410,signature,"void __cdecl f(void *dest, void *src)",prototype from ret N and the reads of ecx/stack at 0x0060C410 (ID 11434)
-0x0060CA10,signature,"void __stdcall f(float *out, float x, float y)",prototype from ret N and the reads of ecx/stack at 0x0060CA10 (ID 11445)
+0x0060CA10,signature,"Math::Vector4f * __thiscall f(void *this, Math::Vector4f *out, float x, float y)","GUI::DragonAgeGUISystem::UpdateSharedMapCreatures passes this in ECX at GOG/Steam 0x00610F29 and 0x006110B6, EA 0x004FF909 and 0x004FFA96. Returns out in EAX and pops 12 bytes."
 0x0060CAF0,signature,void * __cdecl f(void),prototype from ret N and the reads of ecx/stack at 0x0060CAF0 (ID 11446)
 0x0060EB30,signature,"void * __stdcall f(void *next, void *prev, void *val)",prototype from ret N and the reads of ecx/stack at 0x0060EB30 (ID 11492)
 0x0060F0D0,signature,unsigned int * __thiscall f(void *this),prototype from ret N and the reads of ecx/stack at 0x0060F0D0 (ID 11498)
@@ -10785,7 +10785,7 @@ address,what,value,why
 0x00802AB0,signature,"void __thiscall f(void *this, void *part, void *parameter, int component, const void *vector4)","ID 21706 GUI::GUIPaperdoll::SetMorphMaterialVector at 0x00802AB0: ret N/4, the first use of ecx and the callers read in daoexe --disasm"
 0x00802BF0,signature,void __thiscall f(void *this),"ID 21707 GUI::GUIPaperdoll::QueueMorphUpdate at 0x00802BF0: ret N/4, the first use of ecx and the callers read in daoexe --disasm"
 0x00802CD0,signature,void * __thiscall f(void *this),"ID 21708 GUI::CharGenMorphConfig::CharGenMorphConfig at 0x00802CD0: ret N/4, the first use of ecx and the callers read in daoexe --disasm"
-0x0080CFB0,signature,"void __cdecl f(void *a, void *b)","ID 21779 Inventory::DeclarePlotItemsField at 0x0080CFB0: ret N/4, the first use of ecx and the callers read in daoexe --disasm"
+0x0080CFB0,signature,"void __cdecl f(Gff4::Template *schema, Gff4::RootedFile *file)","0x00740763 forwards both Inventory::SaveSchema arguments. 0x0080CFB8 adds field 0x3F53 before calling ItemLocation::AddItemListToSchema at 0x0080CFBF."
 0x0080DA90,signature,"void __thiscall f(void *this, unsigned int n, int v0, int v1, int v2)","ID 21819 std::vector<MapTrailPoint>::resize at 0x0080DA90: ret N/4, the first use of ecx and the callers read in daoexe --disasm"
 0x0080DBA0,signature,"void __thiscall f(void *this, void *outIterator, void *whereContainer, void *wherePtr, const void *val)","ID 21820 std::vector<MapTrailPoint>::insert at 0x0080DBA0: ret N/4, the first use of ecx and the callers read in daoexe --disasm"
 0x0080DCB0,signature,"void __thiscall f(void *this, const void *val)","ID 21822 std::vector<MapTrailPoint>::push_back at 0x0080DCB0: ret N/4, the first use of ecx and the callers read in daoexe --disasm"

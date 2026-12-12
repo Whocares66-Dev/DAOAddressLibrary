@@ -11065,7 +11065,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 11064,function,std::set<?>::erase,,0x005fffb0,0x005a0c10,0x005fffb0
 11065,function,CCModule::RemoveNamedSlot,"Removes a tag from the module's tag index (CCModule::FindTagIndex, entries of 0x88 bytes at +0x198): from the tag's first entry walks to the entry whose object id (entry word 0x21) equals objectId, and erases it only if its tag still compares equal (_wcsncmp, 0x40 characters); returns 1 if erased. Counterpart of SetNamedSlot 0x00602650; ret 8 (tag, objectId).",0x00600270,0x004edf90,0x00600270
 11066,function,WStringMap<?>::GetOrDefault,"INFERRED name: find(key), then the found node'""'""'s value (+0x28) or this map'""'""'s default (this+0x28); ret 4; 17 callers. WStringMap<T> (the engine template; decomp-agent, dev/from-decomp-2026-11-24-wstringmap-note.md): a std::map<ECString, T> at +0, a key string at +0xC, the default value at +0x28 (read 2026-11-24)",0x006003e0,0x006ff260,0x006003e0
-11067,function,"std::map<?,?>::erase",,0x00600440,0x005a0f10,0x00600440
+11067,function,"std::set<int>::erase(iterator,iterator)","CCModule, CCArea and CCObject destroy disabledEvents through this 201-byte range erase. The CCModule call is at 0x0060424B in GOG and Steam and 0x004F27DB in EA. VC8 emits the same body for two multiset types.",0x00600440,0x005a0f10,0x00600440
 11068,function,std::vector<CCModule::TagIndexEntry>::_Insert_n,,0x00600510,0x004ee110,0x00600510
 11069,function,,,0x006006d9,0x004ee2d9,0x006006d9
 11070,function,,,0x006006e5,0x004ee2e5,0x006006e5
@@ -11075,7 +11075,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 11074,function,CCModule::ForScript_DoAreaTransition,,0x00600a40,0x004eec30,0x00600a40
 11075,function,CCModule::GetAreaRowByTag,,0x00600bd0,0x004eedc0,0x00600bd0
 11076,function,std::set<int>::insert,"The _Tree insert returning pair<iterator,bool>; CCObject::SetEventEnabled (0x00698C00) calls it on its disabledEvents set (vm-agent, 2026-11-25)",0x00600e40,0x004ef030,0x00600e40
-11077,function,,,0x00600f00,0x004ef0f0,0x00600f00
+11077,function,"std::set<int>::insert(iterator,const int&)","CCModule::LoadModuleIFO, CCArea::ReadFromSave and CCObject::ReadFields use hinted insertion into disabledEvents. The CCModule call is at 0x0060230D in GOG and Steam and 0x004F089D in EA. VC8 matches all 444 bytes with 13 relocations.",0x00600f00,0x004ef0f0,0x00600f00
 11078,function,std::set<int>::erase(const int&),"Called by CCObject::SetEventEnabled on the same disabledEvents set, the key by reference (vm-agent, 2026-11-25)",0x006010c0,0x004ef2b0,0x006010c0
 11079,function,"std::map<std::wstring,?>::insert",,0x00601130,0x00458630,0x00601130
 11080,function,std::vector<CCModule::TagIndexEntry>::insert,,0x006012e0,0x004ef3d0,0x006012e0
@@ -11089,7 +11089,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 11088,function,"std::map<int,std::wstring>::map",,0x006017d0,0x004efcc0,0x006017d0
 11089,function,,,0x0060184c,0x004efd3c,0x0060184c
 11090,function,CCModule::GetObjectsInAreaByTag,,0x00601860,0x004efd50,0x00601860
-11091,function,"std::map<int,std::wstring>::~map",,0x00601a70,0x005a2300,0x00601a70
+11091,function,std::set<int>::~set,"Eight VC8 cleanup paths destroy disabledEvents in CCModule (+0x178), CCArea (+0x3A8) and CCObject (+0x28C). Each reaches this 52-byte body in GOG and Steam at 0x00601A70 and EA at 0x005A2300. The CCModule constructor cleanup jumps here from 0x00A94515 in GOG and Steam and 0x00A78F35 in EA.",0x00601a70,0x005a2300,0x00601a70
 11092,function,ECBase::ECDynArray<CCModule::TagIndexEntry>::ECDynArray(unsigned int),,0x00601ab0,0x004effd0,0x00601ab0
 11093,function,ECBase::ECDynArray<CCModule::TagIndexEntry>::InsertAt,"The same code as ECDynArray<CTlkTable::TlkEntry>::InsertAt (0x004E56E0) for a larger element, registers allocated differently: insert or push_back of its own vector (read 2026-11-23)",0x00601b10,0x004f0030,0x00601b10
 11094,function,ECBase::ECDynArray<Gff4::StructReader>::ECDynArray(unsigned int),"ECDynArray'""'""'s own count constructor: zeroes +4, +8, +0xC, then resize(count) (0x006014D0); ret 4. VC8'""'""'s vector(n) never calls resize. CCModule::CCModule builds its member with it (decomp-agent, read 2026-11-24)",0x00601ba0,0x004f00c0,0x00601ba0
@@ -11443,7 +11443,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 11442,function,GUI::DragonAgeGUISystem::SelectDefaultCharacter,,0x0060c890,0x004faf40,0x0060c890
 11443,function,GUI::DragonAgeGUISystem::IsMovieOnStage,,0x0060c920,0x004fafd0,0x0060c920
 11444,function,GUI::DragonAgeGUISystem::CallFunctionOnMovie,,0x0060c990,0x004fb040,0x0060c990
-11445,function,GUI::WorldToMapPosition,,0x0060ca10,0x004fb0c0,0x0060ca10
+11445,function,GUI::DragonAgeGUISystem::WorldToMapPosition,,0x0060ca10,0x004fb0c0,0x0060ca10
 11446,function,std::list<GUI::SharedMapEntry>::_Buynode,,0x0060caf0,0x004c20e0,0x0060caf0
 11447,function,GUI::DragonAgeGUISystem::RegisterHandler_SetFullScreenGUIMessage,,0x0060cb10,0x004fb1f0,0x0060cb10
 11448,function,GUI::DragonAgeGUISystem::RegisterHandler_ToggleMainInterfaceMessage,,0x0060cbc0,0x004fb2a0,0x0060cbc0
@@ -11496,7 +11496,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 11495,function,GUI::DragonAgeGUISystem::InvokeOnScene,,0x0060ebf0,0x004fd2d0,0x0060ebf0
 11496,function,GUI::DragonAgeGUISystem::HandleMessage_InvokeCallbackMessage,,0x0060ed40,0x004fd420,0x0060ed40
 11497,function,GUI::DragonAgeGUISystem::SelectAdjacentCharacter,,0x0060ee60,0x004fd540,0x0060ee60
-11498,function,ECBase::ECDynArray<unsigned int>::Back,,0x0060f0d0,0x004fd7b0,0x0060f0d0
+11498,function,ECBase::ECDynArray<int>::Back,"Returns the last element or the signed default (ID 100063) loaded at GOG and Steam 0x0060F11F and EA 0x004FD7FF. CCAreaOfEffectObject::RemoveFromArea calls it at 0x007E5709 and 0x006CCB59 respectively, then extracts the signed row with sar eax,16. The unsigned Back (ID 12062) returns a different default (ID 100441).",0x0060f0d0,0x004fd7b0,0x0060f0d0
 11499,function,GUI::DragonAgeGUISystem::RegisterHandler_InvokeCallbackMessage,,0x0060f130,0x004fd870,0x0060f130
 11500,function,GUI::DragonAgeGUISystem::PopFullScreen,,0x0060f1e0,0x004fd920,0x0060f1e0
 11501,function,GUI::DragonAgeGUISystem::PopAllFullScreens,,0x0060f240,0x004fd980,0x0060f240
@@ -12439,7 +12439,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 12438,function,"stdext::hash_map<unsigned int,FollowerInfo>::insert","Inserts the pair {id, FollowerInfo} (key at +0, then state, substate, locked, followPartyLeader) into the follower map at CCParty+0x2A8: grows the bucket vector when the count passes the bucket limit, then links a 0x18-byte node (std::list<pair<uint const,FollowerInfo>>::_Buynode, 0x006304B0). Called only by CCParty::AddToPool (0x0063A0F9) with ecx = party+0x2A8, out iterator and pair on the stack, ret 8.",0x00636350,0x00611d30,0x00636350
 12439,function,"SmartData::Attribute<ECBase::ECDynArray<CCCreature*>,SmartData::IndexedPointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::Attribute",,0x006367d0,0x006121b0,0x006367d0
 12440,function,"SmartData::Attribute<ECBase::ECDynArray<SmartData::Attribute<bool,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>,SmartData::IndexedMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::SetFromText",,0x00636850,0x00612230,0x00636850
-12441,function,std::set<int>::~set`adjustor{4}',,0x006368e0,0x006122c0,0x006368e0
+12441,function,CCParty::Survival::~Survival,Survival is the inferred name of the member at CCParty+0x414. State 54 in both constructors and state 34 in the destructor unwind this member. The eight-byte body adds 4 to ecx and jumps to DefaultSet<unsigned long>::~DefaultSet at 0x006CF4A0 in GOG and Steam and 0x005C0D30 in EA.,0x006368e0,0x006122c0,0x006368e0
 12442,function,CCParty::SetSelection,,0x006368f0,0x006122d0,0x006368f0
 12443,function,CCParty::SelectFirstControllable,"With no controllable living member nothing is selected: the loop (0x00636C10..0x00636C7E) skips a member that is missing, not controllable (creature +0x7F9 clear) or dead (CCCreature slot 0x1D0 IsDead), and exits through 0x00636CC1; the SetSelection(-1, 1, 1) tail at 0x00636CAE is unreachable, because the vector and the index were already checked at 0x00636C2B and nothing in the loop changes them.",0x00636c00,0x006125e0,0x00636c00
 12444,function,CCParty::CycleSelection,,0x00636cd0,0x006126b0,0x00636cd0
@@ -13838,7 +13838,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 13837,function,,,0x00689e0a,0x00575cca,0x00689e0a
 13838,function,std::vector<ScriptVariable>::operator=,,0x00689e80,0x00575d40,0x00689e80
 13839,function,std::vector<CCArea::StageEntry>::operator=,,0x00689fd0,0x00575e90,0x00689fd0
-13840,function,std::set<unsigned int>::set,,0x0068a160,0x00576020,0x0068a160
+13840,function,std::set<int>::set,The CCArea and CCObject copy constructors copy disabledEvents at +0x3A8 and +0x28C. Both VC8 relocations name the signed int set tree. CCArea calls it at 0x0068C547 in GOG and Steam and 0x005783A7 in EA.,0x0068a160,0x00576020,0x0068a160
 13841,function,Catch_All@0068a1dc,,0x0068a1dc,0x0057609c,0x0068a1dc
 13842,function,"stdext::_Hash<stdext::_Hmap_traits<ECBase::ECString,ECBase::ECDynArray<unsigned int>*>>::_Copy",,0x0068a1f0,0x005760b0,0x0068a1f0
 13843,function,Catch_All@0068a349,,0x0068a349,0x00576209,0x0068a349
@@ -15174,12 +15174,12 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 15173,function,SaveFileInfo::`scalar deleting destructor',,0x006ccf10,0x005be950,0x006ccf10
 15174,function,HeroInfo::HeroInfo,,0x006ccf30,0x005be970,0x006ccf30
 15175,function,HeroInfo::`scalar deleting destructor',,0x006cd590,0x005befd0,0x006cd590
-15176,function,std::set<int>::find,,0x006cd5b0,0x005bf030,0x006cd5b0
+15176,function,std::multiset<int>::find,The sole caller is DefaultSet<int>::Contains at 0x006CD777 in GOG and Steam and 0x005BF1F7 in EA. VC8 instantiates _Tset_traits with the multiset flag true and returns an iterator.,0x006cd5b0,0x005bf030,0x006cd5b0
 15177,function,"stdext::_Unchecked_move_backward<SaveLoadProxy::SaveEntry*,SaveLoadProxy::SaveEntry*>","Its bytes are stdext::_Unchecked_move_backward's (and std::_Move_backward's, the same code) as VC8 compiles them for an element with an out-of-line copy; std::copy_backward's are other code of the same length. Compiled and compared 2026-11-20 (decomp-agent asked: every model's copy_backward was 2 bytes off). Was named std::copy_backward<SaveLoadProxy::SaveEntry*,SaveLoadProxy::SaveEntry*>.",0x006cd620,0x005bf0a0,0x006cd620
 15178,function,"std::_Uninit_fill_n<SaveLoadProxy::SaveEntry*,unsigned int,SaveLoadProxy::SaveEntry,std::allocator<SaveLoadProxy::SaveEntry>>",,0x006cd650,0x005bf0d0,0x006cd650
 15179,function,Catch_All@006cd6bb,,0x006cd6bb,0x005bf13b,0x006cd6bb
 15180,function,"std::_Destroy_range<SaveLoadProxy::SaveEntry,std::allocator<SaveLoadProxy::SaveEntry>>",,0x006cd6f0,0x005bf170,0x006cd6f0
-15181,function,std::set<int>::count,,0x006cd760,0x005bf1e0,0x006cd760
+15181,function,DefaultSet<int>::Contains,SaveLoadProxy::GatherSaves tests usedSlots at 0x006D0FB9 in GOG and Steam and 0x005C2849 in EA. The 62-byte method takes a key pointer and compares the multiset find result with end().,0x006cd760,0x005bf1e0,0x006cd760
 15182,function,"SmartData::Attribute<ECBase::ECDynArray<SaveFileInfo*>,SmartData::IndexedPointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::~Attribute",,0x006cd7a0,0x005bf220,0x006cd7a0
 15183,function,"SmartData::Attribute<ECBase::ECDynArray<SaveFileInfo*>,SmartData::IndexedPointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::`scalar deleting destructor'",,0x006cd810,0x005bf290,0x006cd810
 15184,function,SmartData::IAttribute::SetFromAttribute,,0x006cd820,0x0057f780,0x006cd820
@@ -15202,13 +15202,13 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 15201,function,"std::_Uninit_copy<SaveLoadProxy::SaveEntry*,SaveLoadProxy::SaveEntry*,std::allocator<SaveLoadProxy::SaveEntry>>",,0x006cde20,0x005bf660,0x006cde20
 15202,function,SaveLoadProxy::FindNewestSaveOfKind,,0x006cde50,0x005bf690,0x006cde50
 15203,function,std::vector<?>::_Tidy,,0x006ce220,0x005bfa60,0x006ce220
-15204,function,,,0x006ce260,0x005bfaa0,0x006ce260
+15204,function,std::multiset<int>::insert,"DefaultSet<int>::Insert calls the 107-byte tree insertion at 0x006CE7AD in GOG and Steam and 0x005C00CD in EA. The VC8 relocation names _Tree::insert with _Tset_traits<int> in multiset mode, returning a pair.",0x006ce260,0x005bfaa0,0x006ce260
 15205,function,std::vector<SaveLoadProxy::SaveEntry>::_Insert_n,,0x006ce2d0,0x005bfb10,0x006ce2d0
 15206,function,,,0x006ce49b,0x005bfcdb,0x006ce49b
 15207,function,,,0x006ce545,0x005bfd85,0x006ce545
 15208,function,std::vector<SaveLoadProxy::SaveEntry>::resize,,0x006ce5d0,0x005bfec0,0x006ce5d0
 15209,function,std::vector<SaveLoadProxy::SaveEntry>::insert,,0x006ce6f0,0x005bffe0,0x006ce6f0
-15210,function,std::set<int>::insert,,0x006ce7a0,0x005c00c0,0x006ce7a0
+15210,function,DefaultSet<int>::Insert,SaveLoadProxy::GatherSaves calls this void wrapper at 0x006D0B13 and 0x006D0D67 in GOG and Steam and 0x005C23A3 and 0x005C25F7 in EA. It discards the return value of the tree insertion.,0x006ce7a0,0x005c00c0,0x006ce7a0
 15211,function,std::vector<?>::push_back,,0x006ce7c0,0x005c00e0,0x006ce7c0
 15212,function,ECBase::ECDynArray<void*>::InsertAt,,0x006ce860,0x005c0c30,0x006ce860
 15213,function,"SmartData::Attribute<ECBase::ECDynArray<HeroInfo*>,SmartData::IndexedPointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::Attribute",,0x006ce8e0,0x005c0180,0x006ce8e0
@@ -15218,7 +15218,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 15217,function,SaveLoadProxy::GatherCharacterFolders,,0x006ceff0,0x005c0890,0x006ceff0
 15218,function,"SmartData::Attribute<ECBase::ECDynArray<SaveFileInfo*>,SmartData::IndexedPointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::Attribute",,0x006cf390,0x005c0cb0,0x006cf390
 15219,function,DefaultSet<int>::DefaultSet,"Builds the set's head (0x00511590) and a heap default at +0xC (operator new 4, 0x006CF461): the constructor of DefaultSet, a set plus its default. It was named std::set<int>::set (vm-agent, 2026-11-25)",0x006cf410,0x005a2a90,0x006cf410
-15220,function,std::set<int>::~set,,0x006cf4a0,0x005c0d30,0x006cf4a0
+15220,function,DefaultSet<int>::~DefaultSet,SaveLoadProxy::GatherSaves destroys usedSlots at 0x006D1109 in GOG and Steam and 0x005C2999 in EA. The body deletes the default value at +0xC before destroying the multiset.,0x006cf4a0,0x005c0d30,0x006cf4a0
 15221,function,SaveLoadProxy::ClearSaves,,0x006cf4e0,0x005c0d70,0x006cf4e0
 15222,function,SaveLoadProxy::AddSaveFileInfo,,0x006cf550,0x005c0de0,0x006cf550
 15223,function,SaveLoadProxy::RefreshHeroes,,0x006cfb60,0x005c13f0,0x006cfb60
@@ -21777,7 +21777,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 21776,function,GUI::GUIPaperdoll::LoadHeadPreset,,0x0080ac50,0x006f77f0,0x0080ac50
 21777,function,GUI::GUIPaperdoll::SetHeadPreset,,0x0080ad80,0x006f7920,0x0080ad80
 21778,function,GUI::GUIPaperdoll::BuildSliderEntries,,0x0080ada0,0x006f7940,0x0080ada0
-21779,function,Inventory::DeclarePlotItemsField,,0x0080cfb0,0x006f9b50,0x0080cfb0
+21779,function,PlotItems::SaveSchema,"INFERRED owner. Inventory::SaveSchema calls this between Backpack::SaveSchema and Money::SaveSchema at 0x00740763. It adds SavegamePlotItems (0x3F53) via ItemLocation::AddItemListToSchema and immediately precedes PlotItems::Save, Load and SaveEmpty.",0x0080cfb0,0x006f9b50,0x0080cfb0
 21780,function,PlotItems::Save,,0x0080cfd0,0x006f9b70,0x0080cfd0
 21781,function,PlotItems::Load,,0x0080cff0,0x006f9b90,0x0080cff0
 21782,function,PlotItems::SaveEmpty,,0x0080d010,0x006f9bb0,0x0080d010
@@ -23071,7 +23071,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 23070,function,FacialAnimation::FacialAnimationManager::GetMemoryFootprint,,0x0084cd70,0x004830c0,0x0084cd70
 23071,function,stdext::_Hash<...>::erase(const_iterator),,0x0084cf30,0x00483280,0x0084cf30
 23072,function,FacialAnimation::FacialAnimationManager::DestroyPlayer,,0x0084d060,0x004833b0,0x0084d060
-23073,function,FacialAnimation::FacialAnimationManager::EraseBlueprint,,0x0084d120,0x00483470,0x0084d120
+23073,function,"ECBase::ECHashMap<ECBase::ECString,FacialAnimation::FacialAnimationBlueprint *>::EraseAndDelete","Inferred map member, formerly FacialAnimation::FacialAnimationManager::EraseBlueprint. UnloadBlueprint passes manager+0x60 in ECX (GOG/Steam 0x0084D263 to 0x0084D29C, EA 0x004835B3 to 0x004835EC). Looks up the ECString key (ID 32387), saves the blueprint at node+0x24, erases the entry (ID 23071), then calls the saved pointer's slot 0 with flag 1. Ret 4. GetBlueprint (ID 23086) constructs a FacialAnimationBlueprint (ID 23080) for the same map.",0x0084d120,0x00483470,0x0084d120
 23074,function,FacialAnimation::FacialAnimationManager::UnloadBlueprint,,0x0084d1a0,0x004834f0,0x0084d1a0
 23075,function,FacialAnimation::FacialAnimationManager::~FacialAnimationManager,,0x0084d2f0,0x00483640,0x0084d2f0
 23076,function,FacialAnimation::FacialAnimationManager::SetIgnoreVoicePosition,,0x0084d370,0x004836c0,0x0084d370
@@ -23087,7 +23087,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 23086,function,FacialAnimation::FacialAnimationManager::GetBlueprint,,0x0084d870,0x00483c30,0x0084d870
 23087,function,FacialAnimation::FacialAnimationManager::LoadAnimSetFromResource,,0x0084dba0,0x00483f60,0x0084dba0
 23088,function,FacialAnimation::FacialAnimationManager::Get,,0x0084dcb0,0x00484070,0x0084dcb0
-23089,function,FacialAnimation::FacialAnimationManager::DeleteAllBlueprints,,0x0084dd20,0x004840e0,0x0084dd20
+23089,function,"ECBase::ECHashMap<ECBase::ECString,FacialAnimation::FacialAnimationBlueprint *>::ClearAndDeleteValues","Inferred map member, formerly FacialAnimation::FacialAnimationManager::DeleteAllBlueprints. Shutdown passes manager+0x60 in ECX (GOG/Steam 0x0084DE54 to 0x0084DE57, EA 0x00484214 to 0x00484217), the blueprint map used by GetBlueprint (ID 23086) and EraseAndDelete (ID 23073). Deletes the pointer at each node+0x24 through slot 0 with flag 1, clears the list (ID 208), resets nine buckets (ID 6771) and sets mask and max index to 1.",0x0084dd20,0x004840e0,0x0084dd20
 23090,function,FacialAnimation::FacialAnimationManager::Shutdown,,0x0084ddb0,0x00484170,0x0084ddb0
 23091,function,FacialAnimation::FacialAnimationManager::LoadAnimSetInternal,,0x0084dea0,0x00484260,0x0084dea0
 23092,function,FacialAnimation::FacialAnimationManager::LoadAnimSetFromHandle,,0x0084e070,0x00484430,0x0084e070
@@ -102758,7 +102758,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 102757,data,,,0x00c3b78c,0x00c18cec,0x00c3b78c
 102758,data,g_unknownKeyText,,0x00c3b7ac,0x00c18d0c,0x00c3b7ac
 102759,data,,,0x00c3b7b4,0x00c18d14,0x00c3b7b4
-102760,data,InputMapper::s_keyCodesByName,"It was InputMapper::BuildKeyNames::s_keyCodesByName (decomp-agent): Non-trivial WStringMap<unsigned int> global in .bss immediately after g_unknownKeyText (0xC3B7AC+0x28=0xC3B7D4) accessed with no function-local static init guard in InputMapper::BuildKeyNames (0x00882680, 48856B, 0 bytes differ across all 48856 bytes) (2026-11-26)",0x00c3b7d4,0x00c18d34,0x00c3b7d4
+102760,data,InputMapper::s_keyCodesByName,"Global in .bss after g_unknownKeyText, formerly InputMapper::BuildKeyNames::s_keyCodesByName. Inferred WStringMap<int> (previously unsigned int). On GOG, Steam and EA, BuildKeyNames (ID 24236) passes the same 189 codes to the forward maps (ID 24223) and to this reverse map (ID 33521). The forward tree orders keys with signed setl and jge (GOG/Steam 0x00881A06 and 0x00881A6F, EA 0x00458596 and 0x004585FF). The reverse values are copied as dwords. The int specialization also reproduces the GOG/Steam insert, constructor and destructor folds (0x00A5FEE0, 0x005B8710, 0x005B8790). EA uses 0x00415A30, 0x004A4250 and 0x008998C0.",0x00c3b7d4,0x00c18d34,0x00c3b7d4
 102761,data,g_inputModes,,0x00c3b800,0x00c18d60,0x00c3b800
 102762,data,,,0x00c3b804,,0x00c3b804
 102763,data,,,0x00c3b83c,,0x00c3b83c
