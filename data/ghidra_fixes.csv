@@ -1612,7 +1612,7 @@ address,what,value,why
 0x004E9B90,signature,void __thiscall f(void* this),thiscall at 0x004E9B90
 0x004E9BF0,signature,"void __thiscall f(void* this, void* file, int a1, int a2, int a3, unsigned int a4, unsigned int a5)","thiscall, ret 0x18 at 0x004E9C1A: six arguments"
 0x004E9C20,signature,"void __thiscall f(void* this, void* path, int a1, int a2, int a3, unsigned int a4, unsigned int a5)",thiscall at 0x004E9C20
-0x004E9C60,signature,"void* __thiscall f(void* this, unsigned int index)",thiscall at 0x004E9C60
+0x004E9C60,signature,"ECResMan::ReadRequestTask ** __thiscall f(void* this, unsigned int index)",Acquire consumes the slot address at 0x004EA1E7. At returns records[index] by address or the address of the default pointer.
 0x004E9C90,signature,"void* __thiscall f(void* this, unsigned char flags)",thiscall at 0x004E9C90
 0x004E9CB0,signature,"void __thiscall f(void* this, void* taskRef)",thiscall at 0x004E9CB0
 0x004E9DD0,signature,void __thiscall f(void* this),thiscall at 0x004E9DD0
@@ -2675,11 +2675,11 @@ address,what,value,why
 0x0073F820,signature,"void __thiscall f(void* this, void* text)","ret 4, slot 10"
 0x0073F840,signature,"bool __thiscall f(void* this, unsigned int index)","ret 4, slot 2"
 0x0073F860,signature,"void* __thiscall f(void* this, unsigned int flags)","0x0073F860 sub ecx,4; jmp 0x0073FBB0"
-0x0073F870,signature,"void* __stdcall f(void* array, unsigned int index)",ret 8 with ecx unread: static helper 0x0073F870
+0x0073F870,signature,"ECBase::ECString * __thiscall f(void *this, Backpack *object, unsigned int index)",At 0x0073FABE the caller sets ECX to the lookup base at this+0xC (RTTI ID 97976). The member returns the static string in EAX and pops eight bytes.
 0x0073F8F0,signature,bool __thiscall f(void* this),"iterator slot 2, plain ret"
 0x0073F920,signature,"void* __thiscall f(void* this, void* valuePtr)","ret 4, ecx = this"
 0x0073F950,signature,"void* __thiscall f(void* this, unsigned int flags)","0x0073F950 sub ecx,4; jmp 0x0073FBD0"
-0x0073F960,signature,"void* __stdcall f(void* array, unsigned int index)",ret 8 with ecx unread: static helper 0x0073F960
+0x0073F960,signature,"ECBase::ECString * __thiscall f(void *this, PlotItems *object, unsigned int index)",At 0x0073FB3E the caller sets ECX to the lookup base at this+0xC (RTTI ID 97980). The member returns the static string in EAX and pops eight bytes.
 0x0073F9E0,signature,"void* __thiscall f(void* this, void* valuePtr)","ret 4, ecx = this"
 0x0073FA10,signature,"void* __thiscall f(void* this, unsigned int flags)","0x0073FA10 sub ecx,4; jmp 0x0073FBF0"
 0x0073FA20,signature,"void* __thiscall f(void* this, unsigned int index)","ret 4, slot 0"
@@ -15953,7 +15953,7 @@ address,what,value,why
 0x004EA080,signature,"bool __thiscall f(void* this, unsigned int count)",ret 4
 0x004EA130,signature,void* __thiscall f(void* this),plain ret returns the task
 0x004EA220,signature,"void* __thiscall f(void* this, unsigned int count)",ret 4 at 0x004EA2A0
-0x004EA2B0,signature,ECResMan::ReadRequestTask * __thiscall f(void* this),plain ret; ecx passes through to Acquire; a void * here is the class DAODecomp's matching definition gives
+0x004EA2B0,signature,ECResMan::ReadRequestTask * __thiscall f(void* this),ChunkPool receives the static pool in ECX. Acquire returns storage for the ReadRequestTask constructor and the two task factories use the result.
 0x004EDBA0,signature,"bool __thiscall f(void* this, unsigned int first)",ret 4 at 0x004EDC81
 0x005CA960,signature,"void __cdecl f(void* address, void* value)","plain ret, ecx not read"
 0x005CA9C0,signature,"void* __stdcall f(void* next, void* prev, void* value)","ret 0xc, ecx not read"
