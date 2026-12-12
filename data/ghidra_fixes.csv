@@ -6333,9 +6333,9 @@ address,what,value,why
 0x004E8440,signature,"void * __cdecl f(void *first, void *last, void *dest)","0x004E8440: call 0x004E7E00, imul 0x66666667"
 0x004E84A0,signature,"void __cdecl f(void *dest, unsigned int n, void *value)",0x004E84A0: 0x0068A420 per element
 0x004E8550,signature,void __thiscall f(void *this),0x004E8550: jmp 0x004E8010
-0x004E8560,signature,"void * __cdecl f(void *table, wchar_t *name, unsigned int id, void *next)","0x004E8560: mov ecx,0x00C30178"
+0x004E8560,signature,"void * __cdecl f(void *table, const wchar_t *name, unsigned int id, void *next)","0x004E8560: mov ecx,0x00C30178"
 0x004E85C0,signature,void __cdecl f(void),"0x004E85C0: memset 0x00C2C138 0x4000, 16 x CreateEntry+RegisterEntry"
-0x004E8750,signature,"void __thiscall f(void *this, void *table, wchar_t *name, int mode)","0x004E8750: [edi]=arg1; eax at its rets is the length, 0 or a hash, not this"
+0x004E8750,signature,"void __thiscall f(void *this, void *table, const wchar_t *name, int mode)","0x004E8750: [edi]=arg1; eax at its rets is the length, 0 or a hash, not this"
 0x004E88C0,signature,"void __thiscall f(void *this, int *out_iter, int container_a, int first, int container_b, int last)",0x004E88C0: ret 0x14
 0x004E8930,signature,"void * __cdecl f(void *first, void *last, void *dest)",0x004E8930: call 0x004E82F0
 0x004E8960,signature,"void * __thiscall f(void *this, void *table, ECBase::ECString *name, int mode)","0x004E8960: cmp [name+0x18],8; a void * here is the class DAODecomp's matching definition gives"
@@ -8183,7 +8183,7 @@ address,what,value,why
 0x00539F50,signature,"void __thiscall f(void* this, void* value)",ret 4 at 0x00539FA8
 0x0053BA50,signature,void __thiscall f(void* this),plain ret at 0x0053BA57
 0x0053BDB0,signature,"void __thiscall f(void* this, unsigned int lineCount, void* vertices, void* colours)",ret 0xC at 0x0053BF43
-0x00542610,signature,"bool __thiscall f(void* this, void* node)","ret 4 at 0x00542625, neg/sbb/neg normalises to 0/1"
+0x00542610,signature,"bool __thiscall f(void *this, GraphicsStructures::ObjectNode *node)","PhysicsNodeFunctor slot 1. The callback receives the current node from 0x0054B50F. It calls GetPhysicsActor on the ISimulatableNode base at +4 and tests the pointer. Ret 4."
 0x0057F3F0,signature,"void* __thiscall f(void* this, void* outBlueprintPtr)",ret 4 at 0x0057F40D
 0x00597B00,signature,"void __thiscall f(void* this, unsigned int* size, unsigned int* extra)",ret 8 at 0x00597B17
 0x00597B20,signature,"void* __thiscall f(void* this, void* meshData, void* points, void* indices)","ret 0xC at 0x00597CEA, ecx moved to esi at 0x00597B45"
@@ -9843,15 +9843,15 @@ address,what,value,why
 0x007C4520,signature,"bool __thiscall f(void* this, void* gff3, unsigned int structId, void* saveStruct)","0x007C4520; callers 0x0067DF5C and 0x0067E067 (area waypoint load); strings 0x00B22B00 HasMapNote, 0x00B22AF0 MapNoteEnabled, 0x00B22AE4 MapNoteType, 0x00B22ADC MapNote, 0x00B01EDC"
 0x007C4910,signature,"void __thiscall f(void* this, unsigned int arg)","0x007C4910 (vftable 0x00B227CC slot 41); 0x00695170, 0x007C4370; dev/GUI.md"
 0x007C4950,signature,"void* __thiscall f(void* this, unsigned int flags)",0x007C4950 (vftable 0x00B227CC slot 0)
-0x007C4C60,signature,"void* __thiscall f(void* this, unsigned int referenceId, void* filter)","0x007C4C60; callers 0x0070EE10, 0x0070EE90, 0x0070F400, 0x0070F480, 0x0070F500, 0x0070F580"
+0x007C4C60,signature,"void * __thiscall f(void *this, unsigned int referenceId, int (__cdecl *filter)(CCObject *))","Six GameModeExplore handlers pass callbacks 0x0070BFA0, 0x0070EF20 and 0x0070EFA0. IsCandidate calls the stored +8 callback with a CCObject pointer and pops its argument. Ret 8."
 0x007C4C80,signature,void __thiscall f(void* this),0x007C4C80; 0x007C4C50
-0x007C4C90,signature,"bool __thiscall f(void* this, void* object)",0x007C4C90 (vftable 0x00B22B2C slot 1); slot called at 0x007C54BD
+0x007C4C90,signature,"unsigned char __thiscall f(void *this, CCObject *object)","AreaObjectsIterator slot 1. CollectCandidates passes the pointer from GetObjectById at 0x007C54BD and tests AL. The callback result is returned without boolean conversion. Ret 4."
 0x007C4F30,signature,"void* __thiscall f(void* this, unsigned int flags)",0x007C4F30 (vftable 0x00B22B2C slot 0)
 0x007C4F50,signature,"bool __cdecl f(void* a, void* b)",0x007C4F50; passed to the sort by 0x007C52C0 (push 0x7C4F50); 0x007C4EB0
 0x007C4F80,signature,"void __cdecl f(void* first, void* mid, void* last, void* pred)",0x007C4F80; caller 0x007C5030
 0x007C5030,signature,"void* __cdecl f(void* out, void* first, void* last, void* pred)",0x007C5030; caller 0x007C51D0; calls _Median 0x007C4F80
 0x007C51D0,signature,"void __cdecl f(void* first, void* last, int ideal, void* pred)","0x007C51D0; callers 0x00539D30, 0x005BBFF0, 0x007C52C0; calls 0x007C5030, 0x005B7910, 0x005B79C0"
-0x007C5430,signature,"void __thiscall f(void* this, void* outObjects)","0x007C5430 (vftable 0x00B22B2C slot 2); 0x005D5CC0, 0x005D5BE0, 0x00695180; slot called by 0x007C52C0"
+0x007C5430,signature,"void __thiscall f(void *this, ECBase::ECDynArray<CCObject *> *outObjects)","AreaObjectsIterator slot 2. StepSortedTarget constructs the candidate array at 0x007C52EE, passes its address at 0x007C5308 and sorts it at 0x007C533F. Accepted CCObject pointers are appended at 0x007C54CA. Ret 4."
 0x007C54F0,signature,"void* __thiscall f(void* this, unsigned int flags)",0x007C54F0 (vftable 0x00B22B3C slot 0); 0x0080D420
 0x007C56E0,signature,void __thiscall f(void* this),"0x007C56E0; caller 0x007C5BF0; 0x005DDC70, 0x005C5B30"
 0x007C5760,signature,"void* __thiscall f(void* this, unsigned int flags)","0x007C5760 sub ecx,0x1C; jmp 0x007C5BF0; vftable 0x00B22BCC"
@@ -11616,7 +11616,7 @@ address,what,value,why
 0x00A26EC0,signature,"void __thiscall f(void *this, void *bitmapDescs, int start, int count)",ret 0xC
 0x00A270E0,signature,bool __thiscall f(void *this),returns 1
 0x00A27950,signature,int __thiscall f(void *this),ecx read at 0x00A27950; -1 without texture
-0x00A27970,signature,"void __cdecl f(void *dst, int dstWidth, int dstHeight, int dstPitch, void *src, int srcWidth, int srcHeight, int srcPitch, int bytesPerPixel)","plain ret, caller add esp 0x24 at 0x00A27F02"
+0x00A27970,signature,"void __cdecl f(unsigned char *dst, int dstWidth, int dstHeight, int dstPitch, unsigned char *src, int srcWidth, int srcHeight, int srcPitch, int bytesPerPixel)","Called at 0x00A27EFD with caller cleanup of 0x24 bytes. For source bytes per pixel 1, 3 and 4, forwards to GRenderer::ResizeImage with modes 3, 2 and 1 respectively."
 0x00A27A20,signature,"void __thiscall f(void *this, int level, int count, void *rects, void *image)",ret 0x10
 0x00A27B60,signature,"void * __thiscall f(void *this, void *renderer)",ret 4
 0x00A27C00,signature,void __thiscall f(void *this),plain ret
@@ -13571,8 +13571,8 @@ address,what,value,why
 0x00538240,signature,"void __cdecl f(void* first, void* middle, void* last)",ID 7429: convention and arguments read at 0x00538240
 0x005382E0,signature,"bool __cdecl f(void* a, void* b)",ID 7430: convention and arguments read at 0x005382E0
 0x00538330,signature,void __thiscall f(void* this),ID 7431: convention and arguments read at 0x00538330
-0x00538370,signature,"void* __thiscall f(void* this, void* owner)",ID 7432: convention and arguments read at 0x00538370
-0x00538490,signature,"void* __thiscall f(void* this, void* source)",ID 7433: convention and arguments read at 0x00538490
+0x00538370,signature,"AtmosphereSky * __thiscall f(AtmosphereSky *this, Graphics::ISceneInstance *owner)","ID 7432. ISceneInstance passes this at 0x0053A1C4 (EA 0x00740D94). IAreaLayout passes null twice at 0x005C9DE1 and 0x005C9DED. The constructor stores owner at +0x170 and returns this. Ret 4."
+0x00538490,signature,"AtmosphereSky * __thiscall f(AtmosphereSky *this, const AtmosphereSky *source)","ID 7433. Copies through the owner at +0x170 at 0x00538736 and 0x0053873D. The C++ assignment operator takes a const reference and returns a reference to this. Ret 4."
 0x00538750,signature,void __thiscall f(void* this),ID 7434: convention and arguments read at 0x00538750
 0x005387F0,signature,void __thiscall f(void* this),ID 7437: convention and arguments read at 0x005387F0
 0x00538C60,signature,"void __stdcall f(void* first, void* last)",ID 7450: convention and arguments read at 0x00538C60
@@ -13617,7 +13617,7 @@ address,what,value,why
 0x00544D90,signature,"void* __cdecl f(void* first, void* last, void* destEnd)",ret size and argument reads at 0x00544D90 (reconciled)
 0x00544DF0,signature,"void* __cdecl f(void* first, void* last, void* dest)",ret size and argument reads at 0x00544DF0 (reconciled)
 0x0054B420,signature,"void* __thiscall f(void* this, unsigned int a, unsigned int b)",ret size and argument reads at 0x0054B420 (reconciled)
-0x0054B4A0,signature,"bool __thiscall f(void* this, void* filter, void* outNodes)",ret size and argument reads at 0x0054B4A0 (reconciled)
+0x0054B4A0,signature,"bool __thiscall f(void *this, GraphicsStructures::IObjectNodeFunctor *filter, ECBase::ECDynArray<GraphicsStructures::ObjectNode *> *outNodes)","HasPhysicsNodes passes a PhysicsNodeFunctor and the node array at Object +0xB0. CollectNodes calls filter slot 1 at 0x0054B50F and appends the accepted node at 0x0054B51C. Ret 8."
 0x0054B600,signature,"void __thiscall f(void* this, void* outNames)",ret size and argument reads at 0x0054B600 (reconciled)
 0x0054C880,signature,"void __thiscall f(void* this, unsigned int n)",ret size and argument reads at 0x0054C880 (reconciled)
 0x0054C920,signature,"void __thiscall f(void* this, unsigned int n)",ret size and argument reads at 0x0054C920 (reconciled)
@@ -15469,7 +15469,7 @@ address,what,value,why
 0x007C3600,signature,"void __thiscall f(void* this, void* record)",CCCombatData::SetWeaponSetRecord at 0x007C3600
 0x007C38D0,signature,void __thiscall f(void* this),"0x007C38D0 thiscall, plain ret"
 0x007C49B0,signature,"int __cdecl f(void* creature, int baseLevel)","0x007C4A04 plain ret, arguments read from [esp+0xC] and [esp+0x10] after two pushes"
-0x007C4C30,signature,"void* __thiscall f(void* this, void* searcher)",0x007C4C30 ret 4
+0x007C4C30,signature,"void * __thiscall f(void *this, int referenceId)","TargetIterator stores the reference id at +4. The derived constructor forwards it from six GameModeExplore handlers, then StepSortedTarget uses it to look up the reference object. Ret 4."
 0x007C4C50,signature,void __thiscall f(void* this),0x007C4C50
 0x007C4D00,signature,"void* __thiscall f(void* this, unsigned int flags)",0x007C4D00 ret 4
 0x007CA060,signature,"void __thiscall f(void* this, void* blockRef)",0x007CA060 ret 4
@@ -17879,7 +17879,7 @@ address,what,value,why
 0x00844FA0,signature,unsigned int __thiscall f(void *this),ret N and ecx use read in the disassembly at 0x00844fa0
 0x00844FA0,clear,GFxSprite::vfunction15,label misleading at 0x00844fa0
 0x0090D340,signature,"void * __thiscall f(void *this, void *texture, int width, int height)",ret N and ecx use read in the disassembly at 0x0090d340
-0x00979100,signature,"void __stdcall f(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int mode)",ret N and ecx use read in the disassembly at 0x00979100
+0x00979100,signature,"void __stdcall f(unsigned char *dst, int dstWidth, int dstHeight, int dstPitch, const unsigned char *src, int srcWidth, int srcHeight, int srcPitch, int mode)","GRenderer.h declares this static __stdcall function with nine arguments. SoftwareResample calls it at 0x00A279B1, 0x00A279E1 and 0x00A27A11. Returns with ret 0x24. Its four SDK modes select RGB, RGBA, RGB to RGBA or grayscale."
 0x00A278A0,signature,void __thiscall f(void *this),ret N and ecx use read in the disassembly at 0x00a278a0
 0x0041A840,signature,void __thiscall f(void *this),ret N and ecx use read in the disassembly at 0x0041a840
 0x00A11120,signature,int __thiscall f(void *this),ret N and ecx use read in the disassembly at 0x00a11120
@@ -21455,7 +21455,7 @@ address,what,value,why
 0x0052E8F0,signature,void __cdecl f(SpeedTree *camera),proven by DAODecomp: its definition `void SpeedTree::SetCameraAndLodFactor(SpeedTree* camera)` (static) compiles to this function's bytes; ret plain read in the code
 0x005328E0,signature,void __thiscall f(void *this),proven by DAODecomp: its definition `void SpeedTree::RemakeBounds()` (member) compiles to this function's bytes; ret plain read in the code
 0x0053C870,signature,float __thiscall f(void *this),proven by DAODecomp: its definition `float GraphicsStructures::ObjectNodePointLight::Reach()` (member) compiles to this function's bytes; ret plain read in the code
-0x0053CBF0,signature,int __thiscall f(void *this),proven by DAODecomp: its definition `int GraphicsStructures::ObjectNode::GetPhysicsActor()` (member) compiles to this function's bytes; ret plain read in the code
+0x0053CBF0,signature,"Physics::PhysicsActor * __thiscall f(void *this)","ObjectNode slot 2 on the ISimulatableNode base. ECX is node +4, so [ecx +0x158] loads the actor pointer at node +0x15C. PhysicsNodeFunctor checks this pointer at 0x0054261F."
 0x0053CC40,signature,int __thiscall f(void *this),proven by DAODecomp: its definition `int SmartData::Attribute::Get()` (member) compiles to this function's bytes; ret plain read in the code
 0x00542C30,signature,void __thiscall f(void *this),proven by DAODecomp: its definition `Graphics::IAnimatable::~IAnimatable()` (virtual) compiles to this function's bytes; ret plain read in the code
 0x00542C90,signature,void __thiscall f(void *this),proven by DAODecomp: its definition `FacialAnimation::IFaceAnimatable::~IFaceAnimatable()` (virtual) compiles to this function's bytes; ret plain read in the code
