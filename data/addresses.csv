@@ -7491,7 +7491,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 7490,function,Graphics::GraphicsDriver::SetShaderParameterMatrix,,0x0053a8f0,0x007414c0,0x0053a8f0
 7491,function,Graphics::GraphicsDriver::SetShaderParameterBool,,0x0053a910,0x007414e0,0x0053a910
 7492,function,Graphics::GraphicsDriver::SetShaderParameterData,,0x0053a930,0x00741500,0x0053a930
-7493,function,Graphics::GraphicsDriver::vfunction91,,0x0053a950,0x00741520,0x0053a950
+7493,function,Graphics::GraphicsDriver::LockTexture,"Implements slot 91 of GraphicsDriver and D3DGraphicsDriver. It calls Texture2D::GetDynamicData on the requested rectangle. The same slot on ThreadedGraphicsDriver is LockTexture (ID 32232) and adds a mutex lock before making that call. GTextureD3D9Impl::Update calls slot 91 before copying pixels and then calls UploadTextureLevel.",0x0053a950,0x00741520,0x0053a950
 7494,function,Graphics::GraphicsDriver::CreateFontGlyphBatch,,0x0053a970,0x00741540,0x0053a970
 7495,function,Graphics::GraphicsDriver::LockBuffer,,0x0053aa00,0x007415d0,0x0053aa00
 7496,function,Graphics::GraphicsDriver::UnlockBuffer,,0x0053aa50,0x00741620,0x0053aa50
@@ -15189,7 +15189,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 15188,function,SmartData::PointerArrayMemberIteratorImpl<ECBase::ECDynArray<SaveFileInfo*>>::GetValue,,0x006cd940,0x005bf370,0x006cd940
 15189,function,"SmartData::Attribute<ECBase::ECDynArray<SaveFileInfo*>,SmartData::IndexedPointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::`scalar deleting destructor'",,0x006cd980,0x005bf3b0,0x006cd980
 15190,function,std::vector<SaveLoadProxy::SaveEntry>::_Ufill,,0x006cd9a0,0x005bf3d0,0x006cd9a0
-15191,function,std::_Destroy_range<?*>,,0x006cd9e0,0x005bf410,0x006cd9e0
+15191,function,std::vector<SaveLoadProxy::SaveEntry>::_Destroy,"Both calls come from vector<SaveEntry>::_Insert_n at GOG and Steam 0x006CE4A6 and 0x006CE55D or EA 0x005BFCE6 and 0x005BFD9D. The 27-byte member forwards the range and allocator to std::_Destroy_range at 0x006CD6F0, then pops its two stack arguments.",0x006cd9e0,0x005bf410,0x006cd9e0
 15192,function,"SmartData::Attribute<ECBase::ECDynArray<HeroInfo*>,SmartData::IndexedPointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::~Attribute",,0x006cda00,0x005bf430,0x006cda00
 15193,function,"SmartData::Attribute<ECBase::ECDynArray<HeroInfo*>,SmartData::IndexedPointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::`scalar deleting destructor'",,0x006cda70,0x005bf4b0,0x006cda70
 15194,function,SmartData::IndexedPointerMemberLookup<ECBase::ECDynArray<HeroInfo*>>::GetMemberName,,0x006cda80,0x005bf4c0,0x006cda80
@@ -58125,17 +58125,17 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 58124,function,,,0x00ace4b0,0x00ac8d40,0x00ace4b0
 58125,function,,,0x00ace4c0,0x00ac8d50,0x00ace4c0
 58126,function,,,0x00ace4d0,0x00acf230,0x00ace4d0
-58127,function,,,0x00ace510,0x00acf270,0x00ace510
+58127,function,`dynamic initializer for 'Renderer::s_boundTargets'',Initializes Renderer::s_boundTargets and registers exit 0x00AD5400.,0x00ace510,0x00acf270,0x00ace510
 58128,function,`dynamic initializer for 'Renderer::s_renderContext'',Runs Renderer::RenderContext::RenderContext (0x00466120) on Renderer::s_renderContext 0x00C1E930 and registers 0x00AD5410 with atexit (0x00ACE530..0x00ACE544).,0x00ace530,0x00acf290,0x00ace530
 58129,function,`dynamic initializer for 'Renderer::s_smartObject'',Runs SmartData::SmartObject::SmartObject (0x005C5CA0) on Renderer::s_smartObject 0x00C1E8D8 and registers 0x00AD53D0 with atexit (0x00ACE550..0x00ACE564).,0x00ace550,0x00acf2b0,0x00ace550
-58130,function,,,0x00ace570,0x00acf2d0,0x00ace570
+58130,function,`dynamic initializer for 'Renderer::s_sharedTargets'',Initializes Renderer::s_sharedTargets and registers exit 0x00AD5480.,0x00ace570,0x00acf2d0,0x00ace570
 58131,function,`dynamic initializer for 'g_loadedFrameBufferEffects'',"Runs Renderer::FrameBufferEffects::FrameBufferEffects (0x004572D0, reserve 3) on g_loadedFrameBufferEffects 0x00C1EAB0 and registers 0x00AD5460 with atexit (0x00ACE5A0..0x00ACE5B1).",0x00ace5a0,0x00acf300,0x00ace5a0
 58132,function,`dynamic initializer for 'g_screenFrameBufferEffects'',"Runs Renderer::FrameBufferEffects::FrameBufferEffects (0x004572D0, reserve 3) on g_screenFrameBufferEffects 0x00C1EAC4 and registers 0x00AD5470 with atexit (0x00ACE5C0..0x00ACE5D1).",0x00ace5c0,0x00acf320,0x00ace5c0
-58133,function,,,0x00ace5e0,0x00acf340,0x00ace5e0
-58134,function,,,0x00ace600,0x00acf360,0x00ace600
-58135,function,,,0x00ace620,0x00acf380,0x00ace620
-58136,function,,,0x00ace640,0x00acf3a0,0x00ace640
-58137,function,,,0x00ace660,0x00acf3c0,0x00ace660
+58133,function,`dynamic initializer for 'g_autoClearResources'',Initializes g_autoClearResources and registers exit 0x00AD5420.,0x00ace5e0,0x00acf340,0x00ace5e0
+58134,function,`dynamic initializer for 'g_renderTargetMutex'',Initializes g_renderTargetMutex and registers exit 0x00AD53E0.,0x00ace600,0x00acf360,0x00ace600
+58135,function,`dynamic initializer for 'Renderer::s_loadedFBEffectFileNames'',Initializes Renderer::s_loadedFBEffectFileNames and registers exit 0x00AD5450.,0x00ace620,0x00acf380,0x00ace620
+58136,function,`dynamic initializer for 'Renderer::g_areaColorCurveTexture'',Initializes Renderer::g_areaColorCurveTexture and registers exit 0x00AD5430.,0x00ace640,0x00acf3a0,0x00ace640
+58137,function,`dynamic initializer for 'Renderer::g_defaultColorCurveTexture'',Initializes Renderer::g_defaultColorCurveTexture and registers exit 0x00AD5440.,0x00ace660,0x00acf3c0,0x00ace660
 58138,function,,,0x00ace680,0x00acf3e0,0x00ace680
 58139,function,,,0x00ace690,0x00acf3f0,0x00ace690
 58140,function,,,0x00ace6a0,0x00acf400,0x00ace6a0
@@ -58280,11 +58280,11 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 58279,function,,,0x00acf780,0x00ac9b70,0x00acf780
 58280,function,,,0x00acf7b0,,0x00acf7b0
 58281,function,,,0x00acf7c0,,0x00acf7c0
-58282,function,,,0x00acf7d0,0x00acdec0,0x00acf7d0
-58283,function,,,0x00acf7f0,0x00acdee0,0x00acf7f0
-58284,function,,,0x00acf810,0x00acdf00,0x00acf810
-58285,function,,,0x00acf830,0x00acdf20,0x00acf830
-58286,function,,,0x00acf850,0x00acdf40,0x00acf850
+58282,function,`dynamic initializer for 'g_primitiveBoxMesh'',Startup slot 0x00ADB0F0 in GOG and Steam and 0x00AD6EEC in EA. Constructs the null ObjectBlueprint handle at ID 100615 and registers ID 58992.,0x00acf7d0,0x00acdec0,0x00acf7d0
+58283,function,`dynamic initializer for 'g_primitiveSphereMesh'',Startup slot 0x00ADB0F4 in GOG and Steam and 0x00AD6EF0 in EA. Constructs the null ObjectBlueprint handle at ID 100616 and registers ID 58993.,0x00acf7f0,0x00acdee0,0x00acf7f0
+58284,function,`dynamic initializer for 'g_primitiveCylinderMesh'',Startup slot 0x00ADB0F8 in GOG and Steam and 0x00AD6EF4 in EA. Constructs the null ObjectBlueprint handle at ID 100617 and registers ID 58994.,0x00acf810,0x00acdf00,0x00acf810
+58285,function,`dynamic initializer for 'g_primitiveCapsuleMesh'',Startup slot 0x00ADB0FC in GOG and Steam and 0x00AD6EF8 in EA. Constructs the null ObjectBlueprint handle at ID 100618 and registers ID 58995.,0x00acf830,0x00acdf20,0x00acf830
+58286,function,`dynamic initializer for 'g_primitiveConeMesh'',Startup slot 0x00ADB100 in GOG and Steam and 0x00AD6EFC in EA. Constructs the null ObjectBlueprint handle at ID 100619 and registers ID 58996.,0x00acf850,0x00acdf40,0x00acf850
 58287,function,,,0x00acf870,0x00ace3c0,0x00acf870
 58288,function,,,0x00acf890,0x00acdf60,0x00acf890
 58289,function,,,0x00acf8b0,0x00acdf80,0x00acf8b0
@@ -58436,7 +58436,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 58435,function,,,0x00ad0e10,,0x00ad0e10
 58436,function,,,0x00ad0e40,,0x00ad0e40
 58437,function,,,0x00ad0e70,0x00aca780,0x00ad0e70
-58438,function,,,0x00ad0e90,0x00aca7c0,0x00ad0e90
+58438,function,`dynamic initializer for 'ECBase::ECDynArray<AreaEntry>::s_default'',"The initializer at 0x00AD0E90 calls AreaEntry::AreaEntry on 0x00C34D60, then passes 0x00AD6E80 to atexit. Its startup slot at 0x00ADBC4C precedes PooledVfx at 0x00ADBC64. EA has the same order at 0x00AD5410 and 0x00AD5428.",0x00ad0e90,0x00aca7c0,0x00ad0e90
 58439,function,`dynamic initializer for 'ECBase::ECDynArray<PooledVfx>::s_default'',,0x00ad0eb0,0x00aca7e0,0x00ad0eb0
 58440,function,,,0x00ad0ed0,0x00aca800,0x00ad0ed0
 58441,function,,,0x00ad0f00,0x00aca830,0x00ad0f00
@@ -58541,7 +58541,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 58540,function,,,0x00ad25c0,,0x00ad25c0
 58541,function,,,0x00ad25f0,,0x00ad25f0
 58542,function,,,0x00ad2620,0x00acbdc0,0x00ad2620
-58543,function,,,0x00ad2640,0x00acbde0,0x00ad2640
+58543,function,`dynamic initializer for 's_floatyDataMovieName'',Initializes s_floatyDataMovieName and registers exit 0x00AD7B50.,0x00ad2640,0x00acbde0,0x00ad2640
 58544,function,,,0x00ad2660,0x00acbe00,0x00ad2660
 58545,function,,,0x00ad2680,0x00acbe20,0x00ad2680
 58546,function,,,0x00ad26a0,0x00acbe40,0x00ad26a0
@@ -58599,11 +58599,11 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 58598,function,,,0x00ad2eb0,0x00acc8c0,0x00ad2eb0
 58599,function,,,0x00ad2ed0,0x00acc8e0,0x00ad2ed0
 58600,function,,,0x00ad2f00,0x00acc9a0,0x00ad2f00
-58601,function,,,0x00ad2f20,0x00acc9c0,0x00ad2f20
-58602,function,,,0x00ad2fc0,0x00acca60,0x00ad2fc0
-58603,function,,,0x00ad3060,0x00accb00,0x00ad3060
-58604,function,,,0x00ad3100,0x00accba0,0x00ad3100
-58605,function,,,0x00ad31a0,0x00accc40,0x00ad31a0
+58601,function,`dynamic initializer for 'CCCombatData::s_weaponSetNone'',"Initializes ID 102389 through CombatTreeSetRecord constructor ID 20341 and registers ID 59634 with atexit. All 158 bytes match the CCCombatData.obj initializer in GOG, Steam and EA.",0x00ad2f20,0x00acc9c0,0x00ad2f20
+58602,function,`dynamic initializer for 'CCCombatData::s_weaponSetOW'',"Initializes ID 102392 through CombatTreeSetRecord constructor ID 20341 and registers ID 59635 with atexit. All 158 bytes match the CCCombatData.obj initializer in GOG, Steam and EA.",0x00ad2fc0,0x00acca60,0x00ad2fc0
+58603,function,`dynamic initializer for 'CCCombatData::s_weaponSetWS'',"Initializes ID 102393 through CombatTreeSetRecord constructor ID 20341 and registers ID 59636 with atexit. All 158 bytes match the CCCombatData.obj initializer in GOG, Steam and EA.",0x00ad3060,0x00accb00,0x00ad3060
+58604,function,`dynamic initializer for 'CCCombatData::s_weaponSetTW'',"Initializes ID 102394 through CombatTreeSetRecord constructor ID 20341 and registers ID 59637 with atexit. All 158 bytes match the CCCombatData.obj initializer in GOG, Steam and EA.",0x00ad3100,0x00accba0,0x00ad3100
+58605,function,`dynamic initializer for 'CCCombatData::s_weaponSetDW'',"Initializes ID 102397 through CombatTreeSetRecord constructor ID 20341 and registers ID 59638 with atexit. All 158 bytes match the CCCombatData.obj initializer in GOG, Steam and EA.",0x00ad31a0,0x00accc40,0x00ad31a0
 58606,function,`dynamic initializer for 'ECBase::ECDynArray<MapTrail>::s_default'',"Initializes MapTrail at GOG 0x00C38DA0 by calling 0x0080DE40, then registers 0x00AD8790 with atexit.",0x00ad3240,0x00accce0,0x00ad3240
 58607,function,ExploredAreaMap::InitExploreRadius,Startup (dynamic) initialiser: fld float [0x00B1A72C] (36.0); fstp [0x00C38DF0] = ExploredAreaMap::s_exploreRadius. Three instructions.,0x00ad3260,0x00accd00,0x00ad3260
 58608,function,ExploredAreaMap::InitNoExploredCellRadius,Startup (dynamic) initialiser: s_noExploredCellRadius (0x00C38DF4) = s_exploreRadius (0x00C38DF0) times the double 0.95 at 0x00B1CEF0 = 34.2. Four instructions.,0x00ad3270,0x00accd10,0x00ad3270
@@ -58838,17 +58838,17 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 58837,function,`dynamic atexit destructor for 'g_plasmaGlobalCrit'',,0x00ad5390,0x00acfc20,0x00ad5390
 58838,function,Stub::NoOp,,0x00ad53c0,0x00ad3000,0x00ad53c0
 58839,function,`dynamic atexit destructor for 'Renderer::s_smartObject'',SmartData::SmartObject::~SmartObject (0x005C5B30) on Renderer::s_smartObject 0x00C1E8D8 at exit.,0x00ad53d0,0x00ad3970,0x00ad53d0
-58840,function,,,0x00ad53e0,0x00ad3980,0x00ad53e0
+58840,function,`dynamic atexit destructor for 'g_renderTargetMutex'',Registered by 0x00ACE600 to destroy g_renderTargetMutex.,0x00ad53e0,0x00ad3980,0x00ad53e0
 58841,function,`dynamic atexit destructor for 'Math::PointUA4f::GetOrigin::s_vector'',"A bare ret: the empty destructor of Math::PointUA4f, registered for GetOrigin's static (0x00C1EB34) by GetOrigin and the copies of it inlined in FBRenderTargetResource, AgeMapKey and IAreaLayout's constructor (read 2026-11-23)",0x00ad53f0,0x00ad2990,0x00ad53f0
-58842,function,,,0x00ad5400,0x00ad3990,0x00ad5400
+58842,function,`dynamic atexit destructor for 'Renderer::s_boundTargets'',Registered by 0x00ACE510 to destroy Renderer::s_boundTargets.,0x00ad5400,0x00ad3990,0x00ad5400
 58843,function,`dynamic atexit destructor for 'Renderer::s_renderContext'',"A bare ret: the atexit entry 0x00ACE53A registers for Renderer::s_renderContext, its only reference; the context's destruction left nothing to do.",0x00ad5410,0x00ad39a0,0x00ad5410
-58844,function,,,0x00ad5420,0x00ad39b0,0x00ad5420
-58845,function,,,0x00ad5430,0x00ad39c0,0x00ad5430
-58846,function,,,0x00ad5440,0x00ad39d0,0x00ad5440
-58847,function,,,0x00ad5450,0x00ad39e0,0x00ad5450
+58844,function,`dynamic atexit destructor for 'g_autoClearResources'',Registered by 0x00ACE5E0 to destroy g_autoClearResources.,0x00ad5420,0x00ad39b0,0x00ad5420
+58845,function,`dynamic atexit destructor for 'Renderer::g_areaColorCurveTexture'',Registered by 0x00ACE640 to destroy Renderer::g_areaColorCurveTexture.,0x00ad5430,0x00ad39c0,0x00ad5430
+58846,function,`dynamic atexit destructor for 'Renderer::g_defaultColorCurveTexture'',Registered by 0x00ACE660 to destroy Renderer::g_defaultColorCurveTexture.,0x00ad5440,0x00ad39d0,0x00ad5440
+58847,function,`dynamic atexit destructor for 'Renderer::s_loadedFBEffectFileNames'',Registered by 0x00ACE620 to destroy Renderer::s_loadedFBEffectFileNames.,0x00ad5450,0x00ad39e0,0x00ad5450
 58848,function,`dynamic atexit destructor for 'g_loadedFrameBufferEffects'',Jumps to Renderer::FrameBufferEffects::~FrameBufferEffects (0x00458260) with ECX = g_loadedFrameBufferEffects 0x00C1EAB0.,0x00ad5460,0x00ad39f0,0x00ad5460
 58849,function,`dynamic atexit destructor for 'g_screenFrameBufferEffects'',Jumps to Renderer::FrameBufferEffects::~FrameBufferEffects (0x00458260) with ECX = g_screenFrameBufferEffects 0x00C1EAC4.,0x00ad5470,0x00ad3a00,0x00ad5470
-58850,function,,,0x00ad5480,0x00ad3a10,0x00ad5480
+58850,function,`dynamic atexit destructor for 'Renderer::s_sharedTargets'',Registered by 0x00ACE570 to destroy Renderer::s_sharedTargets.,0x00ad5480,0x00ad3a10,0x00ad5480
 58851,function,,,0x00ad5490,0x00ad3a20,0x00ad5490
 58852,function,,,0x00ad54a0,0x00ad3a30,0x00ad54a0
 58853,function,,,0x00ad54b0,0x00ad3a40,0x00ad54b0
@@ -58990,11 +58990,11 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 58989,function,,,0x00ad5de0,0x00ad0250,0x00ad5de0
 58990,function,,,0x00ad5df0,0x00ad2e20,0x00ad5df0
 58991,function,,,0x00ad5e00,0x00ad2e30,0x00ad5e00
-58992,function,,,0x00ad5e10,0x00ad2f20,0x00ad5e10
-58993,function,,,0x00ad5e20,0x00ad2f30,0x00ad5e20
-58994,function,,,0x00ad5e30,0x00ad2f40,0x00ad5e30
-58995,function,,,0x00ad5e40,0x00ad2f50,0x00ad5e40
-58996,function,,,0x00ad5e50,0x00ad2f60,0x00ad5e50
+58992,function,`dynamic atexit destructor for 'g_primitiveBoxMesh'',Registered by ID 58282. Destroys the ObjectBlueprint handle at ID 100615.,0x00ad5e10,0x00ad2f20,0x00ad5e10
+58993,function,`dynamic atexit destructor for 'g_primitiveSphereMesh'',Registered by ID 58283. Destroys the ObjectBlueprint handle at ID 100616.,0x00ad5e20,0x00ad2f30,0x00ad5e20
+58994,function,`dynamic atexit destructor for 'g_primitiveCylinderMesh'',Registered by ID 58284. Destroys the ObjectBlueprint handle at ID 100617.,0x00ad5e30,0x00ad2f40,0x00ad5e30
+58995,function,`dynamic atexit destructor for 'g_primitiveCapsuleMesh'',Registered by ID 58285. Destroys the ObjectBlueprint handle at ID 100618.,0x00ad5e40,0x00ad2f50,0x00ad5e40
+58996,function,`dynamic atexit destructor for 'g_primitiveConeMesh'',Registered by ID 58286. Destroys the ObjectBlueprint handle at ID 100619.,0x00ad5e50,0x00ad2f60,0x00ad5e50
 58997,function,`dynamic atexit destructor for 'GraphicsStructures::ObjectNodeMesh::SetTintColor::s_tintColorName'',"Static wstring holding the material parameter name mml_vTintColor, built once and used by SetTintColor to set the mesh's tint.",0x00ad5e60,0x00ad2ff0,0x00ad5e60
 58998,function,,,0x00ad5e70,0x00ad31b0,0x00ad5e70
 58999,function,,,0x00ad5e80,0x00ad2f70,0x00ad5e80
@@ -59246,7 +59246,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 59245,function,,,0x00ad6e50,,0x00ad6e50
 59246,function,,,0x00ad6e60,0x00ad1320,0x00ad6e60
 59247,function,,,0x00ad6e70,0x00ad1330,0x00ad6e70
-59248,function,,,0x00ad6e80,0x00ad1340,0x00ad6e80
+59248,function,`dynamic atexit destructor for 'ECBase::ECDynArray<AreaEntry>::s_default'',"Registered by 0x00AD0E90 in GOG and Steam and by 0x00ACA7C0 in EA. Loads the same default AreaEntry (ID 101338) and jumps to AreaEntry::~AreaEntry at 0x0067A110 or 0x00566200.",0x00ad6e80,0x00ad1340,0x00ad6e80
 59249,function,,,0x00ad6e90,,0x00ad6e90
 59250,function,,,0x00ad6ea0,,0x00ad6ea0
 59251,function,,,0x00ad6eb0,,0x00ad6eb0
@@ -59444,7 +59444,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 59443,function,,,0x00ad7b20,,0x00ad7b20
 59444,function,,,0x00ad7b30,,0x00ad7b30
 59445,function,,,0x00ad7b40,0x00ad21d0,0x00ad7b40
-59446,function,,,0x00ad7b50,0x00ad21e0,0x00ad7b50
+59446,function,`dynamic atexit destructor for 's_floatyDataMovieName'',Registered by 0x00AD2640 to destroy s_floatyDataMovieName.,0x00ad7b50,0x00ad21e0,0x00ad7b50
 59447,function,,,0x00ad7b60,0x00ad21f0,0x00ad7b60
 59448,function,,,0x00ad7b70,0x00ad2200,0x00ad7b70
 59449,function,,,0x00ad7b80,0x00ad2210,0x00ad7b80
@@ -59632,11 +59632,11 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 59631,function,,,0x00ad86e0,0x00ad26c0,0x00ad86e0
 59632,function,,,0x00ad86f0,0x00ad26d0,0x00ad86f0
 59633,function,,,0x00ad8700,0x00ad26f0,0x00ad8700
-59634,function,,,0x00ad8710,0x00ad2700,0x00ad8710
-59635,function,,,0x00ad8720,0x00ad2710,0x00ad8720
-59636,function,,,0x00ad8730,0x00ad2720,0x00ad8730
-59637,function,,,0x00ad8740,0x00ad2730,0x00ad8740
-59638,function,,,0x00ad8750,0x00ad2740,0x00ad8750
+59634,function,`dynamic atexit destructor for 'CCCombatData::s_weaponSetNone'',Registered by ID 58601. Loads ID 102389 and jumps to the folded CombatTreeSetRecord destructor at GOG and Steam 0x00A322A0 or EA 0x00826A00.,0x00ad8710,0x00ad2700,0x00ad8710
+59635,function,`dynamic atexit destructor for 'CCCombatData::s_weaponSetOW'',Registered by ID 58602. Loads ID 102392 and jumps to the folded CombatTreeSetRecord destructor at GOG and Steam 0x00A322A0 or EA 0x00826A00.,0x00ad8720,0x00ad2710,0x00ad8720
+59636,function,`dynamic atexit destructor for 'CCCombatData::s_weaponSetWS'',Registered by ID 58603. Loads ID 102393 and jumps to the folded CombatTreeSetRecord destructor at GOG and Steam 0x00A322A0 or EA 0x00826A00.,0x00ad8730,0x00ad2720,0x00ad8730
+59637,function,`dynamic atexit destructor for 'CCCombatData::s_weaponSetTW'',Registered by ID 58604. Loads ID 102394 and jumps to the folded CombatTreeSetRecord destructor at GOG and Steam 0x00A322A0 or EA 0x00826A00.,0x00ad8740,0x00ad2730,0x00ad8740
+59638,function,`dynamic atexit destructor for 'CCCombatData::s_weaponSetDW'',Registered by ID 58605. Loads ID 102397 and jumps to the folded CombatTreeSetRecord destructor at GOG and Steam 0x00A322A0 or EA 0x00826A00.,0x00ad8750,0x00ad2740,0x00ad8750
 59639,function,`dynamic atexit destructor for 'SmartData::IndexedPointerMemberLookup<ECBase::ECDynArray<CCWayPoint*>>::GetMemberName::s_name'',Static wstring assigned the decimal text of the index parameter on each call and returned as the member name.,0x00ad8760,0x00ad2750,0x00ad8760
 59640,function,`dynamic atexit destructor for 'SmartData::IndexedPointerMemberLookup<ECBase::ECDynArray<MapTravelPoint*>>::GetMemberName::s_name'',Static wstring assigned the decimal text of the index parameter on each call and returned as the member name.,0x00ad8770,0x00ad2760,0x00ad8770
 59641,function,`dynamic atexit destructor for 'SmartData::IndexedPointerMemberLookup<ECBase::ECDynArray<MapLocation*>>::GetMemberName::s_name'',Static wstring assigned the decimal text of the index parameter on each call and returned as the member name.,0x00ad8780,0x00ad2770,0x00ad8780
