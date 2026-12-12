@@ -6733,8 +6733,8 @@ address,what,value,why
 0x005AF940,signature,"void __thiscall SetShapeVolume(void* this, float volume)",0x005AF940
 0x005AF960,signature,"void __thiscall SetShapeCollisionGroup(void* this, unsigned int group)",0x005AF960
 0x005AFC30,signature,"void __thiscall SetJointTarget(void* this, void* wideTarget)","0x005AFC30 lea ecx,[joint+0x7C]"
-0x005AFE40,signature,"void __stdcall CopyJointLimitSoftDesc(float* dest, float* src)",0x005AFE40
-0x005AFE70,signature,"void __stdcall CopyJointSpringDesc(float* dest, float* src)",0x005AFE70
+0x005AFE40,signature,"void __thiscall f(void *this, float *dest, const float *src)","The caller restores the builder in ECX for the call at 0x005AFEC6 and the tail jump at 0x005AFEDA. Both descriptor pointers are on the stack, ret 8."
+0x005AFE70,signature,"void __thiscall f(void *this, float *dest, const float *src)","The caller restores the builder in ECX for the call at 0x005AFF66 and the tail jump at 0x005AFF7A. Both descriptor pointers are on the stack, ret 8."
 0x005B0070,signature,void __thiscall ~PHYToBlueprintBuilder(void* this),0x005B0070
 0x005B01D0,signature,"void* __thiscall scalardeletingdestructor(void* this, unsigned int flags)",0x005B01D0
 0x005B03A0,signature,void* __thiscall PHYToBlueprintBuilder(void* this),0x005B03A0
@@ -6900,7 +6900,7 @@ address,what,value,why
 0x0062B5C0,signature,"void * __thiscall f(void *this, void *dest, unsigned int count, void *value)",prototype from ret N and the reads of ecx/stack at 0x0062B5C0 (ID 12138)
 0x0062B600,signature,"void * __thiscall f(void *this, void *first, void *last, void *dest)",prototype from ret N and the reads of ecx/stack at 0x0062B600 (ID 12139)
 0x0062BFA0,signature,"void __thiscall f(void *this, int abilityId, void *itemTag)",prototype from ret N and the reads of ecx/stack at 0x0062BFA0 (ID 12170)
-0x0062C0F0,signature,"void __thiscall f(void *this, unsigned int slot)",prototype from ret N and the reads of ecx/stack at 0x0062C0F0 (ID 12171)
+0x0062C0F0,signature,"void __thiscall f(void *this, int slot)",The caller at 0x0071F4D1 uses the signed SetQuickslot key. The unsigned comparison at 0x0062C0F5 rejects keys outside 0 through 49.
 0x0062C160,signature,"bool __thiscall f(void *this, int *key, void *value)",prototype from ret N and the reads of ecx/stack at 0x0062C160 (ID 12172)
 0x0062C190,signature,"void * __thiscall f(void *this, void *other)",prototype from ret N and the reads of ecx/stack at 0x0062C190 (ID 12173)
 0x0062C3D0,signature,"void __thiscall f(void *this, void *saveStruct)",prototype from ret N and the reads of ecx/stack at 0x0062C3D0 (ID 12175)
@@ -7080,7 +7080,7 @@ address,what,value,why
 0x0067CC00,signature,"int __thiscall f(void *this, unsigned int *outId)",read in the exe at 0x0067CC00 (CCArea::GetFirstObjectId)
 0x0067CC80,signature,"int __thiscall f(void *this, unsigned int *outId)",read in the exe at 0x0067CC80 (CCArea::GetNextObjectId)
 0x0067CD00,signature,"int __thiscall f(void *this, unsigned int *outIndex, float x)",read in the exe at 0x0067CD00 (CCArea::FindObjectIndexByX)
-0x0067CDD0,signature,"void * __thiscall f(void *this, void *name, float *position)",read in the exe at 0x0067CDD0 (CCArea::FindNearestNamedEntry)
+0x0067CDD0,signature,"AreaEntry * __thiscall f(void *this, const ECBase::ECString *name, const Math::Vector4f *position)",SetStageByTag passes its tag and position at 0x007D2B85. The return value points to an area stage entry with resource at +0x34.
 0x0067D110,signature,"void __thiscall f(void *this, int key)",read in the exe at 0x0067D110 (CCArea::StopVfxByKey)
 0x0067D280,signature,"void * __stdcall f(void *left, void *parent, void *right, void *value, unsigned char colour)",read in the exe at 0x0067D280 (std::_Tree<Elem>::_Buynode)
 0x0067D330,signature,"unsigned int __thiscall f(void *this, int n)",read in the exe at 0x0067D330 (Gff4List::ElementOffset)
@@ -7693,7 +7693,7 @@ address,what,value,why
 0x006B0FB0,signature,"void * __thiscall f(void *this, void *a, void *b)",0x006B0FB0: 0x006B0FB0-0x006B102F
 0x006B1030,signature,"void * __thiscall f(void *this, void *other)",0x006B1030: 0x006B1030-0x006B108F
 0x006B1090,signature,"void * __thiscall f(void *this, void *other)",0x006B1090: 0x006B1090-0x006B10AF
-0x006B10B0,signature,"void * __thiscall f(void *this, void *other)",0x006B10B0: 0x006B10B0-0x006B1137
+0x006B10B0,signature,"void * __thiscall f(void *this, void *other)",The DefaultSet<unsigned long> assignment call at 0x006B457F passes the source address. The 102-byte routine ends with ret 4 at 0x006B1113.
 0x006B3FC0,signature,"bool __thiscall f(void *this, unsigned int count)",0x006B3FC0: 0x006B3FC0-0x006B4069
 0x006B5B30,signature,"void __thiscall f(void *this, int kind, void *name, char flag)",0x006B5B30: 0x006B5B30-0x006B5CFF (ret 0xC)
 0x006B78D0,signature,"void __thiscall f(void *this, void *item, int kind)",0x006B78D0: 0x006B78D0-0x006B7A2F (ret 8)
@@ -9768,7 +9768,7 @@ address,what,value,why
 0x008376D0,signature,int __cdecl f(int* axis),convention and arguments read at 0x008376D0-0x008376F6
 0x00837700,signature,int __cdecl f(int* action),convention and arguments read at 0x00837700-0x00837718
 0x00837720,signature,unsigned int __cdecl f(unsigned int* flags),convention and arguments read at 0x00837720-0x00837742
-0x008377D0,signature,unsigned long long __cdecl f(void* hit),convention and arguments read at 0x008377D0-0x008377F3
+0x008377D0,signature,unsigned long long __cdecl f(const NxControllersHit *hit),"Reads the two controllers at +0 and +4, calls their user-data getters at 0x008377DD and 0x008377E9 and returns two IDs in EDX:EAX (Physics::ControllersHit)."
 0x00837820,signature,"void* __cdecl f(void* out, void* in)",convention and arguments read at 0x00837820-0x00837838
 0x00837840,signature,"void* __cdecl f(void* out, void* in)",convention and arguments read at 0x00837840-0x0083785E
 0x00837860,signature,"void* __cdecl f(void* out, void* in)",convention and arguments read at 0x00837860-0x0083787E
@@ -10608,7 +10608,7 @@ address,what,value,why
 0x007D1BF0,signature,"void __thiscall f(void *this, void *out, const wchar_t *tag)","ID 20790 Stage::FindCameraByTag: 0x007D1BF0-0x007D1D3F, same as FindPlaceByTag over field 0x2"
 0x007D1D40,signature,"char __thiscall f(void *this, void *tag, float *position, float *orientation)","ID 20791 Stage::GetPlacePose: 0x007D1D40-0x007D1E1F; callers 0x007D362D (LinkToActor), 0x0"
 0x007D1EA0,signature,"void __thiscall f(void *this, void *tag, float *position, float *orientation, float *fov, unsigned int a5, unsigned int a6, void *lookList, unsigned int *lookType)","ID 20793 Stage::GetCameraPose: 0x007D1EA0-0x007D2169; sole caller 0x007DEB98 (JumpToCamera,"
-0x007D2170,signature,"char __thiscall f(void *this, float *stagePosition, void *stageOrientation, float *outMin, float *outMax)",ID 20794 Stage::GetBounds: 0x007D2170-0x007D234F; caller 0x007D2CE0 (player +0xA0 stage
+0x007D2170,signature,"bool __thiscall f(void *this, const Math::Vector4f *position, const Quaternion *orientation, Vector3f *outMin, Vector3f *outMax)","The sole call at 0x007D2CE0 passes the player position at +0xA0 and orientation at +0xB0, then the two aligned bounds from GameModeDialog."
 0x007D2350,signature,"void * __thiscall f(void *this, void *gff4Struct)",ID 20795 EC::Cutscene::Curve::Curve: 0x007D2350-0x007D243F; fields 0x14E6-0x14E8 in dev/gff4_fiel
 0x007D2440,signature,"float __thiscall f(void *this, float time)","ID 20796 EC::Cutscene::Curve::ValueAt: 0x007D2440-0x007D275F; GetVertexTime 0x007D02C0, GetVertexVa"
 0x007D2CF0,signature,"float * __thiscall f(void *this, float *out, float time)","ID 20800 CutscenePlayer::SampleLodPosition: 0x007D2CF0-0x007D2E6F; callers 0x007D3A39, 0x007D3A77; field"
@@ -11505,7 +11505,7 @@ address,what,value,why
 0x007CD290,signature,bool __thiscall f(void *this),"plain ret, al = result"
 0x007CF2E0,signature,bool __thiscall f(void *this),"plain ret, al = 1 or 0"
 0x007D2AA0,signature,"bool __thiscall f(void *this, void *stageName)","name wstring at [ebp+8] (length at name+0x14), ret 4 at 0x007D2C91"
-0x007D2CA0,signature,"bool __thiscall f(void *this, void *outMin, void *outMax)",ret 8 at 0x007D2CE5 and 0x007D2CEA
+0x007D2CA0,signature,"bool __thiscall f(void *this, Vector3f *outMin, Vector3f *outMax)","GameModeDialog passes both aligned bounds at 0x0068E5B9. The player forwards them to Stage::GetBounds at 0x007D2CE0, ret 8."
 0x007E3D30,signature,"bool __thiscall f(void *this, float dt)","ret 4 at 0x007E45BB, al = continue"
 0x007EDB60,signature,void __thiscall f(void *this),plain ret at 0x007EDB87
 0x007EDB90,signature,void __thiscall f(void *this),plain ret at 0x007EDBB7
@@ -12009,7 +12009,7 @@ address,what,value,why
 0x0048D0B0,convention,__cdecl,"plain ret, count on the stack at 0x0048D0B0"
 0x004877D0,signature,"void* __thiscall f(void* this, void* out, int key)","ret 8; out is the first stack argument, the key the second, read at 0x004877D0"
 0x00487730,signature,"void __cdecl f(void* response, void* owner)","plain ret; response read first, owner (this for QueueGameRecord) second, read at 0x00487730"
-0x00489E20,signature,"bool __thiscall f(void* this, void* file)","ret 4, ecx used; the argument is the file declared on, read at 0x00489E20"
+0x00489E20,signature,"bool __thiscall f(void *this, Gff4::RootedFile *file)","0x0048A06B saves OnlineFeatures in EBX. 0x0048A11C constructs RootedFile and 0x0048A12F stores it at EBX+0x6F10. Calls at 0x0048A169, 0x0048A592 and 0x0048A63A pass that field and set ECX to EBX. 0x00489F2D commits the root block before ret 4 at 0x00489F52."
 0x0048C840,convention,__thiscall,"a std::vector member, the vector in ecx (decomp-agent, 2026-11-21); ret 8, ecx unused at 0x0048C840"
 0x0048C8C0,convention,__thiscall,"a std::vector member, the vector in ecx at every caller (decomp-agent, 2026-11-22); ret 0xC, three stack arguments, ecx only saved at 0x0048C8C0"
 0x00489F60,signature,void __thiscall f(void* this),"ecx read first, plain ret at 0x00489F60"
@@ -12244,7 +12244,7 @@ address,what,value,why
 0x00480F40,signature,"void * __thiscall f(void *this, void *first, void *last, void *dest)",ret 0xC; ecx is pushed on as the empty allocator argument; forwards to the _Uninit_copy cdecl function
 0x00480F70,signature,"void * __thiscall f(void *this, void *first, void *last, void *dest)",ret 0xC; ecx is pushed on as the empty allocator argument; forwards to the _Uninit_copy cdecl function
 0x00480FA0,convention,__thiscall,"jmp to the deque destructor 0x0047C870, which reads ecx"
-0x00481030,signature,"unsigned char __thiscall f(void *this, void *file, int a2)","ret 8 (0x00481153), ecx moved to esi at 0x0048106A; file in [esp+0x70]"
+0x00481030,signature,"unsigned char __thiscall f(void *this, ECFileAccess::FileAccess *file, const ECBase::ECString *path)","0x00481D72 constructs the path at ESP+0x90 and 0x00481E4C constructs FileAccess at ESP+0x48. The sole caller pushes their addresses in that order at 0x00481E51â€“0x00481E5D, restores ECX at 0x00481E5E and calls at 0x00481E68. 0x00481098 calls FileAccess::Size. The second argument is unused. 0x00481153 ret 8."
 0x00481220,signature,"void __thiscall f(void *this, void *other)","ret 4 (0x00481284), ecx moved to esi at 0x0048122A"
 0x00483BE0,signature,void __thiscall f(void *this),"plain ret, ecx moved to esi at 0x00483BE1"
 0x00483C00,signature,void __thiscall f(void *this),"plain ret, ecx moved to esi at 0x00483C02"
@@ -12494,7 +12494,7 @@ address,what,value,why
 0x008308B0,signature,bool __thiscall f(void *this),"ID 22556 Physics::PhysicsCloth::CreateNxCloth: ret and ecx read in daoexe --disasm, two readings reconciled (batch 20)"
 0x008378A0,signature,"void * __cdecl f(void *dst, const void *src)","ID 22663 Physics::CopyNamedDesc: ret and ecx read in daoexe --disasm, two readings reconciled (batch 20)"
 0x00837A40,signature,"float * __cdecl f(float *dst, const float *src)","ID 22666 Physics::ToNxVec3: ret and ecx read in daoexe --disasm, two readings reconciled (batch 20)"
-0x00837A80,signature,"float * __cdecl f(float *dst, const double *src)","ID 22668 Physics::ToNxVec3FromDoubles: ret and ecx read in daoexe --disasm, two readings reconciled (batch 20)"
+0x00837A80,signature,"Math::Vector4f * __cdecl f(Math::Vector4f *dst, const NxExtendedVec3 *src)","0x008379B4 and 0x008383F9 pass a three-double position and output vector. Stores at +0, +4 and +8 only, returns the destination."
 0x00837AA0,signature,"float * __cdecl f(float *dst, const float *vector4)","ID 22669 Physics::ToNxVec3FromVector4: ret and ecx read in daoexe --disasm, two readings reconciled (batch 20)"
 0x00840B30,signature,void __thiscall f(void *this),"ID 22838 Console::Console::ClearInput: ret and ecx read in daoexe --disasm, two readings reconciled (batch 20)"
 0x00840B50,signature,void __thiscall f(void *this),"ID 22839 Console::Console::EchoInput: ret and ecx read in daoexe --disasm, two readings reconciled (batch 20)"
@@ -13067,7 +13067,7 @@ address,what,value,why
 0x00474870,signature,"void __thiscall f(void *this, unsigned char connecting)","ecx moved to esi (0x00474878), ret 4 (0x004748A0)"
 0x00474A90,signature,"void * __thiscall f(void *this, OnlineFeatures::Achievement *src)","ecx in esi, source [esp+0x20], ret 4 (0x00474C08); a void * here is the class DAODecomp's matching definition gives"
 0x00474CE0,signature,"void * __thiscall f(void *this, void *out)","ecx in edi, out in esi, ret 4 (0x00474DC2)"
-0x00474DD0,signature,void __stdcall f(int unused),ret 4 and ecx written before read (0x00474DD5)
+0x00474DD0,signature,"void __thiscall f(void *this, Gff4::BlockRef *entry)",0x0048050A writes a BlockRef at ESP+0x24. The sole caller pushes its address at 0x00480897â€“0x0048089B and restores ECX from EDI at 0x0048089C before calling at 0x0048089E. EDI holds the receiver saved at 0x00480489. The callee ignores both inputs and returns with ret 4 at 0x00474DE3.
 0x00474DF0,signature,void * __cdecl f(void *node),"plain ret, node at [esp+4] (0x00474DF0)"
 0x00474E10,signature,"void __thiscall f(void *this, unsigned int offset, unsigned int *value)","ecx read at 0x00474E10, ret 8"
 0x00474E30,signature,"void __cdecl f(char **ppBuff, int nLength, char *pszFixedBuffer, int nFixedBufferLength)","plain ret; the caller 0x00477F93 does add esp,0x10 at 0x00477F9E"
@@ -13207,11 +13207,11 @@ address,what,value,why
 0x00747D50,signature,"void __thiscall f(void *this, unsigned char slot, unsigned char variation)",ret 8 (0x00747D50)
 0x00747D70,signature,"unsigned char __thiscall f(void *this, unsigned char slot)","ret 4, al = byte (0x00747D70)"
 0x00486B80,convention,__thiscall,OnlineFeatures::InitializeOfflineAchievements reads ecx (this) first; plain ret
-0x00487570,signature,"void __stdcall f(void *builder, void *file)","ret 8, ecx loaded from arg 1 before any read; the file argument is unused"
-0x004875F0,signature,"void __stdcall f(Gff4::Template *builder, void *file)","ret 8, ecx loaded from arg 1 before any read; the file argument is unused; a void * here is the class DAODecomp's matching definition gives"
-0x00487630,signature,"void __stdcall f(Gff4::Template *builder, void *file)","ret 8, ecx loaded from arg 1 before any read; the file argument is unused; a void * here is the class DAODecomp's matching definition gives"
-0x004876B0,signature,"void __stdcall f(void *builder, void *file)","ret 8, ecx loaded from arg 1 before any read; the file argument is unused"
-0x00487670,signature,"int __stdcall f(void *builder, void *file)","ret 8, ecx loaded from the stack; returns 0x004DF2F0(file, builder)"
+0x00487570,signature,"void __thiscall f(void *this, Gff4::Template *builder, Gff4::RootedFile *file)","The sole caller pushes the file and local template address at 0x00488FCFâ€“0x00488FD4, restores OnlineFeatures in ECX at 0x00488FD5 and calls at 0x00488FDF. The builder receives AddField for 0x65f6, 0x65f9, 0x65fa, 0x65f8, 0x65f7. Incoming ECX and the file are unused in the leaf. 0x004875DF ret 8."
+0x004875F0,signature,"void __thiscall f(void *this, Gff4::Template *builder, Gff4::RootedFile *file)","The sole caller pushes the file and local template address at 0x0048906Fâ€“0x00489074, restores OnlineFeatures in ECX at 0x00489075 and calls at 0x0048907F. The builder receives AddField for 0x65f6, 0x65f9. Incoming ECX and the file are unused in the leaf. 0x00487620 ret 8."
+0x00487630,signature,"void __thiscall f(void *this, Gff4::Template *builder, Gff4::RootedFile *file)","The sole caller pushes the file and local template address at 0x0048910Fâ€“0x00489114, restores OnlineFeatures in ECX at 0x00489115 and calls at 0x0048911F. The builder receives AddField for 0x65f6, 0x65f7. Incoming ECX and the file are unused in the leaf. 0x00487660 ret 8."
+0x004876B0,signature,"void __thiscall f(void *this, Gff4::Template *builder, Gff4::RootedFile *file)","The sole caller pushes the file and local template address at 0x004891AFâ€“0x004891B4, restores OnlineFeatures in ECX at 0x004891B5 and calls at 0x004891BF. The builder receives AddField for 0x6597, 0x6598, 0x6599, 0x659a, 0x659b. Incoming ECX and the file are unused in the leaf. 0x0048771F ret 8."
+0x00487670,signature,"int __thiscall f(void *this, Gff4::Template *builder, Gff4::RootedFile *file)","The sole caller pushes the file and local template address at 0x00489B43â€“0x00489B48, restores OnlineFeatures in ECX at 0x00489B49 and calls at 0x00489B53. The builder receives AddField for 0x6594, 0x6595. 0x004876A4 calls RootedFile::AddTemplate on the second argument. EAX passes through, but the caller overwrites it at 0x00489B59. 0x004876AA ret 8."
 0x00487840,signature,"bool __thiscall f(void *this, void *erfSource)","ret 4, ecx = OnlineFeatures (fields +0x6C90, +0x6D1C), al = result at 0x004884C9"
 0x004885D0,signature,void __thiscall f(void *this),"plain ret, ecx moved to ebp at 0x004885D2"
 0x00488660,signature,"void * __thiscall f(void *this, bool value)","ret 4, ecx = ostream (esi), returns the stream"
@@ -13225,11 +13225,11 @@ address,what,value,why
 0x004895E0,convention,__cdecl,plain ret with the caller's add esp; all inputs on the stack
 0x00489D40,convention,__cdecl,plain ret with the caller's add esp; all inputs on the stack
 0x00489610,convention,__cdecl,plain ret with the caller's add esp; all inputs on the stack
-0x00488F80,signature,"int __thiscall f(void *this, void *file)","ret 4, ecx = this (esi), returns the template index in eax"
-0x00489020,signature,"int __thiscall f(void *this, void *file)","ret 4, ecx = this (esi), returns the template index in eax"
-0x004890C0,signature,"int __thiscall f(void *this, void *file)","ret 4, ecx = this (esi), returns the template index in eax"
+0x00488F80,signature,"int __thiscall f(void *this, Gff4::RootedFile *file)","At the sole call 0x00489E58, 0x00489E54 restores ECX from EDI. The file is on the stack. 0x00488FA5 saves ECX and 0x00488FD5 restores it for the ADIN field helper. 0x00488FEB calls RootedFile::AddTemplate. The caller uses its result for field 0x65F4. 0x0048900E ret 4."
+0x00489020,signature,"int __thiscall f(void *this, Gff4::RootedFile *file)","At the sole call 0x00489B0E, ECX still holds OnlineFeatures saved at 0x00489B07. The file is on the stack. 0x00489045 saves ECX and 0x00489075 restores it for the ADDT field helper. 0x0048908B calls RootedFile::AddTemplate. The caller uses its result for field 0x65FF. 0x004890AE ret 4."
+0x004890C0,signature,"int __thiscall f(void *this, Gff4::RootedFile *file)","At the sole call 0x00489E62, 0x00489E5E restores ECX from EDI. The file is on the stack. 0x004890E5 saves ECX and 0x00489115 restores it for the OFFR field helper. 0x0048912B calls RootedFile::AddTemplate. The caller uses its result for field 0x65F5. 0x0048914E ret 4."
 0x00489160,signature,"int __thiscall f(void *this, Gff4::RootedFile *file)","ret 4, ecx = this (esi), returns the template index in eax; a void * here is the class DAODecomp's matching definition gives"
-0x00489AE0,signature,"int __thiscall f(void *this, void *file)","ret 4, ecx = this (esi), returns the template index in eax"
+0x00489AE0,signature,"int __thiscall f(void *this, Gff4::RootedFile *file)",0x00489E4D pushes the file before 0x00489E4E with ECX still holding OnlineFeatures. 0x00489B07 saves ECX in ESI and 0x00489B49 restores it for the profile fields call. The template tag at 0x00489B3B is PROF. The caller uses the AddTemplate result in field 0x6593. 0x00489BB6 ret 4.
 0x00489200,convention,__thiscall,"ret 0x1c, ecx = this (esi); the argument is a std::wstring by value"
 0x00489350,signature,"void * __thiscall f(void *this, void *src)","ret 4, ecx = this (esi), returns this"
 0x004893B0,signature,"void __cdecl f(void *text, bool *out)","plain ret; both arguments on the stack (0x004893E6, 0x0048940B), no ecx read"
@@ -14864,8 +14864,8 @@ address,what,value,why
 0x004AB470,signature,void __thiscall f(void *this),"ecx = ContentManager kept in esi, tail jump 0x004AA960"
 0x004AB7C0,signature,"void __thiscall f(void *this, void *contentId)","ecx = ContentManager, ret 4"
 0x004AC010,signature,"void __thiscall f(void *this, void *outIter, void *whereContainer, void *wherePtr, void *value)","ecx = vector, ret 0x10: four stack arguments (out pair first)"
-0x004ACAC0,signature,void __cdecl f(void *vec),"plain ret, argument at [esp+0x28] passed as ecx to 0x004AC490"
-0x004ACB30,signature,void __cdecl f(void *vec),"plain ret, argument passed as ecx to 0x00541980"
+0x004ACAC0,signature,"void __cdecl f(const void *text, void *array)","The ECString array attribute vftable slot at 0x00AEDD0C points to SetFromText at 0x004B0F80. It pushes the local array and input text at 0x004B0FBD and 0x004B0FBE, calls 0x004ACAC0 at 0x004B0FC7 and cleans 8 bytes at 0x004B0FD1. The helper ignores text, loads array from [esp+0x28] at 0x004ACAEE and assigns an empty array with 0x004AC490 at 0x004ACAFB. Plain ret at 0x004ACB20. The VC8 REL32 at SetFromText+0x48 names the ECString specialization."
+0x004ACB30,signature,"void __cdecl f(const void *text, void *array)","The int array attribute vftable slot at 0x00AEDB04 points to SetFromText at 0x004B0F00. It pushes the local array and input text at 0x004B0F3D and 0x004B0F3E, calls 0x004ACB30 at 0x004B0F47 and cleans 8 bytes at 0x004B0F51. The helper ignores text, loads array from [esp+0x28] at 0x004ACB5E and assigns an empty array with 0x00541980 at 0x004ACB6B. Plain ret at 0x004ACB88. The VC8 REL32 at SetFromText+0x48 names the int specialization."
 0x004AFAE0,signature,void __thiscall f(void *this),"ecx = ContentManager, plain ret"
 0x004B0120,signature,void __thiscall f(void *this),"ecx = ContentManager, plain ret"
 0x004B07B0,signature,bool __thiscall f(void *this),"ecx + 0x1F0 vector, plain ret, al = 1"
@@ -17029,7 +17029,7 @@ address,what,value,why
 0x005695D0,signature,"void * __thiscall f(void *this, const void *name, const void *data)",0x005695D0 NodeInfo
 0x00569620,signature,"void __cdecl _Construct(void *where, const void *src)",0x00569620 NodeInfo>
 0x00569680,signature,"void __thiscall f(void *this, void *visitor)",0x00569680 VisitResources
-0x00569BA0,signature,"void * __thiscall f(void *this, const void *iterator)",0x00569BA0 GetValueOrDefault
+0x00569BA0,signature,"void * __thiscall f(void *this, const void *iterator)","ECHashMap::GetValue reads the cursor flag at +8, returns the mapped value at node +0x24 or the default at this +0x44, ret 4."
 0x00569BE0,signature,void __thiscall f(void *this),0x00569BE0 clear
 0x00569C30,signature,"void * __thiscall f(void *this, void *next, void *prev, const void *nodeInfo)",0x00569C30 _Buynode
 0x00569CD0,signature,"void __thiscall GetMemoryFootprint(void *this, int *a, int *b)",0x00569CD0 GetMemoryFootprint
@@ -18905,7 +18905,7 @@ address,what,value,why
 0x00A62A90,signature,"bool __thiscall f(void *this, void *position, int areaId, int flagA, int flagB)","ret 0x10 (0x00A62ADC); forwards to World::CircleClear with this+0xC (the world) as its this, (areaId, position, half the parameters' radius [[this+0x10]+4], flagA, flagB); answers true only when the world pointer this+0xC is null (0x00A62A9C..0x00A62A9E mov al,1), otherwise CircleClear's answer, which is false for an area with no grid"
 0x00A46FC0,signature,"bool __thiscall f(void *this, int areaId, void *position, float radius, bool flagA, bool flagB)","ret 0x14; this is the Pathfinding::World, not a pointer to a grid (mov ecx,[ecx] at 0x00A46FCC loads its AreaGridMap, which 0x00A46FD9 calls Find on; callers load ecx from [CClientExoApp+0x118] at 0x006AC61D and 0x007CB0F4); areaId to Find, the position read as three floats, the radius at [ebp+0x10], the flags tested as bytes at 0x00A470E9 and 0x00A470F3; answers false when the area has no grid"
 0x0073E370,signature,"int __thiscall f(void *this, void *position, float maxRadius, void *path, int reachable, void *out, bool snap, int creatureCheck, float minRadius)","ret 0x20; the position in ebx, maxRadius read at 0x0073E4F8, path in edi, reachable tested at 0x0073E3EB, out at [ebp+0x18], snap as a byte at 0x0073E39E, creatureCheck passed on at 0x0073E3D2, minRadius at 0x0073E3C8; answers 1 on a find, else 0 (paragon-agent-2's #440 reading)"
-0x0071F230,signature,"void __thiscall f(void *this, unsigned int slot, int ability, unsigned int tag0, unsigned int tag1, unsigned int tag2, unsigned int tag3, unsigned int tag4, unsigned int tag5, unsigned int tag6, unsigned int template0, unsigned int template1, unsigned int template2, unsigned int template3, unsigned int template4, unsigned int template5, unsigned int template6, unsigned int template7, unsigned int template8, unsigned int template9, unsigned int template10, unsigned int template11, unsigned int template12, unsigned int template13, unsigned int template14, unsigned int template15, unsigned int template16)","ret 0x68 (0x0071F50E) = slot, ability, a 28-byte wstring tag and a 68-byte CResRef template, both by value, split into dwords as ReadMetaName's reader is: ability tested at 0x0071F27E, the tag's size (+0x14) at 0x0071F28D, CResRef::IsNotEmpty on the template at 0x0071F296, and the callee destroys the tag (0x0071F4E8); no eax set; paragon-agent-2's quickslot reading"
+0x0071F230,signature,"void __thiscall f(void *this, int slot, int ability, unsigned int tag0, unsigned int tag1, unsigned int tag2, unsigned int tag3, unsigned int tag4, unsigned int tag5, unsigned int tag6, unsigned int template0, unsigned int template1, unsigned int template2, unsigned int template3, unsigned int template4, unsigned int template5, unsigned int template6, unsigned int template7, unsigned int template8, unsigned int template9, unsigned int template10, unsigned int template11, unsigned int template12, unsigned int template13, unsigned int template14, unsigned int template15, unsigned int template16)","The signed slot is read as an integer and used as a Map<int,...> key. Calls at 0x0066B7BA and 0x006A74F3. The callee tests the slot against 0..49 and takes a 28-byte string and 65-byte CResRef padded to 68 bytes by value, ret 0x68 at 0x0071F50E."
 0x008E1613,callfixup,security_check_cookie,"__security_check_cookie (__fastcall, the cookie in ECX) keeps every register, and Ghidra's compiler spec has a call fixup of that name saying so, which its analysis gives by name; the name came later, from the table, so each caller kept an extraout_EAX/EDX/AL for a return value it was thought to clobber (about 2,360 of them, 2026-11-16). With it `return (bool)extraout_AL` at 0x0045EC30 reads `return !bVar7`."
 0x0064B010,signature,void __thiscall f(void *this),"plain ret, ecx read as this (0x0064B014 mov esi,ecx) and passed to AIMaster::Update (0x0064B046) and as the level list base (0x0064B064 add esi,0x50); callers GameModeController::Update 0x00641FCB and GameModeLoading::AreaLoadSteps 0x006C915E load ecx from [[0x00C327EC]+0x1AC], the AIMaster (as EffectsManager::Get 0x0079F480 does); no row exists now"
 0x007A87C0,signature,"int __thiscall f(void *this, void *subAction, void *command)","CSSubActionHandler::Swing, a handler-table entry: ecx saved to a local at 0x007A87F5 before use, arguments at [ebp+8] (the SubAction, whose +0x1C data is read at 0x007A8857) and [ebp+0xC] (the Command: its vtable slot 4 answers the creature, 0x007A8801..0x007A8805), ret 8 at 0x007A884C"
@@ -18925,7 +18925,7 @@ address,what,value,why
 0x007E5560,signature,"void __thiscall f(void *this, int unused)","CCAreaOfEffectObject::ExitListedCreatures: ecx moved to esi at 0x007E5566, ret 4 at 0x007E5660 and nothing reads the stack argument (the only [esp+0x1c] access, 0x007E5610, is a local after a push); its callers push 0"
 0x007E4920,signature,"void __thiscall f(void *this, char shape, float a, float b)","CCAreaOfEffectObject::SetShape: ecx moved to esi at 0x007E4942, the shape byte read from [esp+0x1c] at 0x007E4944 and stored at 0x007E4948, two floats at [esp+0x20] and [esp+0x24] stored at 0x007E4981 and 0x007E498B (R) or 0x007E4963 (S), ret 0xC at 0x007E497A; shape is 0x53 (S) or 0x52 (R)"
 0x007E64D0,signature,"void __thiscall f(void *this, unsigned int objectId)","CCAreaOfEffectObject::AttachToObject: ecx moved to esi at 0x007E64D5, the object id is the one stack argument, ret 4 at 0x007E6608, 0x007E661B and 0x007E662A; EffectsManager::ApplyAreaOfEffect pushes it before the call at 0x007A0370"
-0x0066DD60,signature,"bool __thiscall f(void *this, unsigned int ability)","CCCreatureStats::HasActiveModalAbility: add ecx,0xF8 at 0x0066DD65 (the activeModalAbilities vector), lea eax,[esp+4] pushes the address of the argument for the vector search 0x008663A0, ret 4 at 0x0066DD70, al is the answer"
+0x0066DD60,signature,"bool __thiscall f(void *this, int ability)","The call at 0x0071C5F2 passes the integer output of CRules::GetInt from 0x0071C5DE. The callee passes its address to the ECDynArray<int> lookup at 0x008663A0 on activeModalAbilities at +0xF8, ret 4."
 0x0071CA00,signature,void * __thiscall f(void *this),"CCCreatureStats::Cooldowns: ecx moved to esi at 0x0071CA22, no stack argument, plain ret at 0x0071CA6F; answers the CooldownManager* at +0xF4, made on first use"
 0x0071DCE0,signature,"void __thiscall f(void *this, int ability, float duration, void *tag)","CCCreatureStats::SetCooldown: arguments [esp+4] ability, [esp+8] a float (fld at 0x0071DCE0), [esp+0xC] the std::wstring* tag; it calls Cooldowns 0x0071CA00 with ecx = this and passes ability, tag, duration to CooldownManager::SetCooldown 0x0071D630; ret 0xC at 0x0071DCFE"
 0x00639E50,signature,"void __thiscall f(void *this, unsigned int id, bool add)","ret 8 at 0x00639F70; this in ecx saved at 0x00639E74; id read at [esp+0x24] (0x00639E76), the add flag tested as a byte at [esp+0x28] (0x00639EA8); callers push (id, flag), 0x0063A008; the stored decompile types the second argument CScriptEvent*, but the event is a local made at 0x00639F0D"
@@ -19969,7 +19969,7 @@ address,what,value,why
 0x00838120,signature,"void __thiscall f(void *this, unsigned int mask)",proven by DAODecomp: its definition `void Physics::PhysicsControllerCapsule::SetGroupsMask(unsigned int mask)` (virtual) compiles to this function's bytes; ret 0x4 read in the code
 0x008381A0,signature,"void * __thiscall f(void *this, int a, Physics::PhysicsScene *scene)","proven by DAODecomp: its definition `Physics::PhysicsControllerBox::PhysicsControllerBox(int a, Physics::PhysicsScene* scene) : unk4(a), unk8(scene), unk0C(true), unk0D(false), unk0E(false), unk0F(true)` (member) compiles to this function's bytes; ret 0x8 read in the code"
 0x00838310,signature,"bool __thiscall f(void *this, float *pos)",proven by DAODecomp: its definition `bool Physics::PhysicsControllerCapsule::SetPosition(const float* pos)` (virtual) compiles to this function's bytes; ret 0x4 read in the code
-0x00838380,signature,"float * __thiscall f(void *this, float *dst)",proven by DAODecomp: its definition `float* Physics::PhysicsControllerCapsule::GetDebugPosition(float* dst)` (virtual) compiles to this function's bytes; ret 0x4 read in the code
+0x00838380,signature,"Math::Vector4f * __thiscall f(void *this, Math::Vector4f *dst)","Both controller classes emit this getter. Calls the three-coordinate conversion at 0x008383F9 on the output vector supplied by the caller and returns it at 0x00838407, ret 4."
 0x00838410,signature,"void __thiscall f(void *this, int enabled)",proven by DAODecomp: its definition `void Physics::PhysicsControllerCapsule::SetCollisionEnabled(int enabled)` (virtual) compiles to this function's bytes; ret 0x4 read in the code
 0x00838460,signature,"void __thiscall f(void *this, int value)",proven by DAODecomp: its definition `void Physics::PhysicsControllerCapsule::SetInteraction(int value)` (virtual) compiles to this function's bytes; ret 0x4 read in the code
 0x008384B0,signature,int __thiscall f(void *this),proven by DAODecomp: its definition `int Physics::PhysicsControllerCapsule::GetInteraction()` (virtual) compiles to this function's bytes; ret plain read in the code
@@ -21694,7 +21694,7 @@ address,what,value,why
 0x00719290,signature,void __thiscall f(void *this),proven by DAODecomp: its definition `void GameModeCharGen::SetFinished()` (member) compiles to this function's bytes; ret plain read in the code
 0x0071A940,signature,void __thiscall f(void *this),proven by DAODecomp: its definition `void CCCreatureStats::RegisterAttributes()` (member) compiles to this function's bytes; ret plain read in the code
 0x0071C250,signature,"void * __thiscall f(void *this, int ability, void *tag)","proven by DAODecomp: its definition `void* CooldownManager::Find(int ability, void* tag)` (member) compiles to this function's bytes; ret 0x8 read in the code"
-0x0071DA90,signature,"void __thiscall f(void *this, unsigned int id, int status, bool quiet)","proven by DAODecomp: its definition `void ScriptBackend::ForScript_Engine_SetModalAbilityGUI(unsigned int id, int status, bool quiet)` (member) compiles to this function's bytes; ret 0xC read in the code"
+0x0071DA90,signature,"void __thiscall f(void *this, int id, int status, bool quiet)",Calls at 0x00669F0A and 0x0071EEC5. The setter passes the ID by address to the activeModalAbilities integer array at 0x0071DBB6 and 0x0071DC25 and by value at 0x0071DCA8.
 0x0071EAC0,signature,"void __thiscall f(void *this, unsigned int ability, int unused, unsigned int itemId)","proven by DAODecomp: its definition `void CCCreatureStats::AddAbility(unsigned int ability, int unused, unsigned int itemId)` (member) compiles to this function's bytes; ret 0xC read in the code"
 0x007239C0,signature,"bool __thiscall f(void *this, int param_1)",proven by DAODecomp: its definition `bool GUI::GUIContentManager::HandleMessage_GUIPRCDialogResultMessage(int param_1)` (member) compiles to this function's bytes; ret 0x4 read in the code
 0x00723AF0,signature,"bool __thiscall f(void *this, int param_1)",proven by DAODecomp: its definition `bool GUI::GUIContentManager::HandleMessage_GoToRedeemCodeMessage(int param_1)` (member) compiles to this function's bytes; ret 0x4 read in the code
@@ -22445,3 +22445,6 @@ address,what,value,why
 0x00436DE0,clear,Fesl::BinaryStream::ReadLengthPrefixed,a name 67f15f7 gave and 70ade6c took back: DAODecomp's Fesl class work (2026-12-02) contradicts its class; the function is unnamed until named from that work
 0x00436E40,clear,Fesl::BinaryStream::WriteString,a name 67f15f7 gave and 70ade6c took back: DAODecomp's Fesl class work (2026-12-02) contradicts its class; the function is unnamed until named from that work
 0x00985E80,clear,GArrayDataBase<byte>::Resize,"a name 67f15f7 gave from shape and decomp-agent took back (2026-12-03): its callers include GArray<GFxTextParagraph*>::Resize and GArrayDataBase<?>::Resize, so the element type is not proven; the function is unnamed until it is"
+0x005198D0,signature,"void __thiscall f(void *this, bool release)","GuiMovie::DeliverTokens pushes 0 at 0x00519D8F, loads ECX from this+0xA4 at 0x00519D91 and calls 0x005198D0 at 0x00519D97. The REL32 at +0x298 names Clear<unsigned int> on pendingTokenIds. The body tests the byte at [esp+0x30] at 0x005198F8, erases at 0x00519924 and frees storage at 0x00519958 when true, otherwise resizes to zero at 0x0051998C when nonempty. Both exits ret 4."
+0x009223C0,signature,"void * __thiscall f(void *this, void *src)",The copy constructor moves its destination from ECX to EAX at 0x009223C0 and preserves EAX through ret 4 at 0x009223DC. The copy iterator pushes the source and sets ECX at 0x00605C20..0x00605C23. The cached decompile omits the destination result.
+0x00938D10,signature,void __thiscall f(void *this),The matched GASLocalFrame method takes the frame in ECX (0x0098249C..0x0098249E) with no stack parameters and ends with plain ret at 0x00938E33. The cached decompile treats the receiver as an integer fastcall argument.
