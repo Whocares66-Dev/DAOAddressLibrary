@@ -5074,7 +5074,7 @@ PlotTip,0x68,0x28,SmartData::Attribute<ECBase::ECString>,tooltip,0x006ECA1A the 
 PlotTip,0x90,0x10,SmartData::Attribute<bool>,activeQuest,0x006ECA2C the attribute constructor call for the member at +0x90 in PlotTip::PlotTip 0x006EC9B0
 PooledList,0x4,0x4,void*,tail,"0x00A38068 mov esi, dword ptr [esi + 4] in PooledList::Clear: a 4-byte access at +0x4 (re-read 2026-11-23; DAODecomp's definition had put it here)"
 PooledList,0x8,0x4,int,count,"0x00A38050: INFERRED: DAODecomp's definition of PooledList::Clear, which may rest on a stand-in class, puts it here; no instruction there reaches +0x8 by itself (re-read 2026-11-23)"
-PooledListNodePool,0x24,0x20,Multithreading::Mutex,lock,"0x00A383C5 lea ecx, [esi + 0x24] in PooledListNodePool::PooledListNodePool reaches +0x24 (re-read 2026-11-23); its size and type are DAODecomp's definition's, which may rest on a stand-in class (INFERRED)"
+ChunkPool<PooledListNode>,0x24,0x20,Multithreading::Mutex,mutex,"0x00A383C5 loads +0x24 for the Mutex constructor at 0x00A383D4. Release at 0x00A37F0B uses this mutex for its scoped lock."
 PopupData,0x28,0x28,LocString,b,"0x0061BF10: INFERRED: DAODecomp's definition of GUI::GUILogin::HandleMessage_DoCreateAccountMessage, which may rest on a stand-in class, puts it here; no instruction there reaches +0x28 by itself (re-read 2026-11-23)"
 PortraitRenderer,0x0,0xD70,struct,sizeof,"0x006AE2FD push 0xd70 in CCCreature::UpdatePortrait (operator new, then the constructor 0x007F3D80 called at 0x006AE31D)"
 PortraitRenderer,0x20,0xD20,CCCreature,creature,"0x007F3D45 lea ecx, [esi + 0x20] in PortraitRenderer::~PortraitRenderer reaches +0x20 (re-read 2026-11-23); its size and type are DAODecomp's definition's, which may rest on a stand-in class (INFERRED)"

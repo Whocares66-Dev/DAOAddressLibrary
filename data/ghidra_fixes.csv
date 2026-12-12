@@ -6936,8 +6936,8 @@ address,what,value,why
 0x0063BFA0,signature,float __stdcall f(float distance),"ecx never read, ret 4 at 0x0063C012, float in st0"
 0x0063C020,signature,float __stdcall f(float distance),"ecx never read, ret 4 at 0x0063C092, float in st0"
 0x0063FAF0,signature,"int __thiscall f(void *this, void *object, void *text, int style, unsigned int colour, float duration)",GUI::GUIFloatyLayer::AddMessageFloaty: ecx read as this
-0x0063FB80,signature,"void __thiscall f(void *this, void *object)",GUI::GUIFloatyLayer::SignalDamage: ecx read as this
-0x0063FCF0,signature,"void __thiscall f(void *this, void *object, void *icon)",GUI::GUIFloatyLayer::ShowFloatyIcon: ecx read as this
+0x0063FB80,signature,"void __thiscall FloatyLayer::SignalDamage(void *this, CCCreature *owner)",0x006623C8 passes a GetCreatureById result. Forwarded unchanged to slot 7 at 0x0063FCD8.
+0x0063FCF0,signature,"void __thiscall FloatyLayer::ShowFloatyIcon(void *this, CCObject *owner, const ECBase::ECString *icon)",0x00662E64 and 0x00697A61 pass local ECString addresses. Reads size at +0x14 then passes the string to SetIcon through slot 6. Const inferred from use.
 0x0063FFA0,signature,void __thiscall f(void *this),GameModeController::DestroyModes: ecx read as this
 0x00640B10,signature,"int __thiscall f(void *this, int dest, int count, void *value)",std::vector<T16>::_Ufill: ecx read as this
 0x00640EB0,signature,"void *__thiscall f(void *this, void *other)",std::vector<T16>::operator=: ecx read as this
@@ -8340,11 +8340,11 @@ address,what,value,why
 0x0075AD30,clear,AbilityGUIInfo::vfunction3,adjustor{8} thunk of the scalar deleting destructor (vtable 0x00B1CBE0 slot 2)
 0x0075BBF0,clear,AbilityGUIInfo::vfunction5,it is the scalar deleting destructor (vtable 0x00B1CBF0 slot 4)
 0x0075BBF0,signature,"void * __thiscall AbilityGUIInfo::`scalar deleting destructor'(void * this, unsigned int flags)",ret 4
-0x00764500,signature,"bool __thiscall Vector::operator!=(void * this, void * other)",ret 4; ecx read first
+0x00764500,signature,"bool __thiscall Vector3::NotEquals3(const Vector3 *this, const Vector3 *other)",0x00764A15 compares a local Vector3 with Floaty+0x40. Paired float reads at +0 +4 +8 and ret 4. Const inferred from read-only access.
 0x00764580,signature,"void __thiscall Floaty::Init(void * this, bool announce, void * obj, unsigned int id)",ret 0xC; create is used only by the subclasses
 0x007645D0,signature,"bool __thiscall StatsFloaty::IsKind(void * this, int kind)","ret 4; vftable slot, ecx unread"
 0x00764600,signature,"bool __thiscall MessageFloaty::HasStyle(void * this, int style)",ret 4
-0x00764760,signature,"void __thiscall OffscreenIndicatorFloaty::Refresh(void * this, void * creature)",ret 4
+0x00764760,signature,"void __thiscall OffscreenIndicatorFloaty::OnSignalDamage(void *this, CCCreature *creature)",Slot 7 reads CCCreature::isHostile at +0x4E8. FloatyLayer::SignalDamage forwards this pointer at 0x0063FCD8.
 0x00764820,signature,"void __thiscall Floaty::Update(void * this, float dt)",ret 4
 0x00764A40,signature,"void __thiscall StatsFloaty::Init(void * this, bool announce, void * obj, unsigned int id)",ret 0xC
 0x00764A80,signature,"void __thiscall MessageFloaty::Init(void * this, bool announce, void * obj, unsigned int id)",ret 0xC
