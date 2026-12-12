@@ -6028,7 +6028,7 @@ id,subsystem,class,how
 6087,ThirdParty:STL,std,name
 6088,ThirdParty:STL,std,owner
 6089,Rendering,Graphics::MaterialObject,name
-6090,Core,"Map<unsigned int,RefHandle>",name
+6090,Core,"Map<unsigned int,Multithreading::SynchSafePointer<Graphics::Texture>>",name
 6091,Core,"Map<unsigned int,Math::Float4>",name
 6092,ThirdParty:STL,"std::_Tree<std::_Tmap_traits<unsigned int,Math::Float4>>",name
 6093,Rendering,Graphics::MaterialObject,name
@@ -7139,7 +7139,7 @@ id,subsystem,class,how
 7200,Rendering,SpeedTree,name
 7201,Rendering,GraphicsStructures::SpeedTreeLibrary,name
 7202,Rendering,SpeedTree,name
-7203,Rendering,SpeedTree,name
+7203,Rendering,GraphicsStructures::SpeedTreeModel,name
 7204,Rendering,GraphicsStructures::SpeedTreeModel,name
 7205,Rendering,GraphicsStructures::SpeedTreeModel,name
 7206,Rendering,GraphicsStructures::SpeedTreeModel,name
@@ -8512,7 +8512,7 @@ id,subsystem,class,how
 8578,ThirdParty:STL,std,name
 8579,Core,Multithreading::SynchSafePointerList<GraphicsStructures::ObjectBlueprint>,name
 8580,Rendering,GraphicsStructures::ObjectBlueprint,name
-8581,Core,ECBase::ECDynArray<Multithreading::SynchSafePointer<?>>,name
+8581,ThirdParty:STL,std::vector<Multithreading::SynchSafePointer<GraphicsStructures::ObjectBlueprint>>,name
 8582,Core,ECBase::ECDynArray<Multithreading::SynchSafePointer<?>>,name
 8583,Core,ECBase::ECDynArray<Multithreading::SynchSafePointer<GraphicsStructures::ObjectBlueprint>>,name
 8584,Rendering,GraphicsStructures::ObjectBlueprint,name
@@ -9323,7 +9323,7 @@ id,subsystem,class,how
 9392,ThirdParty:STL,"std::_Tree<std::map<std::wstring,?>>",name
 9393,ThirdParty:STL,"std::_Tree<std::map<std::wstring,?>>",name
 9394,ThirdParty:STL,"std::_Tree<std::map<std::wstring,?>>",owner
-9395,Rendering,GraphicsStructures,name
+9395,Core,ECBase::ECDynArray<ECBase::ECString>,name
 9396,ThirdParty:STL,"std::map<std::wstring,?>",name
 9397,ThirdParty:STL,std::vector<?>,name
 9398,ThirdParty:STL,std::vector<?>,name
@@ -11578,7 +11578,7 @@ id,subsystem,class,how
 11650,Messaging,LoadGameMessage,name
 11651,Game,CCObject,name
 11652,Game,Stub,callers
-11653,Core,ECBase::ECDynArray<unsigned int>,name
+11653,Core,ECBase::ECDynArray<CameraRigBehaviour*>,name
 11654,Core,Console,between
 11655,Core,ECBase::ECDynArray<std::wstring>,name
 11656,Core,Core::ListQueue<std::wstring>,name
@@ -14266,7 +14266,7 @@ id,subsystem,class,how
 14342,Game,TintBlock,callers
 14343,Game,CCCreature,name
 14344,Messaging,HideAbilityHeaderMessage,name
-14345,Physics,Physics::SCtrlDesc,name
+14345,Physics,Physics::SCtrlCapsuleDesc,name
 14346,Game,CCCreature,name
 14347,Game,CCCreature,name
 14348,Game,CCCreature,name
@@ -15479,7 +15479,7 @@ id,subsystem,class,how
 15559,ThirdParty:STL,std,name
 15560,ThirdParty:STL,std,name
 15561,Game,Journal,name
-15562,unknown,,
+15562,Core,ECBase::ECDynArray<ECBase::ECString>,name
 15563,Data,"SmartData::Attribute<ECBase::ECDynArray<JournalEntry*>,SmartData::IndexedPointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>",name
 15564,Data,"SmartData::Attribute<ECBase::ECDynArray<JournalEntry*>,SmartData::IndexedPointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>",name
 15565,Data,SmartData::IndexedPointerMemberLookup<ECBase::ECDynArray<JournalEntry*>>,name
@@ -17218,8 +17218,8 @@ id,subsystem,class,how
 17304,Messaging,CharGenUpdateBeardMessage,name
 17305,Messaging,Stub,vtable
 17306,Data,SmartData::CustomPolicyHelpers::GetterFunctor<float>,name
-17307,GUI,GUI::GUICharGen::SliderEntry,name
-17308,GUI,GUI::GUICharGen::SliderEntry,name
+17307,GUI,GUI::GUIPaperdoll::SliderEntry,name
+17308,GUI,GUI::GUIPaperdoll::SliderEntry,name
 17309,ThirdParty:STL,std,name
 17310,Messaging,CharGenResetCreatureMessage,name
 17311,Messaging,CharGenResetCreatureMessage,name
@@ -17470,7 +17470,7 @@ id,subsystem,class,how
 17556,Game,CCObject,name
 17557,Game,ChunkPool<SubAction>,between
 17558,Game,CCObject,name
-17559,Game,SubActionPool,between
+17559,Game,ChunkPool<SubAction>,between
 17560,Game,CCObject,name
 17561,World,CCArea,name
 17562,Game,,callers
@@ -19967,7 +19967,7 @@ id,subsystem,class,how
 20061,GUI,GUI::GUIPaperdoll,name
 20062,GUI,GUI::GUIPaperdoll,name
 20063,GUI,GUI::GUIPaperdoll,name
-20064,GUI,PortraitSettings,callers
+20064,GUI,PortraitProperties,name
 20065,Core,ECBase::ECDynArray<GUI::HeadPreset::ModelWeight>,name
 20066,Data,"SmartData::Attribute<unsigned char,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>",name
 20067,Core,"ECBase::ECDynArray<SmartData::Attribute<float,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>",name
@@ -28869,7 +28869,7 @@ id,subsystem,class,how
 29079,ThirdParty:Scaleform,,range
 29080,ThirdParty:Scaleform,,range
 29081,ThirdParty:Scaleform,,range
-29082,ThirdParty:Scaleform,,range
+29082,ThirdParty:Scaleform,GFxFontGlyphPacker::GlyphInfo,name
 29083,ThirdParty:Scaleform,,range
 29084,ThirdParty:Scaleform,,range
 29085,ThirdParty:Scaleform,,range
@@ -28937,7 +28937,7 @@ id,subsystem,class,how
 29147,ThirdParty:Scaleform,GFxASCharacter,vtable
 29148,ThirdParty:Scaleform,,range
 29149,ThirdParty:Scaleform,GFxASCharacter,name
-29150,ThirdParty:Scaleform,,range
+29150,ThirdParty:Scaleform,GFxASCharacter::GeomDataType,name
 29151,ThirdParty:Scaleform,GFxASCharacter,vtable
 29152,ThirdParty:Scaleform,GFxASCharacter,vtable
 29153,ThirdParty:Scaleform,GFxASCharacter,vtable
@@ -29378,7 +29378,7 @@ id,subsystem,class,how
 29590,ThirdParty:Scaleform,,range
 29591,ThirdParty:Scaleform,,range
 29592,ThirdParty:Scaleform,GFxLineCursor,name
-29593,ThirdParty:Scaleform,,range
+29593,ThirdParty:Scaleform,GFxParagraphFormatter,name
 29594,ThirdParty:Scaleform,GFxTextDocView,name
 29595,ThirdParty:Scaleform,GFxTextDocView,name
 29596,ThirdParty:Scaleform,GFxTextDocView,name
@@ -29390,7 +29390,7 @@ id,subsystem,class,how
 29602,ThirdParty:Scaleform,,range
 29603,ThirdParty:Scaleform,,range
 29604,ThirdParty:Scaleform,GFxTextDocView,name
-29605,ThirdParty:Scaleform,,range
+29605,ThirdParty:Scaleform,GFxTextDocView,name
 29606,ThirdParty:Scaleform,GFxTextDocView,name
 29607,ThirdParty:Scaleform,GFxTextDocView,name
 29608,ThirdParty:Scaleform,,range
@@ -30800,7 +30800,7 @@ id,subsystem,class,how
 31026,ThirdParty:Scaleform,GTessellator,range
 31027,ThirdParty:Scaleform,GTessellator,range
 31029,ThirdParty:Scaleform,GTessellator,range
-31030,ThirdParty:Scaleform,,range
+31030,ThirdParty:Scaleform,GPodVector<bool>,range
 31031,ThirdParty:Scaleform,,range
 31032,ThirdParty:Scaleform,,range
 31033,ThirdParty:Scaleform,,range
@@ -31635,7 +31635,7 @@ id,subsystem,class,how
 31868,ThirdParty:FaceFX,,range
 31869,ThirdParty:FaceFX,,range
 31870,ThirdParty:FaceFX,,range
-31871,ThirdParty:FaceFX,OC3Ent::Face::FxArray<?>,name
+31871,ThirdParty:FaceFX,OC3Ent::Face::FxString,name
 31872,ThirdParty:FaceFX,,range
 31873,ThirdParty:FaceFX,,range
 31874,ThirdParty:FaceFX,,range

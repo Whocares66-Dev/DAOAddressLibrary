@@ -6088,7 +6088,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 6087,function,"std::_Uninit_fill_n<Graphics::MaterialTextureDeclaration*,unsigned int,Graphics::MaterialTextureDeclaration>",,0x004fef30,0x007e72b0,0x004fef30
 6088,function,,,0x004fef9b,0x007e731b,0x004fef9b
 6089,function,Graphics::MaterialObject::CollectResourceFootprint,,0x004fefd0,0x007e7350,0x004fefd0
-6090,function,"Map<unsigned int,RefHandle>::Find",,0x004ff0e0,0x007e00f0,0x004ff0e0
+6090,function,"Map<unsigned int,Multithreading::SynchSafePointer<Graphics::Texture>>::Find","Inferred specialization. Calls at 0x004F308A, 0x004FF358 and 0x004FF7E1 all reference the texture map lookup. VC8 returns the iterator and validity flag in 96 bytes.",0x004ff0e0,0x007e00f0,0x004ff0e0
 6091,function,"Map<unsigned int,Math::Float4>::Find",,0x004ff140,0x007e7a50,0x004ff140
 6092,function,"std::_Tree<std::_Tmap_traits<unsigned int,Math::Float4>>::_Copy",,0x004ff1a0,0x007e74d0,0x004ff1a0
 6093,function,Graphics::MaterialObject::GetTextureParameter,,0x004ff220,0x007e75d0,0x004ff220
@@ -7201,7 +7201,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 7200,function,SpeedTree::SetAllocator,,0x0052bf80,0x00732e00,0x0052bf80
 7201,function,GraphicsStructures::SpeedTreeLibrary::IsAcceptingTrees,,0x0052bf90,0x00732e10,0x0052bf90
 7202,function,SpeedTree::EnsureSptExtension,,0x0052bfa0,0x00732e20,0x0052bfa0
-7203,function,SpeedTree::ScaleExtent,,0x0052c040,0x00732ec0,0x0052c040
+7203,function,GraphicsStructures::SpeedTreeModel::ScaleExtent,"Inferred member. SpeedTreeModel::Compute passes this in ECX at 0x00533E89 and the callee leaves it intact for the subsequent calls at 0x00533EA5 and 0x00533EBB. Each multiplies the floats at +12, +16 and +20.",0x0052c040,0x00732ec0,0x0052c040
 7204,function,GraphicsStructures::SpeedTreeModel::SetEnabled,,0x0052c070,0x00732ef0,0x0052c070
 7205,function,GraphicsStructures::SpeedTreeModel::BuildLeafVertexElements,,0x0052c0a0,0x00732f20,0x0052c0a0
 7206,function,GraphicsStructures::SpeedTreeModel::GetVertexStride,,0x0052c400,0x00733280,0x0052c400
@@ -8579,7 +8579,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 8578,function,"std::_Copy_opt<?*,?*,std::_Nonscalar_ptr_iterator_tag>",,0x00568350,0x00757a70,0x00568350
 8579,function,Multithreading::SynchSafePointerList<GraphicsStructures::ObjectBlueprint>::`scalar deleting destructor',,0x00568390,0x0075ff50,0x00568390
 8580,function,GraphicsStructures::ObjectBlueprint::`scalar deleting destructor',,0x005683c0,0x0075ff80,0x005683c0
-8581,function,ECBase::ECDynArray<Multithreading::SynchSafePointer<?>>::Clear,,0x005683f0,0x0075ffb0,0x005683f0
+8581,function,std::vector<Multithreading::SynchSafePointer<GraphicsStructures::ObjectBlueprint>>::clear,The vector assignment calls clear at 0x00568455. Erases the range from begin to end through 0x0057A680. VC8 matches all 57 bytes.,0x005683f0,0x0075ffb0,0x005683f0
 8582,function,ECBase::ECDynArray<Multithreading::SynchSafePointer<?>>::operator=,,0x00568430,0x0075fff0,0x00568430
 8583,function,ECBase::ECDynArray<Multithreading::SynchSafePointer<GraphicsStructures::ObjectBlueprint>>::Assign,,0x00568570,0x00760130,0x00568570
 8584,function,GraphicsStructures::ObjectBlueprint::Instantiate,,0x00568590,0x00760150,0x00568590
@@ -9393,7 +9393,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 9392,function,"std::_Tree<std::map<std::wstring,?>>::_Buynode",,0x00599b60,0x007945b0,0x00599b60
 9393,function,"std::_Tree<std::map<std::wstring,?>>::_Buynode",,0x00599ba0,0x007945f0,0x00599ba0
 9394,function,Catch_All@00599c1d,,0x00599c1d,0x0079466d,0x00599c1d
-9395,function,GraphicsStructures::VectorFrontOrNull<ECBase::ECString>,"INFERRED name: nothing names it, and VC8's vector has no data(). __thiscall, no arguments: null when the vector is empty, else its first element (0x1C bytes) through the checked iterator; one caller, GraphicsStructures::ReadXMLModelHierarchy (0x0059E020). Named as ScriptCommand::VectorFrontOrNull (0x0066DD20), the same idiom (read 2026-11-23)",0x00599c40,0x00794690,0x00599c40
+9395,function,ECBase::ECDynArray<ECBase::ECString>::Begin,Inferred member. ReadXMLModelHierarchy calls it at 0x0059E020. The shared template returns the first checked 28-byte element or null and matches through the final ret at 0x00599C89.,0x00599c40,0x00794690,0x00599c40
 9396,function,"std::map<std::wstring,?>::lower_bound",,0x00599c90,0x007946e0,0x00599c90
 9397,function,std::vector<?>::end,,0x00599d50,0x0074a220,0x00599d50
 9398,function,std::vector<?>::back,,0x00599db0,0x007947a0,0x00599db0
@@ -11651,7 +11651,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 11650,function,LoadGameMessage::GetName,,0x00616b80,0x00505760,0x00616b80
 11651,function,CCObject::SetNameText,,0x00616bf0,0x005057d0,0x00616bf0
 11652,function,Stub::GetVectorCopy_0x1C,,0x00616c20,0x00505800,0x00616c20
-11653,function,ECBase::ECDynArray<unsigned int>::operator[],,0x00616c40,0x00505850,0x00616c40
+11653,function,ECBase::ECDynArray<CameraRigBehaviour*>::At,Inferred accessor. The call at 0x006C3C42 dereferences the returned pointer slot. The fallback at 0x00616C66 returns the CameraRigBehaviour* default at 0x00C33AE4.,0x00616c40,0x00505850,0x00616c40
 11654,function,Console::AddRecipe,,0x00616c70,0x00505880,0x00616c70
 11655,function,ECBase::ECDynArray<std::wstring>::RemoveAt,,0x00616d90,0x00505d50,0x00616d90
 11656,function,Core::ListQueue<std::wstring>::PopFront,,0x00616e50,0x00505e10,0x00616e50
@@ -14343,7 +14343,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 14342,function,TintBlock::TintBlock(const TintBlock&),,0x0069ec70,0x0058fe40,0x0069ec70
 14343,function,CCCreature::RenderPortrait,,0x0069ed50,0x0058ff20,0x0069ed50
 14344,function,HideAbilityHeaderMessage::GetType,,0x0069ed70,0x0050bd70,0x0069ed70
-14345,function,Physics::SCtrlDesc::~SCtrlDesc,,0x0069edb0,0x0058ff40,0x0069edb0
+14345,function,Physics::SCtrlCapsuleDesc::~SCtrlCapsuleDesc,Folded destructor. The CreatePhysicsController unwind funclet at 0x00AA1C80 addresses the capsule at EBP-0x60 and jumps here. Stores the base SCtrlDesc vtable and returns.,0x0069edb0,0x0058ff40,0x0069edb0
 14346,function,CCCreature::DestroyPhysicsController,,0x0069edc0,0x0058ff50,0x0069edc0
 14347,function,CCCreature::GetControllerHeight,,0x0069ee10,0x0058ffa0,0x0069ee10
 14348,function,CCCreature::MarkPlacementDirty,,0x0069ee60,0x0058fff0,0x0069ee60
@@ -15560,7 +15560,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 15559,function,"std::_Med3<CodexEntry**,CodexEntryNameLess>",,0x006ee860,0x005e0340,0x006ee860
 15560,function,"std::_Push_heap<CodexEntry**,int,CodexEntry*,CodexEntryNameLess>",,0x006ee950,0x005e0430,0x006ee950
 15561,function,Journal::HandleMessage_MarkCodexAsReadMessage,,0x006eea50,0x005e0530,0x006eea50
-15562,function,Vector_RemoveValue,,0x006eeb10,0x00493360,0x006eeb10
+15562,function,ECBase::ECDynArray<ECBase::ECString>::Vector_RemoveValue,Inferred member. Both calls at 0x006F5932 and 0x00A6229D use this specialization. ECX supplies the array. Calls 0x006EE4D0 then erases through 0x0069C280 and returns with ret 4.,0x006eeb10,0x00493360,0x006eeb10
 15563,function,"SmartData::Attribute<ECBase::ECDynArray<JournalEntry*>,SmartData::IndexedPointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::~Attribute",,0x006eeb80,0x005e05f0,0x006eeb80
 15564,function,"SmartData::Attribute<ECBase::ECDynArray<JournalEntry*>,SmartData::IndexedPointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::`scalar deleting destructor'",,0x006eebf0,0x005e0670,0x006eebf0
 15565,function,SmartData::IndexedPointerMemberLookup<ECBase::ECDynArray<JournalEntry*>>::GetMemberName,,0x006eec00,0x005e0680,0x006eec00
@@ -16175,7 +16175,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 16174,function,GameModeExplore::`scalar deleting destructor',,0x0070b4a0,0x005fc960,0x0070b4a0
 16175,function,GameModeExplore::GetClassInfo,,0x0070b4b0,0x005fc970,0x0070b4b0
 16176,function,GameModeExplore::IsInTargetingMode,,0x0070b4e0,0x005fc9a0,0x0070b4e0
-16177,function,World::RaycastHit::operator=,,0x0070b4f0,0x005fc9b0,0x0070b4f0
+16177,function,World::RaycastHit::RaycastHit,"The GameModeExplore copy constructor pushes this code pointer at 0x0070C642 for the array copy at 0x0070C6F3, with 32 elements of 48 bytes.",0x0070b4f0,0x005fc9b0,0x0070b4f0
 16178,function,GameModeExplore::ShouldShowSelectionRings,"GameMode vtable slot 16 (offset 0x40), called on GameModeController +0x74 (the current mode) by CCCreature::UpdateSelectionRing 0x006AAC66 and CCCreature::SetActive 0x006B5E49: when it answers false the creature's selection vfx is cleared (SetSelectionVfx(0,0)). Explore answers true when the mode number is 1 (combat; [ecx+0x5C] at 0x0070B541), or the controller's slot 15 (IsTacticalCamera) is true (0x0070B55A), or input 0x3A is down (0x0070B573); GameMode's own slot is Stub::ReturnFalse so other modes show no rings.",0x0070b540,0x005fca00,0x0070b540
 16179,function,GameModeExplore::CastCursorRay,,0x0070b590,0x005fca50,0x0070b590
 16180,function,GameModeExplore::UpdateCamera,,0x0070b6c0,0x005fcb80,0x0070b6c0
@@ -17305,8 +17305,8 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 17304,function,CharGenUpdateBeardMessage::InitType,,0x007344c0,0x0050bc70,0x007344c0
 17305,function,Stub::MessageRead_Float_0x4,,0x00734520,0x004f4240,0x00734520
 17306,function,SmartData::CustomPolicyHelpers::GetterFunctor<float>::`scalar deleting destructor',,0x00734540,0x00640270,0x00734540
-17307,function,GUI::GUICharGen::SliderEntry::SliderEntry,,0x00734560,0x00640290,0x00734560
-17308,function,GUI::GUICharGen::SliderEntry::operator=,,0x007345d0,0x00640360,0x007345d0
+17307,function,GUI::GUIPaperdoll::SliderEntry::SliderEntry,"Inferred copy constructor. GUICharGen uses GUIPaperdoll slider entries. Calls at 0x00738186, 0x00738B58 and 0x007391DA. Constructs the string at +12 through 0x004C2510.",0x00734560,0x00640290,0x00734560
+17308,function,GUI::GUIPaperdoll::SliderEntry::operator=,Inferred assignment. GUICharGen calls the GUIPaperdoll slider assignment at 0x007360C7 and 0x00738116. Assigns the string at +12 through 0x004C2AB0.,0x007345d0,0x00640360,0x007345d0
 17309,function,"std::_Copy_backward_opt<GUI::GUICharGen::SliderEntry *,GUI::GUICharGen::SliderEntry *>",,0x00734640,0x006403d0,0x00734640
 17310,function,CharGenResetCreatureMessage::GetType,,0x007346e0,0x00640470,0x007346e0
 17311,function,CharGenResetCreatureMessage::InitType,,0x00734720,0x006404b0,0x00734720
@@ -17557,7 +17557,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 17556,function,CCObject::QueuePlayAnimation,,0x0073d150,0x00648bd0,0x0073d150
 17557,function,ChunkPool<SubAction>::Acquire,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C36C0C ECDynArray<SubAction*>::s_default; 240 bytes; masked bytes = ChunkPool<CameraRigBehaviour>::Acquire. Was SubActionPool::AllocateSubAction (decomp-agent, 2026-12-03; masked bytes checked here)",0x0073d230,0x00648cb0,0x0073d230
 17558,function,CCObject::StepCommands,,0x0073d320,0x00648da0,0x0073d320
-17559,function,SubActionPool::New,,0x0073d470,0x00648ef0,0x0073d470
+17559,function,ChunkPool<SubAction>::AcquireAndInit,Inferred specialization. Both calls at 0x0073D4E4 and 0x007471E2 pass the pool at handler +4. Calls Acquire at 0x0073D494 and constructs SubAction at 0x0073D4B1 only on non-null storage. The shared template reproduces 89 bytes.,0x0073d470,0x00648ef0,0x0073d470
 17560,function,CCObject::AddSubAction,,0x0073d4d0,0x00648f50,0x0073d4d0
 17561,function,CCArea::GetGroundHeight,,0x0073d520,0x00648fa0,0x0073d520
 17562,function,RandomSymmetric,,0x0073d540,0x00648fc0,0x0073d540
@@ -20062,7 +20062,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 20061,function,GUI::GUIPaperdoll::HandleMessage_RotatePaperdollLeftMessage,,0x007b2310,0x00690230,0x007b2310
 20062,function,GUI::GUIPaperdoll::HandleMessage_RotatePaperdollRightMessage,,0x007b23a0,0x006902c0,0x007b23a0
 20063,function,GUI::GUIPaperdoll::HandleMessage_RotatePaperdollCameraMessage,,0x007b2430,0x00690350,0x007b2430
-20064,function,PortraitSettings::CopyFrom,,0x007b2730,0x00690650,0x007b2730
+20064,function,PortraitProperties::CopyFrom,Inferred from the sole call at 0x007C0E7C on the creature portrait properties. Copies floats at +0x58 through +0x68 and +0x7C and assigns the attribute at +0x6C.,0x007b2730,0x00690650,0x007b2730
 20065,function,ECBase::ECDynArray<GUI::HeadPreset::ModelWeight>::At,,0x007b2780,0x006906a0,0x007b2780
 20066,function,"SmartData::Attribute<unsigned char,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::Attribute",,0x007b27c0,0x006906e0,0x007b27c0
 20067,function,"ECBase::ECDynArray<SmartData::Attribute<float,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>::At",,0x007b27f0,0x00690710,0x007b27f0
@@ -29080,7 +29080,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 29079,function,,,0x009793e0,0x0094fa90,0x009793e0
 29080,function,,,0x00979510,0x0094fbc0,0x00979510
 29081,function,,,0x00979560,0x009a7870,0x00979560
-29082,function,,,0x00979600,0x0094fc10,0x00979600
+29082,function,GFxFontGlyphPacker::GlyphInfo::operator=,Inferred assignment. At 0x0097A6CE the caller writes an existing 40-byte glyph slot. Its VC8 relocation names the assignment operator.,0x00979600,0x0094fc10,0x00979600
 29083,function,,,0x00979670,0x0094fcc0,0x00979670
 29084,function,,,0x009796e0,0x0094fd30,0x009796e0
 29085,function,,,0x00979750,0x0094fda0,0x00979750
@@ -29148,7 +29148,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 29147,function,,,0x0097ba10,0x009520e0,0x0097ba10
 29148,function,,,0x0097ba20,0x009520f0,0x0097ba20
 29149,function,GFxASCharacter::GetGeomData,"INFERRED from shape (medium): GMatrix2D GetX/GetY/GetXScale/GetYScale;  (decomp-agent, 2026-12-02)",0x0097bab0,0x00952180,0x0097bab0
-29150,function,,,0x0097bb90,0x00952260,0x0097bb90
+29150,function,GFxASCharacter::GeomDataType::GeomDataType,Inferred copy constructor. The call at 0x0097C277 passes newly allocated storage as this and the source as a stack argument. The returned pointer is stored at +0x84.,0x0097bb90,0x00952260,0x0097bb90
 29151,function,,,0x0097bbe0,0x009522b0,0x0097bbe0
 29152,function,,,0x0097bc30,0x00952300,0x0097bc30
 29153,function,,,0x0097bc90,0x00952360,0x0097bc90
@@ -29591,7 +29591,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 29590,function,,,0x00991160,0x009677b0,0x00991160
 29591,function,,,0x00991180,0x009677d0,0x00991180
 29592,function,GFxLineCursor::TrackFontParams,,0x00991230,0x00967880,0x00991230
-29593,function,,,0x00991330,0x00967980,0x00991330
+29593,function,GFxParagraphFormatter::GetActualFontSize,Inferred name. Reads the 16-bit size from [this+0xC4]+0x26. Both calls at 0x00994C73 and 0x00995047 reference this member.,0x00991330,0x00967980,0x00991330
 29594,function,GFxTextDocView::PreDisplay,,0x009913b0,0x00967a00,0x009913b0
 29595,function,GFxTextDocView::IsReadOnly,,0x009913e0,0x00967a30,0x009913e0
 29596,function,GFxTextDocView::SetFontScaleFactor,,0x00991400,0x00967a50,0x00991400
@@ -29603,7 +29603,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 29602,function,,,0x00991630,0x00967c80,0x00991630
 29603,function,,,0x009916e0,0x00967d30,0x009916e0
 29604,function,GFxTextDocView::ContainsNonLeftAlignment,,0x00991780,0x00967dd0,0x00991780
-29605,function,,,0x009917c0,0x00967e10,0x009917c0
+29605,function,GFxTextDocView::GetMaxHScrollValue,Inferred name. Zero if bit 3 at +0x14D is set. Direct jump at 0x0099189B and call at 0x009959A1 both resolve to the same const member.,0x009917c0,0x00967e10,0x009917c0
 29606,function,GFxTextDocView::GetMaxHScroll,,0x00991880,0x00967ed0,0x00991880
 29607,function,GFxTextDocView::GetMaxVScroll,,0x009918a0,0x00967ef0,0x009918a0
 29608,function,,,0x00991a30,0x00968080,0x00991a30
@@ -31028,7 +31028,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 31027,function,GTessellator::shapeCoherent,,0x009e4150,0x009ba690,0x009e4150
 31028,retired,,,,,
 31029,function,GTessellator::findMaxDiameter,,0x009e4630,0x009bab70,0x009e4630
-31030,function,,,0x009e48f0,0x009bae30,0x009e48f0
+31030,function,GPodVector<bool>::GPodVector,"Inferred copy constructor. SetStyleVisibility constructs a temporary from VisibleStyles at 0x009E59CD. It copies size and capacity, allocates capacity bytes and copies size bytes.",0x009e48f0,0x009bae30,0x009e48f0
 31031,function,,,0x009e4930,0x009bae70,0x009e4930
 31032,function,,,0x009e4980,0x009baec0,0x009e4980
 31033,function,,,0x009e49f0,0x009baf30,0x009e49f0
@@ -31869,7 +31869,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 31868,function,,,0x00a156c0,0x009ebdd0,0x00a156c0
 31869,function,,,0x00a15730,0x009ebe40,0x00a15730
 31870,function,,,0x00a15760,0x009ebe70,0x00a15760
-31871,function,OC3Ent::Face::FxArray<?>::~FxArray,,0x00a157e0,0x009df4a0,0x00a157e0
+31871,function,OC3Ent::Face::FxString::~FxString,"Inferred from the legacy name path. FxString::Serialize at 0x00A11708 fills the local, terminated at 0x00A11740 and destroyed at 0x00A1177C. Frees the character buffer with its byte capacity and clears all three words.",0x00a157e0,0x009df4a0,0x00a157e0
 31872,function,,,0x00a15800,0x009ebf90,0x00a15800
 31873,function,,,0x00a15860,0x009ebff0,0x00a15860
 31874,function,,,0x00a15960,0x009ec0f0,0x00a15960
@@ -31998,7 +31998,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 31997,function,OC3Ent::Face::FxHashTable::FindB,"INFERRED from shape (medium): djb2 variant; int (const char*, int*) (decomp-agent, 2026-12-02)",0x00a1a9c0,0x009f0f30,0x00a1a9c0
 31998,function,,,0x00a1aa50,0x009f0fc0,0x00a1aa50
 31999,function,,,0x00a1aab0,0x009f1020,0x00a1aab0
-32000,function,OC3Ent::Face::FxArray<FxString>::DestroyRange16,"INFERRED from shape (medium): loops 16-byte elements FxFree; void (FxString16*, FxString16*) (decomp-agent, 2026-12-02)",0x00a1ab10,0x009e51c0,0x00a1ab10
+32000,function,OC3Ent::Face::FxArray<OC3Ent::Face::FxArchive::ClassVersion>::DestroyRange,"Inferred representative of folded 16-byte element instances. Calls FxFree at 0x00A1AB2C and advances by 16 at 0x00A1AB3C. Called by ClassVersion push-back at 0x00A0EFB7 (copies a word at +12) and hash-entry growth at 0x00A15E95. The FxString loop at 0x00A133A0 advances by 12.",0x00a1ab10,0x009e51c0,0x00a1ab10
 32001,function,OC3Ent::Face::FxCompiledFaceGraph::FindNodeIndex,"Looks up name.GetCString() (0x00A09010) in FxCompiledFaceGraph::hash at this+0xC via FxHashTable::Find (0x00A1A920), returning index or -1; callers FxActorInstance::Tick/PlayAnimAt and 0x00A18F60 (verified against DAOrigins.exe, 2026-12-03)",0x00a1ab50,0x009f1080,0x00a1ab50
 32002,function,OC3Ent::Face::FxArray<FxArray<uint>>::DestroyRange,"INFERRED from shape (medium): FxFree of nested buffers; 4-callers; void (...) (decomp-agent, 2026-12-02)",0x00a1ab80,0x009f10b0,0x00a1ab80
 32003,function,,,0x00a1abd0,0x009f1100,0x00a1abd0

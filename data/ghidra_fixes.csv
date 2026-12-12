@@ -6690,7 +6690,7 @@ address,what,value,why
 0x006114F0,signature,"void * __thiscall f(void *this, unsigned int *key)",prototype from ret N and the reads of ecx/stack at 0x006114F0 (ID 11588)
 0x00616BF0,signature,"void __thiscall f(void *this, int value)",prototype from ret N and the reads of ecx/stack at 0x00616BF0 (ID 11651)
 0x00616C20,signature,"void * __thiscall f(void *this, void *out)",prototype from ret N and the reads of ecx/stack at 0x00616C20 (ID 11652)
-0x00616C40,signature,"unsigned int * __thiscall f(void *this, unsigned int index)",prototype from ret N and the reads of ecx/stack at 0x00616C40 (ID 11653)
+0x00616C40,signature,"CameraRigBehaviour ** __thiscall f(void *this, unsigned int index)","The caller at 0x006C3C42 reads the returned slot. Fallback is 0x00C33AE4, ret 4."
 0x00616C70,signature,unsigned short * __cdecl f(unsigned short *args),prototype from ret N and the reads of ecx/stack at 0x00616C70 (ID 11654)
 0x00616D90,signature,"void __thiscall f(void *this, unsigned int index)",prototype from ret N and the reads of ecx/stack at 0x00616D90 (ID 11655)
 0x00617270,signature,"void __thiscall f(void *this, int node)",prototype from ret N and the reads of ecx/stack at 0x00617270 (ID 11670)
@@ -8372,7 +8372,7 @@ address,what,value,why
 0x007B1720,signature,void __thiscall GUI::GUIPaperdoll::RefreshTokens(void * this),"add ecx,0x8C; jmp 0x005C7CE0"
 0x007B2230,signature,void __thiscall GUI::GUIPaperdoll::RemovePaperCreature(void* this),"plain ret; reads ecx (mov edi,ecx at 0x007B2232)"
 0x007B22A0,signature,"void __thiscall GUI::GUIPaperdoll::SetOrientation(void* this, float* quaternion)",ret 4; reads ecx+0x120 at 0x007B22A7
-0x007B2730,signature,"void __thiscall PortraitSettings::CopyFrom(void* this, void* source)","ret 4; this = destination record (mov esi,ecx), source at [esp+0x14]"
+0x007B2730,signature,"void __thiscall PortraitProperties::CopyFrom(void* this, PortraitProperties *source)","Destination in ECX and source at [esp+0x14] after four pushes, ret 4."
 0x007B27F0,signature,"void* __thiscall ECBase::ECDynArray<SmartData::Attribute<float,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>::At(void* this, unsigned int index)",ret 4; reads [ecx+4]
 0x007B2830,signature,"void* __thiscall ECBase::ECDynArray<GUI::GUIPaperdoll::CharData*>::At(void* this, unsigned int index)",ret 4; reads [ecx+4]
 0x007B2A30,signature,void __thiscall GUI::GUIPaperdoll::CommandCreateMorph::~CommandCreateMorph(void* this),"plain ret; mov esi,ecx"
@@ -8506,7 +8506,7 @@ address,what,value,why
 0x007294F0,signature,"void * __stdcall f(int unused, int value)","0x007294F0: ecx set to a constant, ret 8; the second argument is the value pushed to 0x004C2B10"
 0x0072C7E0,signature,"void __thiscall f(void *this, unsigned int n)","0x0072C7E0: ecx read, ret 4"
 0x00734560,signature,"void * __thiscall f(void *this, const void *src)","0x00734560: ecx to esi, ret 4"
-0x007345D0,signature,"GUI::GUICharGen::SliderEntry * __thiscall f(void *this, const void *src)",0x007345D0: ret 4; a void * here is the class DAODecomp's matching definition gives
+0x007345D0,signature,"GUI::GUIPaperdoll::SliderEntry * __thiscall f(void *this, const void *src)","GUIPaperdoll slider assignment called at 0x007360C7 and 0x00738116, ret 4."
 0x00734640,signature,"void * __cdecl f(void *first, void *last, void *destEnd, int tag1, int tag2, int tag3)","0x00734640: plain ret, six stack arguments"
 0x00736090,signature,"void * __cdecl f(void *first, void *last, void *dest)",0x00736090: plain ret
 0x007360E0,signature,"void * __cdecl f(void *first, void *last, void *dest)","0x007360E0: plain ret, three arguments, three tag bytes pushed to 0x00734640"
@@ -12101,7 +12101,7 @@ address,what,value,why
 0x0052BEC0,convention,__cdecl,stack args and ret at 0x0052BEC0; wrapper of a library template
 0x0052BF80,signature,void __cdecl f(void),ret and argument reads at 0x0052BF80
 0x0052BFA0,signature,void __stdcall f(void* wstr),ret and argument reads at 0x0052BFA0
-0x0052C040,signature,"void __stdcall f(SpeedTreeExtent *record, float scale)","ret 8, ecx unused; a void * here is the class DAODecomp's matching definition gives"
+0x0052C040,signature,"void __thiscall f(void *this, float *record, float scale)","All three calls pass this in ECX. The callee scales record[3..5], ret 8."
 0x0052C070,signature,"void __thiscall f(void* this, bool enabled)",ret and argument reads at 0x0052C070
 0x0052C0A0,signature,"void __thiscall f(void* this, unsigned int kind)",ret and argument reads at 0x0052C0A0
 0x0052C400,signature,"unsigned int __thiscall f(void* this, int kind)",ret and argument reads at 0x0052C400
@@ -17796,7 +17796,7 @@ address,what,value,why
 0x00568DB0,signature,bool __thiscall GraphicsStructures::ObjectAttachDependency::Update(void* this),plain ret
 0x00568EF0,signature,"void __thiscall GraphicsStructures::ObjectAttachDependency::SetTarget(void* this, void* target)",ret 4
 0x00564980,signature,float* __thiscall Math::Matrix4x4f::GetIdentity(void* this),"thunk to 0x004D38E0 (plain ret, ecx unused); in the vftable it takes this"
-0x005683F0,signature,void __thiscall ECBase::ECDynArray<Multithreading::SynchSafePointer<?>>::Clear(void* this),plain ret at 0x00568428
+0x005683F0,signature,void __thiscall f(void *this),"VC8 vector::clear calls erase(begin, end) at 0x0056841D and returns at 0x00568428."
 0x00568430,signature,"void* __thiscall ECBase::ECDynArray<Multithreading::SynchSafePointer<?>>::operator=(void* this, void* other)",ret 4 at 0x00568460/0x005684A9/...
 0x00527B30,signature,"bool __thiscall Eclipse::IGraphicsInternal::ChangeDisplayMode(void* this, void* hwnd, int height, int width, bool fullscreen)",ret 0x10; viewport args at 0x00527B9B..0x00527BA7 show height before width; decompiler lost arg 1's and the local arguments
 0x00527C70,signature,bool __thiscall Eclipse::IGraphicsInternal::StopRenderer(void* this),"plain ret, returns 1 at 0x00527DFC"
