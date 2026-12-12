@@ -260,8 +260,8 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 259,function,std::_Getfacet<std::ctype<wchar_t>>,,0x00408110,0x00408450,0x00408110
 260,function,"SmartData::Attribute<ECBase::ECHashMap<unsigned int,SmartData::IAttribute*,ECBase::ECHashParams<unsigned int>>,SmartData::NamedMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::FindMember",,0x00408240,0x00408580,0x00408240
 261,function,"SmartData::Attribute<ECBase::ECHashMap<unsigned int,SmartData::IAttribute*,ECBase::ECHashParams<unsigned int>>,SmartData::NamedMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::GetMemberName",,0x00408260,0x004085a0,0x00408260
-262,function,,,0x00408280,0x004085c0,0x00408280
-263,function,"std::list<std::pair<unsigned int,std::wstring>>::~list",,0x00408320,0x00408660,0x00408320
+262,function,ECBase::ECList<ECFileAccess::DirectoryEntry>::ECList,"The DirectoryEntry fallback is passed by value. All 16 direct calls in GOG, Steam and EA use this constructor, including GUIScreenshots::RefreshData at 0x00721C9A in GOG and Steam. ID 12009 passes a default DirectoryEntry.",0x00408280,0x004085c0,0x00408280
+263,function,ECBase::ECList<ECFileAccess::DirectoryEntry>::~ECList,"All 31 direct calls and jumps in GOG, Steam and EA resolve to the directory list destructor, including 15 unwind actions. GUIScreenshots::RefreshData calls it at 0x007220C3 in GOG and Steam. GUICommunityFeatures::RefreshData passes it with ID 12009 for an array of three lists.",0x00408320,0x00408660,0x00408320
 264,function,std::vector<std::wstring>::_Buy,,0x00408390,0x004786a0,0x00408390
 265,function,"std::num_put<wchar_t,std::ostreambuf_iterator<wchar_t,std::char_traits<wchar_t>>>::num_put",,0x004083f0,0x004086d0,0x004083f0
 266,function,,,0x00408490,0x00408770,0x00408490
@@ -973,7 +973,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 972,function,,,0x004213e0,0x00421660,0x004213e0
 973,function,,,0x00421420,0x004216a0,0x00421420
 974,function,,,0x004214a0,0x00421720,0x004214a0
-975,function,"eastl::fixed_node_pool<28,32,4,0,1,eastl::allocator>::fixed_node_pool(void*)",,0x00421500,0x00421780,0x00421500
+975,function,"eastl::fixed_node_pool<28,32,4,0,1,eastl::allocator>::fixed_node_pool(const eastl::fixed_node_pool<28,32,4,0,1,eastl::allocator>&)",,0x00421500,0x00421780,0x00421500
 976,function,"eastl::basic_string<char,eastl::allocator>::DoAllocate",,0x00421550,0x004217d0,0x00421550
 977,function,"eastl::VectorBase<int,eastl::fixed_vector_allocator<4,32,4,0,1,eastl::allocator>>::DoFree","if (p && p != mpPoolBegin) deallocate: 0x004215A5 test esi,esi, 0x004215A9 cmp esi,[ecx+0x10], then the allocator expanded in place; one body for every FESL fixed container (the fixed string at 0x0042E792, the PendingTransaction vector at 0x0042EDF3 and 0x0042EF4E, the int vector at 0x0042FE5B) (decomp-agent batch 22, re-read 2026-12-08)",0x004215a0,0x00425e00,0x004215a0
 978,function,,,0x004215f0,0x00421820,0x004215f0
@@ -1128,7 +1128,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 1127,function,,,0x004255d0,0x00425810,0x004255d0
 1128,function,,,0x00425620,0x00425860,0x00425620
 1129,function,,,0x00425630,0x00425870,0x00425630
-1130,function,"eastl::fixed_node_pool<28,32,4,0,1,eastl::allocator>::fixed_node_pool(const eastl::fixed_node_pool<28,32,4,0,1,eastl::allocator>&)",,0x004258f0,0x00425b30,0x004258f0
+1130,function,"eastl::fixed_node_pool<28,32,4,0,1,eastl::allocator>::fixed_node_pool(void*)",,0x004258f0,0x00425b30,0x004258f0
 1131,function,"eastl::basic_string<char,eastl::allocator>::DeallocateSelf",,0x00425940,0x00425b80,0x00425940
 1132,function,,,0x00425990,0x00425bd0,0x00425990
 1133,function,,,0x004259f0,0x00425c30,0x004259f0
@@ -2476,8 +2476,8 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 2475,function,"std::_Median<Graphics::IRenderable **,Renderer::TransformDistanceLess>",,0x0045bbb0,0x008a2310,0x0045bbb0
 2476,function,"std::_Make_heap<Graphics::IRenderableNode **,Renderer::NodePositionDistanceLess>",,0x0045bcc0,0x008a2420,0x0045bcc0
 2477,function,"std::_Adjust_heap<Graphics::IRenderable **,int,Graphics::IRenderable *,Renderer::TransformDistanceLess>",,0x0045bd20,0x008a2480,0x0045bd20
-2478,function,Renderer::DrawVisible,,0x0045bdb0,0x008a2510,0x0045bdb0
-2479,function,Renderer::DrawVisibleOnDirectDriver,,0x0045bee0,0x008a2640,0x0045bee0
+2478,function,Renderer::EclipseUmbraCommander::DrawVisible,"EclipseUmbraScene loads its commander at +0x14. DrawVisibleOnDirectDriver preserves that pointer and tail jumps here at 0x0045BEF9. DrawVisible reads the node array at commander +0x20.",0x0045bdb0,0x008a2510,0x0045bdb0
+2479,function,Renderer::EclipseUmbraCommander::DrawVisibleOnDirectDriver,"EclipseUmbraScene passes its commander from +0x14 at 0x004670B0. The call at 0x004670B3 reaches this method, which tail jumps to DrawVisible with the same ECX.",0x0045bee0,0x008a2640,0x0045bee0
 2480,function,"std::_Unguarded_partition<Graphics::IRenderable **,Renderer::TransformDistanceLess>",,0x0045bf00,0x008a2660,0x0045bf00
 2481,function,"std::_Make_heap<Graphics::IRenderable **,Renderer::TransformDistanceLess>",,0x0045c0d0,0x008a2830,0x0045c0d0
 2482,function,"std::_Sort_heap<Graphics::IRenderableNode **,Renderer::NodePositionDistanceLess>",,0x0045c130,0x008a2890,0x0045c130
@@ -2752,7 +2752,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 2751,function,ECBase::ECDynArray<?>::At,"ecx the array: the element's address, or 0x00C1EF60 when the index is past the end; ret 4; 4-byte pointer elements. Its default is not ECDynArray<void*>'s (0x00C2C10C), so the element type is open. It was named PtrVector_AtOrDefault (decomp-agent, read 2026-11-24)",0x00466f10,0x00505820,0x00466f10
 2752,function,Renderer::EclipseUmbraScene::ApplyCutoffToNode,,0x00466f40,0x008a04a0,0x00466f40
 2753,function,Renderer::EclipseUmbraScene::ClearObjectsVisibleFlag,,0x00467000,0x008a0560,0x00467000
-2754,function,Renderer::ResolveVisibilityAndDraw,,0x00467050,0x008a05b0,0x00467050
+2754,function,Renderer::EclipseUmbraScene::ResolveVisibilityAndDraw,"ISceneInstance::DrawScene passes the resolved camera at 0x00537E61. This method calls EclipseUmbraCommander::DrawVisibleOnDirectDriver through the commander at +0x14.",0x00467050,0x008a05b0,0x00467050
 2755,function,Renderer::EclipseUmbraScene::SetCutoff,,0x004670c0,0x008a0620,0x004670c0
 2756,function,Renderer::EclipseUmbraScene::SetMeshObjectsUmbraProperty0,,0x004671f0,0x008a0750,0x004671f0
 2757,function,Renderer::EclipseUmbraScene::~EclipseUmbraScene,,0x004672d0,0x008a0830,0x004672d0
@@ -3148,14 +3148,14 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 3147,function,std::_Allocate<OnlineFeatures::Achievement>,,0x00475360,0x00850010,0x00475360
 3148,function,Gff4::ReadChildString,,0x004753c0,0x004ebc20,0x004753c0
 3149,function,OnlineFeatures::Achievement::operator=,,0x00475410,0x00850070,0x00475410
-3150,function,"std::_Copy_opt<OnlineRec24*,OnlineRec24*>",,0x00475530,0x00850190,0x00475530
+3150,function,"std::_Copy_opt<OnlineRec24*,OnlineRec24*,std::forward_iterator_tag>",The VC8 relocation at GOG 0x00479B5E selects this 64-byte overload. The body and call targets agree in EA and Steam.,0x00475530,0x00850190,0x00475530
 3151,function,"std::_Copy_opt<OnlineRec84*,OnlineRec84*>",,0x00475570,0x008501d0,0x00475570
 3152,function,"std::_Copy_opt<OnlineFeatures::Achievement*,OnlineFeatures::Achievement*>",,0x004755c0,0x00850220,0x004755c0
-3153,function,"std::_Copy_opt<Online::HttpRecord*,Online::HttpRecord*>",,0x00475600,0x00850260,0x00475600
+3153,function,"std::_Copy_opt<Online::HttpRecord*,Online::HttpRecord*,std::forward_iterator_tag>",The VC8 relocation at GOG 0x00479C1E selects this 76-byte overload. The body and call targets agree in EA and Steam.,0x00475600,0x00850260,0x00475600
 3154,function,"std::_Copy_opt<PrereqItem*,PrereqItem*>",,0x00475650,0x004bf5c0,0x00475650
 3155,function,"std::_Copy_opt<PRCItem*,PRCItem*>",,0x004756a0,0x008502b0,0x004756a0
 3156,function,"std::_Copy_backward_opt<Online::HttpRecord*,Online::HttpRecord*>",,0x004756e0,0x008502f0,0x004756e0
-3157,function,"std::_Copy_backward_opt<OnlineRec24*,OnlineRec24*>",,0x00475730,0x00850340,0x00475730
+3157,function,"std::_Copy_backward_opt<OnlineRec24*,OnlineRec24*,std::forward_iterator_tag>",The VC8 relocation at GOG 0x0047883E selects this 65-byte overload. The body and call targets agree in EA and Steam.,0x00475730,0x00850340,0x00475730
 3158,function,"std::_Copy_backward_opt<PrereqItem*,PrereqItem*>",,0x00475780,0x004bf610,0x00475780
 3159,function,"std::_Copy_backward_opt<OnlineRec84*,OnlineRec84*>",,0x004757d0,0x00850390,0x004757d0
 3160,function,"std::_Copy_backward_opt<OnlineFeatures::Achievement*,OnlineFeatures::Achievement*>",,0x00475820,0x008503e0,0x00475820
@@ -3195,12 +3195,12 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 3194,function,Gff4::ReadUint32,,0x004785e0,0x0052b7c0,0x004785e0
 3195,function,"std::_Copy<OnlineRec84*,OnlineRec84*>",,0x004785f0,0x00852c70,0x004785f0
 3196,function,"std::_Copy<OnlineFeatures::Achievement*,OnlineFeatures::Achievement*>",,0x00478650,0x00852cd0,0x00478650
-3197,function,"std::fill<Online::HttpRecord*,Online::HttpRecord>",,0x004786b0,0x00852d30,0x004786b0
-3198,function,"std::fill<OnlineRec24*,OnlineRec24>",,0x00478700,0x00852d80,0x00478700
+3197,function,"std::_Fill<Online::HttpRecord*,Online::HttpRecord>","The VC8 relocations at GOG 0x004827DB, 0x00482838 select this 66-byte overload. The body and call targets agree in EA and Steam.",0x004786b0,0x00852d30,0x004786b0
+3198,function,"std::_Fill<OnlineRec24*,OnlineRec24>","The VC8 relocations at GOG 0x00482AE3, 0x00482B45 select this 54-byte overload. The body and call targets agree in EA and Steam.",0x00478700,0x00852d80,0x00478700
 3199,function,"std::fill<PrereqItem*,PrereqItem>",,0x00478740,0x004c1340,0x00478740
 3200,function,"std::fill<OnlineRec84*,OnlineRec84>",,0x00478780,0x00852dc0,0x00478780
 3201,function,"std::_Uninit_copy<OnlineRec84*,OnlineRec84*>",,0x004787d0,0x00852e10,0x004787d0
-3202,function,"std::_Copy_backward<OnlineRec24*,OnlineRec24*>",,0x00478810,0x00852e50,0x00478810
+3202,function,"std::_Copy_backward_opt<OnlineRec24*,OnlineRec24*>","GOG 0x0047CB02 calls the VC8 random-access overload. Its call at 0x0047883E selects the forward-tag overload, ID 3157. Both calls match EA and Steam.",0x00478810,0x00852e50,0x00478810
 3203,function,"std::_Copy_backward<OnlineRec84*,OnlineRec84*>",,0x00478870,0x00852eb0,0x00478870
 3204,function,"std::_Copy_backward<OnlineFeatures::Achievement*,OnlineFeatures::Achievement*>",,0x004788d0,0x00852f10,0x004788d0
 3205,function,"std::_Med3<OnlineFeatures::Achievement**,AchievementLess>",,0x00478930,0x00852f70,0x00478930
@@ -3229,7 +3229,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 3228,function,"std::list<std::pair<std::wstring,std::wstring>>::_Buynode",,0x00479850,0x00853d90,0x00479850
 3229,function,"std::list<std::pair<std::wstring,std::wstring>>::_Buynode",,0x00479870,0x00769170,0x00479870
 3230,function,Catch_All@004798ec,,0x004798ec,0x007691ec,0x004798ec
-3231,function,ECBase::ECDynArray<OnlineRec24>::GetCount,"ECDynArray's own out-of-line GetCount, not std::vector::size: the body is vector::size's form (mov eax,[ecx+4]; test eax,eax; ...), but the exe calls it out of line at some sites while other sites in the same unit compute the size inline, which an inline vector::size cannot give in one VC8 unit; DAODecomp's matches reproduce every site only with an out-of-line ECDynArray<T>::GetCount (PROVEN by codegen for 0x00474FB0 and 0x00479930, the others by the same pattern; decomp-agent, 2026-12-08, reversing batch 8).",0x00479910,0x00744350,0x00479910
+3231,function,ECBase::ECDynArray<OnlineRec24>::GetCount,Calls at GOG 0x00488F32 and 0x00488F45 select ECDynArray<OnlineRec24>::GetCount. Four _Insert_n calls use vector::size for 36-byte elements. VC8 emits identical 31-byte bodies for all five symbols. All six direct callers agree in EA and Steam.,0x00479910,0x00744350,0x00479910
 3232,function,ECBase::ECDynArray<AddInItem>::GetCount,"ECDynArray's own out-of-line GetCount, not std::vector::size: the body is vector::size's form (mov eax,[ecx+4]; test eax,eax; ...), but the exe calls it out of line at some sites while other sites in the same unit compute the size inline, which an inline vector::size cannot give in one VC8 unit; DAODecomp's matches reproduce every site only with an out-of-line ECDynArray<T>::GetCount (PROVEN by codegen for 0x00474FB0 and 0x00479930, the others by the same pattern; decomp-agent, 2026-12-08, reversing batch 8).",0x00479930,0x00552d80,0x00479930
 3233,function,Gff4::BlockRef::GetStringById,,0x00479960,0x004ec2e0,0x00479960
 3234,function,Gff4::BlockRef::SetStringById,,0x004799e0,0x004db5b0,0x004799e0
@@ -3238,7 +3238,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 3237,function,Gff4::Block::ReadUint32Checked,,0x00479a90,0x0052be00,0x00479a90
 3238,function,Gff4::Block::ReadByteChecked,,0x00479ab0,0x00569510,0x00479ab0
 3239,function,OnlineFeatures::RegisterHandler_ReConnectMessage,,0x00479ad0,0x00853de0,0x00479ad0
-3240,function,"std::_Copy<OnlineRec24*,OnlineRec24*>",,0x00479b30,0x00853e40,0x00479b30
+3240,function,"stdext::unchecked_copy<OnlineRec24*,OnlineRec24*>",The VC8 relocation at GOG 0x004818FB selects this 86-byte overload. The body and call targets agree in EA and Steam.,0x00479b30,0x00853e40,0x00479b30
 3241,function,"std::copy<OnlineRec84*,OnlineRec84*>",,0x00479b90,0x00853ea0,0x00479b90
 3242,function,"std::copy<OnlineFeatures::Achievement*,OnlineFeatures::Achievement*>",,0x00479bc0,0x00853ed0,0x00479bc0
 3243,function,"stdext::unchecked_copy<Online::HttpRecord *,Online::HttpRecord *>",The only GOG call is at 0x0048197B in vector<Online::HttpRecord>::erase. Its VC8 relocation selects stdext::unchecked_copy. The 73-byte body also matches EA and Steam.,0x00479bf0,0x00853f00,0x00479bf0
@@ -3249,9 +3249,9 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 3248,function,"std::_Uninit_fill_n<OnlineRec84*,unsigned int,OnlineRec84>",,0x00479d40,0x00853fb0,0x00479d40
 3249,function,"std::_Uninit_copy<OnlineFeatures::Achievement*,OnlineFeatures::Achievement*>",,0x00479d80,0x00853ff0,0x00479d80
 3250,function,Catch_All@00479def,,0x00479def,0x0085405f,0x00479def
-3251,function,"std::_Uninit_copy<Online::HttpRecord*,Online::HttpRecord*>",,0x00479e30,0x008540a0,0x00479e30
+3251,function,"std::_Uninit_copy<Online::HttpRecord*,Online::HttpRecord*,std::allocator<Online::HttpRecord> >","The VC8 relocations at GOG 0x00480F2E, 0x004826CD, 0x004826FE select this 158-byte overload. The body and call targets agree in EA and Steam.",0x00479e30,0x008540a0,0x00479e30
 3252,function,Catch_All@00479e99,,0x00479e99,0x00854109,0x00479e99
-3253,function,"std::_Uninit_copy<OnlineRec24*,OnlineRec24*>",,0x00479ed0,0x00854140,0x00479ed0
+3253,function,"std::_Uninit_copy<OnlineRec24*,OnlineRec24*,std::allocator<OnlineRec24> >","The VC8 relocations at GOG 0x00480F5E, 0x004829AC, 0x004829DD select this 173-byte overload. The body and call targets agree in EA and Steam.",0x00479ed0,0x00854140,0x00479ed0
 3254,function,Catch_All@00479f47,,0x00479f47,0x008541b7,0x00479f47
 3255,function,std::list<IniSectionEntry>::_Buynode,The sole call at GOG 0x0048442A comes from the list<IniSectionEntry> range insertion at 0x004843B0. VC8 emits a 124-byte member and a 22-byte catch in OnlineFeatures.cpp. EA 0x004CB8B0 constructs via ID 3161 at 0x004CA470. The separate list<ECBase::ECString> uses ID 103294 in EA. GOG and Steam fold just those two construction calls.,0x00479f80,0x004cb8b0,0x00479f80
 3256,function,Catch_All@00479ffc,,0x00479ffc,0x004cb92c,0x00479ffc
@@ -3289,9 +3289,9 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 3288,function,"stdext::_Unchecked_move_backward<OnlineFeatures::Achievement*,OnlineFeatures::Achievement*>","Its bytes are stdext::_Unchecked_move_backward's (and std::_Move_backward's, the same code) as VC8 compiles them for an element with an out-of-line copy; std::copy_backward's are other code of the same length. Compiled and compared 2026-11-20 (decomp-agent asked: every model's copy_backward was 2 bytes off). Was named std::copy_backward<OnlineFeatures::Achievement*,OnlineFeatures::Achievement*>.",0x0047cbe0,0x00856b10,0x0047cbe0
 3289,function,"std::_Destroy_range<Online::HttpRecord,std::allocator<Online::HttpRecord> >","GOG 0x0048198D, 0x004853DF and three more HTTP vector callers use the 109-byte VC8 allocator-aware range destructor. All five calls agree in Steam and EA.",0x0047cc10,0x00856b40,0x0047cc10
 3290,function,std::_Destroy_range<PrereqItem*>,,0x0047cc80,0x004c3300,0x0047cc80
-3291,function,"std::_Uninit_fill_n<Online::HttpRecord*,unsigned int,Online::HttpRecord>",,0x0047ccf0,0x00856bb0,0x0047ccf0
+3291,function,"std::_Uninit_fill_n<Online::HttpRecord*,unsigned int,Online::HttpRecord,std::allocator<Online::HttpRecord> >","The VC8 relocations at GOG 0x00480DF2, 0x00490955 select this 158-byte overload. The body and call targets agree in EA and Steam.",0x0047ccf0,0x00856bb0,0x0047ccf0
 3292,function,Catch_All@0047cd5b,,0x0047cd5b,0x00856c1b,0x0047cd5b
-3293,function,"std::_Uninit_fill_n<OnlineRec24*,unsigned int,OnlineRec24>",,0x0047cd90,0x00856c50,0x0047cd90
+3293,function,"std::_Uninit_fill_n<OnlineRec24*,unsigned int,OnlineRec24,std::allocator<OnlineRec24> >","The VC8 relocations at GOG 0x00480E32, 0x00490A01 select this 173-byte overload. The body and call targets agree in EA and Steam.",0x0047cd90,0x00856c50,0x0047cd90
 3294,function,Catch_All@0047ce09,,0x0047ce09,0x00856cc9,0x0047ce09
 3295,function,"std::_Uninit_fill_n<PrereqItem*,unsigned int,PrereqItem>",,0x0047ce40,0x004c3370,0x0047ce40
 3296,function,Catch_All@0047ceab,,0x0047ceab,0x004c33db,0x0047ceab
@@ -3346,7 +3346,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 3345,function,std::vector<PRCItem>::_Ufill,,0x00480e90,0x0085aad0,0x00480e90
 3346,function,std::vector<OnlineFeatures::Achievement>::_Ufill,,0x00480ed0,0x0085ab10,0x00480ed0
 3347,function,std::vector<Online::HttpRecord>::_Umove,The two VC8 calls in _Insert_n at GOG 0x004827A1 and 0x00482819 select _Umove. The _Ucopy overload produces the same 41 bytes but does not survive the pure link. EA and Steam agree.,0x00480f10,0x0085ab50,0x00480f10
-3348,function,std::vector<OnlineRec24>::_Ucopy,,0x00480f40,0x0085ab80,0x00480f40
+3348,function,std::vector<OnlineRec24>::_Umove,"The two _Insert_n calls at GOG 0x00482A9B and 0x00482B27 select _Umove. VC8 emits the same bytes for _Ucopy, but only _Umove survives the pure link. Both calls match EA and Steam.",0x00480f40,0x0085ab80,0x00480f40
 3349,function,"std::_Uninitialized_copy<OnlineFeatures::Achievement*,OnlineFeatures::Achievement*,std::allocator<OnlineFeatures::Achievement>>",,0x00480f70,0x00863c10,0x00480f70
 3350,function,std::deque<unsigned int>::~deque,,0x00480fa0,0x0085abb0,0x00480fa0
 3351,function,OnlineFeatures::OnLoginFailed,,0x00480fb0,0x0085abc0,0x00480fb0
@@ -3423,10 +3423,10 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 3422,function,"std::map<int,std::wstring>::operator[]",,0x00484880,0x00a43890,0x00484880
 3423,function,std::vector<OnlineRec84>::resize(unsigned int),,0x00484970,0x0085ced0,0x00484970
 3424,function,std::vector<OnlineRec84>::push_back,,0x004849c0,0x0085cf20,0x004849c0
-3425,function,ECFileAccess::ImageTextInfo::ImageTextInfo(const ECFileAccess::ImageTextInfo&),,0x00484a70,0x0085cfd0,0x00484a70
+3425,function,WStringMap<ECBase::ECString>::WStringMap(const WStringMap<ECBase::ECString>&),Copies the EXIF map at 0x00484A9E followed by the key and fallback strings at +0x0C and +0x28. ImageTextInfo is the screenshot map type.,0x00484a70,0x0085cfd0,0x00484a70
 3426,function,Online::HttpRequest::~HttpRequest,"Destroys the members at +0x68 then +8 with 0x004847A0 (0x00484B08..0x00484B23), the two Online::HttpRequest::HttpRequest (0x00489640) builds with NameValueMap's constructor at +8 and +0x68; its callers destroy stack HttpRequests. It was named Online::XMLAttributesPair::~XMLAttributesPair (decomp-agent, read 2026-11-24)",0x00484ae0,0x0085d040,0x00484ae0
-3427,function,ECFileAccess::ImageTextInfo::ImageTextInfo,,0x00484b40,0x00537f60,0x00484b40
-3428,function,ECFileAccess::ImageTextInfo::~ImageTextInfo,,0x00484bf0,0x0047e280,0x00484bf0
+3427,function,WStringMap<ECBase::ECString>::WStringMap,"ImageTextInfo uses the same map as Find at 0x004E2FD0. The key and fallback strings are constructed at 0x00484B97 and 0x00484BA6. Assignment at 0x00484BB7 runs under unwind state 3, whose handler at 0x00A7404B destroys the fallback string at +0x28 before state 2 destroys the key.",0x00484b40,0x00537f60,0x00484b40
+3428,function,WStringMap<ECBase::ECString>::~WStringMap,Destroys the fallback value at +0x28 and key at +0x0C before clearing the EXIF string map. Shares the layout of the ImageTextInfo constructor at 0x00484B40.,0x00484bf0,0x0047e280,0x00484bf0
 3429,function,"stdext::_Hash<stdext::_Hmap_traits<ECBase::ECString,ECBase::ECString>>::_Hash",,0x00484c80,0x0085d0a0,0x00484c80
 3430,function,,,0x00484d00,0x00769910,0x00484d00
 3431,function,"stdext::hash_map<?,GUI::SharedMapEntry>::hash_map",,0x004852b0,0x004fe960,0x004852b0
@@ -3558,18 +3558,18 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 3557,function,std::vector<unsigned int>::operator=,,0x0048d870,0x0055c940,0x0048d870
 3558,function,std::vector<OnlineRec84>::operator=,,0x0048d9a0,0x00863ef0,0x0048d9a0
 3559,function,std::vector<OnlineFeatures::Achievement>::operator=,,0x0048db10,0x00864060,0x0048db10
-3560,function,std::deque<unsigned int>::push_front,,0x0048dca0,0x008641f0,0x0048dca0
+3560,function,std::deque<DADM::PacketBuffer *>::push_front,"All three GOG calls at 0x0048E08F, 0x0048E117 and 0x0048E1BD are in the packet deque insertion routine. VC8 matches 118 bytes and all targets in GOG, EA and Steam.",0x0048dca0,0x008641f0,0x0048dca0
 3561,function,std::deque<unsigned int>::push_back,,0x0048dd20,0x007d3510,0x0048dd20
 3562,function,"std::_Tree<std::map<unsigned int,std::wstring>>::_Tree(const std::_Tree<std::map<unsigned int,std::wstring>>&)","The out-of-line copy constructor of the tree under the std::map, which Online::TextTable's copy (0x0048E7D0) calls: VC8's map(const map&) is inline and emits _Tree's. It was named std::map<unsigned int,std::wstring>::map(const&) (vm-agent, pack q142, 2026-11-25)",0x0048dda0,0x00864270,0x0048dda0
 3563,function,Catch_All@0048de1c,,0x0048de1c,0x008642ec,0x0048de1c
 3564,function,ECBase::ECDynArray<unsigned int>::ECDynArray(const ECBase::ECDynArray<unsigned int>&),"ECDynArray'""'""'s own copy constructor: zeroes +4, +8, +0xC, then vector::operator= (0x0048D870); ret 4. VC8'""'""'s vector copy constructor allocates and copies instead (decomp-agent, read 2026-11-24)",0x0048de30,0x008643c0,0x0048de30
 3565,function,ECBase::ECDynArray<OnlineRec84>::ECDynArray(const ECBase::ECDynArray<OnlineRec84>&),"ECDynArray's copy-constructor shape: the vector emptied, then its operator= (0x0048D9A0) with the source. It was named std::vector<OnlineRec84>::vector(const&) (DAODecomp VM agents, 2026-11-25)",0x0048de90,0x00864300,0x0048de90
 3566,function,ECBase::ECDynArray<OnlineFeatures::Achievement>::ECDynArray(const ECBase::ECDynArray<OnlineFeatures::Achievement>&),"Zeroes the vector's three pointers (0x0048DF1A..0x0048DF20), then calls the vector's operator= (0x0048DB10) with the source and returns this: ECDynArray's copy constructor. It was named std::vector<OnlineFeatures::Achievement>::vector(const&) (DAODecomp VM agents, 2026-11-25)",0x0048def0,0x00864360,0x0048def0
-3567,function,std::deque<unsigned int>::_Insert<std::_Deque_const_iterator<unsigned int>>,,0x0048df50,0x00864420,0x0048df50
+3567,function,std::deque<DADM::PacketBuffer *>::_Insert<std::_Deque_const_iterator<DADM::PacketBuffer *> >,The only direct call is from the packet deque range insertion at GOG 0x0048E6C0. The 1818-byte VC8 body and direct targets match all three editions.,0x0048df50,0x00864420,0x0048df50
 3568,function,Catch_All@0048e1c8,,0x0048e1c8,0x00864698,0x0048e1c8
 3569,function,Catch_All@0048e50f,,0x0048e50f,0x008649df,0x0048e50f
-3570,function,std::deque<unsigned int>::insert<std::_Deque_const_iterator<unsigned int>>,,0x0048e670,0x00864b40,0x0048e670
-3571,function,std::deque<unsigned int>::deque(const std::deque<unsigned int>&),,0x0048e6d0,0x00864ba0,0x0048e6d0
+3570,function,std::deque<DADM::PacketBuffer *>::insert<std::_Deque_const_iterator<DADM::PacketBuffer *> >,The copy constructor for DADM packet pointers calls this at GOG 0x0048E7A1. The VC8 relocation selects the const-iterator overload. EA and Steam agree.,0x0048e670,0x00864b40,0x0048e670
+3571,function,std::deque<DADM::PacketBuffer *>::deque(const std::deque<DADM::PacketBuffer *> &),"DADM copy construction at GOG 0x0048E9B7 uses the packet queue at +0x168. All five queue writes pass PacketBuffer pointers. VC8 matches this 254-byte copy constructor and its calls in GOG, EA and Steam.",0x0048e6d0,0x00864ba0,0x0048e6d0
 3572,function,Catch_All@0048e7bc,,0x0048e7bc,0x00864c8c,0x0048e7bc
 3573,function,Online::TextTable::TextTable(const Online::TextTable&),,0x0048e7d0,0x00864ca0,0x0048e7d0
 3574,function,DADM::DADM(const DADM&),,0x0048e840,0x00864d10,0x0048e840
@@ -3878,7 +3878,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 3877,function,DADM::PacketBuffer::PacketBuffer,,0x004a49b0,0x008685d0,0x004a49b0
 3878,function,DADM::PacketBuffer::Free,,0x004a49c0,0x008685e0,0x004a49c0
 3879,function,DADM::PacketBuffer::ReadDword,,0x004a49e0,0x00868600,0x004a49e0
-3880,function,DADM::PacketBuffer::ReadByte,,0x004a49f0,0x00868610,0x004a49f0
+3880,function,DADM::PacketBuffer::ReadByte,"All three direct calls in ProcessPacket sign-extend AL using movsx. GOG and Steam call at 0x004A86DD, 0x004A89DD and 0x004A8A59. EA calls at 0x0086BECD, 0x0086C1CD and 0x0086C249. VC8 char matches the packet cursor type and all three sites.",0x004a49f0,0x00868610,0x004a49f0
 3881,function,DADM::PacketBuffer::ReadWChars,,0x004a4a00,0x00868620,0x004a4a00
 3882,function,DADM::PacketBuffer::WriteDword,,0x004a4a30,0x00868650,0x004a4a30
 3883,function,DADM::PacketBuffer::WriteByte,,0x004a4a50,0x00868670,0x004a4a50
@@ -3924,9 +3924,9 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 3923,function,DADM::IsOfferAvailable,,0x004a5ff0,0x00869c20,0x004a5ff0
 3924,function,DADM::CountMessagesOfKind,,0x004a61a0,0x00869dd0,0x004a61a0
 3925,function,ECBase::ECDynArray<unsigned int>::RemoveAt,,0x004a62e0,0x007f5c90,0x004a62e0
-3926,function,std::deque<unsigned int>::front,,0x004a6380,0x007fe1b0,0x004a6380
+3926,function,std::deque<DADM::PacketBuffer *>::front,The packet queue PopFront at GOG 0x004A6500 uses this member to return a reference to the front slot. Task pointer versions share the same body at two other call sites. EA and Steam agree.,0x004a6380,0x007fe1b0,0x004a6380
 3927,function,DADM::RemoveContentEntry,,0x004a63d0,0x00869f10,0x004a63d0
-3928,function,ECBase::ECDeque<unsigned int>::PopFront,"ecx a std::deque<unsigned int> (DADM::Update passes this+0x168, 0x004A94D7): returns this instantiation's default (0x00C2B2C0) when empty, else takes front (0x004A6380) and pops it. Multithreading::TaskDeque::PopFront (0x004BC1E0) is the same code, differing only in its static, so both are one engine deque template; ECDeque is an INFERRED name for it. It was named std::deque<unsigned int>::pop_front_value, which VC8's deque does not have (decomp-agent, read 2026-11-24)",0x004a64f0,0x0086a030,0x004a64f0
+3928,function,ECBase::ECDeque<DADM::PacketBuffer *>::PopFront,"DADM::Update passes its packet queue at +0x168 at GOG 0x004A94D7, sends the returned packet and deletes it. The empty path loads ID 100108. The nonempty path calls front at 0x004A6500 and reads the saved slot at 0x004A6536. The ECDeque type name is inferred. EA and Steam agree.",0x004a64f0,0x0086a030,0x004a64f0
 3929,function,std::vector<std::wstring>::operator=,,0x004a6540,0x004936e0,0x004a6540
 3930,function,std::vector<int>::resize,,0x004a66d0,0x00493620,0x004a66d0
 3931,function,ECBase::ECDynArray<DADM::MessageEntry*>::Clear,,0x004a6790,0x0086a080,0x004a6790
@@ -4852,9 +4852,9 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 4851,function,ECResMan::ErfSource::OpenFile,,0x004d0800,0x00811ad0,0x004d0800
 4852,function,ECResMan::ErfSource::RequestRead,,0x004d0930,0x00811c00,0x004d0930
 4853,function,ECResMan::ErfSource::SetKeyFromPassword,,0x004d09d0,0x00811ca0,0x004d09d0
-4854,function,ECBase::ECDynArray<Resource>::operator[],,0x004d0a90,0x00811d60,0x004d0a90
-4855,function,"ECBase::ECHashMap<?,?>::Previous",,0x004d0ad0,0x00811dd0,0x004d0ad0
-4856,function,"ECBase::ECHashMap<?,?>::erase",,0x004d0b30,0x00811e30,0x004d0b30
+4854,function,ECBase::ECDynArray<Resource>::At,Inferred accessor name. Calls from ReadDirectory at GOG 0x004D12BC and 0x004D15A0 and seven calls in Add return a 64-byte Resource address or the default at 0x00C2BF08. The typed At method emits the exact wrapper naturally. The former operator[] spelling gives identical bytes when forced out of line.,0x004d0a90,0x00811d60,0x004d0a90
+4855,function,"ECBase::ECHashMap<ECBase::ECString*,Resource*>::Previous",ErfSource::Close calls this cursor operation at GOG 0x004D0F0F on the same resource map as erase. VC8 matches all 84 bytes for this key and value specialization.,0x004d0ad0,0x00811dd0,0x004d0ad0
+4856,function,"ECBase::ECHashMap<ECBase::ECString*,Resource*>::erase",ErfSource::Empty calls at GOG 0x004D0E5E and 0x004D0E7F. Close calls at 0x004D0FBA. All three COFF relocations identify the same ECString pointer to Resource pointer specialization.,0x004d0b30,0x00811e30,0x004d0b30
 4857,function,ECResMan::ErfSource::~ErfSource,,0x004d0bb0,0x00811eb0,0x004d0bb0
 4858,function,std::vector<Resource>::resize,,0x004d0c50,0x00811f50,0x004d0c50
 4859,function,ECBase::ECDynArray<Resource>::Clear,ErfSource::Empty at 0x004D0EA8 and Close at 0x004D1031 clear resources at +0xBC. The non-release path constructs a Resource at 0x004D0D43 before resizing to zero.,0x004d0c80,0x00811f80,0x004d0c80
@@ -5168,7 +5168,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 5167,function,Gff4::BlockRef::IsFieldUnset,,0x004db240,0x0082e080,0x004db240
 5168,function,Gff4::BlockRef::GetListCount,,0x004db2a0,0x0082e0e0,0x004db2a0
 5169,function,Gff4::BlockRef::GetStructListElement,,0x004db2e0,0x0082e120,0x004db2e0
-5170,function,Gff4::GenericBlockRef::ReadDword,,0x004db360,0x0082e1a0,0x004db360
+5170,function,Gff4::GenericBlockRef::GetTypeWord,"Inferred by analogy with Handle::GetTypeWord (ID 12639). Returns the generic field type word through VC8 hidden result storage. ResolveStruct and CSAreaList::PrepareSaveStructs test bit 30 then clear it on a second result. ScriptVariableTable::WriteToSave clears it before comparing the label. All five calls match this signature in GOG, EA and Steam.",0x004db360,0x0082e1a0,0x004db360
 5171,function,"std::_Find<Gff4::Template *,Gff4::Template>",ECDynArray<Gff4::Template>::IndexOf calls this at 0x004DBA4D. The emitted helper is std::_Find on raw Template pointers. VC8 matches 67 bytes.,0x004db380,0x004b7c20,0x004db380
 5172,function,"std::_Insertion_sort<Gff4::Field *,Gff4::File::FieldLess>",,0x004db3d0,0x0082e1c0,0x004db3d0
 5173,function,"std::_Med3<Gff4::Field *,Gff4::File::FieldLess>",,0x004db470,0x0082e260,0x004db470
@@ -8400,8 +8400,8 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 8399,function,"std::copy<?*,?*>",,0x00560530,0x007ab0e0,0x00560530
 8400,function,"std::_Uninit_copy<?*,?*,?>",,0x00560590,0x007875f0,0x00560590
 8401,function,Catch_All@005605e9,,0x005605e9,0x00787649,0x005605e9
-8402,function,GraphicsStructures::PrepareAgeMap,,0x00560620,0x007ab140,0x00560620
-8403,function,GraphicsStructures::EvaluateAgeMap,,0x005607c0,0x007ab2e0,0x005607c0
+8402,function,GraphicsStructures::ObjectNodeEmitterBlueprint::PrepareAgeMap,FinishLoading (ID 8425) calls this twice in each edition. ECX holds the blueprint. The ECDynArray<AgeMapKey> pointer on the stack is the blueprint member at +0x1D4 or the splat member at +0x250. Returns with ret 4.,0x00560620,0x007ab140,0x00560620
+8403,function,GraphicsStructures::ObjectNodeEmitterBlueprint::EvaluateAgeMap,"All eleven direct call sites per edition supply the blueprint in ECX. Mesh emitter Render and RenderPasses (IDs 9091 and 9092) load it from +0x190 relative to IRenderableNode. The nine stack arguments include the age map, color and scale outputs. Returns with ret 0x24.",0x005607c0,0x007ab2e0,0x005607c0
 8404,function,GraphicsStructures::ObjectNodeEmitterBlueprint::CreateStandardEmitter,,0x005609e0,0x007ab500,0x005609e0
 8405,function,GraphicsStructures::ObjectNodeEmitterBlueprint::CreatePhysicsEmitter,,0x00560e10,0x007ab930,0x00560e10
 8406,function,"stdext::_Unchecked_move_backward<?*,?*>","Its bytes are stdext::_Unchecked_move_backward's (and std::_Move_backward's, the same code) as VC8 compiles them for an element with an out-of-line copy; std::copy_backward's are other code of the same length. Compiled and compared 2026-11-20 (decomp-agent asked: every model's copy_backward was 2 bytes off). Was named std::copy_backward<?*,?*>.",0x00561310,0x00787a00,0x00561310
@@ -9415,11 +9415,11 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 9414,function,WStringMap<Gff4::FlatRef>::WStringMap,,0x0059d3b0,0x00797d90,0x0059d3b0
 9415,function,Gff4::FlatFile::AppendUIntArray,,0x0059d440,0x00797e20,0x0059d440
 9416,function,Gff4::FlatFile::AppendUShortArray,,0x0059d4a0,0x00797e80,0x0059d4a0
-9417,function,Gff4::FlatFile::AppendVector4Array,,0x0059d500,0x00797ee0,0x0059d500
+9417,function,Gff4::FlatFile::AppendVector3Array,"Inferred name. StoreSpawnVolumeData passes the 16-byte XYZ elements of Array<Vector3f> at 0x0059D8A9. This method uses 16-byte size and alignment and registers type 0x8000000A. SwapPrimitiveArray handles type 10 as Vector3 and type 12 as Vector4.",0x0059d500,0x00797ee0,0x0059d500
 9418,function,GraphicsStructures::XMLToGff4Converter::StoreSpawnVolumeData,,0x0059d560,0x00797f40,0x0059d560
 9419,function,GraphicsStructures::XMLToGff4Converter::ReadPHYMeshShape,"__thiscall (ecx read: mov edi, ecx; ret 8); called only with this = the XMLToGff4Converter by GraphicsStructures::ReadXMLShape. It was named GraphicsStructures::ReadPHYMeshShape (DAODecomp VM agents via decomp-agent; ecx use, callers and handler-table stores read again here, 2026-11-25)",0x0059d8f0,0x007982d0,0x0059d8f0
 9420,function,GraphicsStructures::XMLToGff4Converter::StorePHYMeshShapeCookedData,"__thiscall (ecx read: mov edi, ecx; ret 8); called only with this = the XMLToGff4Converter by GraphicsStructures::ReadXMLShape. It was named GraphicsStructures::StorePHYMeshShapeCookedData (DAODecomp VM agents via decomp-agent; ecx use, callers and handler-table stores read again here, 2026-11-25)",0x0059dbb0,0x00798590,0x0059dbb0
-9421,function,GraphicsStructures::CreateStringList,,0x0059dcd0,0x0069a300,0x0059dcd0
+9421,function,Gff4::FlatFile::CreateStringList,"ReadXMLModelHierarchy at 0x0059E02B and WriteCharFile at 0x007BEAB4 and 0x007BEAEF call this on a FlatFile. It appends four-byte slots, registers 0x8000000E in refs at +0x40, then steps by 0x1C through the ECString array for SetStringElement.",0x0059dcd0,0x0069a300,0x0059dcd0
 9422,function,GraphicsStructures::XMLToGff4Converter::ReadXMLData,"__thiscall (ecx read: mov esi, ecx; ret 0xc,8); called only with this = the XMLToGff4Converter by GraphicsStructures::ReadXMLModelNodes. It was named GraphicsStructures::ReadXMLData (DAODecomp VM agents via decomp-agent; ecx use, callers and handler-table stores read again here, 2026-11-25)",0x0059dd60,0x007986b0,0x0059dd60
 9423,function,GraphicsStructures::XMLToGff4Converter::ReadXMLModelHierarchy,"__thiscall (ecx read: mov dword ptr [esp + 0x20], ecx; ret 0xc); called only with this = the XMLToGff4Converter by GraphicsStructures::ReadXMLModelNodes, GraphicsStructures::ReadXMLPhysicsNodes. It was named GraphicsStructures::ReadXMLModelHierarchy (DAODecomp VM agents via decomp-agent; ecx use, callers and handler-table stores read again here, 2026-11-25)",0x0059de20,0x00798770,0x0059de20
 9424,function,GraphicsStructures::XMLToGff4Converter::ReadXMLNodeMesh,"__thiscall (ecx read: mov dword ptr [esp + 0x74], ecx; ret 0xc); called only with this = the XMLToGff4Converter by GraphicsStructures::ReadXMLModelNodes, GraphicsStructures::ReadXMLPhysicsNodes. It was named GraphicsStructures::ReadXMLNodeMesh (DAODecomp VM agents via decomp-agent; ecx use, callers and handler-table stores read again here, 2026-11-25)",0x0059e5f0,0x00798f40,0x0059e5f0
@@ -11661,32 +11661,32 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 11660,function,Stub::Reset_0xC_0x14,,0x00616f80,0x006d6220,0x00616f80
 11661,function,Stub::Reset_Id_0x00_Float_0x04,,0x00616f90,0x006d6230,0x00616f90
 11662,function,Stub::Set_0x00_Float_0x04,,0x00616fa0,0x006d6240,0x00616fa0
-11663,function,Stub::Reset_Id_0x00_Floats_0x08_0x0C,,0x00616fc0,0x006d6260,0x00616fc0
+11663,function,LodEntry::LodEntry,"The LodEntry constructor sets id to ~0u and clears count, weight and cost. GOG calls it at 0x006183B4, 0x0061876A, 0x00618915, 0x00618C55. Steam and EA have the same four calls.",0x00616fc0,0x006d6260,0x00616fc0
 11664,function,Stub::IsIdSet_0x00,,0x00616fe0,0x006d6280,0x00616fe0
 11665,function,LodManager::SetBandEdge,,0x00616ff0,0x006d6290,0x00616ff0
 11666,function,LodManager::LevelOrderRow,,0x00617020,0x006d62c0,0x00617020
-11667,function,"std::_Push_heap<std::pair<unsigned int,float>*,int,std::pair<unsigned int,float>,LodLess>",,0x00617040,0x006b2160,0x00617040
+11667,function,"std::_Push_heap<LodManager::DistanceEntry*,int,LodManager::DistanceEntry,LodLess>",LodManager.cpp references this VC8 specialization at GOG 0x006173B2. Steam and EA use the same specialization.,0x00617040,0x006b2160,0x00617040
 11668,function,LodManager::UpdateOrigin,,0x006170b0,0x006d63b0,0x006170b0
 11669,function,LodManager::BandDistance,,0x006170f0,0x006d63f0,0x006170f0
-11670,function,std::_Tree<LodMapTraits>::_Lrotate,,0x00617270,0x007e6df0,0x00617270
-11671,function,"std::_Med3<std::pair<unsigned int,float>*,LodLess>",,0x006172c0,0x006d6570,0x006172c0
-11672,function,"std::_Adjust_heap<std::pair<unsigned int,float>*,int,std::pair<unsigned int,float>,LodLess>",,0x00617340,0x006b2720,0x00617340
+11670,function,"std::_Tree<std::_Tmap_traits<unsigned int,LodEntry> >::_Lrotate","LodManager.cpp references this VC8 specialization at GOG 0x00617D55, 0x00617FE2, 0x0061802B, 0x00618086. Steam and EA use the same specialization.",0x00617270,0x007e6df0,0x00617270
+11671,function,"std::_Med3<LodManager::DistanceEntry*,LodLess>","LodManager.cpp references this VC8 specialization at GOG 0x00617502, 0x0061751A, 0x00617531, 0x00617542, 0x0061755B. Steam and EA use the same specialization.",0x006172c0,0x006d6570,0x006172c0
+11672,function,"std::_Adjust_heap<LodManager::DistanceEntry*,int,LodManager::DistanceEntry,LodLess>","LodManager.cpp references this VC8 specialization at GOG 0x006175A8, 0x00617B0D. Steam and EA use the same specialization.",0x00617340,0x006b2720,0x00617340
 11673,function,LodManager::BandOfObject,,0x006173c0,0x006d65f0,0x006173c0
-11674,function,std::_Tree<LodMapTraits>::_Buynode,,0x00617420,0x006d6650,0x00617420
-11675,function,std::_Tree<LodMapTraits>::_Erase,,0x00617480,0x006d66b0,0x00617480
-11676,function,"std::_Median<std::pair<unsigned int,float>*,LodLess>",,0x006174c0,0x006d66f0,0x006174c0
-11677,function,"std::_Make_heap<std::pair<unsigned int,float>*,int,std::pair<unsigned int,float>,LodLess>",,0x00617570,0x006b3170,0x00617570
-11678,function,std::_Tree<LodMapTraits>::equal_range,,0x006175c0,0x006d67a0,0x006175c0
-11679,function,std::_Distance2<std::_Tree_iterator<LodMapTraits>>,,0x00617620,0x006d6800,0x00617620
-11680,function,"std::_Unguarded_partition<std::pair<unsigned int,float>*,LodLess>",,0x00617660,0x006d6840,0x00617660
+11674,function,"std::_Tree<std::_Tmap_traits<unsigned int,LodEntry> >::_Buynode",LodManager.cpp references this VC8 specialization at GOG 0x00617CBF. Steam and EA use the same specialization.,0x00617420,0x006d6650,0x00617420
+11675,function,"std::_Tree<std::_Tmap_traits<unsigned int,LodEntry> >::_Erase","LodManager.cpp references this VC8 specialization at GOG 0x00617497, 0x006181FA. Steam and EA use the same specialization.",0x00617480,0x006d66b0,0x00617480
+11676,function,"std::_Median<LodManager::DistanceEntry*,LodLess>",LodManager.cpp references this VC8 specialization at GOG 0x00617689. Steam and EA use the same specialization.,0x006174c0,0x006d66f0,0x006174c0
+11677,function,"std::_Make_heap<LodManager::DistanceEntry*,int,LodManager::DistanceEntry,LodLess>",LodManager.cpp references this VC8 specialization at GOG 0x007CC17F. Steam and EA use the same specialization.,0x00617570,0x006b3170,0x00617570
+11678,function,"std::_Tree<std::_Tmap_traits<unsigned int,LodEntry> >::equal_range",LodManager.cpp references this VC8 specialization at GOG 0x00618295. Steam and EA use the same specialization.,0x006175c0,0x006d67a0,0x006175c0
+11679,function,"std::_Distance2<std::_Tree<std::_Tmap_traits<unsigned int,LodEntry> >::iterator,unsigned int>",LodManager.cpp references this VC8 specialization at GOG 0x006182C0. Steam and EA use the same specialization.,0x00617620,0x006d6800,0x00617620
+11680,function,"std::_Unguarded_partition<LodManager::DistanceEntry*,LodLess>",LodManager.cpp references this VC8 specialization at GOG 0x007CC0E4. Steam and EA use the same specialization.,0x00617660,0x006d6840,0x00617660
 11681,function,"Map<unsigned int,LodEntry>::FindValue","Map<unsigned int,LodEntry>::FindValue: calls std::_Tree::find (0x004FED40) and returns &this->defaultValue (+0x10) when not found; VC8 std::map has no at()",0x00617a70,0x006d6cd0,0x00617a70
-11682,function,"std::_Sort_heap<std::pair<unsigned int,float>*,LodLess>",,0x00617ad0,0x006b32a0,0x00617ad0
+11682,function,"std::_Sort_heap<LodManager::DistanceEntry*,LodLess>",LodManager.cpp references this VC8 specialization at GOG 0x007CC18E. Steam and EA use the same specialization.,0x00617ad0,0x006b32a0,0x00617ad0
 11683,function,"ECBase::ECDynArray<std::pair<unsigned int,float>>::RemoveRange",,0x00617b30,0x006d6d30,0x00617b30
-11684,function,"std::map<?,?>::_Insert",,0x00617c30,0x006d6e30,0x00617c30
-11685,function,"std::map<?,?>::erase",,0x00617e30,0x006d7030,0x00617e30
-11686,function,"std::map<?,?>::insert",,0x006180f0,0x006d72f0,0x006180f0
-11687,function,std::_Tree<?>::erase,,0x006181b0,0x006d73b0,0x006181b0
-11688,function,std::_Tree<LodMapTraits>::erase,,0x00618280,0x006d7480,0x00618280
+11684,function,"std::_Tree<std::_Tmap_traits<unsigned int,LodEntry> >::_Insert",LodManager.cpp references this VC8 specialization at GOG 0x0061814E. Steam and EA use the same specialization.,0x00617c30,0x006d6e30,0x00617c30
+11685,function,"std::_Tree<std::_Tmap_traits<unsigned int,LodEntry> >::erase",The iterator overload is called at GOG 0x00618257. Steam and EA have the same call sites.,0x00617e30,0x006d7030,0x00617e30
+11686,function,"std::_Tree<std::_Tmap_traits<unsigned int,LodEntry> >::insert",LodManager.cpp references this VC8 specialization at GOG 0x00618989. Steam and EA use the same specialization.,0x006180f0,0x006d72f0,0x006180f0
+11687,function,"std::_Tree<std::_Tmap_traits<unsigned int,LodEntry> >::erase","The iterator range overload is called at GOG 0x006182D7, 0x006189D7. Steam and EA have the same call sites.",0x006181b0,0x006d73b0,0x006181b0
+11688,function,"std::_Tree<std::_Tmap_traits<unsigned int,LodEntry> >::erase",The key overload is called at GOG 0x0061831E. Steam and EA have the same call sites.,0x00618280,0x006d7480,0x00618280
 11689,function,LodBand::RemoveObject,,0x006182f0,0x006d7610,0x006182f0
 11690,function,LodBand::EvictOverBudget,,0x00618370,0x006d7690,0x00618370
 11691,function,LodManager::PutInBand,,0x006184e0,0x006d7800,0x006184e0
@@ -11948,11 +11948,11 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 11947,function,LoadScreenshotInfoMessage::GetName,,0x00621d30,0x0061fee0,0x00621d30
 11948,function,GUI::GUICommunityFeatures::HandleMessage_DeleteSelectedScreenshotsMessage,,0x00621da0,0x0061ff50,0x00621da0
 11949,function,"SmartData::Attribute<int,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::operator+=",,0x00621ed0,0x00620080,0x00621ed0
-11950,function,ECBase::ECDynArray<AchievementRecord*>::At,,0x00621ef0,0x006200a0,0x00621ef0
+11950,function,ECBase::ECDynArray<OnlineFeatures::Achievement*>::At,GUICommunityFeatures::HandleMessage_RetrieveAchievementListMessage calls this at 0x00625350. The same loop reads the default pointer at ID 101161 three times.,0x00621ef0,0x006200a0,0x00621ef0
 11951,function,"SmartData::Attribute<GUI::GUICommunityFeatures::GUIAchievementInfo*,SmartData::PointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::Attribute",,0x00621f20,0x006200d0,0x00621f20
 11952,function,"SmartData::Attribute<GUI::GUICommunityFeatures::GUIAchievementInfo*,SmartData::PointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::`scalar deleting destructor'",,0x00621f50,0x00620100,0x00621f50
 11953,function,"SmartData::Attribute<GUI::GUICommunityFeatures::GUIAchievementInfo*,SmartData::PointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::~Attribute",,0x00621f60,0x00620110,0x00621f60
-11954,function,ECBase::ECDynArray<GUIScreenshotInfo*>::At,,0x00621fc0,0x00620190,0x00621fc0
+11954,function,ECBase::ECDynArray<GUI::GUIScreenshotInfo*>::At,GUICommunityFeatures::HandleMessage_SelectScreenshotMessage calls this at 0x006232A5 and 0x006232CD. Its out-of-range result points to ID 101162.,0x00621fc0,0x00620190,0x00621fc0
 11955,function,"SmartData::Attribute<GUI::GUICommunityFeatures::GUIAchievementInfo*,SmartData::PointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::`scalar deleting destructor'",,0x00621ff0,0x006201c0,0x00621ff0
 11956,function,GUI::GUICommunityFeatures::HandleMessage_ClearAchievementStatusMessage,,0x00622010,0x006201e0,0x00622010
 11957,function,GUI::GUICommunityFeatures::UpdateAchievementText,,0x006220a0,0x00620270,0x006220a0
@@ -12007,7 +12007,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 12006,function,"SmartData::Attribute<ECBase::ECDynArray<GUI::GUICommunityFeatures::tagFilterData*>,SmartData::IndexedPointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::CreateMemberIterator",,0x00624c40,0x00622e10,0x00624c40
 12007,function,SmartData::PointerArrayMemberIteratorImpl<ECBase::ECDynArray<GUI::GUICommunityFeatures::tagFilterData*>>::GetValue,,0x00624c70,0x00622e40,0x00624c70
 12008,function,"SmartData::Attribute<ECBase::ECDynArray<GUI::GUICommunityFeatures::tagFilterData*>,SmartData::IndexedPointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::`scalar deleting destructor'",,0x00624cb0,0x00622e80,0x00624cb0
-12009,function,ScreenshotFileList::ScreenshotFileList,,0x00624cd0,0x00622ea0,0x00624cd0
+12009,function,ECBase::ECList<ECFileAccess::DirectoryEntry>::`default constructor closure',GUICommunityFeatures::RefreshData passes this closure at 0x0062588A and the matching destructor at 0x00625885 in GOG and Steam. It constructs a default DirectoryEntry and calls ID 262 at 0x00624CF5. The EA body calls ID 262 at 0x00622EC5.,0x00624cd0,0x00622ea0,0x00624cd0
 12010,function,"SmartData::Attribute<ECBase::ECDynArray<GUI::GUIScreenshotInfo*>,SmartData::IndexedPointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::Attribute",,0x00624d00,0x00622ed0,0x00624d00
 12011,function,"SmartData::Attribute<ECBase::ECDynArray<GUI::GUICommunityFeatures::tagFilterData*>,SmartData::IndexedPointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::Attribute",,0x00624d80,0x00622f50,0x00624d80
 12012,function,GUI::GUICommunityFeatures::~GUICommunityFeatures,,0x00624e00,0x00622fd0,0x00624e00
@@ -12260,7 +12260,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 12259,function,Gff4::Block::ReadTlkStringAt,,0x0062f700,0x005879e0,0x0062f700
 12260,function,"SmartData::Attribute<CCCreature*,SmartData::PointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::FindMember",,0x0062f740,0x005f2090,0x0062f740
 12261,function,"SmartData::Attribute<CCCreature*,SmartData::PointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::~Attribute",,0x0062f760,0x00595aa0,0x0062f760
-12262,function,"SmartData::Attribute<CCCreature*,SmartData::PointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::NotifyIgnoringArgs",,0x0062f7c0,0x005f1ad0,0x0062f7c0
+12262,function,"SmartData::Attribute<CCCreature*,SmartData::PointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::AddMember","Slot +0x0C of the CCCreature pointer attribute table at 0x00B05884 in GOG and Steam and 0x00AF6AF4 in EA. Forwards both parameters to slot +0x0C of the creature subobject at +0x34 when present, then calls NotifyObservers at +0x24.",0x0062f7c0,0x005f1ad0,0x0062f7c0
 12263,function,Data::ReadFloatAtOffset,,0x0062f7f0,0x00587a60,0x0062f7f0
 12264,function,"SmartData::Attribute<CCCreature*,SmartData::PointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::`scalar deleting destructor'",,0x0062f800,0x00595de0,0x0062f800
 12265,function,CCParty::SendInventoryFullTelemetry,,0x0062f820,0x0060b530,0x0062f820
@@ -12384,7 +12384,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 12383,function,,,0x006333c8,0x0060ee48,0x006333c8
 12384,function,"SmartData::Attribute<ECBase::ECDynArray<SmartData::Attribute<bool,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>,SmartData::IndexedMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::~Attribute",,0x00633450,0x0060eed0,0x00633450
 12385,function,"SmartData::Attribute<ECBase::ECDynArray<SmartData::Attribute<bool,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>,SmartData::IndexedMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::`scalar deleting destructor'",,0x006334c0,0x0060ef40,0x006334c0
-12386,function,"SmartData::Attribute<bool,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::operator==",,0x006334d0,0x0060ef50,0x006334d0
+12386,function,"SmartData::operator==<bool,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>","The mismatch loop calls this free comparison at 0x006335D5 in GOG and Steam and 0x0060F055 in EA. Both attribute references arrive on the stack. The function calls the bool getter twice, compares AL and returns with plain ret.",0x006334d0,0x0060ef50,0x006334d0
 12387,function,"SmartData::IndexedMemberLookup<ECBase::ECDynArray<SmartData::Attribute<bool,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>>::GetMemberName",,0x006334f0,0x0060ef70,0x006334f0
 12388,function,"SmartData::Attribute<ECBase::ECDynArray<SmartData::Attribute<bool,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>,SmartData::IndexedMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::GetMemberName",,0x00633570,0x0060eff0,0x00633570
 12389,function,"SmartData::Attribute<ECBase::ECDynArray<SmartData::Attribute<bool,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>,SmartData::IndexedMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::CreateMemberIterator",,0x00633590,0x0060f010,0x00633590
@@ -12408,7 +12408,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 12407,function,CCParty::RebuildSelectionIds,,0x00634260,0x0060fdd0,0x00634260
 12408,function,CCParty::ForScript_AddNonPartyFollower,,0x006342e0,0x0060fe50,0x006342e0
 12409,function,CCParty::WriteToSave,,0x006343a0,0x0060ff10,0x006343a0
-12410,function,ECBase::ECDynArray<unsigned int>::ClearAndFree,,0x00634db0,0x00610920,0x00634db0
+12410,function,SmartData::ArrayFromText<ECBase::ECDynArray<unsigned int>>,The unsigned int array SetFromText calls this helper at 0x00635527 in GOG and Steam and 0x00610F07 in EA. The helper ignores the text argument and assigns an empty array to the second argument.,0x00634db0,0x00610920,0x00634db0
 12411,function,"std::map<unsigned int,PartyStoredItem>::operator[]","operator[] of the map CCParty keeps at +0x434 (item id to PartyStoredItem: owner id, slot, set; a missing key is inserted with the 12-byte value zeroed, 0x00634E10). Callers: ForScript_StorePartyInventory 0x00638DE6, StoreFollowerInventory 0x00638F9E, the restore pair and CCParty::Load. CCParty::ForgetStoredItem erases from the same map with find/erase of std::map<unsigned int,PartyStoredItem>.",0x00634e10,0x00610980,0x00634e10
 12412,function,"stdext::_Hash<stdext::_Hmap_traits<unsigned int,FollowerInfo>>::_Hash","Exe-proven VC8 stdext::_Hash::_Hash(traits, alloc) for FollowerInfo map: calls _Buynode 0x0087D9C0 and _Construct_n(9) 0x006AFE40; called by CCParty constructors 0x006398B0 and 0x0063A3C0.",0x00634ea0,0x00610a10,0x00634ea0
 12413,function,ECBase::ECDynArray<CCCreature*>::Clear,Representative of folded pointer arrays. CCParty::SetSelection calls 0x005198D0 on selectedIds at 0x006356B6 and clears selectedCreatures here at 0x006356CA. FillSelectedCreatures calls here at 0x00635AA5. EA also separates those destinations at 0x007F0DC0 and 0x00720CD0.,0x00634f20,0x00720cd0,0x00634f20
@@ -12435,7 +12435,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 12434,function,CCParty::SetLeader,,0x00636180,0x00611b60,0x00636180
 12435,function,CCParty::ForgetStoredItem,,0x00636250,0x00611c30,0x00636250
 12436,function,"std::map<unsigned int,PartyStoredItem>::~map",,0x006362a0,0x00611c80,0x006362a0
-12437,function,"ECBase::ECDynArray<SmartData::Attribute<bool,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>::ClearAndFree",,0x006362e0,0x00611cc0,0x006362e0
+12437,function,"SmartData::ArrayFromText<ECBase::ECDynArray<SmartData::Attribute<bool,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>>",SetFromText passes the text and its local array of bool attributes at 0x00636897 in GOG and Steam and 0x00612277 in EA. The helper ignores the text and assigns an empty array to the second argument.,0x006362e0,0x00611cc0,0x006362e0
 12438,function,"stdext::hash_map<unsigned int,FollowerInfo>::insert","Inserts the pair {id, FollowerInfo} (key at +0, then state, substate, locked, followPartyLeader) into the follower map at CCParty+0x2A8: grows the bucket vector when the count passes the bucket limit, then links a 0x18-byte node (std::list<pair<uint const,FollowerInfo>>::_Buynode, 0x006304B0). Called only by CCParty::AddToPool (0x0063A0F9) with ecx = party+0x2A8, out iterator and pair on the stack, ret 8.",0x00636350,0x00611d30,0x00636350
 12439,function,"SmartData::Attribute<ECBase::ECDynArray<CCCreature*>,SmartData::IndexedPointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::Attribute",,0x006367d0,0x006121b0,0x006367d0
 12440,function,"SmartData::Attribute<ECBase::ECDynArray<SmartData::Attribute<bool,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>,SmartData::IndexedMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::SetFromText",,0x00636850,0x00612230,0x00636850
@@ -12573,7 +12573,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 12572,function,GameModeController::GetGameMode,,0x00640060,0x00535840,0x00640060
 12573,function,GameModeController::IsLoading,,0x00640070,0x00535850,0x00640070
 12574,function,GameModeController::HandleMessage_GameMessage,,0x00640080,0x00535860,0x00640080
-12575,function,GameModeCharGen::HandleMessage_ExitToStartMenuMessage,,0x006400c0,0x00609250,0x006400c0
+12575,function,GameModeController::HandleMessage_ShutDownToStartMenuMessage,"Folded with GameModeGUI and GameModeCharGen's ExitToStartMenuMessage handlers. The GOG and Steam copy lies in GameModeController. All three registrations at 0x00640550, 0x00718AF0 and 0x007197F0 use this callback. EA places the shared body among GameModeGUI methods.",0x006400c0,0x00609250,0x006400c0
 12576,function,GameModeController::HandleMessage_GUIMessage,,0x006400e0,0x005358a0,0x006400e0
 12577,function,GameModeController::HandleMessage_PauseMessage,,0x00640100,0x005358c0,0x00640100
 12578,function,GameModeController::HandleMessage_UnpauseMessage,,0x00640120,0x005358e0,0x00640120
@@ -12583,7 +12583,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 12582,function,GameModeController::SetRoofFade,,0x00640250,0x00535a10,0x00640250
 12583,function,GameModeController::OnPausedChanged,,0x006402f0,0x00535ab0,0x006402f0
 12584,function,CCObject::GetNameText,,0x00640310,0x0052b3f0,0x00640310
-12585,function,ECBase::ECDynArray<GameModeRequest>::IsEmpty,TakeRequest (ID 12608) calls this twice at 0x00640CBA and 0x00640CCF. SwitchMode (ID 12624) calls it at 0x00641DBF. The GameModeRequest array checks for zero 16-byte elements. Two std::vector specializations fold here.,0x00640330,0x00631e20,0x00640330
+12585,function,ECBase::ECDynArray<GameModeRequest>::IsEmpty,TakeRequest (ID 12608) calls this twice at 0x00640CBA and 0x00640CCF. SwitchMode (ID 12624) calls it at 0x00641DBF. The GameModeRequest array checks for zero 16-byte elements. The crafting recipe array and display mode vector share this body.,0x00640330,0x00631e20,0x00640330
 12586,function,GameModeController::HasLoadingRequest,,0x00640360,0x00535ad0,0x00640360
 12587,function,GameModeController::HandleMessage_UserTogglePauseMessage,,0x006403c0,0x00535b30,0x006403c0
 12588,function,GameModeController::ShowRoofsForScene,,0x006403f0,0x00535b60,0x006403f0
@@ -12603,9 +12603,9 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 12602,function,std::vector<T16>::_Ufill,,0x00640b10,0x004eda40,0x00640b10
 12603,function,GameModeController::~GameModeController,,0x00640b50,0x00536420,0x00640b50
 12604,function,GameModeController::GetClassInfo,,0x00640c20,0x005364f0,0x00640c20
-12605,function,GameModeController::`scalar deleting destructor',,0x00640c30,0x00536520,0x00640c30
-12606,function,GameModeController::`scalar deleting destructor',,0x00640c40,0x00536500,0x00640c40
-12607,function,GameModeController::`scalar deleting destructor',,0x00640c50,0x00536510,0x00640c50
+12605,function,GameModeController::`scalar deleting destructor'`adjustor{28}',Secondary vtable thunk. Subtracts 0x1C from this before jumping to the deleting destructor at 0x00640E40. The adjustment also identifies the corresponding Steam and EA entries.,0x00640c30,0x00536520,0x00640c30
+12606,function,GameModeController::`scalar deleting destructor'`adjustor{32}',Secondary vtable thunk. Subtracts 0x20 from this before jumping to the deleting destructor at 0x00640E40. The adjustment also identifies the corresponding Steam and EA entries.,0x00640c40,0x00536500,0x00640c40
+12607,function,GameModeController::`scalar deleting destructor'`adjustor{8}',Secondary vtable thunk. Subtracts 0x8 from this before jumping to the deleting destructor at 0x00640E40. The adjustment also identifies the corresponding Steam and EA entries.,0x00640c50,0x00536510,0x00640c50
 12608,function,GameModeController::TakeRequest,"Takes the next request for SwitchMode. The current mode (+0x74) being absent, base (slot 0x28 IsBaseMode) or finished (slot 0x2C) lets a request be taken; a mode that is only interruptible (slot 0x30) lets one be taken when the queue is not empty. A request comes from the back of the queue at +0x9C (std::vector back 0x00640CE1, shrink 0x00640D12) or else from the base slot at +0x8C (0x00640D17); a request for the current mode with force 0 is dropped. For the chosen mode, slot 0x24 (TakesData) true means the request must carry data: none and it returns false (0x00640DB4), else AcceptData (slot 0x14) is called with it and the data freed (0x00640DD3). Returns true when a request was taken",0x00640c60,0x00536530,0x00640c60
 12609,function,GameModeController::`scalar deleting destructor',,0x00640e40,0x00536710,0x00640e40
 12610,function,std::vector<?>::_Buy,,0x00640e60,0x0068c860,0x00640e60
@@ -15942,7 +15942,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 15941,function,WorldMap::StartTravelling,,0x00700990,0x005f1f10,0x00700990
 15942,function,WorldMap::ForScript_WorldMapCompleteRandomEncounter,,0x00700a60,0x005f1fe0,0x00700a60
 15943,function,WorldMap::RefreshPlayerPins,,0x00700a90,0x005f2010,0x00700a90
-15944,function,WorldMap::RegisterHandler_WorldMapClosedMessage,,0x00700b10,0x005f20b0,0x00700b10
+15944,function,"MessageRegistry::RegisterHandler<WorldMap,WorldMapClosedMessage,&WorldMap::HandleMessage>",WorldMap::RegisterMessageHandlers uses MessageRegistry::Get as the receiver at GOG 0x00701527. This VC8 specialization stores the WorldMap handler at 0x00700610 and calls MessageRegistry::Register (ID 5110).,0x00700b10,0x005f20b0,0x00700b10
 15945,function,WorldMap::HandleMessage_WorldMapPreTransitionMessage,,0x00700b90,0x005f2130,0x00700b90
 15946,function,WorldMap::BeginTravelFromAreaTransition,,0x00700ca0,0x005f2240,0x00700ca0
 15947,function,WorldMap::ForScript_SetWorldMapPrimary,,0x00700d80,0x005f2320,0x00700d80
@@ -15953,10 +15953,10 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 15952,function,WorldMap::FindLoadedMapByName,,0x00700f50,0x005f24f0,0x00700f50
 15953,function,WorldMap::WriteToSave,,0x00700fe0,0x005f2580,0x00700fe0
 15954,function,WorldMap::ApplyLoadedMaps,,0x00701120,0x005f26c0,0x00701120
-15955,function,WorldMap::RegisterHandler_WorldMapPreTransitionMessage,,0x007011c0,0x005f2760,0x007011c0
+15955,function,"MessageRegistry::RegisterHandler<WorldMap,WorldMapPreTransitionMessage,&WorldMap::HandleMessage>",WorldMap::RegisterMessageHandlers uses MessageRegistry::Get as the receiver at GOG 0x00701533. This VC8 specialization stores the WorldMap handler at 0x00700B90 and calls MessageRegistry::Register (ID 5110).,0x007011c0,0x005f2760,0x007011c0
 15956,function,WorldMap::HandleMessage_WorldMapSwapMapsMessage,,0x00701240,0x005f27e0,0x00701240
 15957,function,WorldMap::ReadFromSave,,0x00701250,0x005f27f0,0x00701250
-15958,function,WorldMap::RegisterHandler_WorldMapSwapMapsMessage,,0x007014a0,0x005f2a40,0x007014a0
+15958,function,"MessageRegistry::RegisterHandler<WorldMap,WorldMapSwapMapsMessage,&WorldMap::HandleMessage>",WorldMap::RegisterMessageHandlers uses MessageRegistry::Get as the receiver at GOG 0x0070153F. This VC8 specialization stores the WorldMap handler at 0x00701240 and calls MessageRegistry::Register (ID 5110).,0x007014a0,0x005f2a40,0x007014a0
 15959,function,WorldMap::RegisterMessageHandlers,,0x00701520,0x005f2ac0,0x00701520
 15960,function,WorldMap::MergeLoadedMaps,,0x00701550,0x005f2af0,0x00701550
 15961,function,WorldMap::RegisterClass,,0x00701620,0x005f2bc0,0x00701620
@@ -16423,9 +16423,9 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 16422,function,AreaTransitionMessage::Clone,,0x00718560,0x006096e0,0x00718560
 16423,function,Messages::WStringMessage::`scalar deleting destructor',,0x007185d0,0x004f93b0,0x007185d0
 16424,function,GameModeGUI::~GameModeGUI,,0x007185f0,0x00609750,0x007185f0
-16425,function,GameModeGUI::`scalar deleting destructor',,0x007186d0,0x00609830,0x007186d0
-16426,function,GameModeGUI::`scalar deleting destructor',,0x007186e0,0x00609840,0x007186e0
-16427,function,GameModeGUI::`scalar deleting destructor',,0x007186f0,0x00609850,0x007186f0
+16425,function,GameModeGUI::`scalar deleting destructor'`adjustor{28}',Secondary vtable thunk. Subtracts 0x1C from this before jumping to the deleting destructor at 0x00718E30. The adjustment also identifies the corresponding Steam and EA entries.,0x007186d0,0x00609830,0x007186d0
+16426,function,GameModeGUI::`scalar deleting destructor'`adjustor{32}',Secondary vtable thunk. Subtracts 0x20 from this before jumping to the deleting destructor at 0x00718E30. The adjustment also identifies the corresponding Steam and EA entries.,0x007186e0,0x00609840,0x007186e0
+16427,function,GameModeGUI::`scalar deleting destructor'`adjustor{8}',Secondary vtable thunk. Subtracts 0x8 from this before jumping to the deleting destructor at 0x00718E30. The adjustment also identifies the corresponding Steam and EA entries.,0x007186f0,0x00609850,0x007186f0
 16428,function,GameModeGUI::GetClassInfo,,0x00718700,0x00609860,0x00718700
 16429,function,GameModeGUI::IsFinished,,0x00718730,0x00609890,0x00718730
 16430,function,GameModeGUI::IsInterruptible,,0x00718740,0x006098a0,0x00718740
@@ -16451,9 +16451,9 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 16450,function,GameModeCharGen::IsInterruptible,,0x00719260,0x0060a3c0,0x00719260
 16451,function,GameModeCharGen::~GameModeCharGen,,0x00719270,0x0060a3d0,0x00719270
 16452,function,GameModeCharGen::HandleMessage_CharGenGoBackMessage,,0x007192a0,0x0060a400,0x007192a0
-16453,function,GameModeCharGen::`scalar deleting destructor',,0x007192e0,0x0060a440,0x007192e0
-16454,function,GameModeCharGen::`scalar deleting destructor',,0x007192f0,0x0060a450,0x007192f0
-16455,function,GameModeCharGen::`scalar deleting destructor',,0x00719300,0x0060a460,0x00719300
+16453,function,GameModeCharGen::`scalar deleting destructor'`adjustor{28}',Secondary vtable thunk. Subtracts 0x1C from this before jumping to the deleting destructor at 0x007193A0. The adjustment also identifies the corresponding Steam and EA entries.,0x007192e0,0x0060a440,0x007192e0
+16454,function,GameModeCharGen::`scalar deleting destructor'`adjustor{32}',Secondary vtable thunk. Subtracts 0x20 from this before jumping to the deleting destructor at 0x007193A0. The adjustment also identifies the corresponding Steam and EA entries.,0x007192f0,0x0060a450,0x007192f0
+16455,function,GameModeCharGen::`scalar deleting destructor'`adjustor{8}',Secondary vtable thunk. Subtracts 0x8 from this before jumping to the deleting destructor at 0x007193A0. The adjustment also identifies the corresponding Steam and EA entries.,0x00719300,0x0060a460,0x00719300
 16456,function,GameModeCharGen::GetClassInfo,,0x00719310,0x0060a470,0x00719310
 16457,function,GameModeCharGen::GameModeCharGen(const GameModeCharGen&),,0x00719340,0x0060a4a0,0x00719340
 16458,function,GameModeCharGen::`scalar deleting destructor',,0x007193a0,0x0060a500,0x007193a0
@@ -16791,7 +16791,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 16790,function,Stub::IncrementDword_0x8,,0x007268b0,0x005bf4a0,0x007268b0
 16791,function,"SmartData::Attribute<ECBase::ECDynArray<GUI::Recipe*>,SmartData::IndexedPointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::`scalar deleting destructor'",,0x007268c0,0x00632880,0x007268c0
 16792,function,Stub::ReturnFirstArg_4,,0x007268d0,0x006326e0,0x007268d0
-16793,function,SmartData::IndexedPointerMemberLookup::GetMemberId,,0x007268e0,0x005e1210,0x007268e0
+16793,function,"SmartData::Attribute<ECBase::ECDynArray<GUI::Recipe*>,SmartData::IndexedPointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::GetMemberId",Slot 6 of the recipe attribute vtable at 0x00B18614 and the ingredient attribute vtable at 0x00B1858C calls ECString::WideToLongSigned. The two virtual functions fold together. No direct calls to this body.,0x007268e0,0x005e1210,0x007268e0
 16794,function,SmartData::IndexedPointerMemberLookup<ECBase::ECDynArray<GUI::Recipe*>>::GetMemberName,,0x007268f0,0x00632890,0x007268f0
 16795,function,"SmartData::Attribute<ECBase::ECDynArray<GUI::Recipe*>,SmartData::IndexedPointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::GetMemberName",,0x00726970,0x00632910,0x00726970
 16796,function,"SmartData::Attribute<ECBase::ECDynArray<GUI::Recipe*>,SmartData::IndexedPointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::CreateMemberIterator",,0x00726990,0x00632930,0x00726990
@@ -17266,7 +17266,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 17265,function,GUI::GUIConversation::OnShow,,0x00733840,0x0063f6a0,0x00733840
 17266,function,GUI::GUIConversation::RegisterClass,,0x00733870,0x0063f6d0,0x00733870
 17267,function,GUI::GUIConversation::Clone,,0x007338b0,0x0063f710,0x007338b0
-17268,function,GUI::GUIScene::~GUIScene,"No code of its own: one jmp to the function of the same name at 0x00A559E0 (ID 33295), whose callers pass their arguments the same way. Whether the source has it as a function of its own is not known: many such forwarders are (2026-12-02) (decomp-agent, 2026-11-20)",0x00733930,0x0063f790,0x00733930
+17268,function,GUI::GUICharGenBase::~GUICharGenBase,"The unwind tables of GUILevelUp construction and GUICharGen destruction, copy construction and construction select this base destructor. Their cleanup jumps at 0x00AAE97B, 0x00AAF043, 0x00AAF0E3 and 0x00AAF22B target this body in GOG and Steam. The same four jumps in EA target 0x0063F790. It jumps to GUIScene::~GUIScene (ID 33295).",0x00733930,0x0063f790,0x00733930
 17269,function,GUI::GUILevelUp::~GUILevelUp,,0x00733940,0x0063f7a0,0x00733940
 17270,function,GUI::GUILevelUp::`scalar deleting destructor'`adjustor{8}',,0x00733960,0x0063f7e0,0x00733960
 17271,function,GUI::GUILevelUp::`scalar deleting destructor'`adjustor{28}',,0x00733970,0x0063f7c0,0x00733970
@@ -20190,7 +20190,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 20189,function,GUI::GUIPaperdoll::CharData::~CharData,,0x007b6fd0,0x00695120,0x007b6fd0
 20190,function,GUI::GUIPaperdoll::HandleMessage_CharGenAssignAttributeMessage,,0x007b70c0,0x00695210,0x007b70c0
 20191,function,"std::map<?,?>::erase",,0x007b7170,0x006952c0,0x007b7170
-20192,function,ECBase::ECDynArray<unk_ptr>::DeleteAllVirtual,,0x007b7440,0x00535060,0x007b7440
+20192,function,ECBase::ECDynArray<Multithreading::Thread*>::DeleteAllVirtual,"Shared implementation named for the matched ThreadManager.cpp emitter. The destructor at GOG 0x004BE560 and StopWorkerThreads at 0x004BE860 call it at 0x004BE59F and 0x004BE884 on the thread array. Eleven VC8 element types share the 268-byte body and eight relocation sites in GOG, EA and Steam.",0x007b7440,0x00535060,0x007b7440
 20193,function,ECBase::ECDynArray<GUI::HeadPreset::MaterialValue>::ECDynArray(unsigned int),,0x007b7550,0x00695590,0x007b7550
 20194,function,ECBase::ECDynArray<GUI::HeadPreset::MaterialVector>::ECDynArray(unsigned int),,0x007b75c0,0x00695600,0x007b75c0
 20195,function,ECBase::ECDynArray<GUI::HeadPreset::Texture>::ECDynArray(unsigned int),,0x007b7630,0x00695670,0x007b7630
@@ -20218,7 +20218,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 20217,function,GUI::WriteHeroStatsXml,,0x007b8ed0,0x00696fd0,0x007b8ed0
 20218,function,GUI::GUIPaperdoll::ReadCharFile,,0x007ba7f0,0x006988f0,0x007ba7f0
 20219,function,"SmartData::Attribute<ECBase::ECDynArray<SmartData::Attribute<float,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>,SmartData::IndexedMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::SetFromText",,0x007bae00,0x00698f40,0x007bae00
-20220,function,Gff4::FlatFile::WriteUIntList,,0x007bae90,0x00698fd0,0x007bae90
+20220,function,Gff4::FlatFile::WriteIntList,"Inferred name. WriteCharFile at 0x007BF60F passes the signed ability ID array. Registers four-byte elements as 0x80000005 (Int32). AppendUIntArray at 0x0059D440 uses 0x80000004 (UInt32).",0x007bae90,0x00698fd0,0x007bae90
 20221,function,std::vector<GUI::HeadPreset::ModelWeight>::_Destroy,,0x007baef0,0x00699090,0x007baef0
 20222,function,std::vector<GUI::HeadPreset::ModelWeight>::_Tidy,,0x007baf20,0x006990c0,0x007baf20
 20223,function,GUI::GUIPaperdoll::RegisterHandler_EquipmentChangedMessage,,0x007baf70,0x00699140,0x007baf70
@@ -21880,7 +21880,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 21879,function,"std::map<ECBase::ECString,Multithreading::SynchSafePointer<Animation::AnimationTree>>::operator[]","AnimationManager::RegisterTree calls it on this+0x34 (0x00810CB9) and assigns the tree through SynchSafePointer's operator= 0x004F4710: the manager's map of trees by name. 0x00458D60 is the same code for the other SynchSafePointer family, shared by Renderer, Material, Texture and ModelAnimation maps. It was named Animation::AnimationManager::NameMap::operator[] (decomp-agent, read 2026-11-24)",0x00810a60,0x004b56e0,0x00810a60
 21880,function,Animation::AnimationManager::RegisterAnimation,,0x00810b50,0x004b57d0,0x00810b50
 21881,function,Animation::AnimationManager::RegisterTree,,0x00810c40,0x004b58c0,0x00810c40
-21882,function,Graphics::ISceneSubManager::OnObjectEvent,,0x00810d30,0x008b3fc0,0x00810d30
+21882,function,Animation::AnimSceneManagerDefault::OnObjectEvent,"Slot 8 of the three derived scene managers. GOG and Steam place the body immediately before AnimSceneManagerDefault::BeginUpdate. EA places it before EmitterManager::WaitForUpdate. The base slot is pure in all three editions.",0x00810d30,0x008b3fc0,0x00810d30
 21883,function,Animation::AnimSceneManagerDefault::BeginUpdate,"Starts the scene's animation task group (+0xC) on the thread manager: TaskGroup::Begin (0x00810D66), then clears the group's +0x18/+0x19 when it holds tasks Named from Engine.dll, the toolset's own link of the engine (2009-11-20): the function tools/exemap.py pairs with this one there logs ""AnimSceneManagerDefault::Update called from the wrong thread"". Was Animation::AnimSceneManagerDefault::BeginUpdate.",0x00810d60,0x00a66910,0x00810d60
 21884,function,Animation::AnimSceneManagerDefault::WaitForUpdate,"Named from Engine.dll, the toolset's own link of the engine (2009-11-20): the function tools/exemap.py pairs with this one there logs ""AnimSceneManagerDefault::WaitForUpdate called from the wrong thread"". Was Animation::AnimSceneManagerDefault::WaitUpdate.",0x00810da0,0x00a66950,0x00810da0
 21885,function,Animation::AnimSceneManagerDefault::AddObject,"Adds an object's id to the scene's animation group unless flag 0x40 of its slot +0xA4 is set (0x00810DD4); with OnObjectRemoved the only gate on which objects animate Named from Engine.dll, the toolset's own link of the engine (2009-11-20): the function tools/exemap.py pairs with this one there logs ""AnimSceneManagerDefault::AddObject called from the wrong thread"". Was Animation::AnimSceneManagerDefault::OnObjectAdded.",0x00810db0,0x00a66960,0x00810db0
@@ -21987,11 +21987,11 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 21986,function,ECBase::ECDynArray<Animation::ModelAnimationTree::Entry>::Back,,0x008143f0,0x004bcee0,0x008143f0
 21987,function,ECBase::ECDynArray<Animation::ClipContribution>::Back,,0x00814460,0x004bcfc0,0x00814460
 21988,function,std::vector<Animation::ModelAnimationTree::Entry>::_Tidy,,0x008144d0,0x004bd090,0x008144d0
-21989,function,std::vector<Animation::ModelAnimationTree::Entry>::_Tidy,"No code of its own: one jmp to the function of the same name at 0x008144D0 (ID 21988), whose callers pass their arguments the same way. Whether the source has it as a function of its own is not known: many such forwarders are (2026-12-02) (decomp-agent, 2026-11-20)",0x00814520,0x004bd0e0,0x00814520
+21989,function,ECBase::ECDynArray<Animation::ModelAnimationTree::Entry>::~ECDynArray,ModelAnimationTree::~ModelAnimationTree calls the ECDynArray destructor at GOG 0x00814571. It jumps to vector::_Tidy (ID 21988). Unwind handlers also jump here at 0x00ABF4E3 and 0x00ABF529. Steam and EA have the same calls and jumps.,0x00814520,0x004bd0e0,0x00814520
 21990,function,Animation::ModelAnimationTree::~ModelAnimationTree,,0x00814530,0x004bd660,0x00814530
-21991,function,std::vector<Animation::BlendTreeNode>::insert,,0x008145a0,0x004bd7b0,0x008145a0
+21991,function,std::vector<Animation::BlendNode>::insert,ModelAnimationTree.cpp references this VC8 specialization at GOG 0x00814702. Steam and EA use the same specialization.,0x008145a0,0x004bd7b0,0x008145a0
 21992,function,Animation::ModelAnimationTree::`scalar deleting destructor',,0x00814650,0x004bd940,0x00814650
-21993,function,std::vector<Animation::BlendTreeNode>::push_back,,0x00814670,0x004bd9f0,0x00814670
+21993,function,std::vector<Animation::BlendNode>::push_back,ModelAnimationTree.cpp references this VC8 specialization at GOG 0x00814FB4. Steam and EA use the same specialization.,0x00814670,0x004bd9f0,0x00814670
 21994,function,Animation::ModelAnimationTree::DumpDebug,,0x00814710,0x004bda90,0x00814710
 21995,function,Animation::ModelAnimationTree::CollectActiveClips,,0x008149d0,0x004bddc0,0x008149d0
 21996,function,Animation::ModelAnimationTree::AppendCachedRoot,,0x00814fa0,0x004be390,0x00814fa0
@@ -22029,29 +22029,29 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 22028,function,Animation::ModelAnimation::`scalar deleting destructor',,0x00816960,0x004b6ef0,0x00816960
 22029,function,"std::pair<std::wstring,std::wstring>::~pair",,0x00816990,0x004eb970,0x00816990
 22030,function,Animation::AnimationTreeBuilder::Node::Node(const Animation::AnimationTreeBuilder::Node&),,0x008169f0,0x004b6f80,0x008169f0
-22031,function,"std::_Copy_opt<Animation::AnimationTreeBuilder::Node *,Animation::AnimationTreeBuilder::Node *>",,0x00816a70,0x004b70d0,0x00816a70
+22031,function,"std::_Copy_opt<Animation::AnimationTreeBuilder::Node*,Animation::AnimationTreeBuilder::Node*,std::forward_iterator_tag>",AnimationTreeBuilder.cpp references this VC8 specialization at GOG 0x00816CCE. Steam and EA use the same specialization.,0x00816a70,0x004b70d0,0x00816a70
 22032,function,Animation::AnimationTreeBuilder::Node::Node,,0x00816ad0,0x004b7130,0x00816ad0
-22033,function,"std::_Copy_backward_opt<Animation::AnimationTreeBuilder::Node *,Animation::AnimationTreeBuilder::Node *>",,0x00816b40,0x004b71a0,0x00816b40
+22033,function,"std::_Copy_backward_opt<Animation::AnimationTreeBuilder::Node*,Animation::AnimationTreeBuilder::Node*,std::forward_iterator_tag>",AnimationTreeBuilder.cpp references this VC8 specialization at GOG 0x00816C6E. Steam and EA use the same specialization.,0x00816b40,0x004b71a0,0x00816b40
 22034,function,Animation::AnimationTreeBuilder::NodeVector::At,,0x00816ba0,0x004b7210,0x00816ba0
 22035,function,"std::_Fill<Animation::AnimationTreeBuilder::Node *,Animation::AnimationTreeBuilder::Node>",,0x00816be0,0x004b7250,0x00816be0
-22036,function,"std::_Copy_backward<Animation::AnimationTreeBuilder::Node *,Animation::AnimationTreeBuilder::Node *>",,0x00816c40,0x004b72b0,0x00816c40
-22037,function,"std::_Copy<Animation::AnimationTreeBuilder::Node *,Animation::AnimationTreeBuilder::Node *>",,0x00816ca0,0x004b7350,0x00816ca0
+22036,function,"std::_Copy_backward_opt<Animation::AnimationTreeBuilder::Node*,Animation::AnimationTreeBuilder::Node*>",AnimationTreeBuilder.cpp references this VC8 specialization at GOG 0x00816EC2. Steam and EA use the same specialization.,0x00816c40,0x004b72b0,0x00816c40
+22037,function,"stdext::unchecked_copy<Animation::AnimationTreeBuilder::Node*,Animation::AnimationTreeBuilder::Node*>",AnimationTreeBuilder.cpp references this VC8 specialization at GOG 0x0081733B. Steam and EA use the same specialization.,0x00816ca0,0x004b7350,0x00816ca0
 22038,function,"std::_Uninit_copy<Animation::AnimationTreeBuilder::Node *,Animation::AnimationTreeBuilder::Node *,std::allocator<Animation::AnimationTreeBuilder::Node>>",,0x00816d00,0x004b73b0,0x00816d00
 22039,function,,,0x00816d69,0x004b7419,0x00816d69
 22040,function,Animation::AnimationTreeBuilder::LinkParents,,0x00816da0,0x004b7450,0x00816da0
 22041,function,"stdext::_Unchecked_move_backward<Animation::AnimationTreeBuilder::Node *,Animation::AnimationTreeBuilder::Node *>","Its bytes are stdext::_Unchecked_move_backward's (and std::_Move_backward's, the same code) as VC8 compiles them for an element with an out-of-line copy; std::copy_backward's are other code of the same length. Compiled and compared 2026-11-20 (decomp-agent asked: every model's copy_backward was 2 bytes off). Was named std::copy_backward<Animation::AnimationTreeBuilder::Node *,Animation::AnimationTreeBuilder::Node *>.",0x00816ea0,0x004b75a0,0x00816ea0
 22042,function,"std::_Uninit_fill_n<Animation::AnimationTreeBuilder::Node *,unsigned int,Animation::AnimationTreeBuilder::Node,std::allocator<Animation::AnimationTreeBuilder::Node>>",,0x00816ed0,0x004b7650,0x00816ed0
 22043,function,,,0x00816f3b,0x004b76bb,0x00816f3b
-22044,function,"std::_Destroy_range<Animation::AnimationTreeBuilder::Node *,std::allocator<Animation::AnimationTreeBuilder::Node>>",,0x00816f70,0x004b76f0,0x00816f70
+22044,function,"std::_Destroy_range<Animation::AnimationTreeBuilder::Node,std::allocator<Animation::AnimationTreeBuilder::Node> >","AnimationTreeBuilder.cpp references this VC8 specialization at GOG 0x008170A0, 0x0081734D, 0x008173B6, 0x00817580. Steam and EA use the same specialization.",0x00816f70,0x004b76f0,0x00816f70
 22045,function,Animation::AnimationTreeBuilder::NodeVector::Back,,0x00816fe0,0x004b78b0,0x00816fe0
 22046,function,std::vector<Animation::AnimationTreeBuilder::Node>::_Ufill,,0x00817050,0x004b7920,0x00817050
-22047,function,std::_Destroy_range<Animation::AnimationTreeBuilder::Node *>,,0x00817090,0x004b7960,0x00817090
+22047,function,std::vector<Animation::AnimationTreeBuilder::Node>::_Destroy,"AnimationTreeBuilder.cpp references this VC8 specialization at GOG 0x008175BA, 0x0081766F. Steam and EA use the same specialization.",0x00817090,0x004b7960,0x00817090
 22048,function,"ECBase::ECHashMap<unsigned int,?>::Find",,0x008170b0,0x00406f20,0x008170b0
 22049,function,Animation::AnimationTreeBuilder::ParseAttributes,,0x00817120,0x004b79a0,0x00817120
 22050,function,std::vector<Animation::AnimationTreeBuilder::Node>::erase,,0x00817310,0x004b7b90,0x00817310
-22051,function,"std::_Uninit_copy<Animation::AnimationTreeBuilder::Node *,Animation::AnimationTreeBuilder::Node *,std::allocator<Animation::AnimationTreeBuilder::Node>>",,0x00817370,0x004b7bf0,0x00817370
-22052,function,std::vector<Animation::AnimationTreeBuilder::Node>::_Tidy,,0x008173a0,0x004b7cb0,0x008173a0
-22053,function,,,0x008173e0,0x004b7d80,0x008173e0
+22051,function,std::vector<Animation::AnimationTreeBuilder::Node>::_Umove<Animation::AnimationTreeBuilder::Node*>,"AnimationTreeBuilder.cpp references this VC8 specialization at GOG 0x00817603, 0x0081768F. Steam and EA use the same specialization.",0x00817370,0x004b7bf0,0x00817370
+22052,function,ECBase::ECDynArray<Animation::AnimationTreeBuilder::Node>::~ECDynArray,"AnimationTreeBuilder.cpp calls this ECDynArray destructor at GOG 0x0081773E, 0x0081774B. Steam and EA have the same calls.",0x008173a0,0x004b7cb0,0x008173a0
+22053,function,std::vector<Animation::AnimationTreeBuilder::Node>::_Insert_n,"AnimationTreeBuilder.cpp references this VC8 specialization at GOG 0x008177FA, 0x008178FE. Steam and EA use the same specialization.",0x008173e0,0x004b7d80,0x008173e0
 22054,function,,,0x008175af,0x004b7f4f,0x008175af
 22055,function,,,0x0081765a,0x004b7ffa,0x0081765a
 22056,function,Animation::AnimationTreeBuilder::~AnimationTreeBuilder,,0x008176f0,0x004b8090,0x008176f0
@@ -22198,8 +22198,8 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 22197,function,Physics::DestroyActorUserRecord,,0x0081c8e0,0x004a96a0,0x0081c8e0
 22198,function,Physics::DestroyShapeUserRecord,,0x0081c940,0x004a9700,0x0081c940
 22199,function,Physics::GetActorObjectId,,0x0081c970,0x004a9730,0x0081c970
-22200,function,Physics::MakeTriggerBoxShapeDesc,,0x0081c9b0,0x004b0520,0x0081c9b0
-22201,function,Physics::GetShapeName,,0x0081cc30,0x004b07a0,0x0081cc30
+22200,function,Physics::ShapeRef::MakeTriggerBoxShapeDesc,PhysicsActor::CreateTriggerShapes passes the four-byte shape slot in ECX and the margin on the stack at 0x008201F0. The method reads the NxShape pointer from the slot and returns a new box descriptor with expanded extents or null.,0x0081c9b0,0x004b0520,0x0081c9b0
+22201,function,Physics::ShapeRef::GetShapeName,Object::BindEmittersToPhysics at 0x0054DFCE and PhysicsActor::FindShapeByName at 0x0081EC85 pass the shape slot in ECX and an ECString output pointer on the stack. The method reads the NxShape name or writes an empty string.,0x0081cc30,0x004b07a0,0x0081cc30
 22202,function,Physics::MaterialPrototype::IsAnisotropic,,0x0081cce0,0x004afea0,0x0081cce0
 22203,function,Physics::MaterialPrototype::MaterialPrototype,,0x0081ccf0,0x004afeb0,0x0081ccf0
 22204,function,Physics::PhysicsActor::ReleaseOwner,,0x0081cd70,0x004a9770,0x0081cd70
@@ -22236,11 +22236,11 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 22235,function,Physics::PhysicsActor::SetRoomId,,0x0081ea30,0x004ab4a0,0x0081ea30
 22236,function,Physics::PhysicsActor::ReleaseNxActorAt,,0x0081eaa0,0x004ab510,0x0081eaa0
 22237,function,Physics::PhysicsActor::FindShapeByName,,0x0081ebb0,0x004ab620,0x0081ebb0
-22238,function,Physics::PhysicsActor::LastShapeDesc,,0x0081ed00,0x004ab770,0x0081ed00
+22238,function,ECBase::ECDynArray<NxShapeDesc*>::Back,CreateShapeDesc calls this four times and Create once on the array of shape descriptors. The empty path at 0x0081ED4F returns the address of the NxShapeDesc pointer fallback (ID 102582).,0x0081ed00,0x004ab770,0x0081ed00
 22239,function,Physics::PhysicsActor::ReleaseNxActor,,0x0081ed60,0x004ab7d0,0x0081ed60
 22240,function,std::vector<?>::resize,,0x0081ed80,0x007dca80,0x0081ed80
-22241,function,ECBase::ECDynArray<NxShape*>::ECDynArray(unsigned int),,0x0081ee40,0x004ab7f0,0x0081ee40
-22242,function,std::vector<NxShape*>::resize,,0x0081eea0,0x004ab850,0x0081eea0
+22241,function,ECBase::ECDynArray<Physics::ShapeRef>::ECDynArray(unsigned int),PhysicsActor constructs shapes at +0x4C and triggerShapes at +0x5C. These are the only two callers at 0x0081F039 and 0x0081F048 in GOG and Steam and at 0x004AB8D9 and 0x004AB8E8 in EA.,0x0081ee40,0x004ab7f0,0x0081ee40
+22242,function,std::vector<Physics::ShapeRef>::resize(unsigned int),CreateTriggerShapes clears the triggerShapes array at 0x00820193 in GOG and Steam and 0x004ACA43 in EA. This wrapper supplies a null ShapeRef to the two-argument resize.,0x0081eea0,0x004ab850,0x0081eea0
 22243,function,ECBase::ECDynArray<?*>::DeleteAll,,0x0081eeb0,0x004a0160,0x0081eeb0
 22244,function,Physics::PhysicsActor::PhysicsActor,,0x0081efc0,0x004ab860,0x0081efc0
 22245,function,Physics::PhysicsActor::IsKinematic,,0x0081f0d0,0x004ab970,0x0081f0d0
@@ -27914,7 +27914,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 27913,function,GASEnvironment::LocalRegisterPtr,,0x009348f0,0x0090c000,0x009348f0
 27914,function,GASEnvironment::FindTarget,,0x00934930,0x0090c040,0x00934930
 27915,function,,,0x00934a90,0x0090c1a0,0x00934a90
-27916,function,,,0x00934b50,0x0090c260,0x00934b50
+27916,function,std::garray<GASTryBlock>::resize_impl,PushTryBlock calls this at 0x00936CA4 and PopTryBlock at 0x009361C3. Resizes the array of 12-byte records and clears the saved stack index at +8 for each new entry.,0x00934b50,0x0090c260,0x00934b50
 27917,function,,,0x00934bf0,0x0090c300,0x00934bf0
 27918,function,,,0x00934cd0,0x0090c3e0,0x00934cd0
 27919,function,GArrayDataBase<?>::Resize,,0x00934da0,0x008b1260,0x00934da0
@@ -27942,7 +27942,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 27941,function,,,0x00935cc0,0x0090d580,0x00935cc0
 27942,function,GASGlobalContext::FindClassName,matches '.prototype' suffix when resolving AS class name,0x00935d10,0x0090d5d0,0x00935d10
 27943,function,GASActionBuffer::ProcessDeclDict,processes ActionScript constant pool with '<invalid>' fallback,0x00935f40,0x0090d800,0x00935f40
-27944,function,,,0x00936110,0x0090d9d0,0x00936110
+27944,function,GASEnvironment::UnwindTryBlocks,ActionTry calls this at 0x00941C0F before pushing the new block. Compares the program counter against the last saved try range and shrinks the stack at environment +0xB4 via 0x00936170.,0x00936110,0x0090d9d0,0x00936110
 27945,function,GASEnvironment::PopTryBlock,,0x00936190,0x0090da50,0x00936190
 27946,function,,,0x009361d0,0x0090da90,0x009361d0
 27947,function,,,0x00936220,0x0090dae0,0x00936220
@@ -27956,7 +27956,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 27955,function,,,0x009367c0,0x0090df80,0x009367c0
 27956,function,,,0x00936910,0x0090e0d0,0x00936910
 27957,function,GASActionBufferData::Read,,0x00936a50,0x0090e210,0x00936a50
-27958,function,,,0x00936c90,0x0090e450,0x00936c90
+27958,function,GASEnvironment::PushTryBlock,"ActionTry calls this at 0x00941C54 with the action data, starting program counter and stack index. Grows the array at environment +0xB4 and copies the three words.",0x00936c90,0x0090e450,0x00936c90
 27959,function,GASPagedStack<GASValue>::Pop,,0x00936cd0,0x0090e490,0x00936cd0
 27960,function,,,0x00936d10,0x0090e4d0,0x00936d10
 27961,function,,,0x00936d30,0x0090e4f0,0x00936d30
@@ -28081,7 +28081,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 28080,function,,,0x0093bd70,0x00991580,0x0093bd70
 28081,function,GASKeyAsObject::GetMember,RTTI GASKeyAsObject (GASObjectInterface vftable slot 6),0x0093bd90,0x009134d0,0x0093bd90
 28082,function,GASKeyAsObject::`scalar deleting destructor',,0x0093bf00,0x00913640,0x0093bf00
-28083,function,,,0x0093bf20,0x00913660,0x0093bf20
+28083,function,GASGlobalContext::GASGlobalContext,"The GFxMovieRoot constructor calls this at 0x0095AE12. References the GASGlobalContext vtable from 0x0093BF49 and creates the global object, prototypes and built-in registrations.",0x0093bf20,0x00913660,0x0093bf20
 28084,function,GASEnvironment::SetLocal,,0x0093cc30,0x00914370,0x0093cc30
 28085,function,GASEnvironment::PrimitiveToTempObject,,0x0093cc80,0x009143c0,0x0093cc80
 28086,function,GASEnvironment::GetVariableRaw,,0x0093cd50,0x00914490,0x0093cd50
@@ -28290,7 +28290,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 28289,function,GFxLoadQueueEntryMT::GFxLoadQueueEntryMT,,0x0094d3d0,0x00924b60,0x0094d3d0
 28290,function,,,0x0094d400,0x00924b90,0x0094d400
 28291,function,,,0x0094d430,0x00924bc0,0x0094d430
-28292,function,,,0x0094d510,0x00924ca0,0x0094d510
+28292,function,GFxMovieRoot::AddLoadQueueEntry,AddMovieLoadQueueEntry calls this at 0x009545F4. Appends an existing GFxLoadQueueEntry to the synchronous queue.,0x0094d510,0x00924ca0,0x0094d510
 28293,function,,,0x0094d540,0x00924cd0,0x0094d540
 28294,function,,,0x0094d5e0,0x00924d70,0x0094d5e0
 28295,function,,,0x0094d600,0x00924d90,0x0094d600
@@ -28330,9 +28330,9 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 28329,function,GFxLoadVarsTask::GFxLoadVarsTask,,0x0094df30,0x009256c0,0x0094df30
 28330,function,,,0x0094dfb0,0x00925740,0x0094dfb0
 28331,function,,,0x0094e020,0x009257b0,0x0094e020
-28332,function,,,0x0094e080,0x00925810,0x0094e080
+28332,function,GFxMovieRoot::GetLevelMovie,Called at 0x00955EFF and 0x00958DDF. Finds the sprite for the requested movie level and returns null when absent.,0x0094e080,0x00925810,0x0094e080
 28333,function,GFxMovieRoot::CreateNewInstanceName,"Scaleform 2.1.57 unique string match: ""instance%u""",0x0094e0c0,0x00925850,0x0094e0c0
-28334,function,GFxMovieRoot::CreateImageMovieDef,"INFERRED from shape (medium): allocates GFxMovieDefImpl/DataDef/LoadStates; caller attachBitmap; uint __thiscall(GFxResource*,uint,uint,...) (decomp-agent, 2026-12-02)",0x0094e140,0x009258d0,0x0094e140
+28334,function,GFxMovieRoot::CreateImageMovieDef,"Called at 0x0096E653 and 0x00958F9F. Creates a movie definition from an image resource, a bilinear flag, a URL and optional load states.",0x0094e140,0x009258d0,0x0094e140
 28335,function,GFxMovieRoot::ProcessLoadXML,ProcessLoadQueue calls at 0x00959438. Builds the XML URL then dispatches Load and InitASXml through the loader at entry +0x4C and passes the script object at +0x3C.,0x0094e2a0,0x00925a30,0x0094e2a0
 28336,function,GFxMovieRoot::ProcessLoadCSS,ProcessLoadQueue calls at 0x0095944C. Builds the CSS URL then dispatches Load and Init through the loader at entry +0x60 and passes the script object at +0x50.,0x0094e3b0,0x00925b40,0x0094e3b0
 28337,function,GFxMovieRoot::GetLevel0Path,,0x0094e4c0,0x00925c50,0x0094e4c0
@@ -28436,10 +28436,10 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 28435,function,GFxLoadQueueEntryMT_LoadCSS::GFxLoadQueueEntryMT_LoadCSS,,0x00953ef0,0x0092b5d0,0x00953ef0
 28436,function,GFxLoadQueueEntryMT_LoadCSS::~GFxLoadQueueEntryMT_LoadCSS,,0x00954040,0x0092b720,0x00954040
 28437,function,GFxMovieRoot::AddLoadQueueEntryMT,,0x00954080,0x0092b760,0x00954080
-28438,function,,,0x009542a0,0x0092b980,0x009542a0
-28439,function,,,0x00954470,0x0092bb50,0x00954470
-28440,function,,,0x00954610,0x0092bcf0,0x00954610
-28441,function,,,0x00954760,0x0092be40,0x00954760
+28438,function,GFxMovieRoot::AddVarLoadQueueEntry,"Called at 0x009424D7 with a target path, URL and load method. Queues a variable load at 0x0095444D or 0x0095445D.",0x009542a0,0x0092b980,0x009542a0
+28439,function,GFxMovieRoot::AddMovieLoadQueueEntry,Called at 0x00955757 and 0x00955899. Routes empty and image URLs to the synchronous queue at 0x009545F4. Other URLs can use a task at 0x009545E6.,0x00954470,0x0092bb50,0x00954470
+28440,function,GFxMovieRoot::AddVarLoadQueueEntry,"Called at 0x00965AD4 with a character target, URL and load method. Queues a variable load at 0x0095473F or 0x00954751.",0x00954610,0x0092bcf0,0x00954610
+28441,function,GFxMovieRoot::AddVarLoadQueueEntry,"Called at 0x009BC3D0 with a GASLoadVarsObject, URL and load method. Stores the object and queues a variable load at 0x009547F9 or 0x00954808.",0x00954760,0x0092be40,0x00954760
 28442,function,GFxMovieRoot::AddCssLoadQueueEntry,"GASStyleSheetProto::load calls at 0x009AD38F. Sets the CSS flag 0x10, script object at entry +0x50 and loader at +0x60, then queues the request.",0x00954820,0x0092bf00,0x00954820
 28443,function,,,0x00954910,0x0092bff0,0x00954910
 28444,retired,,,,,
@@ -28452,9 +28452,9 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 28451,function,,,0x009552e0,0x0092c9c0,0x009552e0
 28452,function,,,0x00955300,0x0092c9e0,0x00955300
 28453,function,,,0x00955320,0x0092ca00,0x00955320
-28454,function,,,0x00955340,0x0092ca20,0x00955340
-28455,function,,,0x00955550,0x0092cc30,0x00955550
-28456,function,,,0x00955770,0x0092ce50,0x00955770
+28454,function,GFxMovieRoot::SetLevelMovie,Called at 0x009559B0 and 0x0095925D. Inserts a sprite in level order and rejects duplicate levels.,0x00955340,0x0092ca20,0x00955340
+28455,function,GFxMovieRoot::AddLoadQueueEntry,"Called at 0x009414F6 and 0x009BAF92. Resolves a target path using the environment, stores the movie clip loader and calls AddMovieLoadQueueEntry at 0x00955757.",0x00955550,0x0092cc30,0x00955550
+28456,function,GFxMovieRoot::AddLoadQueueEntry,Called at 0x00965996 and 0x009BAECC with a character target. Stores the movie clip loader and calls AddMovieLoadQueueEntry at 0x00955899.,0x00955770,0x0092ce50,0x00955770
 28457,function,GFxMovieRoot::CreateEmptySprite,,0x009558b0,0x0092cf90,0x009558b0
 28458,function,,,0x009559f0,0x0092d0d0,0x009559f0
 28459,function,GFxMovieRoot::ClearStickyVariables,,0x00955a40,0x0092d120,0x00955a40
@@ -28463,7 +28463,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 28462,function,,,0x00955bd0,0x0092d320,0x00955bd0
 28463,function,,,0x00955c70,0x0092d3c0,0x00955c70
 28464,function,GFxTextAllocator::`scalar deleting destructor',,0x00955df0,0x0092d540,0x00955df0
-28465,function,,,0x00955e30,0x0092d580,0x00955e30
+28465,function,GFxMovieRoot::LoadVars,Called at 0x0095660B and 0x0095674D with variable data and file length. Notifies the LoadVars object or resolves a target character or level.,0x00955e30,0x0092d580,0x00955e30
 28466,function,GFxMovieRoot::ActionQueueType::InsertEntry,Appends to a per-priority action queue,0x00955f90,0x0092d6e0,0x00955f90
 28467,function,,,0x00956050,0x0092d7a0,0x00956050
 28468,function,,,0x009560d0,0x0092d820,0x009560d0
@@ -28475,7 +28475,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 28474,function,,,0x00956380,0x0092dad0,0x00956380
 28475,function,,,0x009563f0,0x0092db40,0x009563f0
 28476,function,,,0x00956590,0x0092dce0,0x00956590
-28477,function,,,0x00956640,0x0092dd90,0x00956640
+28477,function,GFxMovieRoot::ProcessLoadVars,The variable branch of ProcessLoadQueue calls this at 0x00959424. Reads URL data and calls LoadVars at 0x0095674D.,0x00956640,0x0092dd90,0x00956640
 28478,function,,,0x00956780,0x0092ded0,0x00956780
 28479,function,,,0x00956810,0x0092df60,0x00956810
 28480,function,,,0x00956830,0x0092df80,0x00956830
@@ -28493,7 +28493,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 28492,function,GFxPlaceObject2::`scalar deleting destructor',"Scaleform 2.1.57 exact vftable (9/9 slots, 0 anchors, 0 conflicts): GFxPlaceObject2 slot 0",0x009575c0,0x0092ed10,0x009575c0
 28493,function,GFxPlaceObject2::Read,"Scaleform 2.1.57 unique string match: ""  char id = %d\n""",0x009575e0,0x0092ed30,0x009575e0
 28494,function,,,0x00957d40,0x0092f490,0x00957d40
-28495,function,,,0x00957e90,0x0092f5e0,0x00957e90
+28495,function,GFxMovieRoot::ReleaseLevelMovie,Called at 0x00958E21 and 0x0095B27C. Unloads the requested level or shuts down all levels for level zero.,0x00957e90,0x0092f5e0,0x00957e90
 28496,function,,,0x00957fd0,0x0092f720,0x00957fd0
 28497,function,,,0x00958000,0x0092f750,0x00958000
 28498,function,,,0x00958050,0x0092f7a0,0x00958050
@@ -28502,7 +28502,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 28501,function,,,0x009585d0,0x0092fd20,0x009585d0
 28502,function,,,0x00958600,0x0092fd50,0x00958600
 28503,function,GFxLoadQueueEntryMT_LoadMovie::LoadFinished,RTTI GFxLoadQueueEntryMT_LoadMovie slot 1; handles 'URLNotFound'/'Error'/'Canceled',0x00958780,0x0092fed0,0x00958780
-28504,function,GFxMovieRoot::ProcessLoadQueueEntry,"strings ""Error loading URL"", ""LoadMovieImageCallback failed"", ""_level0 unloaded"";  (decomp-agent, its strings read in the function 2026-12-02)",0x00958ce0,0x00930430,0x00958ce0
+28504,function,GFxMovieRoot::ProcessLoadMovieClip,"ProcessLoadQueue calls this at 0x0095945A after dispatching variable, XML and CSS loads separately. Calls ReleaseLevelMovie at 0x00958E21, CreateImageMovieDef at 0x00958F9F and SetLevelMovie at 0x0095925D. Matches the SDK ProcessLoadMovieClip declaration.",0x00958ce0,0x00930430,0x00958ce0
 28505,function,GFxMovieRoot::ProcessLoadQueue,"INFERRED from shape (medium): creates GFxLoadStates, walks queue; Advance caller;  (decomp-agent, 2026-12-02)",0x00959390,0x00930ae0,0x00959390
 28506,function,,,0x00959520,0x00930c70,0x00959520
 28507,function,GFxMovieRoot::Advance,,0x00959590,0x00930ce0,0x00959590
@@ -28737,7 +28737,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 28736,function,,,0x00965b10,0x0093d310,0x00965b10
 28737,function,GASMovieClipObject::TrackMemberButtonHandler,,0x00965b60,0x0093d360,0x00965b60
 28738,function,GASMovieClipObject::DeleteMember,,0x00965bf0,0x0093d3f0,0x00965bf0
-28739,function,,,0x00965c20,0x0093d420,0x00965c20
+28739,function,GASMovieClipProto::GlobalCtor,GASGlobalContext passes this callback at 0x0093C015 to the MovieClip constructor object with vtables at 0x00B4A1DC and 0x00B4A23C. Returns the MovieClip object or undefined.,0x00965c20,0x0093d420,0x00965c20
 28740,function,GFxLogBase<GASEnvironment>::`scalar deleting destructor',,0x00965c70,0x0093d470,0x00965c70
 28741,function,,,0x00965c90,0x0093d490,0x00965c90
 28742,function,GFxSprite::GetFontManager,"Scaleform 2.1.57 anchored vftable (GFxSprite slots 13..27 [GetTopMostMouseEntity..OnEvent] == sdk 13..27, slot 19)",0x00965d10,0x0093d510,0x00965d10
@@ -29397,7 +29397,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 29396,function,GFxStyledText::SetDefaultParagraphFormat,,0x00985e50,0x00937920,0x00985e50
 29397,function,,,0x00985e80,0x0095c570,0x00985e80
 29398,function,,,0x00985f10,0x0095c600,0x00985f10
-29399,function,,,0x00985f50,0x0097fae0,0x00985f50
+29399,function,"std::garray_base<GRangeData<GPtr<GFxTextFormat> >,std::garray<GRangeData<GPtr<GFxTextFormat> > > >::reserve","The text format range array resize calls this at 0x00986C1D. All three editions have identical 144-byte reserve bodies after resolving Free, Realloc, Alloc and memset. The ActionScript try-block array shares the implementation.",0x00985f50,0x0097fae0,0x00985f50
 29400,function,,,0x00985fe0,0x0095c640,0x00985fe0
 29401,function,,,0x00986000,0x0095c660,0x00986000
 29402,function,,,0x00986030,0x0095c690,0x00986030
@@ -30366,7 +30366,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 30365,function,GASLoadVarsProto::load,"Native of ActionScript's load: the name/function table at 0x00B525F0, which GASLoadVarsProto's constructor installs, pairs it with ""load"" (2026-11-20).",0x009bc350,0x00992e00,0x009bc350
 30366,function,,,0x009bc410,0x00992ec0,0x009bc410
 30367,function,,,0x009bc470,0x00992f20,0x009bc470
-30368,function,Graphics::ISceneSubManager::ISceneSubManager,,0x009bc4e0,0x00992f90,0x009bc4e0
+30368,function,GASLoadVarsProto::ToString::MemberVisitor::MemberVisitor,"GASLoadVarsProto::ToString calls this local visitor constructor at GOG and Steam 0x009BCACF or EA 0x0099357F. It stores vtable ID 73847 with Visit in slot 1. The similar ISceneSubManager constructor has a different vtable.",0x009bc4e0,0x00992f90,0x009bc4e0
 30369,function,GASLoadVarsProto::ToString::MemberVisitor::Visit,"INFERRED from shape (high): current name; builds name=value string; void (...) (decomp-agent, 2026-12-02)",0x009bc500,0x00992fb0,0x009bc500
 30370,function,,,0x009bc620,0x009930d0,0x009bc620
 30371,function,GASLoadVarsLoaderCtorFunction::GASLoadVarsLoaderCtorFunction,,0x009bc8c0,0x00993370,0x009bc8c0
@@ -30653,7 +30653,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 30652,function,,,0x009cbf60,0x009a2ab0,0x009cbf60
 30653,function,,,0x009cbfe0,0x009a2b30,0x009cbfe0
 30654,function,,,0x009cc340,0x009a2e90,0x009cc340
-30655,function,,,0x009cc4c0,0x009a3010,0x009cc4c0
+30655,function,GASIntervalTimer::SetInterval,GASGlobalContext registers the callback at 0x0093C80E under the setInterval name at 0x0093C820. Calls AddIntervalTimer at 0x009CC737 and starts the timer at 0x009CC75C.,0x009cc4c0,0x009a3010,0x009cc4c0
 30656,function,,,0x009cc770,0x009a32c0,0x009cc770
 30657,function,GStrokePath::ClosePath,,0x009cc7e0,0x009a3330,0x009cc7e0
 30658,function,GStroker::calcArc,,0x009cca40,0x009a3590,0x009cca40
@@ -33472,7 +33472,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 33471,function,AnimBase::GetModelStateBits,,0x00a5d800,0x00703fa0,0x00a5d800
 33472,function,AnimBase::SetAnimationPaused,,0x00a5d820,0x00703fc0,0x00a5d820
 33473,function,AnimBase::ForwardModel37,,0x00a5d870,0x00704010,0x00a5d870
-33474,function,std::_Tree_const_iterator<?>::_Dec,,0x00a5d890,0x0071f6e0,0x00a5d890
+33474,function,"std::_Tree<std::_Tmap_traits<int,AnimClip*> >::const_iterator::_Dec",AnimBase.cpp references this specialization at GOG 0x00A5F530. Steam and EA use the same specialization.,0x00a5d890,0x0071f6e0,0x00a5d890
 33475,function,AnimBase::HasAnimationById,,0x00a5d920,0x00704050,0x00a5d920
 33476,function,AnimBase::RemoveFromScene,,0x00a5d980,0x007040b0,0x00a5d980
 33477,function,AnimBase::GetPosition,,0x00a5d9b0,0x007040e0,0x00a5d9b0
@@ -33493,7 +33493,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 33492,function,AnimBase::GetAnimationState,,0x00a5e8a0,0x00705080,0x00a5e8a0
 33493,function,AnimBase::IsAnimationLooping,"(animId): whether the clip loops. With no model (this+0x18)+4, AnimTypeHasFlag(animId, 1). Else the clip's name (GetAnimName; false if none), the model's Object (slot 0x4C, AsAnimatable), the tree that has the clip (FindTreeNameForClip): with one, Object::IsAnimationNodeLooping (slot 0x78); with none, AnimTypeHasFlag(animId, 1)",0x00a5e940,0x00705120,0x00a5e940
 33494,function,WStringMap<?>::Find,"__thiscall on the WStringMap, ret 8 (a hidden 12-byte result {iterator, found}): the result zeroed, the std map'""'""'s find (0x00512A10) on this (ecx to edi at 0x00A5E9FF), then found = 1 and the iterator when it is not end. Not the std map'""'""'s find, whose name it had (decomp-agent, read 2026-11-24)",0x00a5e9f0,0x007051d0,0x00a5e9f0
-33495,function,"std::map<?,?>::_Insert",,0x00a5ea50,0x00720360,0x00a5ea50
+33495,function,"std::_Tree<std::_Tmap_traits<int,AnimClip*> >::_Insert",AnimBase.cpp references this specialization at GOG 0x00A5F50E. Steam and EA use the same specialization.,0x00a5ea50,0x00720360,0x00a5ea50
 33496,function,"std::map<?,?>::_Insert",,0x00a5ec50,0x004580a0,0x00a5ec50
 33497,function,AnimBase::GetNodeLengthByName,,0x00a5ee50,0x00705430,0x00a5ee50
 33498,function,AnimBase::SetBlendCurve,,0x00a5ef30,0x00705510,0x00a5ef30
@@ -33508,8 +33508,8 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 33507,function,AnimBase::FindBlendCurve,,0x00a5f350,0x00705930,0x00a5f350
 33508,function,AnimBase::GetClipRootTreeName,,0x00a5f440,0x00705a20,0x00a5f440
 33509,function,AnimBase::SetNextAnimationIfNotLooping,,0x00a5f480,0x00705a60,0x00a5f480
-33510,function,"std::map<?,?>::insert",,0x00a5f4b0,0x00720780,0x00a5f4b0
-33511,function,,,0x00a5f570,0x00705c40,0x00a5f570
+33510,function,"std::_Tree<std::_Tmap_traits<int,AnimClip*> >::insert",AnimBase.cpp references this specialization at GOG 0x00A6010F. Steam and EA use the same specialization.,0x00a5f4b0,0x00720780,0x00a5f4b0
+33511,function,"std::_Tree<std::_Tmap_traits<ECBase::ECString,FMOD::Event*,std::less<ECBase::ECString>,std::allocator<std::pair<ECBase::ECString const,FMOD::Event*> >,1> >::insert",AnimBase.cpp references this VC8 specialization at GOG 0x00A60381. Steam and EA use the same specialization.,0x00a5f570,0x00705c40,0x00a5f570
 33512,function,std::vector<Math::VectorUA4f>::reserve,"VC8 matches 241 bytes plus the 22-byte catch block. ID 33523 is the only direct caller in GOG, EA and Steam. It tail-jumps here at GOG 0x00A5FFFF and EA 0x0070663F after testing the count of 16-byte elements.",0x00a5f690,0x00705d60,0x00a5f690
 33513,function,,,0x00a5f781,0x00705e51,0x00a5f781
 33514,function,AnimBase::GetNodeLengthById,,0x00a5f7a0,0x00705e70,0x00a5f7a0
@@ -33520,7 +33520,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 33519,function,AnimBase::SetCurrentAnimation,,0x00a5fcc0,0x00706390,0x00a5fcc0
 33520,function,AnimBase::ReapplyCurrentAnimation,,0x00a5fda0,0x00706470,0x00a5fda0
 33521,function,WStringMap<?>::Insert,"WStringMap<unsigned char>::Insert'""'""'s body (0x0088F5A0), 37 of 39 instructions, the rest its value copied as a dword where that copies a byte; ret as there. CContentRenderer_FMOD::AddCategory calls it on a category'""'""'s children map (0x005C4AE2). It was named std::map<std::wstring,?>::insert (decomp-agent, read 2026-11-24)",0x00a5fee0,0x00415a30,0x00a5fee0
-33522,function,"std::map<std::wstring,unsigned int>::erase",,0x00a5ff70,0x007065b0,0x00a5ff70
+33522,function,"std::_Tree<std::_Tmap_traits<ECBase::ECString,AnimBase::TreeRecord*> >::erase",AnimBase.cpp references this specialization at GOG 0x00A62287. Steam and EA use the same specialization.,0x00a5ff70,0x007065b0,0x00a5ff70
 33523,function,ECBase::ECDynArray<Math::VectorUA4f>::Reserve,"AnimBase::SetTintMaskColors reserves ten elements at GOG 0x00A604EA and EA 0x00706B2A, appends ten tint colours and passes the same array to Graphics::MaterialObjectInstance::SetVector4ArrayParameter. The 39-byte wrapper compares n with (last - first) / 16 and tail-jumps to ID 33512 when n is larger.",0x00a5ffe0,0x00706620,0x00a5ffe0
 33524,function,AnimBase::CacheClipGad,,0x00a60010,0x00706650,0x00a60010
 33525,function,AnimBase::CacheClipEvents,,0x00a60150,0x00706790,0x00a60150
@@ -33782,7 +33782,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 33781,function,MovementAnimController::EnterStart,,0x00a6ae30,0x0071b0b0,0x00a6ae30
 33782,function,MovementAnimController::EnterTurnInPlace,,0x00a6aff0,0x0071b270,0x00a6aff0
 33783,function,MovementAnimController::SetInput,,0x00a6b180,0x0071b400,0x00a6b180
-33784,function,"std::_Copy_opt<ECBase::ECString*,ECBase::ECString*>",,0x00a6b250,0x0071b4d0,0x00a6b250
+33784,function,"std::_Copy_opt<ECBase::ECString const*,ECBase::ECString*>",MovementAnimController.cpp references this VC8 specialization at GOG 0x00A6BC02. Steam and EA use the same specialization.,0x00a6b250,0x0071b4d0,0x00a6b250
 33785,function,MovementAnimController::LoadAppearance,,0x00a6b2b0,0x0071b530,0x00a6b2b0
 33786,function,MovementAnimController::UpdatePlayRate,,0x00a6b5d0,0x0071b850,0x00a6b5d0
 33787,function,MovementAnimController::OnEnterIdleMode,,0x00a6b6c0,0x0071b940,0x00a6b6c0
@@ -33791,8 +33791,8 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 33790,function,MovementAnimController::OnEnterTurnMode,,0x00a6b780,0x0071ba00,0x00a6b780
 33791,function,MovementAnimController::UpdateMotionWeights,,0x00a6b7a0,0x0071ba20,0x00a6b7a0
 33792,function,MovementAnimController::UpdateStrafeWeights,"The strafing frame: plays the walk-forward or walk-backward clip (moveFlags bit 1) at weight +0x4C (the straight share) and the two side clips of that direction at 1 - that, by moveFlags bits 4 and 5 (0x00A6B9C3 fld [esi+0x4c], FLD1 at 0x00A6B9C6), then sets the walk and run blend parameters. Ends ret 4 (0x00A6BBD6): thiscall with one unused stack argument, called from Update 0x00A6BF4D.",0x00a6b9b0,0x0071bc30,0x00a6b9b0
-33793,function,"std::copy<std::wstring*,std::wstring*>",,0x00a6bbe0,0x0071be60,0x00a6bbe0
-33794,function,"std::_Copy_opt<unsigned int*,unsigned int*>",,0x00a6bc10,0x0046bd70,0x00a6bc10
+33793,function,"stdext::unchecked_copy<ECBase::ECString const*,ECBase::ECString*>","MovementAnimController.cpp references this VC8 specialization at GOG 0x00A6C61A, 0x00A6C698. Steam and EA use the same specialization.",0x00a6bbe0,0x0071be60,0x00a6bbe0
+33794,function,"stdext::unchecked_copy<enum MovementAnimController::MovementAnimId const*,enum MovementAnimController::MovementAnimId*>","MovementAnimController.cpp references this VC8 specialization at GOG 0x00A6C8D5, 0x00A6C926. Steam and EA use the same specialization.",0x00a6bc10,0x0046bd70,0x00a6bc10
 33795,function,MovementAnimController::SetMode,,0x00a6bc40,0x0071be90,0x00a6bc40
 33796,function,MovementAnimController::UpdateNoMotion,"Mode changes when not moving: mode 2 goes to 8 (stop) in state 3, else to idle (1); mode 4 to 8 unless +0x6E; mode 1 out of combat with turn bits (moveFlags & 0xC) in state 4 to 0x10; mode 8 (after stopping the leaf clips once faded) and 0x10 go to idle in state 0",0x00a6bcc0,0x0071bf10,0x00a6bcc0
 33797,function,MovementAnimController::UpdateMotion,,0x00a6bd80,0x0071bfd0,0x00a6bd80
@@ -33802,34 +33802,34 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 33801,function,MovementAnimController::EndTransition,,0x00a6bf70,0x0071c1c0,0x00a6bf70
 33802,function,MovementAnimController::OnAnimEvent,,0x00a6bfa0,0x0071c1f0,0x00a6bfa0
 33803,function,std::vector<?>::_Ucopy,,0x00a6c310,0x00472670,0x00a6c310
-33804,function,,,0x00a6c340,0x0071c560,0x00a6c340
+33804,function,std::vector<ECBase::ECString>::_Insert<ECBase::ECString const*>,MovementAnimController.cpp references this VC8 specialization at GOG 0x00A6C9A2. Steam and EA use the same specialization.,0x00a6c340,0x0071c560,0x00a6c340
 33805,function,,,0x00a6c560,0x0071c780,0x00a6c560
 33806,function,,,0x00a6c636,0x0071c856,0x00a6c636
 33807,function,,,0x00a6c6c0,0x0071c8e0,0x00a6c6c0
 33808,function,,,0x00a6c842,0x0071ca62,0x00a6c842
 33809,function,,,0x00a6c84e,0x0071ca6e,0x00a6c84e
-33810,function,std::vector<std::wstring>::assign,,0x00a6c950,0x0071cb70,0x00a6c950
+33810,function,std::vector<ECBase::ECString>::_Assign<ECBase::ECString const*>,MovementAnimController.cpp references this VC8 specialization at GOG 0x00A6CA68. Steam and EA use the same specialization.,0x00a6c950,0x0071cb70,0x00a6c950
 33811,function,std::vector<?>::assign,,0x00a6c9b0,0x0071cbd0,0x00a6c9b0
 33812,function,std::vector<std::wstring>::vector,,0x00a6ca10,0x0071cc30,0x00a6ca10
 33813,function,std::vector<?>::vector,,0x00a6ca90,0x0071ccb0,0x00a6ca90
 33814,function,AnimModelLod::Entry::PollResources,,0x00a6cb00,0x0071cec0,0x00a6cb00
 33815,function,AnimModelLod::Poll,,0x00a6cb70,0x0071cf30,0x00a6cb70
 33816,function,AnimModelLod::Entry::~Entry,,0x00a6cc60,0x0071d100,0x00a6cc60
-33817,function,"std::_Uninit_copy<Multithreading::SynchSafePointer<?>*,Multithreading::SynchSafePointer<?>*>",,0x00a6cce0,0x0071d180,0x00a6cce0
+33817,function,"std::_Uninit_copy<Multithreading::SynchSafePointer<Graphics::MaterialObject>*,Multithreading::SynchSafePointer<Graphics::MaterialObject>*,std::allocator<Multithreading::SynchSafePointer<Graphics::MaterialObject> > >","AnimModelLod.cpp references this VC8 specialization at GOG 0x00A6D06E, 0x00A6D17D, 0x00A6D1B1. Steam and EA use the same specialization.",0x00a6cce0,0x0071d180,0x00a6cce0
 33818,function,"std::_Uninit_copy<Multithreading::SynchSafePointer<?>*,Multithreading::SynchSafePointer<?>*>::Catch_All@00A6CD49",,0x00a6cd49,0x0071d1e9,0x00a6cd49
-33819,function,"std::_Uninit_fill_n<Multithreading::SynchSafePointer<?>*,unsigned int,Multithreading::SynchSafePointer<?>>",,0x00a6cd80,0x0071d290,0x00a6cd80
+33819,function,"std::_Uninit_fill_n<Multithreading::SynchSafePointer<Graphics::MaterialObject>*,unsigned int,Multithreading::SynchSafePointer<Graphics::MaterialObject>,std::allocator<Multithreading::SynchSafePointer<Graphics::MaterialObject> > >","AnimModelLod.cpp references this VC8 specialization at GOG 0x00A6D032, 0x00A6D4E5. Steam and EA use the same specialization.",0x00a6cd80,0x0071d290,0x00a6cd80
 33820,function,"std::_Uninit_fill_n<Multithreading::SynchSafePointer<?>*,unsigned int,Multithreading::SynchSafePointer<?>>::Catch_All@00A6CDEB",,0x00a6cdeb,0x0071d2fb,0x00a6cdeb
 33821,function,AnimModelLod::DestroyEntries,,0x00a6ce20,0x0071d330,0x00a6ce20
 33822,function,AnimModelLod::~AnimModelLod,,0x00a6cf40,0x0071d450,0x00a6cf40
-33823,function,std::vector<Multithreading::SynchSafePointer<?>>::_Ufill,,0x00a6d010,0x0071d520,0x00a6d010
-33824,function,std::vector<Multithreading::SynchSafePointer<?>>::_Ucopy,,0x00a6d050,0x0071d560,0x00a6d050
-33825,function,std::vector<?>::_Insert_n,,0x00a6d080,0x0071d590,0x00a6d080
+33823,function,std::vector<Multithreading::SynchSafePointer<Graphics::MaterialObject> >::_Ufill,"AnimModelLod.cpp references this VC8 specialization at GOG 0x00A6D193, 0x00A6D267. Steam and EA use the same specialization.",0x00a6d010,0x0071d520,0x00a6d010
+33824,function,std::vector<Multithreading::SynchSafePointer<Graphics::MaterialObject> >::_Umove<Multithreading::SynchSafePointer<Graphics::MaterialObject>*>,"AnimModelLod.cpp references this VC8 specialization at GOG 0x00A6D247, 0x00A6D2CA. Steam and EA use the same specialization.",0x00a6d050,0x0071d560,0x00a6d050
+33825,function,std::vector<Multithreading::SynchSafePointer<Graphics::MaterialObject> >::_Insert_n,"AnimModelLod.cpp references this VC8 specialization at GOG 0x00A6D38E, 0x00A6D460. Steam and EA use the same specialization.",0x00a6d080,0x0071d590,0x00a6d080
 33826,function,,,0x00a6d203,0x0071d713,0x00a6d203
 33827,function,,,0x00a6d28e,0x0071d79e,0x00a6d28e
-33828,function,std::vector<Multithreading::SynchSafePointer<?>>::resize,,0x00a6d320,0x0071d830,0x00a6d320
-33829,function,std::vector<Multithreading::SynchSafePointer<?>>::insert,,0x00a6d410,0x0071d920,0x00a6d410
-33830,function,std::vector<Multithreading::SynchSafePointer<?>>::push_back,,0x00a6d4a0,0x0071d9b0,0x00a6d4a0
-33831,function,ECBase::ECDynArray<Multithreading::SynchSafePointer<?>>::ECDynArray(unsigned int),,0x00a6d530,0x0071da40,0x00a6d530
+33828,function,std::vector<Multithreading::SynchSafePointer<Graphics::MaterialObject> >::resize,AnimModelLod.cpp references this VC8 specialization at GOG 0x00A6D582. Steam and EA use the same specialization.,0x00a6d320,0x0071d830,0x00a6d320
+33829,function,std::vector<Multithreading::SynchSafePointer<Graphics::MaterialObject> >::insert,AnimModelLod.cpp references this VC8 specialization at GOG 0x00A6D515. Steam and EA use the same specialization.,0x00a6d410,0x0071d920,0x00a6d410
+33830,function,std::vector<Multithreading::SynchSafePointer<Graphics::MaterialObject> >::push_back,AnimModelLod.cpp references this VC8 specialization at GOG 0x00A6D83F. Steam and EA use the same specialization.,0x00a6d4a0,0x0071d9b0,0x00a6d4a0
+33831,function,ECBase::ECDynArray<Multithreading::SynchSafePointer<Graphics::MaterialObject> >::ECDynArray,AnimModelLod.cpp references this VC8 specialization at GOG 0x00A6D9AE. Steam and EA use the same specialization.,0x00a6d530,0x0071da40,0x00a6d530
 33832,function,AnimModelLod::Entry::RequestResources,,0x00a6d5a0,0x0071dab0,0x00a6d5a0
 33833,function,AnimModelLod::Entry::Entry,,0x00a6d960,0x0071de70,0x00a6d960
 33834,function,AnimModelLod::AnimModelLod,,0x00a6da00,0x0071df10,0x00a6da00
@@ -58165,12 +58165,12 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 58164,function,,,0x00ace990,,0x00ace990
 58165,function,,,0x00ace9a0,,0x00ace9a0
 58166,function,,,0x00ace9c0,,0x00ace9c0
-58167,function,,,0x00ace9e0,0x00acf070,0x00ace9e0
-58168,function,,,0x00acea00,0x00ac9ef0,0x00acea00
-58169,function,,,0x00acea20,0x00acf0f0,0x00acea20
-58170,function,,,0x00acea60,0x00ac9c80,0x00acea60
-58171,function,,,0x00acea90,0x00ac9cb0,0x00acea90
-58172,function,,,0x00aceac0,0x00ac9c50,0x00aceac0
+58167,function,`dynamic initializer for 'ECBase::ECDynArray<PRCItem>::s_default'',Constructs the default element at GOG 0x00C2B26C with 0x004C0D90 and registers 0x00AD5640 with atexit. The same data and function IDs match in EA and Steam.,0x00ace9e0,0x00acf070,0x00ace9e0
+58168,function,`dynamic initializer for 'ECBase::ECDynArray<Offer>::s_default'',Constructs the default element at GOG 0x00C2B0C8 with 0x00497360 and registers 0x00AD5630 with atexit. The same data and function IDs match in EA and Steam.,0x00acea00,0x00ac9ef0,0x00acea00
+58169,function,`dynamic initializer for 'ECBase::ECDynArray<OfferTag>::s_default'',Constructs the default element at GOG 0x00C2B28C with 0x004C0D90 and registers 0x00AD5620 with atexit. The same data and function IDs match in EA and Steam.,0x00acea20,0x00acf0f0,0x00acea20
+58170,function,"`dynamic initializer for 'ECBase::ECDynArray<SmartData::Attribute<AbilityInstance *,SmartData::PointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification> >::s_default''",Constructs the default element at GOG 0x00C2B25C with 0x00498650 and registers 0x00AD5670 with atexit. The same data and function IDs match in EA and Steam.,0x00acea60,0x00ac9c80,0x00acea60
+58171,function,"`dynamic initializer for 'ECBase::ECDynArray<SmartData::Attribute<bool,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification> >::s_default''",Constructs the default element at GOG 0x00C2B23C with 0x00478190 and registers 0x00AD5660 with atexit. The same data and function IDs match in EA and Steam.,0x00acea90,0x00ac9cb0,0x00acea90
+58172,function,"`dynamic initializer for 'ECBase::ECDynArray<SmartData::Attribute<short,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification> >::s_default''",Constructs the default element at GOG 0x00C2B24C with 0x00498680 and registers 0x00AD5650 with atexit. The same data and function IDs match in EA and Steam.,0x00aceac0,0x00ac9c50,0x00aceac0
 58173,function,,,0x00aceaf0,,0x00aceaf0
 58174,function,,,0x00aceb00,,0x00aceb00
 58175,function,,,0x00aceb10,,0x00aceb10
@@ -58188,7 +58188,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 58187,function,,,0x00acec30,0x00acebd0,0x00acec30
 58188,function,,,0x00acec50,0x00acebf0,0x00acec50
 58189,function,,,0x00acec70,0x00acec10,0x00acec70
-58190,function,,,0x00acec80,0x00acec20,0x00acec80
+58190,function,`dynamic initializer for 'ECBase::ECDynArray<Resource>::s_default'',Constructs the default Resource at 0x00C2BF08 via GOG 0x004BE890 and registers 0x00AD5800 for process exit.,0x00acec80,0x00acec20,0x00acec80
 58191,function,,,0x00aceca0,0x00aceca0,0x00aceca0
 58192,function,,,0x00acecb0,0x00acf9e0,0x00acecb0
 58193,function,,,0x00acecd0,0x00acfa00,0x00acecd0
@@ -58519,7 +58519,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 58518,function,,,0x00ad1f20,0x00acb930,0x00ad1f20
 58519,function,,,0x00ad1f50,0x00acb960,0x00ad1f50
 58520,function,,,0x00ad1f80,0x00acb990,0x00ad1f80
-58521,function,,,0x00ad1fb0,0x00acb9c0,0x00ad1fb0
+58521,function,`dynamic initializer for 'GameModeCharGen::s_charGenScreenName'',The startup table points here at 0x00ADC660 in GOG and Steam and 0x00AD5E94 in EA. Constructs the ECString for CharGen and registers its destructor with atexit.,0x00ad1fb0,0x00acb9c0,0x00ad1fb0
 58522,function,,,0x00ad1fd0,0x00acbaa0,0x00ad1fd0
 58523,function,,,0x00ad1ff0,0x00acbac0,0x00ad1ff0
 58524,function,,,0x00ad20c0,0x00acbb90,0x00ad20c0
@@ -58625,7 +58625,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 58624,function,`dynamic initializer for 'ECBase::ECDynArray<MapLocationConnection>::s_default'',,0x00ad35b0,0x00acd160,0x00ad35b0
 58625,function,,,0x00ad35d0,0x00acd180,0x00ad35d0
 58626,function,"`dynamic initializer for 'ECBase::ECDynArray<std::pair<ECBase::ECString,unsigned int>>::s_default''",,0x00ad35f0,0x00acd1a0,0x00ad35f0
-58627,function,,,0x00ad3610,0x00acd1c0,0x00ad3610
+58627,function,`dynamic initializer for 'ECBase::ECDynArray<MapTrailPoint>::s_default'',Calls the MapTrailPoint constructor at GOG 0x0080D410 on the default element at 0x00C3957C and registers the destructor at 0x00AD8940.,0x00ad3610,0x00acd1c0,0x00ad3610
 58628,function,,,0x00ad3630,,0x00ad3630
 58629,function,,,0x00ad3640,,0x00ad3640
 58630,function,,,0x00ad3650,0x00ac9ba0,0x00ad3650
@@ -58869,12 +58869,12 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 58868,function,,,0x00ad55f0,0x00ad3950,0x00ad55f0
 58869,function,,,0x00ad5600,,0x00ad5600
 58870,function,,,0x00ad5610,,0x00ad5610
-58871,function,,,0x00ad5620,0x00ad3930,0x00ad5620
-58872,function,,,0x00ad5630,0x00ad0450,0x00ad5630
-58873,function,,,0x00ad5640,0x00ad3900,0x00ad5640
-58874,function,,,0x00ad5650,0x00ad0330,0x00ad5650
-58875,function,,,0x00ad5660,0x00ad0310,0x00ad5660
-58876,function,,,0x00ad5670,0x00ad0320,0x00ad5670
+58871,function,`dynamic atexit destructor for 'ECBase::ECDynArray<OfferTag>::s_default'',Registered at GOG 0x00ACEA20. Tail-calls 0x004C0DB0 on the default element at 0x00C2B28C.,0x00ad5620,0x00ad3930,0x00ad5620
+58872,function,`dynamic atexit destructor for 'ECBase::ECDynArray<Offer>::s_default'',Registered at GOG 0x00ACEA00. Tail-calls 0x00497460 on the default element at 0x00C2B0C8.,0x00ad5630,0x00ad0450,0x00ad5630
+58873,function,`dynamic atexit destructor for 'ECBase::ECDynArray<PRCItem>::s_default'',Registered at GOG 0x00ACE9E0. Tail-calls 0x004C0DB0 on the default element at 0x00C2B26C.,0x00ad5640,0x00ad3900,0x00ad5640
+58874,function,"`dynamic atexit destructor for 'ECBase::ECDynArray<SmartData::Attribute<short,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification> >::s_default''",Registered at GOG 0x00ACEAC0. Tail-calls 0x00498550 on the default element at 0x00C2B24C.,0x00ad5650,0x00ad0330,0x00ad5650
+58875,function,"`dynamic atexit destructor for 'ECBase::ECDynArray<SmartData::Attribute<bool,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification> >::s_default''",Registered at GOG 0x00ACEA90. Tail-calls 0x004781D0 on the default element at 0x00C2B23C.,0x00ad5660,0x00ad0310,0x00ad5660
+58876,function,"`dynamic atexit destructor for 'ECBase::ECDynArray<SmartData::Attribute<AbilityInstance *,SmartData::PointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification> >::s_default''",Registered at GOG 0x00ACEA60. Tail-calls 0x004984E0 on the default element at 0x00C2B25C.,0x00ad5670,0x00ad0320,0x00ad5670
 58877,function,,,0x00ad5680,,0x00ad5680
 58878,function,,,0x00ad5690,,0x00ad5690
 58879,function,`dynamic atexit destructor for 'SmartData::IndexedPointerMemberLookup<ECBase::ECDynArray<PRCOffer*>>::GetMemberName::s_name'',Destroys the function-local static wstring 0x00C2B378 constructed at 0x004ABC74 inside GetMemberName 0x004ABC40; the static's name s_name follows the table's convention (INFERRED).,0x00ad56a0,0x00ad38d0,0x00ad56a0
@@ -58899,7 +58899,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 58898,function,`dynamic atexit destructor for 'Multithreading::SynchSafeDeleteQueue::Get::s_instance'',Runs ~SynchSafeDeleteQueue (0x004CAC60) on the function-local static 0x00C2BE70 built by Get 0x004CAFD0.,0x00ad57d0,0x00ad3650,0x00ad57d0
 58899,function,`dynamic atexit destructor for 'Quaternion::Zero::s_vector'',Empty exit handler (ret) registered by Quaternion::Zero at 0x004CC002.,0x00ad57e0,0x00ad3660,0x00ad57e0
 58900,function,`dynamic atexit destructor for 'Quaternion::UnitW::s_vector'',Empty exit handler (ret) registered by Quaternion::UnitW at 0x004CC042.,0x00ad57f0,0x00ad3670,0x00ad57f0
-58901,function,,,0x00ad5800,0x00ad3680,0x00ad5800
+58901,function,`dynamic atexit destructor for 'ECBase::ECDynArray<Resource>::s_default'',Passes the default Resource at GOG 0x00C2BF08 to Resource::~Resource at 0x004BEAC0.,0x00ad5800,0x00ad3680,0x00ad5800
 58902,function,`dynamic atexit destructor for 'CpuFeatures::Get::s_instance'',"the CPU features singleton's exit stub, empty (a lone ret)",0x00ad5810,0x00ad3690,0x00ad5810
 58903,function,,,0x00ad5820,0x00ad3f20,0x00ad5820
 58904,function,,,0x00ad5830,0x00ad3f30,0x00ad5830
@@ -59193,14 +59193,14 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 59192,function,`dynamic atexit destructor for 'AbilityChains::s_talentRoot'',"Registered with atexit by the matching CreatureAbilities startup entry. The callback addresses the same static object in GOG, Steam and EA.",0x00ad6ad0,0x00ad1540,0x00ad6ad0
 59193,function,`dynamic atexit destructor for 'AbilityChains::s_skillRoot'',"Registered with atexit by the matching CreatureAbilities startup entry. The callback addresses the same static object in GOG, Steam and EA.",0x00ad6ae0,0x00ad1550,0x00ad6ae0
 59194,function,`dynamic atexit destructor for 'g_guiAbilityRecords'',"Registered with atexit by the matching CreatureAbilities startup entry. The callback addresses the same static object in GOG, Steam and EA.",0x00ad6af0,0x00ad1560,0x00ad6af0
-59195,function,,,0x00ad6b30,0x00ad08e0,0x00ad6b30
+59195,function,`dynamic atexit destructor for 'FocusCameraOnObject::GetName::s_name'',"GetName at 0x0062F180 registers this callback with atexit on first use. It destroys the same local ECString in GOG, Steam and EA.",0x00ad6b30,0x00ad08e0,0x00ad6b30
 59196,function,`dynamic atexit destructor for 'SmartData::IndexedPointerMemberLookup<ECBase::ECDynArray<PartyMemberApproval*>>::GetMemberName::s_name'',Static wstring assigned the decimal text of the index parameter on each call and returned as the member name.,0x00ad6b40,0x00ad1ba0,0x00ad6b40
 59197,function,`dynamic atexit destructor for 'SmartData::IndexedPointerMemberLookup<ECBase::ECDynArray<PartyPickerEntry*>>::GetMemberName::s_name'',Static wstring assigned the decimal text of the index parameter on each call and returned as the member name.,0x00ad6b50,0x00ad1bb0,0x00ad6b50
 59198,function,`dynamic atexit destructor for 'SmartData::IndexedPointerMemberLookup<ECBase::ECDynArray<CCCreature*>>::GetMemberName::s_name'',Static wstring assigned the decimal text of the index parameter on each call and returned as the member name.,0x00ad6b60,0x00ad1bc0,0x00ad6b60
 59199,function,"`dynamic atexit destructor for 'SmartData::IndexedMemberLookup<ECBase::ECDynArray<SmartData::Attribute<bool,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>>::GetMemberName::s_name''",Static wstring assigned the decimal text of the index parameter on each call and returned as the member name.,0x00ad6b70,0x00ad1bd0,0x00ad6b70
 59200,function,`dynamic atexit destructor for 'ObjectIDArrayMemberLookup::GetMemberName::s_name'',Static wstring assigned the decimal text of the index parameter on each call and returned as the member name.,0x00ad6b80,0x00ad1be0,0x00ad6b80
-59201,function,,,0x00ad6b90,0x00ad1bf0,0x00ad6b90
-59202,function,,,0x00ad6ba0,0x00ad1c00,0x00ad6ba0
+59201,function,`dynamic atexit destructor for 'HideAlertMessage::GetName::s_name'',"GetName at 0x0062F410 registers this callback with atexit on first use. It destroys the same local ECString in GOG, Steam and EA.",0x00ad6b90,0x00ad1bf0,0x00ad6b90
+59202,function,`dynamic atexit destructor for 'HideUberAlertMessage::GetName::s_name'',"GetName at 0x0062F4F0 registers this callback with atexit on first use. It destroys the same local ECString in GOG, Steam and EA.",0x00ad6ba0,0x00ad1c00,0x00ad6ba0
 59203,function,,,0x00ad6bb0,,0x00ad6bb0
 59204,function,,,0x00ad6bc0,,0x00ad6bc0
 59205,function,,,0x00ad6bd0,,0x00ad6bd0
@@ -59330,10 +59330,10 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 59329,function,`dynamic atexit destructor for 'SmartData::IndexedPointerMemberLookup<ECBase::ECDynArray<ChanterEntry*>>::GetMemberName::s_name'',Static wstring assigned the decimal text of the index parameter on each call and returned as the member name.,0x00ad73a0,0x00ad1900,0x00ad73a0
 59330,function,,,0x00ad73b0,0x00ad1910,0x00ad73b0
 59331,function,`dynamic atexit destructor for 'SmartData::IndexedPointerMemberLookup<ECBase::ECDynArray<ArmyInfo*>>::GetMemberName::s_name'',Static wstring assigned the decimal text of the index parameter on each call and returned as the member name.,0x00ad73c0,0x00ad1920,0x00ad73c0
-59332,function,,,0x00ad73d0,0x00ad0af0,0x00ad73d0
-59333,function,,,0x00ad73e0,0x00ad0dc0,0x00ad73e0
-59334,function,,,0x00ad73f0,0x00ad0dd0,0x00ad73f0
-59335,function,,,0x00ad7400,0x00ad0de0,0x00ad7400
+59332,function,`dynamic atexit destructor for 'HideGUIScreenMessage::GetName::s_name'',The GetName registration identifies this atexit destructor. It passes the function-static ECString at GOG 0x00C35D10 to ECString::~ECString at 0x004C0DB0.,0x00ad73d0,0x00ad0af0,0x00ad73d0
+59333,function,`dynamic atexit destructor for 'WorldMapClosedMessage::GetName::s_name'',The GetName registration identifies this atexit destructor. It passes the function-static ECString at GOG 0x00C35D30 to ECString::~ECString at 0x004C0DB0.,0x00ad73e0,0x00ad0dc0,0x00ad73e0
+59334,function,`dynamic atexit destructor for 'WorldMapPreTransitionMessage::GetName::s_name'',The GetName registration identifies this atexit destructor. It passes the function-static ECString at GOG 0x00C35D50 to ECString::~ECString at 0x004C0DB0.,0x00ad73f0,0x00ad0dd0,0x00ad73f0
+59335,function,`dynamic atexit destructor for 'WorldMapSwapMapsMessage::GetName::s_name'',The GetName registration identifies this atexit destructor. It passes the function-static ECString at GOG 0x00C35D70 to ECString::~ECString at 0x004C0DB0.,0x00ad7400,0x00ad0de0,0x00ad7400
 59336,function,,,0x00ad7410,0x00ad1930,0x00ad7410
 59337,function,,,0x00ad7430,0x00ad1950,0x00ad7430
 59338,function,,,0x00ad7440,,0x00ad7440
@@ -59365,13 +59365,13 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 59364,function,`dynamic atexit destructor for 'ShowBookFrontMessage::GetName::s_name'',,0x00ad75e0,0x00ad1ac0,0x00ad75e0
 59365,function,`dynamic atexit destructor for 'HideBookFrontMessage::GetName::s_name'',,0x00ad75f0,0x00ad1ad0,0x00ad75f0
 59366,function,`dynamic atexit destructor for 'HideBookBackMessage::GetName::s_name'',,0x00ad7600,0x00ad1ae0,0x00ad7600
-59367,function,,,0x00ad7610,0x00ad1af0,0x00ad7610
-59368,function,,,0x00ad7620,0x00ad1b00,0x00ad7620
+59367,function,`dynamic atexit destructor for 'AreaTransitionMessage::GetName::s_name'',"GetName at 0x00717E60 registers this callback with atexit on first use. It destroys the same local ECString in GOG, Steam and EA.",0x00ad7610,0x00ad1af0,0x00ad7610
+59368,function,`dynamic atexit destructor for 'FindAbilityChainsMessage::GetName::s_name'',"GetName at 0x00718480 registers this callback with atexit on first use. It destroys the same local ECString in GOG, Steam and EA.",0x00ad7620,0x00ad1b00,0x00ad7620
 59369,function,,,0x00ad7630,0x00ad1b10,0x00ad7630
 59370,function,,,0x00ad7640,0x00ad1b20,0x00ad7640
 59371,function,,,0x00ad7650,0x00ad1b30,0x00ad7650
 59372,function,,,0x00ad7660,0x00ad1b40,0x00ad7660
-59373,function,,,0x00ad7670,0x00ad1b50,0x00ad7670
+59373,function,`dynamic atexit destructor for 'GameModeCharGen::s_charGenScreenName'',Registered by the initializer at 0x00AD1FB0. Passes the same string object to the ECString destructor.,0x00ad7670,0x00ad1b50,0x00ad7670
 59374,function,,,0x00ad7680,0x00ad1b60,0x00ad7680
 59375,function,,,0x00ad7690,0x00ad1b70,0x00ad7690
 59376,function,,,0x00ad76a0,0x00ad1b80,0x00ad76a0
@@ -59667,7 +59667,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 59666,function,`dynamic atexit destructor for 'ResetMessage::GetName::s_name'',,0x00ad8910,0x00ad2950,0x00ad8910
 59667,function,"`dynamic atexit destructor for 'ECBase::ECDynArray<std::pair<ECBase::ECString,unsigned int>>::s_default''",,0x00ad8920,0x00ad2960,0x00ad8920
 59668,function,`dynamic atexit destructor for 'GUI::CharGenMorphConfig::Get::s_instance'',"Get's function-local singleton CharGenMorphConfig, built on first call; Get then loads CharGenMorphCfg.xml once and returns it.",0x00ad8930,0x00ad2970,0x00ad8930
-59669,function,,,0x00ad8940,0x00ad2980,0x00ad8940
+59669,function,`dynamic atexit destructor for 'ECBase::ECDynArray<MapTrailPoint>::s_default'',Passes the default MapTrailPoint at GOG 0x00C3957C to MapTrailPoint::~MapTrailPoint at 0x0080D420.,0x00ad8940,0x00ad2980,0x00ad8940
 59670,function,AnimationManager_FindTree_KeyString_atexit,,0x00ad8950,0x00ad0230,0x00ad8950
 59671,function,AnimationManager_FindAnimation_KeyString_atexit,,0x00ad8960,0x00ad0240,0x00ad8960
 59672,function,`dynamic atexit destructor for 'Animation::AnimationManager::Get::s_instance'',,0x00ad8970,0x00ad0260,0x00ad8970
@@ -73845,7 +73845,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 73844,data,,,0x00b525d4,0x00b3f61c,0x00b525d4
 73845,data,,,0x00b525dc,0x00b3f624,0x00b525dc
 73846,data,,,0x00b525f0,0x00b3f638,0x00b525f0
-73847,data,,,0x00b5263c,0x00b3f684,0x00b5263c
+73847,data,GASLoadVarsProto::ToString::MemberVisitor::vftable,"Constructor ID 30368 stores this table at +0. Its second entry points to Visit, ID 30369, in each edition.",0x00b5263c,0x00b3f684,0x00b5263c
 73848,data,GASLoadVarsLoaderCtorFunction::vftable_at_10,,0x00b5264c,0x00b3f694,0x00b5264c
 73849,data,GASLoadVarsLoaderCtorFunction::vftable,,0x00b526ac,0x00b3f6f4,0x00b526ac
 73850,data,,,0x00b526e4,0x00b3f72c,0x00b526e4
@@ -100093,10 +100093,10 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 100092,data,,,0x00c2b0a8,,0x00c2b0a8
 100093,data,ECBase::ECDynArray<Offer>::s_default,,0x00c2b0c8,0x00c1b3b0,0x00c2b0c8
 100094,data,"ECBase::ECDynArray<SmartData::Attribute<bool,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>::s_default","The 16-byte element returned for an out-of-range index of an array of bool attributes, used by GUIScreenshots, CCParty::RebuildBar and the array's iterator GetValue; INFERRED from the iterator in the referencing functions.",0x00c2b23c,0x00c1af10,0x00c2b23c
-100095,data,"ECBase::ECDynArray<SmartData::Attribute<short,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>::s_default","The 32-byte element returned for an out-of-range index of an array of short attributes, used by CCCreature::SaveToStruct and the iterator GetValue; INFERRED from the iterator in the referencing functions.",0x00c2b24c,0x00c1af30,0x00c2b24c
+100095,data,"ECBase::ECDynArray<SmartData::Attribute<short,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>::s_default",The iterator uses a 16-byte stride (GOG 0x006B0184 and 0x006B018B; EA 0x005A19B4 and 0x005A19BB) and returns this element for an out-of-range index. Initialized at GOG 0x00ACEAC0 and destroyed at 0x00AD5650.,0x00c2b24c,0x00c1af30,0x00c2b24c
 100096,data,"ECBase::ECDynArray<SmartData::Attribute<AbilityInstance*,SmartData::PointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>::s_default",,0x00c2b25c,0x00c1af20,0x00c2b25c
-100097,data,,,0x00c2b26c,0x00c310ac,0x00c2b26c
-100098,data,,,0x00c2b28c,0x00c3111c,0x00c2b28c
+100097,data,ECBase::ECDynArray<PRCItem>::s_default,Out-of-range element referenced at GOG 0x004AAE80. Constructed at 0x00ACE9E0 and destroyed at 0x00AD5640.,0x00c2b26c,0x00c310ac,0x00c2b26c
+100098,data,ECBase::ECDynArray<OfferTag>::s_default,Out-of-range element referenced at GOG 0x004A42DC. Constructed at 0x00ACEA20 and destroyed at 0x00AD5620.,0x00c2b28c,0x00c3111c,0x00c2b28c
 100099,data,,,0x00c2b2a8,0x00c31138,0x00c2b2a8
 100100,data,,,0x00c2b2a9,0x00c31139,0x00c2b2a9
 100101,data,,,0x00c2b2aa,0x00c3113a,0x00c2b2aa
@@ -100106,7 +100106,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 100105,data,ECBase::ECDynArray<DADM::MessageEntry*>::s_default,"Null pointer returned for an out-of-range index by ECBase::ECDynArray<DADM::MessageEntry*>::At (0x004a5720); used by 28 DADM message routines (FindMessageByRequestId, StartQueuedDownloads, ProcessStatusMessage ...).",0x00c2b2b4,0x00c30fc8,0x00c2b2b4
 100106,data,ECBase::ECDynArray<DADM::OfferEntry*>::s_default,"Null pointer returned for an out-of-range index of DADM's offer-entry array in DADM::IsOfferKnown (0x004a5df0), ClearOfferEntries (0x004a7110) and AddRequestsForOfferEntries; the element type name is INFERRED from those functions' names.",0x00c2b2b8,0x00c30fcc,0x00c2b2b8
 100107,data,ECBase::ECDynArray<PRCDownloadingContent*>::s_default,"Null pointer returned for an out-of-range index of the downloading-content array in DADM::RemoveContentEntry (0x004a63d0), DADM::ProcessStatusMessage (0x004a7b80) and ContentManager; the SmartData iterator for ECBase::ECDynArray<PRCDownloadingContent*> also uses it.",0x00c2b2bc,0x00c30fa4,0x00c2b2bc
-100108,data,ECBase::ECDeque<unsigned int>::s_default,The unsigned int that ECDeque<unsigned int>::PopFront (0x004A64F0) returns for an empty deque; TaskDeque's is s_nullTask (0x00C2B59C). Class name INFERRED (2026-11-24),0x00c2b2c0,0x00c30fd0,0x00c2b2c0
+100108,data,ECBase::ECDeque<DADM::PacketBuffer *>::s_default,The default packet pointer for the empty branch of ID 3928. The load at GOG and Steam 0x004A64F9 targets 0x00C2B2C0. EA 0x0086A039 targets 0x00C30FD0. ECDeque is an inferred name.,0x00c2b2c0,0x00c30fd0,0x00c2b2c0
 100109,data,,,0x00c2b2d0,,0x00c2b2d0
 100110,data,,,0x00c2b2d8,,0x00c2b2d8
 100111,data,PRCContent::s_nextId,int counter: PRCContent::PRCContent (0x004a98e0) takes its value as the new content's id (passed to a virtual setter at +0x54 of the content's member) and increments it.,0x00c2b2e4,0x00c30ffc,0x00c2b2e4
@@ -100200,7 +100200,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 100199,data,Quaternion::UnitW::s_vector,Quaternion::UnitW returns this address at 0x004CC04F.,0x00c2beec,0x00c25524,0x00c2beec
 100200,data,Math::Vector4f::UnitW::s_guard2,Function-static guard word of Vector4f::UnitW,0x00c2befc,0x00c25534,0x00c2befc
 100201,data,ECResMan::RIMSource::s_infinity,"Dynamic-init float +infinity, passed as the float argument of a virtual call on the member at +0xd0 in RIMSource::Pump",0x00c2bf00,0x00c25538,0x00c2bf00
-100202,data,ECBase::ECDynArray<Resource>::s_default,"0x40-byte default Resource (copy-stride 64: sar 6 in the callers): constructed at startup by the dynamic initialiser 0x00acec80 (Resource constructor 0x004be890), atexit stub 0x00ad5800; returned by std::vector<Resource>::operator[] (0x004d0a90) and by the inlined bounds-checked reads in ECResMan::ErfSource::ReadDirectory (0x004d1040) when the index is out of range, which then write the entry's fields into it. The row's 0x48 is only the distance to the next row.",0x00c2bf08,0x00c25540,0x00c2bf08
+100202,data,ECBase::ECDynArray<Resource>::s_default,"0x40-byte default Resource (copy-stride 64: sar 6 in the callers): constructed at startup by the dynamic initialiser 0x00acec80 (Resource constructor 0x004be890), atexit stub 0x00ad5800; returned by ECBase::ECDynArray<Resource>::At (0x004d0a90) and by the inlined bounds-checked reads in ECResMan::ErfSource::ReadDirectory (0x004d1040) when the index is out of range, which then write the entry's fields into it. The row's 0x48 is only the distance to the next row.",0x00c2bf08,0x00c25540,0x00c2bf08
 100203,data,Messages::Message::s_instanceCount,,0x00c2bf4c,0x00c25584,0x00c2bf4c
 100204,data,CpuFeatures::Get::s_instance,"Function-static CpuFeatures object built on the first call of CpuFeatures::Get (0x004d2610) by the constructor 0x004d2600 (which calls 0x004d25e0), atexit stub 0x00ad5810; the function returns its address. Size at most 4 (the guard follows).",0x00c2bf50,0x00c25588,0x00c2bf50
 100205,data,CpuFeatures::Get::s_guard,"Guard word of CpuFeatures::Get's static: bit 0 tested at 0x004d2615, set at 0x004d261d.",0x00c2bf54,0x00c2558c,0x00c2bf54
@@ -100581,7 +100581,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 100580,data,g_randomState,"The state of the engine's own random generator (x * 0x343FD + 0x269EC3, MSVC rand's constants, not the CRT's), stepped by RandomUnitFloat, RandomBelow and RandomSignedUnitFloat (0x0053DEF6); the particle emitters' births and spawn volumes and the look-at's decisions share it",0x00c31994,0x00c2350c,0x00c31994
 100581,data,GraphicsStructures::ObjectNodeEmitter::s_infinity,"Float +infinity (0x7F800000): the startup initializer 0x00ACF710 copies the constant at 0x00C14FC8 here; ObjectNodeEmitter::SpawnSplat 0x005405e0 (0x00540c9a, 0x0054100d) and the emitter constructor 0x00541e00 (0x0054203d, with its negation) use it as a bounds seed. Role as the seed INFERRED.",0x00c31998,0x00c23510,0x00c31998
 100582,data,ECBase::ECDynArray<GraphicsStructures::Dependency*>::s_default,"Null pointer fallback for the Object dependency arrays (Object+0x1f8 dependencies per dev structs.csv): Object::ReleaseDependencies 0x0054dac0 (0x0054db0a) calls virtual +0x20 on the element; also AttachToObjectNode, TakeOverFrom, AttachToPhysicsScene, ObjectNodeEmitter::UpdateParentTransform.",0x00c3199c,0x00c2300c,0x00c3199c
-100583,data,,,0x00c319a0,0x00c1ab34,0x00c319a0
+100583,data,ECBase::ECDynArray<Physics::ShapeRef>::s_default,Four-byte null fallback shared by the actor shape arrays. CreateTriggerShapes uses it at 0x0082016B and 0x008201E2. The emitter binding and sprite and mesh update paths account for the other four references.,0x00c319a0,0x00c1ab34,0x00c319a0
 100584,data,,,0x00c319a4,0x00c22ffc,0x00c319a4
 100585,data,ECBase::ECDynArray<GraphicsStructures::ObjectNode*>::s_default,"Null pointer fallback for arrays of ObjectNode pointers (children, bone, physics, snap and use-point node lists): ObjectNode::GetChild 0x0055e100 (0x0055e127), FindNodeByName, ResetToRestPose, Object::GetUsePointNode and 24 other functions.",0x00c319a8,0x00c23004,0x00c319a8
 100586,data,ECBase::ECDynArray<Animation::ModelAnimationTree*>::s_default,"Null pointer fallback for Object+0x17c animationTrees (dev structs.csv): UpdateControllers 0x00547580 (0x005475b9) calls virtual +0x24 on the element; also PlayAnimationNode, HasAnimationNode, RemoveAnimationTree, BuildClipLists, TakeOverFrom.",0x00c319ac,0x00c23008,0x00c319ac
@@ -101159,7 +101159,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 101158,data,LoadScreenshotInfoMessage::GetName::s_name,"The function-static string (0x1c bytes, an ECString) GetName builds once from its literal and returns by address; an atexit destructor frees it",0x00c34044,0x00c1fb84,0x00c34044
 101159,data,LoadScreenshotInfoMessage::GetName::s_guard,Bit 0 guard of GetName's function-static string LoadScreenshotInfoMessage::GetName::s_name; the atexit destructor clears it,0x00c34060,0x00c1fba0,0x00c34060
 101160,data,GUI::GUICommunityFeatures::StaticClassInfo::s_guard,"Guard word (4 bytes, bit 0) of GUICommunityFeatures's class node: GetClassInfo 0x00624FA0 tests it at 0x00624FA5, the first call links the chain and stores the node's parent link; the 12 RegisterHandler_*Message functions and RegisterClass carry the same test [C].",0x00c34064,0x00c1fba4,0x00c34064
-101161,data,ECBase::ECDynArray<AchievementRecord*>::s_default,"A 4-byte null pointer in .bss that ECDynArray<AchievementRecord*>::At (0x00621ef0) returns the address of for an index past the end, and that GUICommunityFeatures::HandleMessage_RetrieveAchievementListMessage (0x00625270) uses at 0x006252ed, 0x0062530f and 0x00625334 in its inlined At; no immediate writer found, so it stays null.",0x00c34068,0x00c1fba8,0x00c34068
+101161,data,ECBase::ECDynArray<OnlineFeatures::Achievement*>::s_default,"Default pointer for ID 11950 at 0x00621F17. GUICommunityFeatures::HandleMessage_RetrieveAchievementListMessage reads the same pointer at 0x006252EE, 0x00625310 and 0x00625335.",0x00c34068,0x00c1fba8,0x00c34068
 101162,data,ECBase::ECDynArray<GUI::GUIScreenshotInfo*>::s_default,,0x00c3406c,0x00c1fbac,0x00c3406c
 101163,data,ECBase::ECDynArray<GUI::GUICommunityFeatures::tagFilterData*>::s_default,"A 4-byte null pointer in .bss that is the out-of-range slot of ECDynArray<tagFilterData*>::At as inlined in GUICommunityFeatures::ApplyFilter (0x00623880, at 0x006238d5) and in PointerArrayMemberIteratorImpl<ECDynArray<tagFilterData*>>::GetValue (0x00624c70, at 0x00624c92); no immediate writer found.",0x00c34070,0x00c1fbb0,0x00c34070
 101164,data,SmartData::IndexedPointerMemberLookup<ECBase::ECDynArray<GUI::GUIScreenshotInfo*>>::GetMemberName::s_name,"ECString function static (empty string) of GetMemberName, atexit stub 0x00ad6a70.",0x00c34074,0x00c1fbb4,0x00c34074
@@ -101701,7 +101701,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 101700,data,,,0x00c363e8,0x00c1f728,0x00c363e8
 101701,data,,,0x00c36420,0x00c1f760,0x00c36420
 101702,data,,,0x00c36458,0x00c1f798,0x00c36458
-101703,data,GameModeCharGen::HandleMessage_CharGenGoBackMessage::s_charGenScreenName,,0x00c36490,0x00c1f7d0,0x00c36490
+101703,data,GameModeCharGen::s_charGenScreenName,"Inferred class scope. The startup initializer at 0x00AD1FB0 constructs the CharGen movie name. Its only use outside initialization and teardown is the lookup in GameModeCharGen at 0x007192AA, also at 0x0060A40A in EA.",0x00c36490,0x00c1f7d0,0x00c36490
 101704,data,GUI::GUICredits::StaticClassInfo::s_guard,"Guard word of the function-static class info that GetClassInfo (and RegisterClass, which inlines it) fills at the first call.",0x00c364ac,0x00c1f9c8,0x00c364ac
 101705,data,ShowItemExamineMessage::GetType::s_guard,"Bit 0 guard of GetType's one-time write of ShowItemExamineMessage::s_classInfo.parent; the same bit is tested by InitType, RegisterHandler_ShowItemExamineMessage, which inline the same link.",0x00c364b0,0x00c1f9cc,0x00c364b0
 101706,data,ShowItemExamineMessage::GetName::s_name,"The function-static string (0x1c bytes, an ECString) GetName builds once from its literal and returns by address; an atexit destructor frees it",0x00c364b4,0x00c1f9d0,0x00c364b4
@@ -103353,10 +103353,10 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 103352,function,Core::ListQueue<EC::Cutscene::Actor*>::ListQueue,"VC8 calls at 0x007DE81C, 0x007E0FA0 in IDs 21002, 21037. The actor queue copy in ID 21037 and ID 21002 calls the list copy at ID 20883. GOG and Steam fold this with ID 20900. EA uses 0x006BEFD0 for this copy and 0x00452E80 for the unsigned queue.",0x007d7b80,0x006befd0,0x007d7b80
 103353,function,std::vector<?>::_Insert_n,,0x005d2520,0x006fc190,0x005d2520
 103354,function,std::vector<?>::push_back,,0x006f1340,0x006fc520,0x006f1340
-103355,function,WStringMap<?>::Insert,"The same GOG body as ID 33521 (0x00A5FEE0), which the linker folded there; EA keeps it apart (0x006ff4f0). Its name follows 33521's: see that row (2026-11-24)",0x00a5fee0,0x006ff4f0,0x00a5fee0
-103356,function,"std::map<std::wstring,?>::_Buynode",,0x00a5de10,0x00704540,0x00a5de10
-103357,function,"std::map<?,?>::_Insert",,0x00a5ec50,0x00705230,0x00a5ec50
-103358,function,"std::map<std::wstring,?>::insert",,0x00601130,0x00705a90,0x00601130
+103355,function,WStringMap<AnimBase::TreeClipCache*>::Insert,AnimBase.cpp references this specialization at GOG and Steam 0x00A61F2F and EA 0x0070856F. EA separates this body from ID 33521. GOG and Steam share the address.,0x00a5fee0,0x006ff4f0,0x00a5fee0
+103356,function,"std::_Tree<std::_Tmap_traits<ECBase::ECString,AnimBase::TreeClipCache*> >::_Buynode",AnimBase.cpp references this specialization at GOG and Steam 0x00A5ECDF and EA 0x007052BF. EA separates this body from ID 33481. GOG and Steam share the address.,0x00a5de10,0x00704540,0x00a5de10
+103357,function,"std::_Tree<std::_Tmap_traits<ECBase::ECString,AnimBase::TreeClipCache*> >::_Insert","AnimBase.cpp references this specialization at GOG and Steam 0x00601233, 0x00601296 and EA 0x00705B93, 0x00705BF6. EA separates this body from ID 33496. GOG and Steam share the address.",0x00a5ec50,0x00705230,0x00a5ec50
+103358,function,"std::_Tree<std::_Tmap_traits<ECBase::ECString,AnimBase::TreeClipCache*> >::insert",AnimBase.cpp references this specialization at GOG and Steam 0x00A5FF33 and EA 0x006FF543. EA separates this body from ID 11079. GOG and Steam share the address.,0x00601130,0x00705a90,0x00601130
 103359,function,std::list<?>::_Incsize,,0x0054a3f0,0x00712b50,0x0054a3f0
 103360,function,std::vector<?>::insert,,0x006f1160,0x0071d020,0x006f1160
 103361,function,ECBase::ECDynArray<CCWayPoint*>::FindOrAppend,GameModePartyPicker::GatherStageMarks calls at GOG and Steam 0x0076CE39 and EA 0x00684569. EA uses push_back at 0x006FC520 for the two folded pointer callers. The unsigned int array uses ID 18408.,0x0076b540,0x00720c80,0x0076b540

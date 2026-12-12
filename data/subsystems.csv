@@ -257,8 +257,8 @@ id,subsystem,class,how
 259,ThirdParty:STL,std,name
 260,Data,"SmartData::Attribute<ECBase::ECHashMap<unsigned int,SmartData::IAttribute*,ECBase::ECHashParams<unsigned int>>,SmartData::NamedMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>",name
 261,Data,"SmartData::Attribute<ECBase::ECHashMap<unsigned int,SmartData::IAttribute*,ECBase::ECHashParams<unsigned int>>,SmartData::NamedMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>",name
-262,unknown,,
-263,ThirdParty:STL,"std::list<std::pair<unsigned int,std::wstring>>",name
+262,Core,ECBase::ECList<ECFileAccess::DirectoryEntry>,name
+263,Core,ECBase::ECList<ECFileAccess::DirectoryEntry>,name
 264,ThirdParty:STL,std::vector<std::wstring>,name
 265,ThirdParty:STL,"std::num_put<wchar_t,std::ostreambuf_iterator<wchar_t,std::char_traits<wchar_t>>>",name
 266,ThirdParty:STL,,between
@@ -2456,8 +2456,8 @@ id,subsystem,class,how
 2475,ThirdParty:STL,std,name
 2476,ThirdParty:STL,std,name
 2477,ThirdParty:STL,std,name
-2478,Rendering,Renderer,name
-2479,Rendering,Renderer,name
+2478,World,Renderer::EclipseUmbraCommander,name
+2479,World,Renderer::EclipseUmbraCommander,name
 2480,ThirdParty:STL,std,name
 2481,ThirdParty:STL,std,name
 2482,ThirdParty:STL,std,name
@@ -2726,7 +2726,7 @@ id,subsystem,class,how
 2751,Core,ECBase::ECDynArray<?>,name
 2752,World,Renderer::EclipseUmbraScene,name
 2753,World,Renderer::EclipseUmbraScene,name
-2754,Rendering,Renderer,name
+2754,World,Renderer::EclipseUmbraScene,name
 2755,World,Renderer::EclipseUmbraScene,name
 2756,World,Renderer::EclipseUmbraScene,name
 2757,World,Renderer::EclipseUmbraScene,name
@@ -3208,7 +3208,7 @@ id,subsystem,class,how
 3237,Resources,Gff4::Block,name
 3238,Resources,Gff4::Block,name
 3239,Online,OnlineFeatures,name
-3240,ThirdParty:STL,std,name
+3240,ThirdParty:STL,stdext,name
 3241,ThirdParty:STL,std,name
 3242,ThirdParty:STL,std,name
 3243,ThirdParty:STL,stdext,name
@@ -3393,10 +3393,10 @@ id,subsystem,class,how
 3422,ThirdParty:STL,"std::map<int,std::wstring>",name
 3423,ThirdParty:STL,std::vector<OnlineRec84>,name
 3424,ThirdParty:STL,std::vector<OnlineRec84>,name
-3425,Resources,ECFileAccess::ImageTextInfo,name
+3425,Core,WStringMap<ECBase::ECString>,name
 3426,Online,Online::HttpRequest,name
-3427,Resources,ECFileAccess::ImageTextInfo,name
-3428,Resources,ECFileAccess::ImageTextInfo,name
+3427,Core,WStringMap<ECBase::ECString>,name
+3428,Core,WStringMap<ECBase::ECString>,name
 3429,ThirdParty:STL,"stdext::_Hash<stdext::_Hmap_traits<ECBase::ECString,ECBase::ECString>>",name
 3430,ThirdParty:STL,,string
 3431,ThirdParty:STL,"stdext::hash_map<?,GUI::SharedMapEntry>",name
@@ -3526,18 +3526,18 @@ id,subsystem,class,how
 3557,ThirdParty:STL,std::vector<unsigned int>,name
 3558,ThirdParty:STL,std::vector<OnlineRec84>,name
 3559,ThirdParty:STL,std::vector<OnlineFeatures::Achievement>,name
-3560,ThirdParty:STL,std::deque<unsigned int>,name
+3560,ThirdParty:STL,std::deque<DADM::PacketBuffer *>,name
 3561,ThirdParty:STL,std::deque<unsigned int>,name
 3562,ThirdParty:STL,"std::_Tree<std::map<unsigned int,std::wstring>>",name
 3563,ThirdParty:STL,"std::_Tree<std::map<unsigned int,std::wstring>>",owner
 3564,Core,ECBase::ECDynArray<unsigned int>,name
 3565,Core,ECBase::ECDynArray<OnlineRec84>,name
 3566,Core,ECBase::ECDynArray<OnlineFeatures::Achievement>,name
-3567,ThirdParty:STL,std::deque<unsigned int>,name
+3567,ThirdParty:STL,std::deque<DADM::PacketBuffer *>,name
 3568,ThirdParty:STL,std::deque<unsigned int>,owner
 3569,ThirdParty:STL,std::deque<unsigned int>,owner
-3570,ThirdParty:STL,std::deque<unsigned int>,name
-3571,ThirdParty:STL,std::deque<unsigned int>,name
+3570,ThirdParty:STL,std::deque<DADM::PacketBuffer *>,name
+3571,ThirdParty:STL,std::deque<DADM::PacketBuffer *>,name
 3572,ThirdParty:STL,std::deque<unsigned int>,owner
 3573,Online,Online::TextTable,name
 3574,Online,DADM,name
@@ -3889,9 +3889,9 @@ id,subsystem,class,how
 3923,Online,DADM,name
 3924,Online,DADM,name
 3925,Core,ECBase::ECDynArray<unsigned int>,name
-3926,ThirdParty:STL,std::deque<unsigned int>,name
+3926,ThirdParty:STL,std::deque<DADM::PacketBuffer *>,name
 3927,Online,DADM,name
-3928,Core,ECBase::ECDeque<unsigned int>,name
+3928,Core,ECBase::ECDeque<DADM::PacketBuffer *>,name
 3929,ThirdParty:STL,std::vector<std::wstring>,name
 3930,ThirdParty:STL,std::vector<int>,name
 3931,Core,ECBase::ECDynArray<DADM::MessageEntry*>,name
@@ -4812,8 +4812,8 @@ id,subsystem,class,how
 4852,Resources,ECResMan::ErfSource,name
 4853,Resources,ECResMan::ErfSource,name
 4854,Core,ECBase::ECDynArray<Resource>,name
-4855,Core,"ECBase::ECHashMap<?,?>",name
-4856,Core,"ECBase::ECHashMap<?,?>",name
+4855,Core,"ECBase::ECHashMap<ECBase::ECString*,Resource*>",name
+4856,Core,"ECBase::ECHashMap<ECBase::ECString*,Resource*>",name
 4857,Resources,ECResMan::ErfSource,name
 4858,ThirdParty:STL,std::vector<Resource>,name
 4859,Core,ECBase::ECDynArray<Resource>,name
@@ -8335,8 +8335,8 @@ id,subsystem,class,how
 8399,ThirdParty:STL,std,name
 8400,ThirdParty:STL,std,name
 8401,ThirdParty:STL,std,owner
-8402,Rendering,GraphicsStructures,name
-8403,Rendering,GraphicsStructures,name
+8402,Rendering,GraphicsStructures::ObjectNodeEmitterBlueprint,name
+8403,Rendering,GraphicsStructures::ObjectNodeEmitterBlueprint,name
 8404,Rendering,GraphicsStructures::ObjectNodeEmitterBlueprint,name
 8405,Rendering,GraphicsStructures::ObjectNodeEmitterBlueprint,name
 8406,ThirdParty:STL,stdext,name
@@ -9349,7 +9349,7 @@ id,subsystem,class,how
 9418,Rendering,GraphicsStructures::XMLToGff4Converter,name
 9419,Rendering,GraphicsStructures::XMLToGff4Converter,name
 9420,Rendering,GraphicsStructures::XMLToGff4Converter,name
-9421,Rendering,GraphicsStructures,name
+9421,Resources,Gff4::FlatFile,name
 9422,Rendering,GraphicsStructures::XMLToGff4Converter,name
 9423,Rendering,GraphicsStructures::XMLToGff4Converter,name
 9424,Rendering,GraphicsStructures::XMLToGff4Converter,name
@@ -11588,32 +11588,32 @@ id,subsystem,class,how
 11660,Rendering,Stub,callers
 11661,Rendering,Stub,between
 11662,Rendering,Stub,callers
-11663,Rendering,Stub,callers
+11663,Rendering,LodEntry,name
 11664,Rendering,Stub,callers
 11665,Rendering,LodManager,name
 11666,Rendering,LodManager,name
 11667,ThirdParty:STL,std,name
 11668,Rendering,LodManager,name
 11669,Rendering,LodManager,name
-11670,ThirdParty:STL,std::_Tree<LodMapTraits>,name
+11670,ThirdParty:STL,"std::_Tree<std::_Tmap_traits<unsigned int,LodEntry> >",name
 11671,ThirdParty:STL,std,name
 11672,ThirdParty:STL,std,name
 11673,Rendering,LodManager,name
-11674,ThirdParty:STL,std::_Tree<LodMapTraits>,name
-11675,ThirdParty:STL,std::_Tree<LodMapTraits>,name
+11674,ThirdParty:STL,"std::_Tree<std::_Tmap_traits<unsigned int,LodEntry> >",name
+11675,ThirdParty:STL,"std::_Tree<std::_Tmap_traits<unsigned int,LodEntry> >",name
 11676,ThirdParty:STL,std,name
 11677,ThirdParty:STL,std,name
-11678,ThirdParty:STL,std::_Tree<LodMapTraits>,name
+11678,ThirdParty:STL,"std::_Tree<std::_Tmap_traits<unsigned int,LodEntry> >",name
 11679,ThirdParty:STL,std,name
 11680,ThirdParty:STL,std,name
 11681,Core,"Map<unsigned int,LodEntry>",name
 11682,ThirdParty:STL,std,name
 11683,Core,"ECBase::ECDynArray<std::pair<unsigned int,float>>",name
-11684,ThirdParty:STL,"std::map<?,?>",name
-11685,ThirdParty:STL,"std::map<?,?>",name
-11686,ThirdParty:STL,"std::map<?,?>",name
-11687,ThirdParty:STL,std::_Tree<?>,name
-11688,ThirdParty:STL,std::_Tree<LodMapTraits>,name
+11684,ThirdParty:STL,"std::_Tree<std::_Tmap_traits<unsigned int,LodEntry> >",name
+11685,ThirdParty:STL,"std::_Tree<std::_Tmap_traits<unsigned int,LodEntry> >",name
+11686,ThirdParty:STL,"std::_Tree<std::_Tmap_traits<unsigned int,LodEntry> >",name
+11687,ThirdParty:STL,"std::_Tree<std::_Tmap_traits<unsigned int,LodEntry> >",name
+11688,ThirdParty:STL,"std::_Tree<std::_Tmap_traits<unsigned int,LodEntry> >",name
 11689,Rendering,LodBand,name
 11690,Rendering,LodBand,name
 11691,Rendering,LodManager,name
@@ -11875,11 +11875,11 @@ id,subsystem,class,how
 11947,Messaging,LoadScreenshotInfoMessage,name
 11948,GUI,GUI::GUICommunityFeatures,name
 11949,Data,"SmartData::Attribute<int,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>",name
-11950,Core,ECBase::ECDynArray<AchievementRecord*>,name
+11950,Core,ECBase::ECDynArray<OnlineFeatures::Achievement*>,name
 11951,Data,"SmartData::Attribute<GUI::GUICommunityFeatures::GUIAchievementInfo*,SmartData::PointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>",name
 11952,Data,"SmartData::Attribute<GUI::GUICommunityFeatures::GUIAchievementInfo*,SmartData::PointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>",name
 11953,Data,"SmartData::Attribute<GUI::GUICommunityFeatures::GUIAchievementInfo*,SmartData::PointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>",name
-11954,Core,ECBase::ECDynArray<GUIScreenshotInfo*>,name
+11954,Core,ECBase::ECDynArray<GUI::GUIScreenshotInfo*>,name
 11955,Data,"SmartData::Attribute<GUI::GUICommunityFeatures::GUIAchievementInfo*,SmartData::PointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>",name
 11956,GUI,GUI::GUICommunityFeatures,name
 11957,GUI,GUI::GUICommunityFeatures,name
@@ -11934,7 +11934,7 @@ id,subsystem,class,how
 12006,Data,"SmartData::Attribute<ECBase::ECDynArray<GUI::GUICommunityFeatures::tagFilterData*>,SmartData::IndexedPointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>",name
 12007,Data,SmartData::PointerArrayMemberIteratorImpl<ECBase::ECDynArray<GUI::GUICommunityFeatures::tagFilterData*>>,name
 12008,Data,"SmartData::Attribute<ECBase::ECDynArray<GUI::GUICommunityFeatures::tagFilterData*>,SmartData::IndexedPointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>",name
-12009,GUI,ScreenshotFileList,pointer
+12009,Core,ECBase::ECList<ECFileAccess::DirectoryEntry>,name
 12010,Data,"SmartData::Attribute<ECBase::ECDynArray<GUI::GUIScreenshotInfo*>,SmartData::IndexedPointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>",name
 12011,Data,"SmartData::Attribute<ECBase::ECDynArray<GUI::GUICommunityFeatures::tagFilterData*>,SmartData::IndexedPointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>",name
 12012,GUI,GUI::GUICommunityFeatures,name
@@ -12311,7 +12311,7 @@ id,subsystem,class,how
 12383,ThirdParty:STL,"std::vector<SmartData::Attribute<bool,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>",owner
 12384,Data,"SmartData::Attribute<ECBase::ECDynArray<SmartData::Attribute<bool,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>,SmartData::IndexedMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>",name
 12385,Data,"SmartData::Attribute<ECBase::ECDynArray<SmartData::Attribute<bool,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>,SmartData::IndexedMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>",name
-12386,Data,"SmartData::Attribute<bool,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>",name
+12386,Data,SmartData,name
 12387,Data,"SmartData::IndexedMemberLookup<ECBase::ECDynArray<SmartData::Attribute<bool,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>>",name
 12388,Data,"SmartData::Attribute<ECBase::ECDynArray<SmartData::Attribute<bool,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>,SmartData::IndexedMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>",name
 12389,Data,"SmartData::Attribute<ECBase::ECDynArray<SmartData::Attribute<bool,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>,SmartData::IndexedMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>",name
@@ -12335,7 +12335,7 @@ id,subsystem,class,how
 12407,Game,CCParty,name
 12408,Game,CCParty,name
 12409,Game,CCParty,name
-12410,Core,ECBase::ECDynArray<unsigned int>,name
+12410,Data,SmartData,name
 12411,ThirdParty:STL,"std::map<unsigned int,PartyStoredItem>",name
 12412,ThirdParty:STL,"stdext::_Hash<stdext::_Hmap_traits<unsigned int,FollowerInfo>>",name
 12413,Core,ECBase::ECDynArray<CCCreature*>,name
@@ -12362,7 +12362,7 @@ id,subsystem,class,how
 12434,Game,CCParty,name
 12435,Game,CCParty,name
 12436,ThirdParty:STL,"std::map<unsigned int,PartyStoredItem>",name
-12437,Core,"ECBase::ECDynArray<SmartData::Attribute<bool,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>",name
+12437,Data,SmartData,name
 12438,ThirdParty:STL,"stdext::hash_map<unsigned int,FollowerInfo>",name
 12439,Data,"SmartData::Attribute<ECBase::ECDynArray<CCCreature*>,SmartData::IndexedPointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>",name
 12440,Data,"SmartData::Attribute<ECBase::ECDynArray<SmartData::Attribute<bool,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>,SmartData::IndexedMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>",name
@@ -12499,7 +12499,7 @@ id,subsystem,class,how
 12572,GameModes,GameModeController,name
 12573,GameModes,GameModeController,name
 12574,GameModes,GameModeController,name
-12575,GameModes,GameModeCharGen,name
+12575,GameModes,GameModeController,name
 12576,GameModes,GameModeController,name
 12577,GameModes,GameModeController,name
 12578,GameModes,GameModeController,name
@@ -15860,7 +15860,7 @@ id,subsystem,class,how
 15941,World,WorldMap,name
 15942,World,WorldMap,name
 15943,World,WorldMap,name
-15944,World,WorldMap,name
+15944,Messaging,MessageRegistry,name
 15945,World,WorldMap,name
 15946,World,WorldMap,name
 15947,World,WorldMap,name
@@ -15871,10 +15871,10 @@ id,subsystem,class,how
 15952,World,WorldMap,name
 15953,World,WorldMap,name
 15954,World,WorldMap,name
-15955,World,WorldMap,name
+15955,Messaging,MessageRegistry,name
 15956,World,WorldMap,name
 15957,World,WorldMap,name
-15958,World,WorldMap,name
+15958,Messaging,MessageRegistry,name
 15959,World,WorldMap,name
 15960,World,WorldMap,name
 15961,World,WorldMap,name
@@ -16704,7 +16704,7 @@ id,subsystem,class,how
 16790,Data,Stub,between
 16791,Data,"SmartData::Attribute<ECBase::ECDynArray<GUI::Recipe*>,SmartData::IndexedPointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>",name
 16792,Data,Stub,between
-16793,Data,SmartData::IndexedPointerMemberLookup,name
+16793,Data,"SmartData::Attribute<ECBase::ECDynArray<GUI::Recipe*>,SmartData::IndexedPointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>",name
 16794,Data,SmartData::IndexedPointerMemberLookup<ECBase::ECDynArray<GUI::Recipe*>>,name
 16795,Data,"SmartData::Attribute<ECBase::ECDynArray<GUI::Recipe*>,SmartData::IndexedPointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>",name
 16796,Data,"SmartData::Attribute<ECBase::ECDynArray<GUI::Recipe*>,SmartData::IndexedPointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>",name
@@ -17179,7 +17179,7 @@ id,subsystem,class,how
 17265,GUI,GUI::GUIConversation,name
 17266,GUI,GUI::GUIConversation,name
 17267,GUI,GUI::GUIConversation,name
-17268,GUI,GUI::GUIScene,name
+17268,GUI,GUI::GUICharGenBase,name
 17269,GUI,GUI::GUILevelUp,name
 17270,GUI,GUI::GUILevelUp,name
 17271,GUI,GUI::GUILevelUp,name
@@ -20095,7 +20095,7 @@ id,subsystem,class,how
 20189,GUI,GUI::GUIPaperdoll::CharData,name
 20190,GUI,GUI::GUIPaperdoll,name
 20191,ThirdParty:STL,"std::map<?,?>",name
-20192,Core,ECBase::ECDynArray<unk_ptr>,name
+20192,Core,ECBase::ECDynArray<Multithreading::Thread*>,name
 20193,Core,ECBase::ECDynArray<GUI::HeadPreset::MaterialValue>,name
 20194,Core,ECBase::ECDynArray<GUI::HeadPreset::MaterialVector>,name
 20195,Core,ECBase::ECDynArray<GUI::HeadPreset::Texture>,name
@@ -21779,7 +21779,7 @@ id,subsystem,class,how
 21879,ThirdParty:STL,"std::map<ECBase::ECString,Multithreading::SynchSafePointer<Animation::AnimationTree>>",name
 21880,Animation,Animation::AnimationManager,name
 21881,Animation,Animation::AnimationManager,name
-21882,Rendering,Graphics::ISceneSubManager,name
+21882,Animation,Animation::AnimSceneManagerDefault,name
 21883,Animation,Animation::AnimSceneManagerDefault,name
 21884,Animation,Animation::AnimSceneManagerDefault,name
 21885,Animation,Animation::AnimSceneManagerDefault,name
@@ -21886,11 +21886,11 @@ id,subsystem,class,how
 21986,Core,ECBase::ECDynArray<Animation::ModelAnimationTree::Entry>,name
 21987,Core,ECBase::ECDynArray<Animation::ClipContribution>,name
 21988,ThirdParty:STL,std::vector<Animation::ModelAnimationTree::Entry>,name
-21989,ThirdParty:STL,std::vector<Animation::ModelAnimationTree::Entry>,name
+21989,Core,ECBase::ECDynArray<Animation::ModelAnimationTree::Entry>,name
 21990,Animation,Animation::ModelAnimationTree,name
-21991,ThirdParty:STL,std::vector<Animation::BlendTreeNode>,name
+21991,ThirdParty:STL,std::vector<Animation::BlendNode>,name
 21992,Animation,Animation::ModelAnimationTree,name
-21993,ThirdParty:STL,std::vector<Animation::BlendTreeNode>,name
+21993,ThirdParty:STL,std::vector<Animation::BlendNode>,name
 21994,Animation,Animation::ModelAnimationTree,name
 21995,Animation,Animation::ModelAnimationTree,name
 21996,Animation,Animation::ModelAnimationTree,name
@@ -21934,7 +21934,7 @@ id,subsystem,class,how
 22034,Animation,Animation::AnimationTreeBuilder::NodeVector,name
 22035,ThirdParty:STL,std,name
 22036,ThirdParty:STL,std,name
-22037,ThirdParty:STL,std,name
+22037,ThirdParty:STL,stdext,name
 22038,ThirdParty:STL,std,name
 22039,ThirdParty:STL,std,owner
 22040,Animation,Animation::AnimationTreeBuilder,name
@@ -21944,12 +21944,12 @@ id,subsystem,class,how
 22044,ThirdParty:STL,std,name
 22045,Animation,Animation::AnimationTreeBuilder::NodeVector,name
 22046,ThirdParty:STL,std::vector<Animation::AnimationTreeBuilder::Node>,name
-22047,ThirdParty:STL,std,name
+22047,ThirdParty:STL,std::vector<Animation::AnimationTreeBuilder::Node>,name
 22048,Core,"ECBase::ECHashMap<unsigned int,?>",name
 22049,Animation,Animation::AnimationTreeBuilder,name
 22050,ThirdParty:STL,std::vector<Animation::AnimationTreeBuilder::Node>,name
-22051,ThirdParty:STL,std,name
-22052,ThirdParty:STL,std::vector<Animation::AnimationTreeBuilder::Node>,name
+22051,ThirdParty:STL,std::vector<Animation::AnimationTreeBuilder::Node>,name
+22052,Core,ECBase::ECDynArray<Animation::AnimationTreeBuilder::Node>,name
 22053,ThirdParty:STL,,string
 22054,ThirdParty:STL,,owner
 22055,ThirdParty:STL,,owner
@@ -22097,8 +22097,8 @@ id,subsystem,class,how
 22197,Physics,Physics,name
 22198,Physics,Physics,name
 22199,Physics,Physics,name
-22200,Physics,Physics,name
-22201,Physics,Physics,name
+22200,Physics,Physics::ShapeRef,name
+22201,Physics,Physics::ShapeRef,name
 22202,Physics,Physics::MaterialPrototype,name
 22203,Physics,Physics::MaterialPrototype,name
 22204,Physics,Physics::PhysicsActor,name
@@ -22134,11 +22134,11 @@ id,subsystem,class,how
 22235,Physics,Physics::PhysicsActor,name
 22236,Physics,Physics::PhysicsActor,name
 22237,Physics,Physics::PhysicsActor,name
-22238,Physics,Physics::PhysicsActor,name
+22238,Core,ECBase::ECDynArray<NxShapeDesc*>,name
 22239,Physics,Physics::PhysicsActor,name
 22240,ThirdParty:STL,std::vector<?>,name
-22241,Core,ECBase::ECDynArray<NxShape*>,name
-22242,ThirdParty:STL,std::vector<NxShape*>,name
+22241,Core,ECBase::ECDynArray<Physics::ShapeRef>,name
+22242,ThirdParty:STL,std::vector<Physics::ShapeRef>,name
 22243,Core,ECBase::ECDynArray<?*>,name
 22244,Physics,Physics::PhysicsActor,name
 22245,Physics,Physics::PhysicsActor,name
@@ -30145,7 +30145,7 @@ id,subsystem,class,how
 30365,ThirdParty:Scaleform,GASLoadVarsProto,name
 30366,ThirdParty:Scaleform,,range
 30367,ThirdParty:Scaleform,,range
-30368,Rendering,Graphics::ISceneSubManager,name
+30368,ThirdParty:Scaleform,GASLoadVarsProto::ToString::MemberVisitor,name
 30369,ThirdParty:Scaleform,GASLoadVarsProto::ToString::MemberVisitor,name
 30370,ThirdParty:Scaleform,,range
 30371,ThirdParty:Scaleform,GASLoadVarsLoaderCtorFunction,name
@@ -33233,7 +33233,7 @@ id,subsystem,class,how
 33471,Animation,AnimBase,name
 33472,Animation,AnimBase,name
 33473,Animation,AnimBase,name
-33474,ThirdParty:STL,std::_Tree_const_iterator<?>,name
+33474,ThirdParty:STL,"std::_Tree<std::_Tmap_traits<int,AnimClip*> >::const_iterator",name
 33475,Animation,AnimBase,name
 33476,Animation,AnimBase,name
 33477,Animation,AnimBase,name
@@ -33254,7 +33254,7 @@ id,subsystem,class,how
 33492,Animation,AnimBase,name
 33493,Animation,AnimBase,name
 33494,Core,WStringMap<?>,name
-33495,ThirdParty:STL,"std::map<?,?>",name
+33495,ThirdParty:STL,"std::_Tree<std::_Tmap_traits<int,AnimClip*> >",name
 33496,ThirdParty:STL,"std::map<?,?>",name
 33497,Animation,AnimBase,name
 33498,Animation,AnimBase,name
@@ -33269,7 +33269,7 @@ id,subsystem,class,how
 33507,Animation,AnimBase,name
 33508,Animation,AnimBase,name
 33509,Animation,AnimBase,name
-33510,ThirdParty:STL,"std::map<?,?>",name
+33510,ThirdParty:STL,"std::_Tree<std::_Tmap_traits<int,AnimClip*> >",name
 33511,ThirdParty:STL,,string
 33512,ThirdParty:STL,std::vector<Math::VectorUA4f>,name
 33513,ThirdParty:STL,std::vector<?>,owner
@@ -33281,7 +33281,7 @@ id,subsystem,class,how
 33519,Animation,AnimBase,name
 33520,Animation,AnimBase,name
 33521,Core,WStringMap<?>,name
-33522,ThirdParty:STL,"std::map<std::wstring,unsigned int>",name
+33522,ThirdParty:STL,"std::_Tree<std::_Tmap_traits<ECBase::ECString,AnimBase::TreeRecord*> >",name
 33523,Core,ECBase::ECDynArray<Math::VectorUA4f>,name
 33524,Animation,AnimBase,name
 33525,Animation,AnimBase,name
@@ -33548,8 +33548,8 @@ id,subsystem,class,how
 33790,Animation,MovementAnimController,name
 33791,Animation,MovementAnimController,name
 33792,Animation,MovementAnimController,name
-33793,ThirdParty:STL,std,name
-33794,ThirdParty:STL,std,name
+33793,ThirdParty:STL,stdext,name
+33794,ThirdParty:STL,stdext,name
 33795,Animation,MovementAnimController,name
 33796,Animation,MovementAnimController,name
 33797,Animation,MovementAnimController,name
@@ -33565,7 +33565,7 @@ id,subsystem,class,how
 33807,ThirdParty:STL,,string
 33808,ThirdParty:STL,,owner
 33809,ThirdParty:STL,,owner
-33810,ThirdParty:STL,std::vector<std::wstring>,name
+33810,ThirdParty:STL,std::vector<ECBase::ECString>,name
 33811,ThirdParty:STL,std::vector<?>,name
 33812,ThirdParty:STL,std::vector<std::wstring>,name
 33813,ThirdParty:STL,std::vector<?>,name
@@ -33578,15 +33578,15 @@ id,subsystem,class,how
 33820,ThirdParty:STL,std,owner
 33821,Animation,AnimModelLod,name
 33822,Animation,AnimModelLod,name
-33823,ThirdParty:STL,std::vector<Multithreading::SynchSafePointer<?>>,name
-33824,ThirdParty:STL,std::vector<Multithreading::SynchSafePointer<?>>,name
-33825,ThirdParty:STL,std::vector<?>,name
+33823,ThirdParty:STL,std::vector<Multithreading::SynchSafePointer<Graphics::MaterialObject> >,name
+33824,ThirdParty:STL,std::vector<Multithreading::SynchSafePointer<Graphics::MaterialObject> >,name
+33825,ThirdParty:STL,std::vector<Multithreading::SynchSafePointer<Graphics::MaterialObject> >,name
 33826,ThirdParty:STL,std::vector<?>,owner
 33827,ThirdParty:STL,std::vector<?>,owner
-33828,ThirdParty:STL,std::vector<Multithreading::SynchSafePointer<?>>,name
-33829,ThirdParty:STL,std::vector<Multithreading::SynchSafePointer<?>>,name
-33830,ThirdParty:STL,std::vector<Multithreading::SynchSafePointer<?>>,name
-33831,Core,ECBase::ECDynArray<Multithreading::SynchSafePointer<?>>,name
+33828,ThirdParty:STL,std::vector<Multithreading::SynchSafePointer<Graphics::MaterialObject> >,name
+33829,ThirdParty:STL,std::vector<Multithreading::SynchSafePointer<Graphics::MaterialObject> >,name
+33830,ThirdParty:STL,std::vector<Multithreading::SynchSafePointer<Graphics::MaterialObject> >,name
+33831,Core,ECBase::ECDynArray<Multithreading::SynchSafePointer<Graphics::MaterialObject> >,name
 33832,Animation,AnimModelLod::Entry,name
 33833,Animation,AnimModelLod::Entry,name
 33834,Animation,AnimModelLod,name
@@ -59665,10 +59665,10 @@ id,subsystem,class,how
 103352,Core,Core::ListQueue<unsigned int>,name
 103353,ThirdParty:STL,std::vector<?>,name
 103354,ThirdParty:STL,std::vector<?*>,name
-103355,Core,WStringMap<?>,name
-103356,ThirdParty:STL,"std::map<std::wstring,?>",name
-103357,ThirdParty:STL,"std::map<?,?>",name
-103358,ThirdParty:STL,"std::map<std::wstring,?>",name
+103355,Core,WStringMap<AnimBase::TreeClipCache*>,name
+103356,ThirdParty:STL,"std::_Tree<std::_Tmap_traits<ECBase::ECString,AnimBase::TreeClipCache*> >",name
+103357,ThirdParty:STL,"std::_Tree<std::_Tmap_traits<ECBase::ECString,AnimBase::TreeClipCache*> >",name
+103358,ThirdParty:STL,"std::_Tree<std::_Tmap_traits<ECBase::ECString,AnimBase::TreeClipCache*> >",name
 103359,ThirdParty:STL,std::list<?>,name
 103360,ThirdParty:STL,std::vector<?*>,name
 103361,Core,ECBase::ECDynArray<CCWayPoint*>,name
