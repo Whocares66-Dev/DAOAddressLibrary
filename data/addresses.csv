@@ -962,7 +962,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 961,function,,,0x00420e20,0x004210a0,0x00420e20
 962,function,,,0x00420e70,0x004210f0,0x00420e70
 963,function,ErrorQueue::AddNewErrorCase,,0x00420f30,0x004211b0,0x00420f30
-964,function,,,0x00420ff0,0x00421270,0x00420ff0
+964,function,ErrorQueue::AddNewErrorCase,"Status overload. GOG checks the ten-entry limit and uses stride 0x4C. Stores the code at queue +4, the six-word member callback at +0x1C and its context at +8. Returns bool and pops 0x20 bytes. Called by SendWithCallback at 0x00430703, QueueMemberError at 0x00438461 and AchievementAward at 0x0043F8D6 and 0x0043F96A. VC8 matches all 111 bytes.",0x00420ff0,0x00421270,0x00420ff0
 965,function,,,0x00421060,0x004212e0,0x00421060
 966,function,,,0x00421070,0x004212f0,0x00421070
 967,function,,,0x004210e0,0x00421360,0x004210e0
@@ -5059,7 +5059,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 5058,function,BinkVideo::UnlockPlaneTextures,,0x004d6bd0,0x00a67bc0,0x004d6bd0
 5059,function,BinkVideo::DrawFrame,,0x004d6c50,0x00a67c40,0x004d6c50
 5060,function,Multithreading::SynchSafePointerListBase::RemoveHolder,,0x004d7220,0x007e4be0,0x004d7220
-5061,function,Multithreading::SynchSafePointer<?>::Release,"Unregisters this safe pointer (target +0, weak byte +4) from the list in the target's virtual base at +0x30 and nulls it; reached from MaterialPass, BinkVideo and others, so the template is folded.",0x004d7310,0x007e4dc0,0x004d7310
+5061,function,Multithreading::SynchSafePointer<?>::~SynchSafePointer,Folded shader holder destructor. BinkVideo destroys the two pixel shader temporaries at 0x004D7720 and 0x004D7761 and the vertex shader temporary at 0x004D77A2 after assignment. The Scaleform record destructor at 0x00A216B0 jumps here. Removes the holder through the vbptr at +0x30 and clears the pointer.,0x004d7310,0x007e4dc0,0x004d7310
 5062,function,std::vector<D3DDriver::D3DStateChange>::resize,,0x004d7340,0x008b0c30,0x004d7340
 5063,function,Multithreading::SynchSafePointerListBase::AddHolder,,0x004d7360,0x007e5300,0x004d7360
 5064,function,Multithreading::SynchSafePointer<?>::SynchSafePointer,Constructs a strong safe pointer (weak byte 0) from an object pointer and registers it in the target's list at its virtual base +0x30.,0x004d7420,0x007e63a0,0x004d7420
@@ -5924,7 +5924,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 5923,function,Graphics::MaterialState::ParseSamplerStateValue,,0x004f9f10,0x007f8850,0x004f9f10
 5924,function,std::vector<Graphics::MaterialStateEntry>::size,,0x004fa060,0x006b4b90,0x004fa060
 5925,function,std::allocator<Graphics::MaterialStateEntry>::allocate,,0x004fa080,0x007f89a0,0x004fa080
-5926,function,Multithreading::SynchSafePointer<?>::MakeWeak,"Sets the pointer's weak flag (+4) and releases the strong count on the target's list, finding the list base through the vbtable; same body as SynchSafePointer<Graphics::MaterialShader>::MakeWeak (0x004FD430) but with a virtual base.",0x004fa0e0,0x004b2a10,0x004fa0e0
+5926,function,Multithreading::SynchSafePointer<?>::MakeWeak,Sets the weak byte at +4 and releases the strong count through the target vbptr at +4. The shader version at 0x004FD430 reaches the same 0x004D7AE0 through +0x30.,0x004fa0e0,0x004b2a10,0x004fa0e0
 5927,function,Graphics::MaterialState::GetMemoryFootprint,,0x004fa100,0x007f8a00,0x004fa100
 5928,function,ECBase::ECDynArray<Multithreading::SynchSafePointer<?>*>::Back,"The last element's address, or 0x00C309B0 (this instantiation's s_default) when empty; begin +4, end +8, so ecx is the array. Each SynchSafePointerList<T> calls it on its base's holders (+4) and clears the holder it gets with SynchSafePointer's operator=(T*) 0x00458420 and 0 (0x004FA819), so the elements are SynchSafePointer pointers. It was named ECDynArray<void*>::Back, but ECDynArray<void*>'s default is 0x00C2C10C (2026-11-24)",0x004fa180,0x004b6900,0x004fa180
 5929,function,Multithreading::SynchSafePointerListBase::~SynchSafePointerListBase,,0x004fa1e0,0x004b6960,0x004fa1e0
@@ -6024,12 +6024,12 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 6023,function,Graphics::MaterialVertexShader::MaterialVertexShader,,0x004fd340,0x007fac20,0x004fd340
 6024,function,Graphics::MaterialVertexShader::`scalar deleting destructor',,0x004fd3f0,0x007facd0,0x004fd3f0
 6025,function,Graphics::SetForceSimplePixelShader,,0x004fd420,0x007eb2e0,0x004fd420
-6026,function,Multithreading::SynchSafePointer<Graphics::MaterialShader>::MakeWeak,,0x004fd430,0x007eb2f0,0x004fd430
-6027,function,Multithreading::SynchSafePointer<Graphics::MaterialShader>::MakeStrong,,0x004fd450,0x007eb310,0x004fd450
+6026,function,Multithreading::SynchSafePointer<Graphics::MaterialVertexShader>::MakeWeak,Folded with MaterialPixelShader. Tests and sets the weak byte at +4 and releases the strong count via the target vbptr at +0x30. AddVertexShader and AddPixelShader call it at 0x004FE16C and 0x004FE20C.,0x004fd430,0x007eb2f0,0x004fd430
+6027,function,Multithreading::SynchSafePointer<Graphics::MaterialVertexShader>::MakeStrong,Folded with MaterialPixelShader. Calls at 0x004FE7AF and 0x004FE8C0. Clears the weak byte at +4 and jumps to 0x004D7BA0 through the target vbptr at +0x30.,0x004fd450,0x007eb310,0x004fd450
 6028,function,Graphics::MaterialShaderManager::GetMemoryFootprint,,0x004fd470,0x007eb330,0x004fd470
 6029,function,std::vector<Multithreading::SynchSafePointer<Graphics::MaterialShader>>::_Destroy,,0x004fd590,0x007eb450,0x004fd590
 6030,function,std::vector<Multithreading::SynchSafePointer<Graphics::MaterialShader>>::_Tidy,,0x004fd5c0,0x007eb480,0x004fd5c0
-6031,function,Multithreading::SynchSafePointer<Graphics::MaterialShader>::CopyFrom,,0x004fd610,0x007eb4d0,0x004fd610
+6031,function,Multithreading::SynchSafePointer<Graphics::MaterialVertexShader>::CopyFrom,Folded with MaterialPixelShader. Calls at 0x004FE359 and 0x004FE506. Copies the pointer and weak byte then registers the holder at 0x004FD635 through the target vbptr at +0x30.,0x004fd610,0x007eb4d0,0x004fd610
 6032,function,std::vector<Multithreading::SynchSafePointer<Graphics::MaterialShader>>::_Tidy,"No code of its own: one jmp to the function of the same name at 0x004FD5C0 (ID 6030), whose callers pass their arguments the same way. Whether the source has it as a function of its own is not known: many such forwarders are (2026-12-02) (decomp-agent, 2026-11-20)",0x004fd640,0x007eb500,0x004fd640
 6033,function,Graphics::MaterialShaderManager::~MaterialShaderManager,,0x004fd650,0x007eb510,0x004fd650
 6034,function,std::fill<Multithreading::SynchSafePointer<Graphics::MaterialShader>>,,0x004fd6c0,0x007eb580,0x004fd6c0
@@ -8767,7 +8767,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 8766,function,std::_Tree<?>::_Min,,0x00572720,0x00752bc0,0x00572720
 8767,function,std::_Tree<?>::_Rrotate,,0x00572740,0x00752be0,0x00572740
 8768,function,std::_Tree_const_iterator<?>::_Inc,,0x005727a0,0x00752c40,0x005727a0
-8769,function,Multithreading::SynchSafePointer<?>::MakeStrong,"SynchSafePointer<Graphics::MaterialShader>::MakeStrong'""'""'s body (0x004FD450), 9 of 11 instructions, the other two the virtual base reached through +4 where that reaches it through +0xC: the same member for another vbase family. It was named SynchSafePointer<?>::CommitReference (decomp-agent, read 2026-11-24)",0x00572810,0x004b2a30,0x00572810
+8769,function,Multithreading::SynchSafePointer<?>::MakeStrong,The +4 vbptr family of MakeStrong. The shader version at 0x004FD450 uses +0x30. Both clear the weak byte and jump to 0x004D7BA0.,0x00572810,0x004b2a30,0x00572810
 8770,function,GraphicsStructures::Array<Math::Vector4f>::PushBack,,0x00572830,0x007006b0,0x00572830
 8771,function,ECBase::ECDynArray<Math::Vector4f>::At,,0x005728b0,0x007004a0,0x005728b0
 8772,function,GraphicsStructures::Array<Math::Point4f>::operator=,,0x005728c0,0x0046fbe0,0x005728c0
@@ -32187,10 +32187,10 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 32186,function,Renderer::ScaleformRenderer::PushBlendMode,,0x00a215e0,0x00895120,0x00a215e0
 32187,function,Renderer::ScaleformRenderer::PopBlendMode,,0x00a21630,0x00895170,0x00a21630
 32188,function,GArrayDataBase<?>::Clear,"No code of its own: one jmp to the function of the same name at 0x009738F0 (ID 29006), whose callers pass their arguments the same way. Whether the source has it as a function of its own is not known: many such forwarders are (2026-12-02) (decomp-agent, 2026-11-20)",0x00a216a0,0x008951e0,0x00a216a0
-32189,function,Renderer::ScaleformRenderer::ShaderRecord::~ShaderRecord,,0x00a216b0,0x008951f0,0x00a216b0
+32189,function,Renderer::ScaleformRenderer::ShaderRecord::~ShaderRecord,Folded for pixel and vertex shader records. ScaleformRenderer passes this destructor to the array constructors at 0x00A21D67 and 0x00A21D83. Tail jump to the shader holder destructor at 0x004D7310.,0x00a216b0,0x008951f0,0x00a216b0
 32190,function,Renderer::ScaleformRenderer::~ScaleformRenderer,,0x00a216c0,0x00895200,0x00a216c0
 32191,function,Renderer::ScaleformRenderer::`scalar deleting destructor',,0x00a217d0,0x00895310,0x00a217d0
-32192,function,Renderer::ScaleformRenderer::ShaderRecord::ShaderRecord,,0x00a217f0,0x00895330,0x00a217f0
+32192,function,Renderer::ScaleformRenderer::ShaderRecord::ShaderRecord,Folded for pixel and vertex shader records. At 0x00A21D6C and 0x00A21D88 ScaleformRenderer passes it for seven 0x1C-byte entries and five 0x20-byte entries. Initializes the holder with null through 0x004D7420.,0x00a217f0,0x00895330,0x00a217f0
 32193,function,Renderer::ScaleformRenderer::ReleaseShaders,,0x00a21800,0x00895340,0x00a21800
 32194,function,Renderer::ScaleformRenderer::OnDeviceLost,"A function of its own whose whole body is a jmp to Renderer::ScaleformRenderer::ReleaseShaders 0x00A21800 (ID 32193); 1 calls reach it directly. INFERRED name: the exe holds none, and DAODecomp builds it byte-identical as this (2026-12-02); it had its target's name.",0x00a21850,0x00895390,0x00a21850
 32195,function,Renderer::ScaleformRenderer::LoadShaders,,0x00a21860,0x008953a0,0x00a21860
