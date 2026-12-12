@@ -630,8 +630,8 @@ address,what,value,why
 0x00A3CAF0,signature,"void __thiscall f(void *this, int i0, int i1, int i2, void *outIndices)",GeodesicSphere::SubdivideTriangle: two readings agreed
 0x00A3CCF0,signature,"void * __thiscall f(void *this, void *first, unsigned int count)","std::vector<unsigned int>::vector: UNSETTLED: A std::vector<unsigned int>::vector, B std::vector<int>::vector; MSVC 8 vector with checked iterators, 4-byte"
 0x00A3CD60,signature,"void * __thiscall f(void *this, int levels)","GeodesicSphere::GeodesicSphere: two readings agreed on the class; settled: subsystem Physics (not Core, not unclear), see 32848's callers lying in Physi"
-0x00A3D200,signature,void * __thiscall f(void *this),Resources::Resources: settled: the ScriptDebugger constructor (0xa3dca0) calls it and its destructor (0xa3dda0) calls Resources::Release (ID 5
-0x00A3D210,signature,void __thiscall f(void *this),Resources::Release: settled: adjustor-style thunk takes its target's name; disassembly 0xa3d210 jmp 0x4d5890; 0x4d5890 jmp 0x4d5860
+0x00A3D200,signature,void * __thiscall f(void *this),Inferred derived handle for ScriptDebugger+0xBC. ScriptDebugger constructs it at 0x00A3DCE3. Calls the base resource constructor at 0x00A3D203 and returns the original this pointer. Paired with ID 32854.
+0x00A3D210,signature,void __thiscall f(void *this),Jumps to Resources::~Resources at 0x004D5890. The enclosing debugger destructor at 0x00A3E182 directly calls that base destructor on this+0xBC. The separate derived destructor and matching constructor (ID 32853) are reproduced by VC8. Handle name inferred.
 0x00A3D270,signature,"bool __thiscall f(void *this, int *pos, unsigned int *out)",ScriptDebugger::ReadInt: two readings agreed
 0x00A3D2C0,signature,"bool __thiscall f(void *this, int *pos, void *out)",ScriptDebugger::ReadString: two readings agreed
 0x00A3D370,signature,"void __thiscall f(void *this, int s0, int s1, int s2, int s3, int s4, int s5, int s6)","ScriptDebugger::ToggleExpanded: settled: the table is the variables already sent to the client (name, type, stack slot, expanded flag; FindVariable and "
@@ -644,7 +644,7 @@ address,what,value,why
 0x00A3DC20,signature,"int __thiscall f(void *this, void *name, void *type, int stackSlot)","ScriptDebugger::FindVariable: settled in the disassembly at 0xa3ee07-0xa3ee2d (args name, type, slot as SendVariable passes them): A's 'value' second "
 0x00A3DCA0,signature,void * __thiscall f(void *this),ScriptDebugger::ScriptDebugger: settled: B's reading of the decompile kept; session is 0xc4 bytes from the only caller 0xa2da04
 0x00A3DDA0,signature,void __thiscall f(void *this),ScriptDebugger::~ScriptDebugger: two readings agreed
-0x00A3E1B0,signature,"void __thiscall f(void *this, void *name, void *outData, void *outSize, void *owner)","ScriptDebugger::LoadResource: settled: name neutral; Resources::Find is called with type 3 (INFERRED: script source) (A LoadResource, B LoadScriptReso"
+0x00A3E1B0,signature,"int __thiscall f(void *this, void *name, char **outData, int *outSize, void *owner)","SendSource calls this at 0x00A4000F on ScriptDebugger+0xBC with the name, data output, size output and VM. Finds the resource at 0x00A3E235 and assigns it to the handle at 0x00A3E245. Returns -603 at 0x00A3E26E or zero at 0x00A3E299, ret 16. Owner inferred from the sole caller."
 0x00A3E2C0,signature,"unsigned int __thiscall f(void *this, void *type)","ScriptDebugger::GetTypeSize: settled: same function, names differ only (B GetTypeStackSize)"
 0x00A3E3A0,signature,"void * __thiscall f(void *this, void *out, void *type)",ScriptDebugger::GetTypeName: two readings agreed
 0x00A3E500,signature,"void * __thiscall f(void *this, void *out, int slot, void *type)",ScriptDebugger::FormatValue: two readings agreed
@@ -11312,7 +11312,7 @@ address,what,value,why
 0x00466120,signature,void * __thiscall f(void *this),"plain ret, ecx moved to esi, returns this"
 0x004662A0,convention,__thiscall,jump to Umbra's Commander destructor; a vtable-slot function
 0x004662B0,signature,"void * __thiscall f(void *this, unsigned int flags)","ret 4, scalar deleting destructor, vtable 0x00AE7D3C slot 0"
-0x004662D0,signature,"void __stdcall f(float *out, float *in)","ret 8, ecx unread"
+0x004662D0,signature,"void __thiscall f(void *this, float *out, const float *in)","Owner inferred from the only direct GOG call at 0x00466CDC in UpdateUmbraCamera. After copying the input matrix, the caller pushes the input and output pointers and loads the scene into ECX at 0x00466CDA. The camera at scene+0x24 takes the result at 0x00466CEC. The callee does not read ECX. VC8 matches both functions."
 0x00466820,signature,void __stdcall f(void *object),tail call that replaces the argument; the callee's ret 4 pops one word
 0x00466840,signature,void __stdcall f(void *binding),"ret 4, ecx unread"
 0x00466880,signature,void __thiscall f(void *this),"plain ret, ecx moved to esi"

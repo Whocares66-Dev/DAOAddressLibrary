@@ -1,12 +1,16 @@
 id,name,evidence
 148,std::_Vector_iterator<?>::operator-,decomp-agent's matched callers call it so (2026-11-22)
+225,std::vector<ECBase::ECString>::~vector,"VC8 folds the vector and ECDynArray destructors for ECBase::ECString. Both are five-byte jumps to vector::_Tidy as at GOG 0x004072E0, targeting 0x00406A60. ConstructMergeObjectTask calls this at 0x00576BA0 and 0x005770A4 before freeing its part names. NameRegistry destroys four string arrays at 0x00A32972, 0x00A32A3C, 0x00A32A83 and 0x00A32A93."
 693,GDelegatedFile::IsValid,"slot 2 of GDelegatedFile's own vftable, which GSysFile and GBufferedFile inherit; the build exports the function as GSysFile::IsValid (2026-11-23)"
 2559,Graphics::MaterialShader::IsValid,GOG 0x0050618E and 0x0050627E are the only direct callers. Both retrieve the shader after virtual validation at slot +0xC and read its valid byte at +0x28 via this getter. Both MaterialPass callers and the four-byte qualified getter match with VC8.
 2566,Multithreading::TaskGroup::GetStageCount,"slot 4 of Multithreading::TaskGroup's vftable 0x00AF0F70; 0x004D7DC0 calls it so (decomp-agent, 2026-11-20, 2026-11-23)"
 2592,std::_Tree<?>::_Tidy,decomp-agent's matched callers call it so (2026-11-22)
+2711,Renderer::RenderContext::SetCameraPositionW,"Inferred from ApplyCamera. Its second argument receives the projection at 0x00459805, SetViewMatrix at 0x00459834 and the call at 0x0045984B with ECX = EDI. This entry stores a float at +0x13C, the cameraPos.w that GetCameraPosition preserves. VC8 generates the same body as ICameraInternal::SetFloat13C."
 2883,ECBase::ECDynArray<Multithreading::Task*>::~ECDynArray,"0x004D7EA0 calls it so (decomp-agent, 2026-11-23)"
 3190,std::_Vector_iterator<?>::operator-,decomp-agent's matched callers call it so (2026-11-22)
+3359,std::vector<OnlineFeatures::Achievement>::~vector,"VC8 folds the vector and ECDynArray destructors for OnlineFeatures::Achievement. Both are five-byte jumps to vector::_Tidy as at GOG 0x00481940, targeting 0x00480CC0. OnlineFeatures destroys the member at +0x6EF0 at 0x0048CEDA. The target destroys elements at 0x00480CD5 with 0x124-byte stride."
 3421,std::_Tree<?>::_Tidy,decomp-agent's matched callers call it so (2026-11-22)
+3528,std::vector<Online::DatedRecord>::~vector,"VC8 folds the vector and ECDynArray destructors for Online::DatedRecord. Both are five-byte jumps to vector::_Tidy as at GOG 0x0048C9D0, targeting 0x0048C870. OnlineFeatures destroys the member at +0x6CF8 at 0x0048CF28. The target destroys elements at 0x0048C885 with 0x94-byte stride."
 3544,std::_Deque_iterator<?>::operator[],decomp-agent's matched callers call it so (2026-11-22)
 3612,Graphics::MaterialTextureDeclaration::~MaterialTextureDeclaration,decomp-agent's matched callers call it so (2026-11-22)
 3612,OnlineRec48::~OnlineRec48,decomp-agent's matched callers call it so (2026-11-22)
@@ -14,12 +18,17 @@ id,name,evidence
 4437,std::wstring::~wstring,decomp-agent's matched callers call it so (2026-11-22)
 4497,ECBase::ECString::ECString(),"an empty string's initialization; ECString adds no data to the pool string (0x1C bytes), and its own Left, Right, CheckedSubstring and operator+ build their results with it (decomp-agent, 2026-11-20, -22, -23)"
 4535,ECBase::ECString::ECString(const ECBase::ECString&),"ECString adds no data to the pool string (0x1C bytes), so its copy constructor is this code: SmartData::Attribute<ECBase::ECString>'s constructor (0x004032BE) copies its ECString value with it (decomp-agent, 2026-11-23)"
+5022,ScriptSourceHandle::UnloadResource,"Inferred live-handle cleanup. ScriptDebugger::SendSource loads the member at +0xBC at 0x00A4000F and releases the same member at 0x00A40131. Its lifetime ends separately in ~ScriptDebugger at 0x00A3E182. Both call 0x004D5890, a jump to Resources::Release. VC8 folds the typed unload method and the base destructor."
 5271,std::list<?>::_Tidy,decomp-agent's matched callers call it so (2026-11-22)
 5566,Messages::InputStringDataStream::ReadByte,decomp-agent's matched callers call it so (2026-11-22)
 6577,Physics::PhysicsAllocator::mallocDEBUG,"slot 0 of PhysicsAllocator's vftable 0x00B26BFC; it pops 0x14, five arguments (decomp-agent, 2026-11-22)"
 7511,std::vector<?>::vector,decomp-agent's matched callers call it so (2026-11-22)
+8830,ECBase::ECList<ECInput::Event>::~ECList,Input::DeviceStates destroys its ECList<Event> base at 0x0087DBAE after the raw device array at 0x0087DBA7. Its base constructor is 0x0087DAC0. VC8 folds this destructor with list cleanup forwarders jumping to 0x00573ED0.
+9295,std::vector<GraphicsStructures::ClothAttachment>::~vector,"VC8 folds the vector and ECDynArray destructors for GraphicsStructures::ClothAttachment. Both are five-byte jumps to vector::_Tidy as at GOG 0x0058D9B0, targeting 0x0058D420. ClothDescription destroys its attachment array at +0xD8 at 0x005B39E0. The target destroys the string at element+8 at 0x0058D436 with 0x38-byte stride."
 9695,CreateObjectNodeCrust,decomp-agent's matched callers call it so (2026-11-22)
+9880,std::vector<Math::CollisionOutputParameter>::~vector,"VC8 folds the vector and ECDynArray destructors for Math::CollisionOutputParameter. Both are five-byte jumps to vector::_Tidy as at GOG 0x005B8190, targeting 0x005B7A70. RaycastAllSegmentWalk constructs the hit array at 0x00685239 and destroys it here at 0x006853DD or 0x00685405. GroundHeight also calls at 0x00685711. The target destroys 0x40-byte elements."
 10822,std::_Tree<?>::_Tidy,decomp-agent's matched callers call it so (2026-11-22)
+10968,std::vector<AddInXmlEntry>::~vector,"VC8 folds the vector and ECDynArray destructors for AddInXmlEntry. Both are five-byte jumps to vector::_Tidy as at GOG 0x005F7F60, targeting 0x005F7DE0. AddInsManager destroys the member at +0x20 at 0x005F8B30. The target calls the element destructor at 0x005F7DF5 with 0x2C4-byte stride."
 11091,std::_Tree<?>::_Tidy,decomp-agent's matched callers call it so (2026-11-22)
 13555,CCArea::StageEntry::~StageEntry,decomp-agent's matched callers call it so (2026-11-22)
 15191,std::vector<?>::_Destroy,decomp-agent's matched callers call it so (2026-11-22)
@@ -192,7 +201,7 @@ id,name,evidence
 17732,CSCommandHandler::DriveEnd,"CSCommandHandler::Initialize stores 0x00746DD0 in endHandlers[0x15] MOVE_TO_OBJECT (0x00747580) and endHandlers[0x21] DRIVE (0x00747597) as two immediates, which one symbol stored twice would not compile to; DAODecomp matches Initialize with two functions folded (decomp-agent, 2026-12-03)"
 17734,CSCommandHandler::UnequipItemEnd,"CSCommandHandler::Initialize stores 0x00746E70 in endHandlers[0x1D] EQUIP_ITEM (0x007475E8) and endHandlers[0x1E] UNEQUIP_ITEM (0x007475FC) as two immediates, which one symbol stored twice would not compile to; DAODecomp matches Initialize with two functions folded (decomp-agent, 2026-12-03)"
 28537,GraphicsStructures::ClothWindChannel::ClothWindChannel,"ClothWind::ClothWind runs it on each of its four 16-byte channels at +0x80 (0x00586815..0x00586836); the zero-four-floats body is folded with GFxMorphCharacterDef::Edge::Edge (decomp-agent, 2026-12-03)"
-212,std::vector<std::wstring>::_Tidy,"VC8 std::vector<std::wstring>::~vector() is {_Tidy()}, ICF-folded at 0x00406A60; src/Rendering/ObjectParams.cpp calls _Tidy (decomp-agent, 2026-12-03)"
+212,std::vector<CScriptEvent::ResourceName>::_Tidy,CScriptEvent destruction loads its resource names at +0x48 at 0x0069C775 and calls ID 225 at 0x0069C77E. ID 225 jumps here. Each ResourceName wraps a single 0x1C-byte ECString. VC8 folds both cleanup bodies.
 1047,Fesl::ServerInfoImpl::SetClientString,"slot 0 of Fesl::ServerInfoImpl's vftable 0x00AE3368 holds 0x00423D60, ICF-folded with Fesl::TitleInfoImpl::SetSKU (slot 2 of 0x00AE3310) (decomp-agent, 2026-12-03)"
 1599,Fesl::TextList::GetCount,"slot 0 of Fesl::TextList's vftable 0x00AE5494 holds 0x00433E40, ICF-folded with Fesl::CountryTable::GetCount (slot 0 of 0x00AE5394) (decomp-agent, 2026-12-03)"
 6451,ECBase::ECDynArray<ECBase::ECString>::ECDynArray,"ECDynArray(unsigned int) forwards to std::vector<ECBase::ECString>::vector(unsigned int), ICF-folded at 0x0050ECB0; MaterialStateBuilderXML2::MaterialStateBuilderXML2 (0x0050ED30) calls it (decomp-agent, 2026-12-03)"

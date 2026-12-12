@@ -210,7 +210,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 209,function,EclipseGame::DestroyScene,,0x004068c0,0x00406d20,0x004068c0
 210,function,"std::basic_string<wchar_t,std::char_traits<wchar_t>,ECMemory::StringAllocator<wchar_t>>::append","std::wstring::append(size_t count, wchar_t ch), ret 8: checks the length (0x7FFFFFFE), grows with _Copy 0x00405EB0 when over capacity, fills count characters (0x00409030), NUL-terminates. Called with 0x5F ('_') and 1 at 0x00A666AD in Items::GetVariationNames.",0x00406970,0x00406dd0,0x00406970
 211,function,std::_Tree<?>::_Erase,,0x00406a20,0x00406e80,0x00406a20
-212,function,std::vector<std::wstring>::~vector,,0x00406a60,0x0083de00,0x00406a60
+212,function,std::vector<ECBase::ECString>::_Tidy,"Destroys 0x1C-byte elements via ECString::~ECString at 0x00406A75, then frees the storage at 0x00406A85. ECDynArray<ECString>::Clear calls here at 0x004A693F. VC8 folds the ResourceName cleanup with this body. The destructors jump here from ID 225.",0x00406a60,0x0083de00,0x00406a60
 213,function,std::vector<ECBase::ECString>::_Ufill,,0x00406ab0,0x00406ee0,0x00406ab0
 214,function,"std::basic_stringbuf<wchar_t,std::char_traits<wchar_t>,std::allocator<wchar_t>>::str",,0x00406af0,0x00406f90,0x00406af0
 215,function,,,0x00406c80,0x00407120,0x00406c80
@@ -223,7 +223,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 222,function,"std::map<std::wstring,?>::erase",,0x00406f60,0x00407350,0x00406f60
 223,function,SmartData::IAttribute::HasMember,,0x00407230,0x00407620,0x00407230
 224,function,"SmartData::Attribute<ECBase::ECHashMap<unsigned int,SmartData::IAttribute*,ECBase::ECHashParams<unsigned int>>,SmartData::NamedMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::CreateMemberIterator",,0x00407290,0x00407680,0x00407290
-225,function,std::vector<std::wstring>::~vector,"No code of its own: one jmp to the function of the same name at 0x00406A60 (ID 212), whose callers pass their arguments the same way. Whether the source has it as a function of its own is not known: many such forwarders are (2026-12-02) (decomp-agent, 2026-11-20)",0x004072e0,0x0083e050,0x004072e0
+225,function,ECBase::ECDynArray<ECBase::ECString>::~ECDynArray,"ConstructMergeObjectTask calls this at 0x00576BA0 and 0x005770A4 before freeing its part names. NameRegistry destroys four string arrays at 0x00A32972, 0x00A32A3C, 0x00A32A83 and 0x00A32A93. Jumps to vector::_Tidy (0x00406A60). Inferred from GOG calls and VC8.",0x004072e0,0x0083e050,0x004072e0
 226,function,SmartData::NamedMemberLookup::FindMember,,0x004072f0,0x004076d0,0x004072f0
 227,function,SmartData::NamedMemberLookup::GetMemberName,,0x00407350,0x00407730,0x00407350
 228,function,"std::basic_stringstream<wchar_t,std::char_traits<wchar_t>,std::allocator<wchar_t>>::str",,0x004073c0,0x004077a0,0x004073c0
@@ -2742,7 +2742,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 2741,function,Renderer::RenderContext::RenderContext,,0x00466120,0x0089a610,0x00466120
 2742,function,Renderer::EclipseUmbraScene::BuildSceneDatabase::NullCommander::~NullCommander,,0x004662a0,0x0089f830,0x004662a0
 2743,function,Renderer::EclipseUmbraScene::BuildSceneDatabase::NullCommander::`scalar deleting destructor',,0x004662b0,0x0089f840,0x004662b0
-2744,function,Math::Matrix4x4f::Inverse,,0x004662d0,0x0089f860,0x004662d0
+2744,function,Renderer::EclipseUmbraScene::Inverse,"Owner inferred from the only direct GOG call at 0x00466CDC in UpdateUmbraCamera. After copying the input matrix, the caller pushes the input and output pointers and loads the scene into ECX at 0x00466CDA. The camera at scene+0x24 takes the result at 0x00466CEC. The callee does not read ECX. VC8 matches both functions.",0x004662d0,0x0089f860,0x004662d0
 2745,function,Renderer::EclipseUmbraScene::ClearObjectVisibleFlag,"Clears flag 0x20, the visible-this-frame bit, on one object: its +8 flags interface's slot 0xA0 with 0x20 (0x0046682C); ClearObjectsVisibleFlag calls it for each object at the head of the frame",0x00466820,0x0089fdb0,0x00466820
 2746,function,Renderer::EclipseUmbraScene::ReleaseUmbraBinding,,0x00466840,0x0089fdd0,0x00466840
 2747,function,Renderer::EclipseUmbraScene::BuildSceneDatabase,,0x00466880,0x0089fe10,0x00466880
@@ -3357,7 +3357,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 3356,function,std::list<OnlineRec28>::_Incsize,,0x00481790,0x007693e0,0x00481790
 3357,function,std::list<OnlineRec28>::_Tidy,,0x00481830,0x004fe320,0x00481830
 3358,function,std::vector<OnlineRec24>::erase,,0x004818d0,0x0085b0b0,0x004818d0
-3359,function,std::vector<?>::~vector,,0x00481940,0x0085b120,0x00481940
+3359,function,ECBase::ECDynArray<OnlineFeatures::Achievement>::~ECDynArray,OnlineFeatures destroys the member at +0x6EF0 at 0x0048CEDA. The target destroys elements at 0x00480CD5 with 0x124-byte stride. Jumps to vector::_Tidy (0x00480CC0). Inferred from GOG calls and VC8.,0x00481940,0x0085b120,0x00481940
 3360,function,std::vector<std::vector<?>>::erase,,0x00481950,0x0085b130,0x00481950
 3361,function,std::vector<PrereqItem>::erase,"erase(first, last): copies the tail down and destroys what is left",0x004819b0,0x004c3800,0x004819b0
 3362,function,std::vector<?>::erase,,0x00481a10,0x00692f50,0x00481a10
@@ -3526,7 +3526,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 3525,function,std::vector<Online::DatedRecord>::erase,,0x0048c900,0x00863250,0x0048c900
 3526,function,"std::_Uninitialized_copy<Online::DatedRecord*,Online::DatedRecord*,std::allocator<Online::DatedRecord>>",,0x0048c980,0x00864f20,0x0048c980
 3527,function,OnlineFeatures::CancelLogin,,0x0048c9b0,0x008632d0,0x0048c9b0
-3528,function,std::vector<Online::DatedRecord>::~vector,,0x0048c9d0,0x00863640,0x0048c9d0
+3528,function,ECBase::ECDynArray<Online::DatedRecord>::~ECDynArray,OnlineFeatures destroys the member at +0x6CF8 at 0x0048CF28. The target destroys elements at 0x0048C885 with 0x94-byte stride. Jumps to vector::_Tidy (0x0048C870). Inferred from GOG calls and VC8.,0x0048c9d0,0x00863640,0x0048c9d0
 3529,function,std::vector<Online::DatedRecord>::_Insert_n,,0x0048c9e0,0x008632f0,0x0048c9e0
 3530,function,,,0x0048cbd8,0x008634e8,0x0048cbd8
 3531,function,,,0x0048cc90,0x008635a0,0x0048cc90
@@ -3974,7 +3974,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 3973,function,ECBase::ECDynArray<?>::At,,0x004a9810,0x00867100,0x004a9810
 3974,function,ECBase::ECDynArray<?>::At,,0x004a9840,0x00867130,0x004a9840
 3975,function,ECBase::ECDynArray<?>::At,,0x004a9870,0x00867160,0x004a9870
-3976,function,"SmartData::Attribute<ECBase::ECString,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::operator==",,0x004a98a0,0x004cc6a0,0x004a98a0
+3976,function,"SmartData::operator==<ECBase::ECString,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>",Both callers at 0x004B1594 and 0x005DFEF5 push two attribute addresses and pop 8 bytes after the call. Calls the +0xC accessor at 0x00403C70 twice and ECString::operator== at 0x004C0DE0. VC8 matches all 27 bytes with the shared nonmember specialization.,0x004a98a0,0x004cc6a0,0x004a98a0
 3977,function,"SmartData::Attribute<unsigned int,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::`scalar deleting destructor'",,0x004a98c0,0x004fab10,0x004a98c0
 3978,function,PRCContent::PRCContent,,0x004a98e0,0x008709d0,0x004a98e0
 3979,function,SmartData::SmartObject::GetClassInfo,,0x004a9c40,0x00468760,0x004a9c40
@@ -9293,7 +9293,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 9292,function,std::vector<GraphicsStructures::TriangleIndices16>::_Insert_n,,0x0058d710,0x007883c0,0x0058d710
 9293,function,,,0x0058d8bb,0x0078856b,0x0058d8bb
 9294,function,,,0x0058d8c7,0x00788577,0x0058d8c7
-9295,function,std::vector<GraphicsStructures::ClothAttachment>::_Tidy,"No code of its own: one jmp to the function of the same name at 0x0058D420 (ID 9288), whose callers pass their arguments the same way. Whether the source has it as a function of its own is not known: many such forwarders are (2026-12-02) (decomp-agent, 2026-11-20)",0x0058d9b0,0x007881c0,0x0058d9b0
+9295,function,ECBase::ECDynArray<GraphicsStructures::ClothAttachment>::~ECDynArray,ClothDescription destroys its attachment array at +0xD8 at 0x005B39E0. The target destroys the string at element+8 at 0x0058D436 with 0x38-byte stride. Jumps to vector::_Tidy (0x0058D420). Inferred from GOG calls and VC8.,0x0058d9b0,0x007881c0,0x0058d9b0
 9296,function,std::vector<GraphicsStructures::ClothAttachment>::_Insert_n,,0x0058d9c0,0x00788970,0x0058d9c0
 9297,function,,,0x0058dbad,0x00788b5d,0x0058dbad
 9298,function,,,0x0058dc69,0x00788c19,0x0058dc69
@@ -9867,7 +9867,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 9866,function,"std::_Insertion_sort<?*,bool(*)(?,?)>",,0x005b7910,0x00720120,0x005b7910
 9867,function,"std::_Sort_heap<?*,bool(*)(?,?)>",,0x005b79c0,0x006abef0,0x005b79c0
 9868,function,"Map<int,?>::TryFind",,0x005b7a10,0x007179b0,0x005b7a10
-9869,function,std::vector<?>::_Tidy,,0x005b7a70,0x00531580,0x005b7a70
+9869,function,std::vector<Math::CollisionOutputParameter>::_Tidy,Virtual element destruction at 0x005B7A8B with 0x40-byte stride and storage release at 0x005B7A98. OverlapSphereNearest calls this at 0x0064974F. The hit array destructor (ID 9880) jumps here. Matches VC8 cleanup for the typed hit vector.,0x005b7a70,0x00531580,0x005b7a70
 9870,function,SoundManager::UnregisterInstance,,0x005b7ac0,0x007201d0,0x005b7ac0
 9871,function,WStringMap<?>::ClearAndDeleteValues,,0x005b7bc0,0x007202d0,0x005b7bc0
 9872,function,"std::map<std::wstring,?>::erase",,0x005b7c50,0x00819050,0x005b7c50
@@ -9878,7 +9878,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 9877,function,WStringMap<?>::ClearAndDeleteValues,"No code of its own: one jmp to the function of the same name at 0x005B7BC0 (ID 9871), whose callers pass their arguments the same way. Whether the source has it as a function of its own is not known: many such forwarders are (2026-12-02) (decomp-agent, 2026-11-20)",0x005b8120,0x00720710,0x005b8120
 9878,function,"Map<int,?>::Erase","INFERRED name: __thiscall, ret 4, a pointer to a {iterator, found} find result: when found (+8) is set, the generic map erase (0x00680220, which frees the node without destroying a key) with ecx passed through, then found cleared. Called on an int-keyed Map after Map<int,?>::TryFind; PickRandomSoundSetEntry on CContentBank'""'""'s soundSets (+0x24). 9b3ee75 had named it WStringMap<?>::Erase (decomp-agent, read 2026-11-24)",0x005b8130,0x00720720,0x005b8130
 9879,function,WStringMap<?>::Erase,"INFERRED name: the same body as Map<int,?>::Erase (0x005B8130) over the wide-string map'""'""'s erase (0x005B7C50) (decomp-agent, read 2026-11-24)",0x005b8160,0x00720750,0x005b8160
-9880,function,std::vector<?>::~vector,,0x005b8190,0x005315d0,0x005b8190
+9880,function,ECBase::ECDynArray<Math::CollisionOutputParameter>::~ECDynArray,RaycastAllSegmentWalk constructs the hit array at 0x00685239 and destroys it here at 0x006853DD or 0x00685405. GroundHeight also calls at 0x00685711. The target destroys 0x40-byte elements. Jumps to vector::_Tidy (0x005B7A70). Inferred from GOG calls and VC8.,0x005b8190,0x005315d0,0x005b8190
 9881,function,,,0x005b81a0,0x004edf20,0x005b81a0
 9882,function,"ECBase::ECDynArray<std::pair<std::wstring,std::wstring>>::RemoveAt","removes element [index] of a vector of wstring pairs, index bounds-checked",0x005b81e0,0x00720840,0x005b81e0
 9883,function,,,0x005b82a0,0x00720900,0x005b82a0
@@ -10966,7 +10966,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 10965,function,"std::uninitialized_copy<AddInRecord*,AddInRecord*>",,0x005f7e70,0x004e54a0,0x005f7e70
 10966,function,"std::uninitialized_copy<AddInXmlEntry*,AddInXmlEntry*>",,0x005f7ea0,0x004e54d0,0x005f7ea0
 10967,function,std::_Sort_heap<AddInRecord*>,,0x005f7ed0,0x004e5500,0x005f7ed0
-10968,function,std::vector<AddInXmlEntry>::_Tidy,"No code of its own: one jmp to the function of the same name at 0x005F7DE0 (ID 10963), whose callers pass their arguments the same way. Whether the source has it as a function of its own is not known: many such forwarders are (2026-12-02) (decomp-agent, 2026-11-20)",0x005f7f60,0x004e5590,0x005f7f60
+10968,function,ECBase::ECDynArray<AddInXmlEntry>::~ECDynArray,AddInsManager destroys the member at +0x20 at 0x005F8B30. The target calls the element destructor at 0x005F7DF5 with 0x2C4-byte stride. Jumps to vector::_Tidy (0x005F7DE0). Inferred from GOG calls and VC8.,0x005f7f60,0x004e5590,0x005f7f60
 10969,function,std::vector<AddInRecord>::_Insert_n,,0x005f7f70,0x004e55a0,0x005f7f70
 10970,function,,,0x005f8152,0x004e5782,0x005f8152
 10971,function,,,0x005f8201,0x004e5831,0x005f8201
@@ -15670,7 +15670,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 15669,function,"ECBase::ECDynArray<SmartData::Attribute<TlkString,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>::ECDynArray",,0x006f11f0,0x005e2c30,0x006f11f0
 15670,function,"ECBase::ECDynArray<SmartData::Attribute<TlkString,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>::operator=",,0x006f1250,0x005e2c90,0x006f1250
 15671,function,"std::sort_heap<?*,?>",,0x006f1270,0x005e2cb0,0x006f1270
-15672,function,"ECBase::ECDynArray<SmartData::Attribute<TlkString,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>::Resize",,0x006f12c0,0x005e2d00,0x006f12c0
+15672,function,"std::vector<SmartData::Attribute<TlkString,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>::resize","The one-argument vector resize constructs LocString at 0x006F12EA and its 0x34-byte attribute at 0x006F1301, then calls the two-argument vector resize at 0x006F130D. Called directly by the array constructor at 0x006F16A2 and through ID 15680 by SetDescription. VC8 matches this 118-byte body and the five-byte forwarder.",0x006f12c0,0x005e2d00,0x006f12c0
 15673,function,std::vector<?*>::push_back,,0x006f1340,0x0074be20,0x006f1340
 15674,function,Journal::FindGroup,,0x006f13b0,0x005e2d80,0x006f13b0
 15675,function,"std::pair<ECBase::ECString,ECBase::ECDynArray<ECBase::ECString>>::pair",,0x006f1490,0x005e2e60,0x006f1490
@@ -15678,7 +15678,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 15677,function,"std::pair<ECBase::ECString,ECBase::ECDynArray<ECBase::ECString>>::pair(const std::pair<ECBase::ECString,ECBase::ECDynArray<ECBase::ECString>>&)",,0x006f1580,0x005e2f50,0x006f1580
 15678,function,"SmartData::Attribute<ECBase::ECDynArray<ChanterEntry*>,SmartData::IndexedPointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::Attribute",,0x006f15e0,0x005e2fb0,0x006f15e0
 15679,function,"ECBase::ECDynArray<SmartData::Attribute<TlkString,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>::ECDynArray(unsigned int)",,0x006f1660,0x005e3030,0x006f1660
-15680,function,"ECBase::ECDynArray<SmartData::Attribute<TlkString,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>::Resize","No code of its own: one jmp to the function of the same name at 0x006F12C0 (ID 15672), whose callers pass their arguments the same way. Whether the source has it as a function of its own is not known: many such forwarders are (2026-12-02) (decomp-agent, 2026-11-20)",0x006f16c0,0x005e3090,0x006f16c0
+15680,function,"ECBase::ECDynArray<SmartData::Attribute<TlkString,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>::Resize",CodexEntry::SetDescription at 0x006F2C8D calls this five-byte jump to the count overload of vector::resize (0x006F12C0). The array constructor at 0x006F16A2 calls that overload directly. VC8 matches this entry with the shared ECDynArray::Resize template.,0x006f16c0,0x005e3090,0x006f16c0
 15681,function,"SmartData::Attribute<ECBase::ECDynArray<SmartData::Attribute<TlkString,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>,SmartData::IndexedMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::Attribute",,0x006f16d0,0x005e30a0,0x006f16d0
 15682,function,"SmartData::Attribute<ECBase::ECDynArray<SmartData::Attribute<TlkString,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>,SmartData::IndexedMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::Set",,0x006f1750,0x005e3120,0x006f1750
 15683,function,"SmartData::Attribute<ECBase::ECDynArray<CodexEntry*>,SmartData::IndexedPointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::Attribute",,0x006f1790,0x005e3160,0x006f1790
@@ -32851,8 +32851,8 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 32850,function,GeodesicSphere::SubdivideTriangle,,0x00a3caf0,0x0081a940,0x00a3caf0
 32851,function,ECBase::ECDynArray<unsigned int>::ECDynArray,,0x00a3ccf0,0x0081ab40,0x00a3ccf0
 32852,function,GeodesicSphere::GeodesicSphere,,0x00a3cd60,0x0081abb0,0x00a3cd60
-32853,function,Resources::Resources,,0x00a3d200,0x00840830,0x00a3d200
-32854,function,Resources::Release,"No code of its own: one jmp to the function of the same name at 0x004D5890 (ID 5022), whose callers pass their arguments the same way. Whether the source has it as a function of its own is not known: many such forwarders are (2026-12-02) (decomp-agent, 2026-11-20)",0x00a3d210,0x00840840,0x00a3d210
+32853,function,ScriptSourceHandle::ScriptSourceHandle,Inferred derived handle for ScriptDebugger+0xBC. ScriptDebugger constructs it at 0x00A3DCE3. Calls the base resource constructor at 0x00A3D203 and returns the original this pointer. Paired with ID 32854.,0x00a3d200,0x00840830,0x00a3d200
+32854,function,ScriptSourceHandle::~ScriptSourceHandle,Jumps to Resources::~Resources at 0x004D5890. The enclosing debugger destructor at 0x00A3E182 directly calls that base destructor on this+0xBC. The separate derived destructor and matching constructor (ID 32853) are reproduced by VC8. Handle name inferred.,0x00a3d210,0x00840840,0x00a3d210
 32855,function,ScriptDebugger::EndSession,,0x00a3d220,0x00840850,0x00a3d220
 32856,function,ScriptDebugger::ReadInt,,0x00a3d270,0x008408a0,0x00a3d270
 32857,function,ScriptDebugger::ReadString,,0x00a3d2c0,0x008408f0,0x00a3d2c0
@@ -32866,7 +32866,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 32865,function,ScriptDebugger::FindVariable,,0x00a3dc20,0x00841250,0x00a3dc20
 32866,function,ScriptDebugger::ScriptDebugger,,0x00a3dca0,0x008412d0,0x00a3dca0
 32867,function,ScriptDebugger::~ScriptDebugger,,0x00a3dda0,0x008413d0,0x00a3dda0
-32868,function,Resources::LoadResource,,0x00a3e1b0,0x008417e0,0x00a3e1b0
+32868,function,ScriptSourceHandle::LoadResource,"SendSource calls this at 0x00A4000F on ScriptDebugger+0xBC with the name, data output, size output and VM. Finds the resource at 0x00A3E235 and assigns it to the handle at 0x00A3E245. Returns -603 at 0x00A3E26E or zero at 0x00A3E299, ret 16. Owner inferred from the sole caller.",0x00a3e1b0,0x008417e0,0x00a3e1b0
 32869,function,ScriptDebugger::GetTypeSize,,0x00a3e2c0,0x008418f0,0x00a3e2c0
 32870,function,ScriptDebugger::GetTypeName,,0x00a3e3a0,0x008419d0,0x00a3e3a0
 32871,function,ScriptDebugger::FormatValue,,0x00a3e500,0x00841b30,0x00a3e500
