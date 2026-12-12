@@ -4991,7 +4991,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 4990,function,Math::Sphere::Set,Copies a 16-byte aligned centre vector (arg0) to +0x10 and the radius float (arg1) to +0x20.,0x004d4fa0,0x0081cec0,0x004d4fa0
 4991,function,Math::Sphere::operator=,,0x004d4fc0,0x0081cee0,0x004d4fc0
 4992,function,TransformPositionInPlace,,0x004d4ff0,0x0081cf10,0x004d4ff0
-4993,function,,,0x004d5070,0x0081b050,0x004d5070
+4993,function,Gff4::TemplateView::Init,"Inferred name. GetTemplateView calls this at 0x004D53C6 with image base, size, template and fields. Stores those four words and clears all four at 0x004D50B1 if invalid. VC8 matches 97 bytes.",0x004d5070,0x0081b050,0x004d5070
 4994,function,Gff4::StructReader::StructReader,,0x004d50e0,0x006a6ed0,0x004d50e0
 4995,function,Gff4::ListReader::GetGenericRef,,0x004d5120,0x0081b0c0,0x004d5120
 4996,function,,,0x004d5150,0x0081b0f0,0x004d5150
@@ -5174,14 +5174,14 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 5173,function,"std::_Med3<Gff4::Field *,Gff4::File::FieldLess>",,0x004db470,0x0082e260,0x004db470
 5174,function,"std::_Push_heap<Gff4::Field *,int,Gff4::Field,Gff4::File::FieldLess>",,0x004db520,0x0082e310,0x004db520
 5175,function,Gff4::RootedFile::IsRootBlockValid,"mov eax,[ecx+0x30], then 0x004DB100 with it: reads RootedFile'""'""'s rootBlock (+0x30), past Gff4::File'""'""'s 0x2C bytes, so RootedFile'""'""'s. It was named Gff4::File::IsRootBlockValid (decomp-agent, read 2026-11-24)",0x004db5b0,0x0082e3a0,0x004db5b0
-5176,function,,,0x004db5c0,0x0082e3b0,0x004db5c0
+5176,function,"Map<unsigned int,Gff4::Block *>::EraseAndAdvance","Inferred name. Block::ResizeData passes the children map at +0x14 and iterator at 0x004DC8A1. Clears valid at +8, calls erase at 0x004DB5F9, returns the next iterator with valid set unless at end. VC8 matches 120 bytes.",0x004db5c0,0x0082e3b0,0x004db5c0
 5177,function,"std::map<?,?>::insert",,0x004db640,0x006e0ef0,0x004db640
 5178,function,,,0x004db700,0x0082e430,0x004db700
 5179,function,,,0x004db7b0,0x0082e4e0,0x004db7b0
 5180,function,std::vector<?>::operator=,,0x004db870,0x004b8110,0x004db870
-5181,function,,,0x004db9d0,0x0082e5a0,0x004db9d0
+5181,function,"Map<unsigned int,Gff4::Block *>::Insert","Inferred name. Block::ShiftData calls at 0x004DCB5D. Builds the key and child pointer pair, calls 0x004DB640 and returns the inserted flag at +8. VC8 matches 45 bytes.",0x004db9d0,0x0082e5a0,0x004db9d0
 5182,function,ECBase::ECDynArray<Gff4::Field>::operator=,"As 0x004DE3A0, over the 12-byte-element vector::operator= (0x004DB870), Gff4::Field'""'""'s, as ECDynArray<Gff4::Field>'""'""'s copy constructor (0x004DBDE0) (decomp-agent, read 2026-11-24)",0x004dba00,0x004b8440,0x004dba00
-5183,function,,,0x004dba20,0x004b7cf0,0x004dba20
+5183,function,ECBase::ECDynArray<Gff4::Template>::IndexOf,Inferred name. Called at 0x004DF171 in Gff4::File::AddBuiltTemplate. Searches via 0x004DB380 and returns -1 at end or the byte delta divided by 32 at 0x004DBAA1.,0x004dba20,0x004b7cf0,0x004dba20
 5184,function,,,0x004dbab0,0x0082e5d0,0x004dbab0
 5185,function,,,0x004dbd70,0x0082e890,0x004dbd70
 5186,function,ECBase::ECDynArray<Gff4::Field>::ECDynArray(const ECBase::ECDynArray<Gff4::Field>&),"ECDynArray'""'""'s own copy constructor: zeroes +4, +8, +0xC, then vector::operator= (0x004DB870, 12-byte elements) from the other; ret 4. VC8'""'""'s vector copy constructor never calls operator=. Its callers copy a Gff4::Template'""'""'s field array (+0x10) with it, so the element is Gff4::Field (decomp-agent, read 2026-11-24)",0x004dbde0,0x004b8460,0x004dbde0
@@ -5472,7 +5472,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 5471,function,"std::_Tree<std::_Tmap_traits<unsigned int,?>>::_Max",,0x004e7760,0x0072e8e0,0x004e7760
 5472,function,std::_Tree::_Rrotate,"Right rotation of the node argument (ret 4, the tree in ecx), folded across the trees whose node has isnil at +0x21; 28 call sites",0x004e7780,0x00834990,0x004e7780
 5473,function,ScriptVariableKey::NameEquals_wstring,"Finds the entry the key (names table at +0, index at +4) points to in the table's entry vector, or the default entry when out of range, and compares its name to the wstring argument; with no table and index 0 it compares against the empty string 0x00C2BE00; ScriptVariableTable::WriteToSave and WriteToSaveFixedList call it.",0x004e77e0,0x00834a60,0x004e77e0
-5474,function,ECBase::ECDynArray<?>::At,,0x004e7850,0x0048c490,0x004e7850
+5474,function,ECBase::ECDynArray<void*>::At,"The fallback at 0x004E7876 is the address of ECDynArray<void*>::s_default (0x00C2C10C). VC8 matches all 47 bytes with the shared template. Calls at 0x006733A5, 0x0069BDCF, 0x00A2EF3B and 0x00A2FADD all use that specialization.",0x004e7850,0x0048c490,0x004e7850
 5475,function,"std::fill<?*,?>",,0x004e7880,0x00711940,0x004e7880
 5476,function,ChunkPool<ScriptVariableNames::Entry>::Release,"Under the pool's mutex (+0x24) finds the given entry pointer in the entry vector at +0x10 and, if it is among the first +0x20 in-use ones, destroys its name (wstring at entry+0xC), swaps it past the in-use range, decrements the count and nulls the caller's pointer; the free side of NameEntryPool::AllocateEntry.",0x004e78b0,0x00834ad0,0x004e78b0
 5477,function,ChunkPool<ScriptVariableNames::Entry>::ReleaseAll,"Loops over the in-use entries (count at +0x20) calling ReleaseEntry on each, then sets the count to 0.",0x004e79d0,0x00834bf0,0x004e79d0
@@ -26904,7 +26904,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 26903,function,GFxSharedState::GetStateAddRef,"Scaleform 2.1.57 exact vftable (5/5 slots, 0 anchors, 0 conflicts): GFxSharedState slot 3",0x0090c2e0,0x008e2f90,0x0090c2e0
 26904,function,GFxSharedState::GetStatesAddRef,"Scaleform 2.1.57 exact vftable (5/5 slots, 0 anchors, 0 conflicts): GFxSharedState slot 4",0x0090c300,0x008e2fb0,0x0090c300
 26905,function,GFxSharedState::`scalar deleting destructor',,0x0090c320,0x008e2fd0,0x0090c320
-26906,function,,,0x0090c340,0x008e2ff0,0x0090c340
+26906,function,GFxLoaderImpl::GetTagLoader,Inferred name. Called at 0x0090C450. Looks up tags 0 through 84 at 0x00C16DB0 and 1000 through 1005 at 0x00C16F04. Outputs a null pointer otherwise and returns whether a loader was found. VC8 matches 86 bytes.,0x0090c340,0x008e2ff0,0x0090c340
 26907,function,,,0x0090c3a0,0x008e3050,0x0090c3a0
 26908,function,GFxLoader::~GFxLoader,,0x0090c400,0x008e30b0,0x0090c400
 26909,function,GFxLoader::CheckTagLoader,"Scaleform 2.1.57 exact vftable (6/6 slots, 0 anchors, 0 conflicts): GFxLoader slot 5",0x0090c440,0x008e3100,0x0090c440
@@ -27822,8 +27822,8 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 27821,function,,,0x00930af0,0x00908240,0x00930af0
 27822,function,GASGlobalContext::Unescape,,0x00930b10,0x00908260,0x00930b10
 27823,function,,,0x00930bf0,0x00908340,0x00930bf0
-27824,function,,,0x00930c00,0x00908350,0x00930c00
-27825,function,,,0x00930c20,0x00908370,0x00930c20
+27824,function,ASLoggerHelper::ASLoggerHelper,"Inferred name. GASActionBuffer::Execute calls at 0x0093E03F. Saves the environment and its previous ActionScript logger at +0xA4, then installs the supplied logger. VC8 matches 30 bytes.",0x00930c00,0x00908350,0x00930c00
+27825,function,ASLoggerHelper::~ASLoggerHelper,Inferred name. Called at 0x00942369 and 0x00942BD8. Restores the saved logger to environment +0xA4 from the guard initialized at 0x00930C00. VC8 matches 12 bytes.,0x00930c20,0x00908370,0x00930c20
 27826,function,,,0x00930c30,0x00908380,0x00930c30
 27827,function,GASEnvironment::SetTarget,,0x00930c50,0x009083a0,0x00930c50
 27828,function,GASEnvironment::SetInvalidTarget,,0x00930c70,0x009083c0,0x00930c70
@@ -99034,8 +99034,8 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 99033,data,GFxRenderConfig::typeinfo,,0x00c16d7c,0x00c100c8,0x00c16d7c
 99034,data,,,0x00c16d9c,0x00c100e8,0x00c16d9c
 99035,data,,,0x00c16da4,0x00c100f0,0x00c16da4
-99036,data,,,0x00c16db0,0x00c100f8,0x00c16db0
-99037,data,,,0x00c16f20,0x00c10268,0x00c16f20
+99036,data,GFx_SWF_TagLoaderTable,"Inferred name. Indexed at 0x0090C349 with a tag below 85. All 85 entries, including nulls, match the SWF dispatch table. The six GFx extension entries start at 0x00C16F04.",0x00c16db0,0x00c100f8,0x00c16db0
+99037,data,g_gfxAlphaReciprocal,"Inferred name. GFx_UndoAlphaPremultiply at 0x00911EC4 loads a word indexed by alpha, multiplies a clamped color channel and shifts right eight. All 256 entries equal floor(65280 / max(alpha, 1)).",0x00c16f20,0x00c10268,0x00c16f20
 99038,data,GFxResource::typeinfo,,0x00c17120,0x00c10468,0x00c17120
 99039,data,GASExecuteTag::typeinfo,,0x00c1713c,0x00c10484,0x00c1713c
 99040,data,GFxInitImportActions::typeinfo,,0x00c17158,0x00c104a0,0x00c17158
