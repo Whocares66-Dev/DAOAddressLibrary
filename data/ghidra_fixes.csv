@@ -8354,7 +8354,7 @@ address,what,value,why
 0x00764C30,signature,"void __thiscall OffscreenIndicatorFloaty::Init(void * this, bool announce, void * obj, unsigned int id)",ret 0xC
 0x00764E40,signature,"void __thiscall StatsFloaty::Update(void * this, float dt)",ret 4
 0x00765120,signature,"void __thiscall MessageFloaty::Display(void * this, std::wstring *text, int style, unsigned int colour, float duration)",ret 0x10; text is const std::wstring*; a void * here is the class DAODecomp's matching definition gives
-0x007651F0,signature,"void __thiscall IconFloaty::SetIcon(void * this, void * name)",ret 4 via the tail-jumped push_back; name is const std::wstring*
+0x007651F0,signature,"void __thiscall IconFloaty::SetIcon(void *this, const ECBase::ECString *name)",Slot 6 of IconFloaty. Appends the ID at +0x14 and tail-jumps to ECString push_back 0x0040AB40 with the original argument and g_floatyBatchUpdateIconNames. Const inferred.
 0x00765210,signature,"void __thiscall OffscreenIndicatorFloaty::Update(void * this, float dt)",no function defined in the database: create one at 0x00765210 (ends ret 4 at 0x0076534E); vftable 0x00B1D010 slot 4
 0x007B1660,clear,GUI::GUIPaperdoll::Command::vfunction1,it is the scalar deleting destructor (slot 0)
 0x007B1660,signature,"void * __thiscall GUI::GUIPaperdoll::Command::`scalar deleting destructor'(void * this, unsigned int flags)",ret 4

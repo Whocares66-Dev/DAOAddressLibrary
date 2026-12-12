@@ -1633,8 +1633,8 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 1632,function,,,0x00435730,0x00435a40,0x00435730
 1633,function,,,0x00435840,0x00435b50,0x00435840
 1634,function,,,0x004358f0,0x00435c00,0x004358f0
-1635,function,,,0x00435990,0x00435ca0,0x00435990
-1636,function,,,0x004359f0,0x00435d00,0x004359f0
+1635,function,Fesl::CountryStore::Reserve,,0x00435990,0x00435ca0,0x00435990
+1636,function,Fesl::CountryStore::Append,,0x004359f0,0x00435d00,0x004359f0
 1637,function,,,0x00435aa0,0x00435e40,0x00435aa0
 1638,function,,,0x00435c30,0x00435fd0,0x00435c30
 1639,function,,,0x00435c60,0x00436000,0x00435c60
@@ -1645,8 +1645,8 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 1644,function,,,0x00436020,0x004363c0,0x00436020
 1645,function,,,0x00436140,0x004364e0,0x00436140
 1646,function,,,0x00436150,0x004364f0,0x00436150
-1647,function,,,0x00436160,0x00436500,0x00436160
-1648,function,,,0x004361c0,0x00436560,0x004361c0
+1647,function,Fesl::TextStore::Reserve,,0x00436160,0x00436500,0x00436160
+1648,function,Fesl::TextStore::Append,,0x004361c0,0x00436560,0x004361c0
 1649,function,Fesl::ConnectionManagerImpl::AddConnectionListener,"class ConnectionManagerImpl: implementation of ConnectionManager (vftable 0x00AE52F0: AddConnectionListener, GetConnectionState, GetServerTime ...); log ""ConnMgr: Error enumerating Personas"" (DAODecomp's Fesl class work, 2026-12-02; the function sits in or writes that vftable in the exe)",0x00436290,0x004366a0,0x00436290
 1650,function,,,0x004362b0,0x004366c0,0x004362b0
 1651,function,,,0x004362d0,0x004366e0,0x004362d0
@@ -1947,7 +1947,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 1946,function,,,0x00442da0,0x004430c0,0x00442da0
 1947,function,,,0x00442dd0,0x00433b00,0x00442dd0
 1948,function,,,0x00442e20,0x004430f0,0x00442e20
-1949,function,,,0x00442e80,0x00443150,0x00442e80
+1949,function,"eastl::set<Fesl::UserKey,eastl::less<Fesl::UserKey>,eastl::allocator>::erase",,0x00442e80,0x00443150,0x00442e80
 1950,function,,,0x00442ee0,0x004431b0,0x00442ee0
 1951,function,,,0x00442f90,0x00443260,0x00442f90
 1952,function,Fesl::UserManagerImpl::UserManagerImpl,"class UserManagerImpl: the 0x130-byte manager (vftable 0x00AE59E8) created by the core services registration (0x00430320 -> 0x00443550) (DAODecomp's Fesl class work, 2026-12-02; the function sits in or writes that vftable in the exe)",0x004430b0,0x00443380,0x004430b0
@@ -4698,10 +4698,10 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 4697,function,ECFileAccess::CreateDirectory,,0x004c9010,0x0080a410,0x004c9010
 4698,function,ECFileAccess::FileAccess::FileAccess,,0x004c9170,0x0080a570,0x004c9170
 4699,function,ECFileAccess::FileAccess::WriteWString,"Writes count wide characters of a std::wstring (SSO-aware, count*2 bytes) to the file handle at +4 with WriteFile, and adds the elapsed Clock::Microseconds and the bytes to the file-access I/O counters.",0x004c9300,0x0080a700,0x004c9300
-4700,function,std::list<?>::_Splice,,0x004c9390,0x0080a790,0x004c9390
-4701,function,std::list<?>::push_back,,0x004c93e0,0x0080a7e0,0x004c93e0
-4702,function,,,0x004c9420,0x0080a820,0x004c9420
-4703,function,std::list<?>::sort,,0x004c9550,0x0080a950,0x004c9550
+4700,function,std::list<ECFileAccess::DirectoryEntry>::_Splice,The range splice called by DirectoryEntry list merge at 0x004C9536. VC8 emits the same list links and size adjustment.,0x004c9390,0x0080a790,0x004c9390
+4701,function,std::list<ECFileAccess::DirectoryEntry>::push_back,"FindFiles appends its DirectoryEntry at 0x004C99DB, allocating the copied node through 0x004C8EC0.",0x004c93e0,0x0080a7e0,0x004c93e0
+4702,function,std::list<ECFileAccess::DirectoryEntry>::merge,"DirectoryEntry list sort calls this at 0x004C963F, 0x004C9679 and 0x004C96CD. Compares entries via 0x004C8E30 and splices the remaining range via 0x004C9390.",0x004c9420,0x0080a820,0x004c9420
+4703,function,std::list<ECFileAccess::DirectoryEntry>::sort,FindFiles sorts the populated DirectoryEntry list at 0x004C9A2D. Its three merge calls target 0x004C9420.,0x004c9550,0x0080a950,0x004c9550
 4704,function,ECFileAccess::FindFiles,,0x004c97c0,0x0080abc0,0x004c97c0
 4705,function,ECFileAccess::FindAllFiles,,0x004c9a90,0x0080ae90,0x004c9a90
 4706,function,ECFileAccess::DeleteTree,,0x004c9b10,0x0080af10,0x004c9b10
@@ -4900,14 +4900,14 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 4899,function,CpuFeatures::Get,,0x004d2610,0x00813750,0x004d2610
 4900,function,"std::basic_stringstream<wchar_t,std::char_traits<wchar_t>,std::allocator<wchar_t>>::`vbase destructor'",,0x004d2640,0x004062e0,0x004d2640
 4901,function,WideStringStream::str,"__thiscall, ret 4 (hidden return slot): an empty ECString in the slot (0x004C0D90), the stream'""'""'s str() (0x004073C0), ECString::Assign (0x004C2AD0) with its c_str(), the temporary freed: ECString WideStringStream::str() const. WideStringStream is an INFERRED class name (decomp-agent, 2026-11-24, after ResetWideStringStream): an engine wrapper whose only member is a std::wstringstream at +0, 0x88 bytes (read 2026-11-24)",0x004d2660,0x00819530,0x004d2660
-4902,function,,,0x004d2710,0x008195e0,0x004d2710
+4902,function,"std::basic_istream<wchar_t,std::char_traits<wchar_t>>::get()",VC8 get() consumes one wide character. The fast path decrements the available count and advances the read pointer by two bytes. ID 4908 calls it in all three editions.,0x004d2710,0x008195e0,0x004d2710
 4903,function,,,0x004d27d0,0x008196a0,0x004d27d0
 4904,retired,,,,,
-4905,function,,,0x004d2870,0x00819740,0x004d2870
+4905,function,"std::basic_istream<wchar_t,std::char_traits<wchar_t>>::peek()",VC8 peek() reads a wide character without advancing the buffer. ID 4909 jumps here in all three editions.,0x004d2870,0x00819740,0x004d2870
 4906,function,,,0x004d290b,0x008197db,0x004d290b
 4907,retired,,,,,
-4908,function,"std::basic_istream<wchar_t,std::char_traits<wchar_t>>::get",,0x004d29a0,0x00819870,0x004d29a0
-4909,function,"std::basic_istream<wchar_t,std::char_traits<wchar_t>>::peek","Its whole body is a jmp to ID 4905; INFERRED from shape (medium): thunk of FUN_004d2870; callers use result as isdigit(peek)/==WEOF at stream end; int __fastcall(std::wistream*) (decomp-agent, 2026-12-02)",0x004d29c0,0x00819890,0x004d29c0
+4908,function,"std::basic_istream<wchar_t,std::char_traits<wchar_t>>::get(wchar_t&)","VC8 get(wchar_t&) calls ID 4902, stores the character unless it is WEOF, and returns the stream by reference.",0x004d29a0,0x00819870,0x004d29a0
+4909,function,WideStringStream::Peek,The wrapper jumps to the VC8 peek() instantiation at ID 4905. ID 4910 compares the result with WEOF. The class name is inferred.,0x004d29c0,0x00819890,0x004d29c0
 4910,function,WideStringStream::AtEnd,"INFERRED name: __thiscall on the wrapper, plain ret: true when the stream'""'""'s eofbit is set (through its virtual base, 0x004D29D7), else when the next character (0x004D29C0) is WEOF (0xFFFF). Caller: Joint::SetProperty (0x0083A760) (decomp-agent, read 2026-11-24)",0x004d29d0,0x008198a0,0x004d29d0
 4911,function,"operator>>(std::basic_istream<wchar_t,std::char_traits<wchar_t>>&,unsigned char&)","Inferred engine extractor. The XML reader, character conversion and message reader pass a wide stream and an unsigned byte by reference. It extracts an unsigned int, stores its low byte and returns the stream. VC8 defines its unsigned char overload for narrow streams only.",0x004d29f0,0x008198c0,0x004d29f0
 4912,function,WideStringStream::WideStringStream,"__thiscall, plain ret: basic_stringstream(3, 1) (0x00412D80) on this, returns this. Its 60 callers call it directly on locals, and nothing stores its address, so it is not a compiler-made default-constructor closure; code that declares a plain std::wstringstream calls 0x00412D80 itself with push 3 (18 callers). WideStringStream is an INFERRED class name (decomp-agent, 2026-11-24, after ResetWideStringStream): an engine wrapper whose only member is a std::wstringstream at +0, 0x88 bytes (read 2026-11-24)",0x004d2a20,0x008198f0,0x004d2a20
@@ -5349,8 +5349,8 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 5348,function,ECFileAccess::JPGFileAccess::SerializeScreenshotInfo,"Writes a map of wstring key/value pairs to a wstring as key^value~ records (separators at 0x00AF10D8 and 0x00AF10D4), skipping empty values.",0x004e2b70,0x008160c0,0x004e2b70
 5349,function,ECFileAccess::JPGFileAccess::WriteExif,,0x004e2d30,0x00816280,0x004e2d30
 5350,function,ECFileAccess::JPGFileAccess::WriteExifIfAny,,0x004e2f30,0x00816480,0x004e2f30
-5351,function,"std::map<std::wstring,std::wstring>::find",Lower-bound search by wstring compare (0x00414170) that gives end() unless the key equals the found one.,0x004e2f50,0x008164a0,0x004e2f50
-5352,function,"std::map<std::wstring,std::wstring>::find_pair",,0x004e2fd0,0x00816520,0x004e2fd0
+5351,function,"std::map<ECBase::ECString,ECBase::ECString>::find",The VC8 map tree lookup inside ImageTextInfo Find at 0x004E2FFA. Matching ECString key and mapped value use the same tree as the map copy at 0x00483890.,0x004e2f50,0x008164a0,0x004e2f50
+5352,function,WStringMap<ECBase::ECString>::Find,The screenshot Type lookup at 0x004E30CE wraps tree find 0x004E2F50 in a checked iterator and found flag. The caller retrieves the mapped ECString or the fallback from ImageTextInfo.,0x004e2fd0,0x00816520,0x004e2fd0
 5353,function,PostScreenshotToOnlineFeatures,,0x004e3030,0x00816580,0x004e3030
 5354,function,ECFileAccess::JPGFileAccess::ParseScreenshotInfo,"Clears the map at +0x4C, splits the text on ~ into records and each record on ^ into key and value (separators at 0x00AF10D4 and 0x00AF10D8) and inserts the pairs.",0x004e3280,0x008167d0,0x004e3280
 5355,function,ECFileAccess::JPGFileAccess::ReadExifMakerNote,,0x004e34c0,0x00816a10,0x004e34c0
@@ -5474,9 +5474,9 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 5473,function,ScriptVariableKey::NameEquals_wstring,"Finds the entry the key (names table at +0, index at +4) points to in the table's entry vector, or the default entry when out of range, and compares its name to the wstring argument; with no table and index 0 it compares against the empty string 0x00C2BE00; ScriptVariableTable::WriteToSave and WriteToSaveFixedList call it.",0x004e77e0,0x00834a60,0x004e77e0
 5474,function,ECBase::ECDynArray<void*>::At,"The fallback at 0x004E7876 is the address of ECDynArray<void*>::s_default (0x00C2C10C). VC8 matches all 47 bytes with the shared template. Calls at 0x006733A5, 0x0069BDCF, 0x00A2EF3B and 0x00A2FADD all use that specialization.",0x004e7850,0x0048c490,0x004e7850
 5475,function,"std::fill<?*,?>",,0x004e7880,0x00711940,0x004e7880
-5476,function,ChunkPool<ScriptVariableNames::Entry>::Release,"Under the pool's mutex (+0x24) finds the given entry pointer in the entry vector at +0x10 and, if it is among the first +0x20 in-use ones, destroys its name (wstring at entry+0xC), swaps it past the in-use range, decrements the count and nulls the caller's pointer; the free side of NameEntryPool::AllocateEntry.",0x004e78b0,0x00834ad0,0x004e78b0
-5477,function,ChunkPool<ScriptVariableNames::Entry>::ReleaseAll,"Loops over the in-use entries (count at +0x20) calling ReleaseEntry on each, then sets the count to 0.",0x004e79d0,0x00834bf0,0x004e79d0
-5478,function,ChunkPool<ScriptVariableNames::Entry>::~ChunkPool,"Destructor: ReleaseAllEntries, deletes each block pointer in the vector at +0, destroys the mutex at +0x24 and tidies both vectors; its caller 58911 is the pool's atexit destructor.",0x004e7a20,0x00834c40,0x004e7a20
+5476,function,ChunkPool<ScriptVariableNames::Entry>::Release,"Under the pool's mutex (+0x24) finds the given entry pointer in the entry vector at +0x10 and, if it is among the first +0x20 in-use ones, destroys its name (wstring at entry+0xC), swaps it past the in-use range, decrements the count and nulls the caller's pointer; the free side of ChunkPool<ScriptVariableNames::Entry>::AcquireAndInit.",0x004e78b0,0x00834ad0,0x004e78b0
+5477,function,ChunkPool<ScriptVariableNames::Entry>::ReleaseAll,"Loops over the in-use entries (count at +0x20) calling Release on each, then sets the count to 0.",0x004e79d0,0x00834bf0,0x004e79d0
+5478,function,ChunkPool<ScriptVariableNames::Entry>::~ChunkPool,"Destructor: ReleaseAll, deletes each block pointer in the vector at +0, destroys the mutex at +0x24 and tidies both vectors; its caller 58911 is the pool's atexit destructor.",0x004e7a20,0x00834c40,0x004e7a20
 5479,function,std::vector<?>::_Insert_n,,0x004e7ad0,0x005060b0,0x004e7ad0
 5480,function,,,0x004e7c4a,0x0050622a,0x004e7c4a
 5481,function,,,0x004e7c56,0x00506236,0x004e7c56
@@ -5495,7 +5495,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 5494,function,Catch_All@004e82b3,,0x004e82b3,0x00835353,0x004e82b3
 5495,function,std::_Copy_backward<Elem14*>,,0x004e82f0,0x00835390,0x004e82f0
 5496,function,ChunkPool<ScriptVariableNames::Entry>::ChunkPool,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C2BE1C ECDynArray<ScriptVariableNames::Entry*>::s_default; 144 bytes; masked bytes = ChunkPool<CameraRigBehaviour>::ChunkPool. Was NameEntryPool::NameEntryPool (decomp-agent, 2026-12-03; masked bytes checked here)",0x004e8350,0x008353f0,0x004e8350
-5497,function,NameEntryPool::AllocateEntry,,0x004e83e0,0x00835480,0x004e83e0
+5497,function,ChunkPool<ScriptVariableNames::Entry>::AcquireAndInit,"Calls Acquire at 0x004E8404 then constructs the entry name at +0x0C. CreateEntry calls this wrapper at 0x004E8567. VC8 matches the shared template in GOG, EA and Steam.",0x004e83e0,0x00835480,0x004e83e0
 5498,function,std::_Copy<Elem14*>,,0x004e8440,0x008354e0,0x004e8440
 5499,function,std::_Uninit_fill_n<Elem14*>,,0x004e84a0,0x00835540,0x004e84a0
 5500,function,Catch_All@004e8515,,0x004e8515,0x008355b5,0x004e8515
@@ -9015,7 +9015,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 9014,function,GraphicsStructures::MeshBuilderGFF::ReadMeshChunk,,0x0057e7d0,0x0077eec0,0x0057e7d0
 9015,function,GraphicsStructures::MeshBuilderGFF::~MeshBuilderGFF,,0x0057eeb0,0x0077f5a0,0x0057eeb0
 9016,function,GraphicsStructures::MeshBuilderGFF::`scalar deleting destructor',,0x0057eec0,0x0077f5b0,0x0057eec0
-9017,function,GraphicsStructures::ReadMesh,,0x0057eee0,0x0077f5d0,0x0057eee0
+9017,function,GraphicsStructures::MeshBuilderGFF::ReadMesh,,0x0057eee0,0x0077f5d0,0x0057eee0
 9018,function,GraphicsStructures::MeshBuilderGFF::MeshBuilderGFF,,0x0057f280,0x0077f970,0x0057f280
 9019,function,GraphicsStructures::MeshBuilderGFF::Load,,0x0057f2a0,0x0077f990,0x0057f2a0
 9020,function,GraphicsStructures::PHYToBlueprintBuilder::GetBlueprint,,0x0057f3f0,0x007aff90,0x0057f3f0
@@ -12085,7 +12085,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 12084,function,Notifications::AddUberAbilityAlert,,0x006291c0,0x006a3570,0x006291c0
 12085,function,Notifications::ForScript_ShowAreaUnlockedNotification,,0x00629360,0x006a3710,0x00629360
 12086,function,ChunkPool<Alert>::ChunkPool,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C340B4 ECDynArray<Alert*>::s_default; 144 bytes; masked bytes = ChunkPool<CameraRigBehaviour>::ChunkPool. Was AlertPool::AlertPool (decomp-agent, 2026-12-03; masked bytes checked here)",0x00629430,0x006a37e0,0x00629430
-12087,function,AlertPool::NewAlert,,0x006294c0,0x006a3870,0x006294c0
+12087,function,ChunkPool<Alert>::AcquireAndInit,"Calls Acquire at 0x006294E4 then constructs Alert at 0x00629501. Notifications initializes the pool at +0xA0. VC8 matches the shared template in GOG, EA and Steam.",0x006294c0,0x006a3870,0x006294c0
 12088,function,Notifications::Notifications,,0x00629520,0x006a38d0,0x00629520
 12089,function,Notifications::`scalar deleting destructor',,0x00629600,0x006a39b0,0x00629600
 12090,function,Notifications::AddItemsReceived,,0x00629620,0x006a39d0,0x00629620
@@ -15025,7 +15025,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 15024,function,CameraRig::SetNearFadeTarget,,0x006c3c80,0x005b5740,0x006c3c80
 15025,function,CameraRig::ReleaseAllBehaviours,,0x006c3d60,0x005b5820,0x006c3d60
 15026,function,ChunkPool<CameraRigBehaviour>::ChunkPool,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C33AE4 (unnamed; the default CameraRig::behaviours reads too; 160 = sizeof CameraRigBehaviour); 144 bytes; masked bytes = ChunkPool<CameraRigBehaviour>::ChunkPool. Was ChunkPool<160>::ChunkPool (decomp-agent, 2026-12-03; masked bytes checked here)",0x006c3dd0,0x005b5890,0x006c3dd0
-15027,function,ChunkPool<CameraRigBehaviour>::AcquireAndInit,"Acquire (0x006C3B90), then CameraRigBehaviour::CameraRigBehaviour on the slot it got; CameraRig::AddBehaviour's. Not template code (the other pools' wrappers, AlertPool::NewAlert and the rest, stay with their owners); it moves with its pool, ChunkPool<160> until 2026-12-03, whose T is CameraRigBehaviour (160 = its size; records default 0x00C33AE4)",0x006c3e60,0x005b5920,0x006c3e60
+15027,function,ChunkPool<CameraRigBehaviour>::AcquireAndInit,"Acquire (0x006C3B90), then CameraRigBehaviour::CameraRigBehaviour on the slot it got; CameraRig::AddBehaviour's. It moves with its pool, ChunkPool<160> until 2026-12-03, whose T is CameraRigBehaviour (160 = its size; records default 0x00C33AE4)",0x006c3e60,0x005b5920,0x006c3e60
 15028,function,CameraRig::CameraRig,"The rig's constructor (CameraRig, 0x120 bytes, no vtable): operator new(0x120) then this call at 0x006418BC..0x006418ED in GameModeController::Initialize; stores the result at GameModeController +0x5C. Sets every field: pitch limits from s_defaultLimits, FOV 60 (0xA0), countdown -1.0 (+4), release allowed 1 (+0x3C), pitch pi/2 (+0x20), far radius 1.0 (+0x4C), and allocates the 0x30-byte CameraRigShake at +0x114 (0x006C3F43).",0x006c3e80,0x005b5940,0x006c3e80
 15029,function,CameraRig::~CameraRig,,0x006c4070,0x005b5b30,0x006c4070
 15030,function,CameraRig::FadeNearbyObjects,,0x006c4130,0x005b5bf0,0x006c4130
@@ -15669,7 +15669,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 15668,function,std::vector<?*>::insert,,0x006f1160,0x0049e690,0x006f1160
 15669,function,"ECBase::ECDynArray<SmartData::Attribute<TlkString,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>::ECDynArray",,0x006f11f0,0x005e2c30,0x006f11f0
 15670,function,"ECBase::ECDynArray<SmartData::Attribute<TlkString,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>::operator=",,0x006f1250,0x005e2c90,0x006f1250
-15671,function,"std::sort_heap<?*,?>",,0x006f1270,0x005e2cb0,0x006f1270
+15671,function,"std::_Sort_heap<CodexEntry**,CodexEntryNameLess>",VC8 std::_Sort in ID 15692 calls this heap sort on the codex entry pointer range with CodexEntryNameLess. Calls std::_Adjust_heap (ID 15598). The separate std::sort_heap wrapper is inlined.,0x006f1270,0x005e2cb0,0x006f1270
 15672,function,"std::vector<SmartData::Attribute<TlkString,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>::resize","The one-argument vector resize constructs LocString at 0x006F12EA and its 0x34-byte attribute at 0x006F1301, then calls the two-argument vector resize at 0x006F130D. Called directly by the array constructor at 0x006F16A2 and through ID 15680 by SetDescription. VC8 matches this 118-byte body and the five-byte forwarder.",0x006f12c0,0x005e2d00,0x006f12c0
 15673,function,std::vector<?*>::push_back,,0x006f1340,0x0074be20,0x006f1340
 15674,function,Journal::FindGroup,,0x006f13b0,0x005e2d80,0x006f13b0
@@ -16091,9 +16091,9 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 16090,function,GUI::GUIAchievementUnlocked::IsIconLoaded,,0x00707480,0x005f8910,0x00707480
 16091,function,GUI::GUIAchievementUnlocked::SetAchievement,,0x007074a0,0x005f8930,0x007074a0
 16092,function,GUI::GUIAchievementUnlocked::GUIAchievementUnlocked,,0x007075e0,0x005f8a70,0x007075e0
-16093,function,GUI::GUIAchievementUnlocked::`scalar deleting destructor',,0x007079f0,0x005f8ea0,0x007079f0
-16094,function,GUI::GUIAchievementUnlocked::`scalar deleting destructor',,0x00707a00,0x005f8e80,0x00707a00
-16095,function,GUI::GUIAchievementUnlocked::`scalar deleting destructor',,0x00707a10,0x005f8e90,0x00707a10
+16093,function,GUI::GUIAchievementUnlocked::`scalar deleting destructor'`adjustor{8}',,0x007079f0,0x005f8ea0,0x007079f0
+16094,function,GUI::GUIAchievementUnlocked::`scalar deleting destructor'`adjustor{28}',,0x00707a00,0x005f8e80,0x00707a00
+16095,function,GUI::GUIAchievementUnlocked::`scalar deleting destructor'`adjustor{32}',,0x00707a10,0x005f8e90,0x00707a10
 16096,function,GUI::GUIAchievementUnlocked::GetClassInfo,,0x00707a20,0x005f8f10,0x00707a20
 16097,function,GUI::GUIAchievementUnlocked::RegisterClass,,0x00707a50,0x005f9090,0x00707a50
 16098,function,GUI::GUIAchievementUnlocked::GUIAchievementUnlocked,,0x00707a90,0x005f90d0,0x00707a90
@@ -20927,8 +20927,8 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 20926,function,EC::Cutscene::Actor::ActionFrameBufferEffect::~ActionFrameBufferEffect,,0x007d96d0,0x006c0b20,0x007d96d0
 20927,function,EC::Cutscene::Actor::ActionSpeakLine::~ActionSpeakLine,,0x007d9760,0x006c0bb0,0x007d9760
 20928,function,EC::Cutscene::Actor::ActionAnimateFace::~ActionAnimateFace,,0x007d98d0,0x006c0d20,0x007d98d0
-20929,function,EC::Cutscene::Actor::ActionFrameBufferEffect::ParameterSet::ParameterSet,,0x007d99b0,0x006c0e00,0x007d99b0
-20930,function,EC::Cutscene::Actor::ActionFrameBufferEffect::ParameterSet::~ParameterSet,,0x007d9a80,0x006c0ed0,0x007d9a80
+20929,function,WStringMap<EC::Cutscene::Actor::ActionFrameBufferEffect::ParameterValue>::WStringMap,Called at 0x007DBCE6. The constructor initializes the map head at +4 and the ECString at +0x0C and copies the 24-byte default value to +0x28. The 205-byte VC8 constructor matches all three builds.,0x007d99b0,0x006c0e00,0x007d99b0
+20930,function,WStringMap<EC::Cutscene::Actor::ActionFrameBufferEffect::ParameterValue>::~WStringMap,The cleanup call at 0x007DC055 destroys the ECString at +0x0C and clears the map rooted at +4. The 130-byte VC8 destructor matches all three builds.,0x007d9a80,0x006c0ed0,0x007d9a80
 20931,function,"std::pair<std::wstring const,EC::Cutscene::Actor::FollowerAniHackEntry>::pair",,0x007d9b10,0x006c0f60,0x007d9b10
 20932,function,"std::map<unsigned int,CutscenePlayer::ActorDependencyList>::erase",,0x007d9b70,0x006c0fc0,0x007d9b70
 20933,function,,,0x007d9c40,0x006c1090,0x007d9c40
@@ -21811,10 +21811,10 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 21810,function,"stdext::_Unchecked_move_backward<MapTrailPoint*,MapTrailPoint*>","Its bytes are stdext::_Unchecked_move_backward's (and std::_Move_backward's, the same code) as VC8 compiles them for an element with an out-of-line copy; std::copy_backward's are other code of the same length. Compiled and compared 2026-11-20 (decomp-agent asked: every model's copy_backward was 2 bytes off). Was named std::_Copy_backward<MapTrailPoint*,MapTrailPoint*>.",0x0080d630,0x006fa1d0,0x0080d630
 21811,function,std::vector<MapTrailPoint>::_Tidy,,0x0080d660,0x006fa200,0x0080d660
 21812,function,std::vector<MapTrailPoint>::_Ufill,,0x0080d6b0,0x006fa250,0x0080d6b0
-21813,function,std::vector<MapTrailPoint>::~vector,,0x0080d6f0,0x006fa290,0x0080d6f0
+21813,function,ECBase::ECDynArray<MapTrailPoint>::~ECDynArray,"MapTrail::~MapTrail calls its points array destructor at GOG 0x0080D739. The VC8 relocation selects ECBase::ECDynArray<MapTrailPoint>::~ECDynArray, a five-byte jump to vector::_Tidy at 0x0080D660. The same call and jump occur in EA and Steam.",0x0080d6f0,0x006fa290,0x0080d6f0
 21814,function,MapTrail::~MapTrail,,0x0080d700,0x006fa2a0,0x0080d700
 21815,function,MapTrail::`scalar deleting destructor',,0x0080d770,0x006fa310,0x0080d770
-21816,function,,,0x0080d790,0x006fa330,0x0080d790
+21816,function,std::vector<MapTrailPoint>::_Insert_n,"The VC8 vector resize and insert relocations at GOG 0x0080DB18 and 0x0080DC0C both select this 765-byte _Insert_n body. Its two catch funclets at 0x0080D965 and 0x0080DA19 are interior labels. Both callers and all outgoing targets agree across GOG, EA and Steam.",0x0080d790,0x006fa330,0x0080d790
 21817,function,,,0x0080d965,0x006fa505,0x0080d965
 21818,function,,,0x0080da19,0x006fa5b9,0x0080da19
 21819,function,std::vector<MapTrailPoint>::resize,,0x0080da90,0x006fa630,0x0080da90
@@ -22334,7 +22334,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 22333,function,std::vector<?>::_Ufill,,0x008231f0,0x005f7bc0,0x008231f0
 22334,function,std::vector<NxSweepQueryHit>::_Ufill,,0x00823230,0x0049a920,0x00823230
 22335,function,std::vector<NxSweepQueryHit>::_Ucopy,,0x00823270,0x0049a9c0,0x00823270
-22336,function,Physics::EraseAndDeleteMaterialRecord,,0x008232a0,0x0049a9f0,0x008232a0
+22336,function,"ECBase::ECHashMap<unsigned int,Physics::MaterialPrototype *>::EraseAndDelete","Inferred specialization. ReleaseMaterialAndPrototype (ID 22464) passes scene+0x5C in ECX and pushes one key reference at GOG/Steam 0x00829BFA to 0x00829C02 and EA 0x004A221A to 0x004A2222. CreateMaterial (ID 22507) indexes the same map. Saves node+0xC, erases the entry, destroys the material name at +0x3C and deletes the prototype. Ret 4.",0x008232a0,0x0049a9f0,0x008232a0
 22337,function,Physics::PhysicsScene::PhysicsEntityReport<unsigned int>::~PhysicsEntityReport,,0x00823330,0x0049aa80,0x00823330
 22338,function,Physics::PhysicsScene::PhysicsEntityReport<unsigned int>::`scalar deleting destructor',,0x00823340,0x0049aa90,0x00823340
 22339,function,std::_Vb_reference<std::vector<bool>>::_Getptr,,0x00823370,0x0049aac0,0x00823370
@@ -22386,7 +22386,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 22385,function,,,0x00824c91,0x0049cbb1,0x00824c91
 22386,function,std::vector<?>::~vector,,0x00824cb0,0x0049e440,0x00824cb0
 22387,function,std::vector<?>::insert,,0x00824cc0,0x0049cc80,0x00824cc0
-22388,function,std::vector<?>::_Insert_n,,0x00824d50,0x0049cd80,0x00824d50
+22388,function,std::vector<NxGroupsMask>::_Insert_n,,0x00824d50,0x0049cd80,0x00824d50
 22389,function,,,0x00824ee4,0x0049cf14,0x00824ee4
 22390,function,,,0x00824ef0,0x0049cf20,0x00824ef0
 22391,function,,,0x00824fc0,0x0049d2a0,0x00824fc0
@@ -22444,7 +22444,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 22443,function,Physics::PhysicsScene::PhysicsEntityReport<unsigned int>::PhysicsEntityReport,,0x00827a10,0x0049fdf0,0x00827a10
 22444,function,DefaultSet<GuiMovie*>::~DefaultSet,"Deletes the default at +0xC, then erases the tree (0x00512D50) and frees its head: DefaultSet'""'""'s destructor, not a list'""'""'s. ~ScaleformManager destroys its movies (+0x70) with it; ~PhysicsScene and some unwind funclets call it too, one folded body. It was named std::list<T>::~list (decomp-agent, read 2026-11-24)",0x00827a30,0x007bcaf0,0x00827a30
 22445,function,ECBase::ECDynArray<NxGroupsMask>::ECDynArray(unsigned int),,0x00827a70,0x0049ff80,0x00827a70
-22446,function,ECBase::ECDynArray<?>::ECDynArray(unsigned int),,0x00827af0,0x004a0000,0x00827af0
+22446,function,ECBase::ECDynArray<Physics::FilterOps>::ECDynArray(unsigned int),,0x00827af0,0x004a0000,0x00827af0
 22447,function,ECBase::ECDynArray<Physics::ActorUserRecord>::ECDynArray(unsigned int),,0x00827b70,0x004a0080,0x00827b70
 22448,function,std::vector<Physics::ActorUserRecord>::resize,"Only a jmp to 0x00826B30, which takes that name.",0x00827bd0,0x004a00e0,0x00827bd0
 22449,function,ECBase::ECDynArray<Physics::ShapeUserRecord>::ECDynArray(unsigned int),,0x00827be0,0x004a00f0,0x00827be0
@@ -22481,7 +22481,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 22480,function,Physics::PhysicsObject::`scalar deleting destructor',,0x0082b970,0x004a3fa0,0x0082b970
 22481,function,Physics::PhysicsScene::LoadStaticPhysics,,0x0082b990,0x004a3fc0,0x0082b990
 22482,function,std::vector<bool>::pop_back,,0x0082bc20,0x004a42d0,0x0082bc20
-22483,function,"stdext::hash_map<unsigned int,?>::operator[]",,0x0082bc80,0x004a4330,0x0082bc80
+22483,function,"stdext::hash_map<unsigned int,Physics::MaterialPrototype *>::operator[]",,0x0082bc80,0x004a4330,0x0082bc80
 22484,function,"stdext::hash_map<?,?>::clear",,0x0082bd10,0x004a43c0,0x0082bd10
 22485,function,std::vector<bool>::_Insert_n,,0x0082bd80,0x004a4430,0x0082bd80
 22486,function,ChunkPool<Physics::PhysicsNxActorVariableSet<NxMat34>>::ChunkPool,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: ; 144 bytes; masked bytes = ChunkPool<CameraRigBehaviour>::ChunkPool. Was Physics::VariableSetPool<Physics::PhysicsNxActorVariableSet<NxMat34>>::VariableSetPool (decomp-agent, 2026-12-03; masked bytes checked here)",0x0082be50,0x004a4500,0x0082be50
@@ -22961,7 +22961,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 22960,function,"std::map<TexManager::TextureShape,std::vector<TexManager::PoolEntry>>::_Buynode",,0x00847ad0,0x004d2010,0x00847ad0
 22961,function,"stdext::unchecked_copy<Elem24 *,Elem24 *>",,0x00847b10,0x0048da10,0x00847b10
 22962,function,"std::map<TexManager::TextureShape,std::vector<TexManager::PoolEntry>>::find",,0x00847b70,0x0048dac0,0x00847b70
-22963,function,TexManager::TexturePool::FindShapeList,,0x00847be0,0x0048db60,0x00847be0
+22963,function,"Map<TexManager::TextureShape,ECBase::ECDynArray<TexManager::PoolEntry>>::TryFind","ReleaseTexture at 0x008484DE and AcquireTexture at 0x00849A40 load the map at +0x14 before these calls. This 96-byte member calls tree find at 0x00847C0A and returns the iterator with its valid flag at +8. VC8 agrees in GOG, EA and Steam.",0x00847be0,0x0048db60,0x00847be0
 22964,function,std::vector<?>::_Ufill,,0x00847c40,0x006bac20,0x00847c40
 22965,function,TexManager::TexturePool::RecreateTextures,,0x00847c80,0x0048dc10,0x00847c80
 22966,function,Core::VectorEraseAt<?>,,0x00847e80,0x00751cd0,0x00847e80
@@ -22976,7 +22976,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 22975,function,std::vector<?>::resize,,0x008487c0,0x0048e6b0,0x008487c0
 22976,function,std::vector<TexManager::TexturePool::Spec>::reserve,,0x008488a0,0x0048e790,0x008488a0
 22977,function,ECBase::ECDynArray<TexManager::TexturePool::Spec>::ECDynArray(unsigned int),,0x008488e0,0x0048e860,0x008488e0
-22978,function,,,0x00848960,0x0048e8e0,0x00848960
+22978,function,ECBase::ECDynArray<TexManager::PoolEntry>::ECDynArray(const ECBase::ECDynArray<TexManager::PoolEntry>&),"The tree node constructor at 0x00848D0F and map subscript at 0x0084971B call this copy constructor for the mapped value. It clears the vector then assigns from its input. VC8 agrees in GOG, EA and Steam.",0x00848960,0x0048e8e0,0x00848960
 22979,function,,,0x008489c0,0x0048e9d0,0x008489c0
 22980,function,"std::map<?,std::vector<void*>>::_Erase","Frees a red-black subtree whose nodes hold a 0x14-byte key and a vector<void*> at +0x20 (tidied by 0x0046C760); called by TexturePool::DestroyAll, so INFERRED the pool's shape-to-textures map.",0x00848c90,0x0048eca0,0x00848c90
 22981,function,,,0x00848cd0,0x0048ece0,0x00848cd0
@@ -32777,7 +32777,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 32776,function,CExoGFF::`scalar deleting destructor',,0x00a388d0,0x00837900,0x00a388d0
 32777,function,CExoGFF::CExoGFF,,0x00a388f0,0x00837920,0x00a388f0
 32778,function,Math::Vector4f::Add,,0x00a38a20,0x00839150,0x00a38a20
-32779,function,PartyFollow::SlotOffsetLocation,"SlotOffsetLocation (out, base, dir), ret 0xC: out = base + the slot offset (this) rotated by Quaternion::FromYawPitchRoll(ToAngle(dir), 0, 0): only the direction's bearing counts (Normalized, RotateVector, scaled back by the offset's length)",0x00a38a40,0x00839170,0x00a38a40
+32779,function,PartyFollow::FormationRow::SlotOffsetLocation,"SlotOffsetLocation (out, base, dir), ret 0xC: out = base + the slot offset (this) rotated by Quaternion::FromYawPitchRoll(ToAngle(dir), 0, 0): only the direction's bearing counts (Normalized, RotateVector, scaled back by the offset's length)",0x00a38a40,0x00839170,0x00a38a40
 32780,function,Resources::Release`adjustor{8}',,0x00a38b50,0x00839280,0x00a38b50
 32781,function,AnimClip::NextRotationKey,,0x00a38b60,0x00839290,0x00a38b60
 32782,function,AnimClip::NextVectorKey,,0x00a38b70,0x008392a0,0x00a38b70
@@ -100266,7 +100266,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 100265,data,,,0x00c2c134,0x00c259b4,0x00c2c134
 100266,data,,,0x00c2c138,0x00c259b8,0x00c2c138
 100267,data,,,0x00c3015c,0x00c299dc,0x00c3015c
-100268,data,,,0x00c30178,0x00c299f8,0x00c30178
+100268,data,,ChunkPool<ScriptVariableNames::Entry> at 0x00C30178. The initializer at 0x00ACEDD0 requests 1024 entries and the exit routine at 0x00AD58A0 destroys the same pool used by CreateEntry at 0x004E8560.,0x00c30178,0x00c299f8,0x00c30178
 100269,data,ECBase::ECDynArray<Messages::Observable*>::s_default,"Default element: the address StopObservingAll uses when an index is out of range in the vector at Observer+4, whose elements it calls through vtable slot 2 with the Observer; element type INFERRED from that call",0x00c301bc,0x00c25590,0x00c301bc
 100270,data,g_observerMutex,A Multithreading::Mutex (0x28 bytes) locked by a ScopedLock in Observer::StopObservingAll and GuiMovie::Reset around the observer lists; constructed by a dynamic initialiser at 0xacee10 and destroyed by its atexit stub 0xad58c0; role INFERRED from the two lockers,0x00c301c0,0x00c25594,0x00c301c0
 100271,data,,,0x00c301e8,,0x00c301e8

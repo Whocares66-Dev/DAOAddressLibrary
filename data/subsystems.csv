@@ -4657,10 +4657,10 @@ id,subsystem,class,how
 4697,Resources,ECFileAccess,name
 4698,Resources,ECFileAccess::FileAccess,name
 4699,Resources,ECFileAccess::FileAccess,name
-4700,ThirdParty:STL,std::list<?>,name
-4701,ThirdParty:STL,std::list<?>,name
-4702,ThirdParty:STL,,string
-4703,ThirdParty:STL,std::list<?>,name
+4700,ThirdParty:STL,std::list<ECFileAccess::DirectoryEntry>,name
+4701,ThirdParty:STL,std::list<ECFileAccess::DirectoryEntry>,name
+4702,ThirdParty:STL,std::list<ECFileAccess::DirectoryEntry>,name
+4703,ThirdParty:STL,std::list<ECFileAccess::DirectoryEntry>,name
 4704,Resources,ECFileAccess,name
 4705,Resources,ECFileAccess,name
 4706,Resources,ECFileAccess,name
@@ -5298,8 +5298,8 @@ id,subsystem,class,how
 5348,Resources,ECFileAccess::JPGFileAccess,name
 5349,Resources,ECFileAccess::JPGFileAccess,name
 5350,Resources,ECFileAccess::JPGFileAccess,name
-5351,ThirdParty:STL,"std::map<std::wstring,std::wstring>",name
-5352,ThirdParty:STL,"std::map<std::wstring,std::wstring>",name
+5351,ThirdParty:STL,"std::map<ECBase::ECString,ECBase::ECString>",name
+5352,Core,WStringMap<ECBase::ECString>,name
 5353,Rendering,,callers
 5354,Resources,ECFileAccess::JPGFileAccess,name
 5355,Resources,ECFileAccess::JPGFileAccess,name
@@ -5444,7 +5444,7 @@ id,subsystem,class,how
 5494,ThirdParty:STL,std,owner
 5495,ThirdParty:STL,std,name
 5496,ThirdParty:STL,ChunkPool<ScriptVariableNames::Entry>,between
-5497,ThirdParty:STL,NameEntryPool,between
+5497,ThirdParty:STL,ChunkPool<ScriptVariableNames::Entry>,between
 5498,ThirdParty:STL,std,name
 5499,ThirdParty:STL,std,name
 5500,ThirdParty:STL,std,owner
@@ -12012,7 +12012,7 @@ id,subsystem,class,how
 12084,GUI,Notifications,name
 12085,GUI,Notifications,name
 12086,GUI,ChunkPool<Alert>,callers
-12087,GUI,AlertPool,name
+12087,GUI,ChunkPool<Alert>,name
 12088,GUI,Notifications,name
 12089,GUI,Notifications,name
 12090,GUI,Notifications,name
@@ -20832,8 +20832,8 @@ id,subsystem,class,how
 20926,Conversation,EC::Cutscene::Actor::ActionFrameBufferEffect,name
 20927,Conversation,EC::Cutscene::Actor::ActionSpeakLine,name
 20928,Conversation,EC::Cutscene::Actor::ActionAnimateFace,name
-20929,Conversation,EC::Cutscene::Actor::ActionFrameBufferEffect::ParameterSet,name
-20930,Conversation,EC::Cutscene::Actor::ActionFrameBufferEffect::ParameterSet,name
+20929,Core,WStringMap<EC::Cutscene::Actor::ActionFrameBufferEffect::ParameterValue>,name
+20930,Core,WStringMap<EC::Cutscene::Actor::ActionFrameBufferEffect::ParameterValue>,name
 20931,ThirdParty:STL,"std::pair<std::wstring const,EC::Cutscene::Actor::FollowerAniHackEntry>",name
 20932,ThirdParty:STL,"std::map<unsigned int,CutscenePlayer::ActorDependencyList>",name
 20933,ThirdParty:STL,,string
@@ -21710,10 +21710,10 @@ id,subsystem,class,how
 21810,ThirdParty:STL,stdext,name
 21811,ThirdParty:STL,std::vector<MapTrailPoint>,name
 21812,ThirdParty:STL,std::vector<MapTrailPoint>,name
-21813,ThirdParty:STL,std::vector<MapTrailPoint>,name
+21813,Core,ECBase::ECDynArray<MapTrailPoint>,name
 21814,World,MapTrail,name
 21815,World,MapTrail,name
-21816,ThirdParty:STL,,string
+21816,ThirdParty:STL,std::vector<MapTrailPoint>,name
 21817,ThirdParty:STL,,owner
 21818,ThirdParty:STL,,owner
 21819,ThirdParty:STL,std::vector<MapTrailPoint>,name
@@ -22856,7 +22856,7 @@ id,subsystem,class,how
 22960,ThirdParty:STL,"std::map<TexManager::TextureShape,std::vector<TexManager::PoolEntry>>",name
 22961,ThirdParty:STL,stdext,name
 22962,ThirdParty:STL,"std::map<TexManager::TextureShape,std::vector<TexManager::PoolEntry>>",name
-22963,Rendering,TexManager::TexturePool,name
+22963,Core,"Map<TexManager::TextureShape,ECBase::ECDynArray<TexManager::PoolEntry>>",name
 22964,ThirdParty:STL,std::vector<?>,name
 22965,Rendering,TexManager::TexturePool,name
 22966,Core,Core,name
@@ -22871,7 +22871,7 @@ id,subsystem,class,how
 22975,ThirdParty:STL,std::vector<?>,name
 22976,ThirdParty:STL,std::vector<TexManager::TexturePool::Spec>,name
 22977,Core,ECBase::ECDynArray<TexManager::TexturePool::Spec>,name
-22978,unknown,,
+22978,Core,ECBase::ECDynArray<TexManager::PoolEntry>,name
 22979,ThirdParty:STL,,string
 22980,ThirdParty:STL,"std::map<?,std::vector<void*>>",name
 22981,ThirdParty:STL,,between
@@ -54924,8 +54924,8 @@ id,subsystem,class,how
 55166,Rendering,TexManager::PendingLoads,owner
 55167,Rendering,TexManager::PendingLoads,owner
 55168,Rendering,TexManager::PendingLoads,owner
-55169,ThirdParty:STL,NameEntryPool,owner
-55170,ThirdParty:STL,NameEntryPool,owner
+55169,ThirdParty:STL,ChunkPool<ScriptVariableNames::Entry>,owner
+55170,ThirdParty:STL,ChunkPool<ScriptVariableNames::Entry>,owner
 55171,Rendering,TexManager::PendingLoads,owner
 55172,Rendering,TexManager::PendingLoads,owner
 55173,Rendering,TexManager::PendingLoads,owner
