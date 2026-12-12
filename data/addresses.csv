@@ -4981,7 +4981,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 4980,function,Math::VectorUA4f::VectorUA4f,,0x004d4dd0,0x00816d00,0x004d4dd0
 4981,function,Math::VectorUA4f::Set,,0x004d4df0,0x00816d20,0x004d4df0
 4982,function,Math::VectorUA4f::DivideByW,"INFERRED class: both callers (Vector3::FromVector4Homogeneous 0x004D45B8, Physics::ToNxVec3FromVector4 0x00837AB4) build the object with VectorUA4f(const VectorUA4f&) 0x00933D70 in frames not 16-aligned, so not Math::Vector4f (decomp-agent, read 2026-11-23)",0x004d4e10,0x00816d40,0x004d4e10
-4983,function,Math::Float4::Zero,"INFERRED class (decomp-agent's math work, 2026-11-23): returns a function static (0x00C2C014, not 16-aligned) built once by the (x, y, z, w) constructor code 0x004D4DD0 (folded; also named VectorUA4f's) from four fldz, with no atexit destructor: a 16-byte unaligned type with no destructor. Quaternion::Zero (0x004CBFE0) registers a destructor. The lack of a destructor alone does not distinguish Float4 from VectorUA4f. Math::Float4, the trivial element of std::vector<Math::Float4>, which copies through the same folded 0x00933D70 (read 2026-11-23)",0x004d4e50,0x00816d80,0x004d4e50
+4983,function,Math::VectorUA4f::Zero,"Inferred from all five direct callers. ObjectNode at 0x0055F0E7 pushes the result into the VectorUA4f array at 0x0055F0F1. Morph (0x00570DCC and 0x005711D9) and ApplyPose (0x0084F5AE) copy it for the same element type and TintBlock (0x007482B7) assigns it to its colours. The guarded static at 0x00C2C014 is four-byte aligned and constructed by 0x004D4DD0 with no destructor.",0x004d4e50,0x00816d80,0x004d4e50
 4984,function,Math::VectorUA4f::SetFromVector3W,"INFERRED class: CGameEffect::GetVisualParams calls it on a local of a frame not 16-aligned (0x0079F571), which a Math::Vector4f cannot be; its other three callers have 16-aligned frames, so the code may be folded with Vector4f'""'""'s (decomp-agent, read 2026-11-23)",0x004d4e90,0x00816dc0,0x004d4e90
 4985,function,Vector3::Equals,,0x004d4eb0,0x00818280,0x004d4eb0
 4986,function,Vector3::NotEquals,,0x004d4ef0,0x00816e20,0x004d4ef0
@@ -6862,7 +6862,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 6861,function,ReplaceDesignerTags,,0x0051f110,0x007c7f60,0x0051f110
 6862,function,GuiExternal::ReplaceDesignerTags,,0x0051f2f0,0x007c8140,0x0051f2f0
 6863,function,GuiFSCommand::ReplaceDesignerTags,,0x0051f410,0x007c8260,0x0051f410
-6864,function,"Map<unsigned int,?>::FindValue","__thiscall on the Map, ret 4: the std map'""'""'s find (0x007F4F60), then the found value'""'""'s address or the Map'""'""'s default (this+0x10). The engine'""'""'s Map<K,V>, beside TryFind (0x004F2F00) and ValueOrDefault (0x0050B4D0); it was named Core::MapFindValue<unsigned int,void*> (decomp-agent, read 2026-11-24)",0x0051f4f0,0x00806f80,0x0051f4f0
+6864,function,"Map<unsigned int,?>::FindValue","Takes a key reference and returns the address of the stored value or the map default at +0x10. Calls std::map<unsigned int,?>::find (ID 21367) and returns with ret 4. All three editions have 17 direct calls across nine verified pointer-valued specializations.",0x0051f4f0,0x00806f80,0x0051f4f0
 6865,function,ECBase::ECDynArray<ECBase::ECString>::IndexOf,FindOrAppend calls IndexOf at GOG 0x0054B389 for mutable strings and 0x004D0069 for resource extensions. Both VC8 versions use the array bounds at +4 and +8 and match the same 153 bytes and relocations.,0x0051f550,0x00505c80,0x0051f550
 6866,function,GuiCommands::DispatchFSCommand,,0x0051f5f0,0x007c8340,0x0051f5f0
 6867,function,GuiCommands::DispatchExternalInterface,,0x0051f640,0x007c8390,0x0051f640
@@ -9740,31 +9740,31 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 9739,function,GraphicsStructures::XMLToGff4Converter::ReadXMLStreamData,"__thiscall (ecx read: mov dword ptr [esp + 0x30], ecx; ret 4); called only with this = the XMLToGff4Converter by GraphicsStructures::ReadXMLData. It was named GraphicsStructures::ReadXMLStreamData (DAODecomp VM agents via decomp-agent; ecx use, callers and handler-table stores read again here, 2026-11-25)",0x005b48a0,0x007b42c0,0x005b48a0
 9740,function,Stub::SetByteArg3Zero_ReturnTrue_12,,0x005b4d80,0x00768bb0,0x005b4d80
 9741,function,"std::pair<std::wstring,std::wstring>::pair",,0x005b4d90,0x005356c0,0x005b4d90
-9742,function,"std::vector<std::pair<std::wstring,std::wstring>>::size",,0x005b4df0,0x004eb9d0,0x005b4df0
-9743,function,"std::pair<std::wstring,std::wstring>::pair(const std::pair<std::wstring,std::wstring>&)",,0x005b4e20,0x00535720,0x005b4e20
-9744,function,"std::_Copy_backward_opt<std::pair<std::wstring,std::wstring>*,std::pair<std::wstring,std::wstring>*>",,0x005b4e80,0x004ebc70,0x005b4e80
-9745,function,"std::_Copy_opt<std::pair<std::wstring,std::wstring>*,std::pair<std::wstring,std::wstring>*>",,0x005b4ec0,0x004c14b0,0x005b4ec0
-9746,function,"std::_Copy_backward<std::pair<std::wstring,std::wstring>*,std::pair<std::wstring,std::wstring>*>",,0x005b4f00,0x004ec090,0x005b4f00
+9742,function,"std::vector<std::pair<ECBase::ECString,ECBase::ECString>>::size",The 33-byte size body is folded by element stride (56 bytes). XML attributes and CCArea use the ECString pair. ClothAttachment and SaveGame::AddInNames also call this address. EA folds the two _Insert_n callers.,0x005b4df0,0x004eb9d0,0x005b4df0
+9743,function,"std::pair<ECBase::ECString,ECBase::ECString>::pair(const std::pair<ECBase::ECString,ECBase::ECString>&)",Copies the two ECString members via ID 4535. XML_Document_Node::AddAttribute supplies this pair through push_back and insert. EA shares this body with the SaveGame::AddInNames specialization at ID 10483.,0x005b4e20,0x00535720,0x005b4e20
+9744,function,"std::_Copy_backward_opt<std::pair<ECBase::ECString,ECBase::ECString>*,std::pair<ECBase::ECString,ECBase::ECString>*,std::forward_iterator_tag>",The forward_iterator_tag overload assigns two ECStrings per backward step.,0x005b4e80,0x004ebc70,0x005b4e80
+9745,function,"std::_Fill<std::pair<ECBase::ECString,ECBase::ECString>*,std::pair<ECBase::ECString,ECBase::ECString>>",The same source pair supplies both ECString assignments (ID 4546) on each forward step. Both the XML and AddInNames _Insert_n bodies call this helper twice. This is _Fill.,0x005b4ec0,0x004c14b0,0x005b4ec0
+9746,function,"std::_Copy_backward_opt<std::pair<ECBase::ECString,ECBase::ECString>*,std::pair<ECBase::ECString,ECBase::ECString>*>",VC8 dispatches the random_access_iterator_tag overload to ID 9744.,0x005b4f00,0x004ec090,0x005b4f00
 9747,function,XML_Document_Node::AppendText,,0x005b4f70,0x007b47a0,0x005b4f70
-9748,function,"std::_Uninit_copy<std::pair<std::wstring,std::wstring>*,std::pair<std::wstring,std::wstring>*>",,0x005b5060,0x004ec440,0x005b5060
+9748,function,"std::_Uninit_copy<std::pair<ECBase::ECString,ECBase::ECString>*,std::pair<ECBase::ECString,ECBase::ECString>*,std::allocator<std::pair<ECBase::ECString,ECBase::ECString>>>",VC8 copies each source pair with two calls to ID 4535. EA shares this body with the SaveGame::AddInNames specialization at ID 10563.,0x005b5060,0x004ec440,0x005b5060
 9749,function,,,0x005b50d9,0x004ec4b9,0x005b50d9
-9750,function,"stdext::_Unchecked_move_backward<std::pair<std::wstring,std::wstring>*,std::pair<std::wstring,std::wstring>*>","Its bytes are stdext::_Unchecked_move_backward's (and std::_Move_backward's, the same code) as VC8 compiles them for an element with an out-of-line copy; std::copy_backward's are other code of the same length. Compiled and compared 2026-11-20 (decomp-agent asked: every model's copy_backward was 2 bytes off). Was named std::uninitialized_copy<std::pair<std::wstring,std::wstring>*>.",0x005b5110,0x004ed4b0,0x005b5110
-9751,function,"std::_Uninit_fill_n<std::pair<std::wstring,std::wstring>*,unsigned int,std::pair<std::wstring,std::wstring>>",,0x005b5140,0x004ec4f0,0x005b5140
+9750,function,"stdext::_Unchecked_move_backward<std::pair<ECBase::ECString,ECBase::ECString>*,std::pair<ECBase::ECString,ECBase::ECString>*>","VC8 emits this 43-byte body for the XML ECString pairs and for SaveGame::AddInNames. The insertion routines at IDs 9760 and 10591 both call it. Its only call is to ID 9746 in all three releases.",0x005b5110,0x004ed4b0,0x005b5110
+9751,function,"std::_Uninit_fill_n<std::pair<ECBase::ECString,ECBase::ECString>*,unsigned int,std::pair<ECBase::ECString,ECBase::ECString>,std::allocator<std::pair<ECBase::ECString,ECBase::ECString>>>",VC8 repeats one source pair with two calls to ID 4535 per destination. EA shares this body with the SaveGame::AddInNames specialization at ID 10571.,0x005b5140,0x004ec4f0,0x005b5140
 9752,function,,,0x005b51be,0x004ec56e,0x005b51be
-9753,function,"std::_Destroy_range<std::pair<std::wstring,std::wstring>>",,0x005b5200,0x004ed410,0x005b5200
+9753,function,"std::_Destroy_range<std::pair<ECBase::ECString,ECBase::ECString>,std::allocator<std::pair<ECBase::ECString,ECBase::ECString>>>",The allocator destroys a range of 56-byte pairs. EA shares this body with the SaveGame::AddInNames specialization at ID 10570.,0x005b5200,0x004ed410,0x005b5200
 9754,function,XML_Document_Node::GetAttribute,,0x005b5270,0x007b4890,0x005b5270
 9755,function,XML_Document_Node::HasDescendant,,0x005b52f0,0x007b4910,0x005b52f0
-9756,function,"std::uninitialized_fill_n<std::pair<std::wstring,std::wstring>*,unsigned int,std::pair<std::wstring,std::wstring>>",,0x005b53d0,0x004ed9c0,0x005b53d0
-9757,function,"std::vector<std::pair<std::wstring,std::wstring>>::_Destroy",,0x005b5410,0x004edb70,0x005b5410
+9756,function,"std::vector<std::pair<ECBase::ECString,ECBase::ECString>>::_Ufill",The vector member forwards to ID 9751. EA shares this body with the SaveGame::AddInNames specialization at ID 10578.,0x005b53d0,0x004ed9c0,0x005b53d0
+9757,function,"std::vector<std::pair<ECBase::ECString,ECBase::ECString>>::_Destroy",The vector member forwards to ID 9753. EA shares this body with the SaveGame::AddInNames specialization at ID 10577.,0x005b5410,0x004edb70,0x005b5410
 9758,function,XML_Document_Node::~XML_Document_Node,,0x005b5430,0x007b49f0,0x005b5430
-9759,function,"std::vector<std::pair<std::wstring,std::wstring>>::_Buy",,0x005b5550,0x004ef320,0x005b5550
-9760,function,,,0x005b55b0,0x004ee3e0,0x005b55b0
+9759,function,"std::vector<std::pair<ECBase::ECString,ECBase::ECString>>::_Buy",The ECString pair vector assignment in CCArea calls this allocator helper.,0x005b5550,0x004ef320,0x005b5550
+9760,function,"std::vector<std::pair<ECBase::ECString,ECBase::ECString>>::_Insert_n",The XML pair vector insert calls this member. Its complete VC8 section spans 835 bytes including exception handlers. EA shares this body with the SaveGame::AddInNames specialization at ID 10591.,0x005b55b0,0x004ee3e0,0x005b55b0
 9761,function,,,0x005b57a0,0x004ee5d0,0x005b57a0
 9762,function,,,0x005b585c,0x004ee68c,0x005b585c
 9763,function,XML_Document_Node::`scalar deleting destructor',,0x005b5900,0x007b4b10,0x005b5900
-9764,function,"std::vector<std::pair<std::wstring,std::wstring>>::insert",,0x005b5920,0x004ef5b0,0x005b5920
+9764,function,"std::vector<std::pair<ECBase::ECString,ECBase::ECString>>::insert",Calls ID 9760 for a single ECString pair.,0x005b5920,0x004ef5b0,0x005b5920
 9765,function,XML_Document_Node::XML_Document_Node,,0x005b59e0,0x007b4b30,0x005b59e0
-9766,function,"std::vector<std::pair<std::wstring,std::wstring>>::push_back",,0x005b5a60,0x004ef9f0,0x005b5a60
+9766,function,"std::vector<std::pair<ECBase::ECString,ECBase::ECString>>::push_back",XML_Document_Node::AddAttribute calls this member with a pair of ECStrings.,0x005b5a60,0x004ef9f0,0x005b5a60
 9767,function,XML_Document_Node::AddAttribute,,0x005b5b10,0x007b4bb0,0x005b5b10
 9768,function,XML_Document_Node::ReadAttributes,,0x005b5b80,0x007b4c20,0x005b5b80
 9769,function,XML_Document_Node::StartChildElement,,0x005b5bf0,0x007b4c90,0x005b5bf0
@@ -11086,7 +11086,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 11085,function,std::vector<CCModule::TagIndexEntry>::resize,,0x00601640,0x004efb30,0x00601640
 11086,function,std::vector<CCModule::TagIndexEntry>::push_back,,0x00601690,0x004efb80,0x00601690
 11087,function,std::vector<Gff4::ListReader>::push_back,"CCModule::ReadCifAreaLists pushes onto its +0x32C array with it (0x00604BE2, ecx = this+0x32C), whose elements it then uses as Gff4::ListReaders (GetStructElement). It was named std::vector<Gff4::StructReader>::push_back (2026-11-24)",0x00601740,0x004efc30,0x00601740
-11088,function,"std::map<int,std::wstring>::map",,0x006017d0,0x004efcc0,0x006017d0
+11088,function,"std::_Tree<std::map<ECBase::ECString,int>>::_Tree(const std::_Tree&)","The only direct call is the area map copy at GOG and Steam 0x00602DEE, EA 0x004F137E. VC8 emits the 142-byte _Tree copy. Its node builder copies ECString first at node+0xC, then a dword at +0x28 (GOG and Steam 0x00A5DE76, EA 0x00457936). The value is a row index. Signedness is inferred as for ID 11103.",0x006017d0,0x004efcc0,0x006017d0
 11089,function,,,0x0060184c,0x004efd3c,0x0060184c
 11090,function,CCModule::GetObjectsInAreaByTag,,0x00601860,0x004efd50,0x00601860
 11091,function,std::set<int>::~set,"Eight VC8 cleanup paths destroy disabledEvents in CCModule (+0x178), CCArea (+0x3A8) and CCObject (+0x28C). Each reaches this 52-byte body in GOG and Steam at 0x00601A70 and EA at 0x005A2300. The CCModule constructor cleanup jumps here from 0x00A94515 in GOG and Steam and 0x00A78F35 in EA.",0x00601a70,0x005a2300,0x00601a70
@@ -11101,7 +11101,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 11100,function,CCModule::PreloadCifResources,"Finds ""<uid>.cif"" (Resources::FindNoWait) for each enabled add-in extending the module (CollectEnabledAddInNames, decorated) and, when online features' +0x6D1C is set, each offer's (GetAddInUidsForModule), and keeps those found in +0x470 for ReadCifAreaLists",0x00602780,0x004f0d10,0x00602780
 11101,function,CCModule::ForScript_LinkAreaMiniMaps,,0x00602af0,0x004f1080,0x00602af0
 11102,function,CCModule::ReloadModelInstances,,0x00602b70,0x004f1100,0x00602b70
-11103,function,CCModule::AreaListEntry::AreaListEntry,,0x00602dc0,0x004f1350,0x00602dc0
+11103,function,WStringMap<int>::WStringMap(const WStringMap<int>&),"CCModule::AreaListEntry is the WStringMap used for the 0x2C-byte area index entries at module+0x2FC. All three copy sites (GOG and Steam 0x00603746, 0x006037E8, 0x006039DA, EA 0x004F1CD6, 0x004F1D78, 0x004F1F5A) match the 99-byte VC8 constructor. It copies the tree, ECString at +0xC and default at +0x28. Signed int is inferred from the -1 sentinel of the companion area map and the matching C++ instantiation.",0x00602dc0,0x004f1350,0x00602dc0
 11104,function,"std::fill<CCModule::AreaListEntry*,CCModule::AreaListEntry>",,0x00602e30,0x004f13c0,0x00602e30
 11105,function,"std::_Copy_backward<CCModule::AreaListEntry*,CCModule::AreaListEntry*>",,0x00602e90,0x004f1420,0x00602e90
 11106,function,Gff4::DefineModuleStruct,,0x00602ef0,0x004f1480,0x00602ef0
@@ -18300,7 +18300,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 18299,function,UnselectPartyMemberMessage::GetName,,0x00765b80,0x00517660,0x00765b80
 18300,function,ECBase::ECDynArray<GameModePartyPicker::StageEntry>::operator[],,0x00765bf0,0x0067d4e0,0x00765bf0
 18301,function,"std::_Copy_opt<GameModePartyPicker::StageEntry *,GameModePartyPicker::StageEntry *>",,0x00765c30,0x0067d520,0x00765c30
-18302,function,"std::find<SmartData::Attribute<AbilityInstance *,SmartData::PointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification> *,SmartData::Attribute<AbilityInstance *,SmartData::PointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification> >",,0x00765c80,0x0067d570,0x00765c80
+18302,function,"std::_Find<SmartData::Attribute<unsigned int,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification> *,SmartData::Attribute<unsigned int,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification> >",The same body handles signed and unsigned 32-bit attributes. ECDynArray<SmartData::Attribute<int>>::Contains calls it at 0x0073FD9B (EA 0x0064B90B) and ECDynArray<SmartData::Attribute<unsigned int>>::IndexOf at 0x00768BAD (EA 0x0068049D). Each iteration advances 16 bytes and calls SmartData::operator== (ID 12156).,0x00765c80,0x0067d570,0x00765c80
 18303,function,"std::_Copy_backward_opt<GameModePartyPicker::StageEntry *,GameModePartyPicker::StageEntry *>",,0x00765cc0,0x0067d5b0,0x00765cc0
 18304,function,"std::_Med3<GameModePartyPicker::StageEntry *,bool (*)(GameModePartyPicker::StageEntry,GameModePartyPicker::StageEntry)>",,0x00765d10,0x0067d600,0x00765d10
 18305,function,"std::_Push_heap<GameModePartyPicker::StageEntry *,int,GameModePartyPicker::StageEntry>",,0x00765e40,0x0067d730,0x00765e40
@@ -22345,8 +22345,8 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 22344,function,ChunkPool<Physics::PhysicsNxActorVariableSet<NxVec3>>::Release,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C39A64:ECBase::ECDynArray<Physics::PhysicsNxActorVariableSet<NxVec3>*>::s_default; 288 bytes; same call sequence as ChunkPool<160>::Release, element-size / register differences only. Was Physics::VariableSetPool<Physics::PhysicsNxActorVariableSet<NxVec3>>::Release (decomp-agent, 2026-12-03; masked bytes checked here)",0x008236a0,0x0049adc0,0x008236a0
 22345,function,ChunkPool<Physics::PhysicsNxActorVariableSet_Unknown16>::Release,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C39A68:ECBase::ECDynArray<Physics::PhysicsNxActorVariableSet_Unknown16*>::s_default; 288 bytes; same call sequence as ChunkPool<160>::Release, element-size / register differences only. Was Physics::VariableSetPool<Physics::PhysicsNxActorVariableSet_Unknown16>::Release (decomp-agent, 2026-12-03; masked bytes checked here)",0x008237c0,0x0049aee0,0x008237c0
 22346,function,ChunkPool<Physics::PhysicsNxClothVariableSet<float>>::Release,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C39A6C:ECBase::ECDynArray<Physics::PhysicsNxClothVariableSet<float>*>::s_default; 288 bytes; same call sequence as ChunkPool<160>::Release, element-size / register differences only. Was Physics::VariableSetPool<Physics::PhysicsNxClothVariableSet<float>>::Release (decomp-agent, 2026-12-03; masked bytes checked here)",0x008238e0,0x0049b000,0x008238e0
-22347,function,std::vector<NxGroupsMask>::back,,0x00823a00,0x0049b120,0x00823a00
-22348,function,std::vector<?>::back,,0x00823a60,0x0049b180,0x00823a60
+22347,function,ECBase::ECDynArray<NxGroupsMask>::Back,"The 89-byte VC8 body returns s_default at 0x00C39A7C on an empty array. The typed Back calls at GOG 0x0082CA36, 0x0082CA54, 0x0082CA9F and 0x0082CAFF and the EA body at 0x0049B120 agree. Formerly std::vector<NxGroupsMask>::back.",0x00823a00,0x0049b120,0x00823a00
+22348,function,ECBase::ECDynArray<Physics::FilterOps>::Back,"The 105-byte VC8 body returns s_default at 0x00C39A9C on an empty array. The typed Back calls at GOG 0x00824940 and the EA body at 0x0049B180 agree. Formerly std::vector<?>::back.",0x00823a60,0x0049b180,0x00823a60
 22349,function,std::vector<NxMat34>::erase,,0x00823ad0,0x0049b280,0x00823ad0
 22350,function,std::vector<NxQuat>::_Destroy,,0x00823b30,0x0049b320,0x00823b30
 22351,function,std::vector<NxVec3>::_Destroy,,0x00823b60,0x0049b350,0x00823b60
@@ -28901,7 +28901,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 28900,function,GFxSpriteDef::CreateCharacterInstance,"Scaleform 2.1.57 anchored vftable (GFxSpriteDef slots 2..15 [GetResourceTypeCode..GetWidth] == sdk 2..15, slot 8)",0x0096d530,0x00944c20,0x0096d530
 28901,function,GFxSprite::`scalar deleting destructor',,0x0096d590,0x00944c80,0x0096d590
 28902,function,,,0x0096d5b0,0x00944ca0,0x0096d5b0
-28903,function,,,0x0096d640,0x00944d30,0x0096d640
+28903,function,GFxSprite::SetHasButtonHandlers,ID 28906 tests the button event mask 0x3FC00 before passing true. Calls CreateASObject (ID 28892) and stores the flag at +0x38 of the returned movie clip if present. ID 28779 tests the same byte.,0x0096d640,0x00944d30,0x0096d640
 28904,function,GASMovieClipProto::GASMovieClipProto,Stores GASMovieClipProto's vftable and installs its ActionScript methods from a name/function table (2026-11-20).,0x0096d660,0x00944d50,0x0096d660
 28905,function,GFxSprite::CloneInternalData,"Scaleform 2.1.57 anchored vftable (GFxSprite slots 51..55 [GetFocusRect..OnButtonEvent] == sdk 49..53, slot 52)",0x0096d6e0,0x00944de0,0x0096d6e0
 28906,function,GFxSprite::AddDisplayObject,,0x0096d730,0x00944e30,0x0096d730
@@ -74570,8 +74570,8 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 74569,data,,,0x00b57f5c,0x00b44fd4,0x00b57f5c
 74570,data,,,0x00b57f70,0x00b44fe0,0x00b57f70
 74571,data,,,0x00b57f7a,0x00b44fea,0x00b57f7a
-74572,data,,,0x00b57f90,0x00b45000,0x00b57f90
-74573,data,,,0x00b57fa0,0x00b45010,0x00b57fa0
+74572,data,_GUID_2933bf90_7b36_11d2_b20e_00c04f983e60,CLSID_DOMDocument = 2933BF90-7B36-11D2-B20E-00C04F983E60 (VC8 SDK MsXml.h). PHYToXMLBuilder constructor 0x005AEA10 passes this GUID to CoCreateInstance at 0x005AEA80.,0x00b57f90,0x00b45000,0x00b57f90
+74573,data,_GUID_2933bf81_7b36_11d2_b20e_00c04f983e60,IID_IXMLDOMDocument = 2933BF81-7B36-11D2-B20E-00C04F983E60 (VC8 SDK MsXml.h). PHYToXMLBuilder constructor 0x005AEA10 passes this GUID to CoCreateInstance at 0x005AEA80.,0x00b57fa0,0x00b45010,0x00b57fa0
 74574,data,Renderer::RenderCommandProcessorTask::vftable,,0x00b57fb4,0x00b25c50,0x00b57fb4
 74575,data,,,0x00b57fc8,0x00b2524c,0x00b57fc8
 74576,data,,,0x00b58000,0x00b25284,0x00b58000
@@ -100025,7 +100025,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 100024,data,Renderer::FBEffectBuilderXML2::OnCharacterData::s_text,"A wchar_t[512] scratch (0x400 bytes): OnCharacterData 0x00469C0C copies the text of an element (wcsncpy 0x008E24A0) into it, terminates it (0x00469C27) and passes it to the builder (0x00472580).",0x00c1ef70,0x00c31bd8,0x00c1ef70
 100025,data,g_gameRenderingEnabled,Byte: IGraphicsInternal::EnableGameRendering 0x00527B18 sets it to 1 together with the graphics object's byte +0x114 (which InitUmbra reads); LightState::SetDefaultProbeCube 0x0046B74B returns early when the probe cube is already the default and this is set.,0x00c1f370,0x00c319d8,0x00c1f370
 100026,data,g_materialApplyGeneration,,0x00c1f374,0x00c319dc,0x00c1f374
-100027,data,Renderer::LightState::s_defaultIrradiancePtr,"A null pointer (the 0x48 span is only an upper bound) returned in place of an element of the vector of probe-irradiance block pointers at LightState+0x120 (three read, indices 0, 1 and 2) by ProvideLightProbeIrradiance 0x0046BC84, 0x0046BCD7 and 0x0046BD2A. Type INFERRED INFERRED",0x00c1f378,0x00c319e4,0x00c1f378
+100027,data,ECBase::ECDynArray<Math::Matrix4x4f*>::s_default,"Out-of-range element of the probe irradiance block array in Renderer::LightState. ProvideLightProbeIrradiance uses its address at 0x0046BC84, 0x0046BCD7 and 0x0046BD2A for indices 0, 1 and 2. Each element points to four aligned rows of a Matrix4x4f.",0x00c1f378,0x00c319e4,0x00c1f378
 100028,data,g_lightStateVec4Array13,std::vector<Math::Vector4f> of 13 entries sized by LightState_Complete,0x00c1f3c0,0x00c31a30,0x00c1f3c0
 100029,data,,,0x00c1f3c4,0x00c31a34,0x00c1f3c4
 100030,data,,,0x00c1f3c8,0x00c31a38,0x00c1f3c8
@@ -100217,8 +100217,8 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 100216,data,,,0x00c2c004,0x00c29a44,0x00c2c004
 100217,data,,,0x00c2c008,0x00c29a48,0x00c2c008
 100218,data,Math::Plane::IntersectSegment::s_guard,"Guard word of the scratch vector: bit 0 tested at 0x004d430e, set at 0x004d431f.",0x00c2c010,0x00c29a50,0x00c2c010
-100219,data,Math::Float4::Zero::s_vector,,0x00c2c014,0x00c255b4,0x00c2c014
-100220,data,Math::Float4::Zero::s_guard,Function-static guard word of Math::Float4::Zero (0x004D4E50),0x00c2c024,0x00c255c4,0x00c2c024
+100219,data,Math::VectorUA4f::Zero::s_vector,,0x00c2c014,0x00c255b4,0x00c2c014
+100220,data,Math::VectorUA4f::Zero::s_guard,Function-static guard word of Math::VectorUA4f::Zero (0x004D4E50),0x00c2c024,0x00c255c4,0x00c2c024
 100221,data,Vector3::Zero::s_vector,"A Vector3 (12 bytes) set to (0, 0, 0) the first time Vector3::Zero 0x004D4F10 runs, which returns its address; its guard follows at +0xC",0x00c2c028,0x00c255c8,0x00c2c028
 100222,data,,,0x00c2c02c,0x00c255cc,0x00c2c02c
 100223,data,,,0x00c2c030,0x00c255d0,0x00c2c030
@@ -103168,7 +103168,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 103167,data,Pathfinding::Distance2D::s_guard,init guard dword of 103166,0x00c4c0d8,0x00c23c90,0x00c4c0d8
 103168,data,Pathfinding::OctileDistance2D::s_sqrt2,"float sqrt(2) computed on first call; OctileDistance2D (0x00A4C090) returns (larger - smaller) + smaller x sqrt(2) of |dx| and |dy| (0x00A4C10E, 0x00A4C124): the eight-neighbour cost with a diagonal step of 1.41421.",0x00c4c0dc,0x00c23c94,0x00c4c0dc
 103169,data,Pathfinding::OctileDistance2D::s_guard,init guard dword of 103168,0x00c4c0e0,0x00c23c98,0x00c4c0e0
-103170,data,ECBase::ECDynArray<GraphicsStructures::CSpeedTreeWind::WindInstance*>::s_default,default null WindInstance* of CSpeedTreeWind's instance list,0x00c4c0e4,0x00c23440,0x00c4c0e4
+103170,data,FixedArray<GraphicsStructures::CSpeedTreeWind::WindInstance*>::s_default,default null WindInstance* of CSpeedTreeWind's instance list,0x00c4c0e4,0x00c23440,0x00c4c0e4
 103171,data,ECBase::ECDynArray<Math::Matrix4x4f>::s_default,Identity Math::Matrix4x4f (0x40 bytes; Matrix4x4f::Matrix4x4f 0x00A55F00 in dynamic initialiser 0x00AD48C0) returned for an index past the end of a wind matrix array; WindInstance::GetLeafAngleMatrix 0x00A563A0 and Advance 0x00A56BC0 (arrays at +0x88 and +0x90).,0x00c4c0e8,0x00c23448,0x00c4c0e8
 103172,data,ECBase::ECDynArray<RIMTree *>::s_default,default element for the RIMTree pointer array; 4 bytes,0x00c4c128,0x00c22350,0x00c4c128
 103173,data,CDataArrays::GetString::s_emptyString,,0x00c4c12c,0x00c22354,0x00c4c12c
