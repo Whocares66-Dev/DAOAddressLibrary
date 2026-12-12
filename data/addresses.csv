@@ -1284,7 +1284,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 1283,function,,,0x0042a0f0,0x0042a370,0x0042a0f0
 1284,function,,,0x0042a150,0x0042a3d0,0x0042a150
 1285,function,,,0x0042a1b0,0x0042a430,0x0042a1b0
-1286,function,,,0x0042a210,0x0042a490,0x0042a210
+1286,function,"eastl::lower_bound<unsigned int const *,unsigned int>","GOG caller 0x0042E4C3. Computes (last - first) / 4, reads the key through the third argument, uses unsigned jae to retain the lower half and otherwise advances past the midpoint. The VC8 EASTL instantiation matches all 63 bytes.",0x0042a210,0x0042a490,0x0042a210
 1287,function,"eastl::basic_string<char,eastl::allocator>::assign(const char*,const char*)",,0x0042a250,0x0042a4d0,0x0042a250
 1288,function,"eastl::VectorBase<Fesl::PendingTransaction,eastl::fixed_vector_allocator<92,128,4,0,1,eastl::allocator>>::DoAllocate",,0x0042a2d0,0x0042a550,0x0042a2d0
 1289,function,"eastl::VectorBase<int,eastl::fixed_vector_allocator<4,32,4,0,1,eastl::allocator>>::DoAllocate",,0x0042a320,0x0042a5a0,0x0042a320
@@ -1385,7 +1385,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 1384,function,,,0x0042e340,0x0042e5e0,0x0042e340
 1385,function,,,0x0042e390,0x0042e630,0x0042e390
 1386,function,,,0x0042e400,0x0042e6a0,0x0042e400
-1387,function,,,0x0042e5a0,0x0042e840,0x0042e5a0
+1387,function,"eastl::rbtree<int,eastl::pair<int const,ServiceHubImpl::Registration>,eastl::less<int>,eastl::fixed_node_pool<28,32,4,0,1,eastl::allocator>,eastl::use_first<eastl::pair<int const,ServiceHubImpl::Registration> >,1,1>::DoNukeSubtree","ServiceHubImpl destructor calls it at 0x0042F8AB. Recursive call at 0x0042E5B5, fixed node pool free list at +0x18, bounds +0x20 and +0x24, overflow deallocation through allocator slot 8. VC8 matches all 115 bytes.",0x0042e5a0,0x0042e840,0x0042e5a0
 1388,function,,,0x0042e620,0x0042e8c0,0x0042e620
 1389,function,"eastl::basic_string<char,eastl::fixed_vector_allocator<1,256,1,0,1,eastl::allocator>>::append(const char*,const char*)","EASTL's append(pBegin, pEnd) on the eastl::fixed_string<char,256> local of 0x0042F070 (mpPoolBegin at esp+0x18, the buffer from esp+0x1C): DoAllocate 0x00421550, then DoFree 0x004215A0 for the old buffer (decomp-agent batch 22, 2026-12-08)",0x0042e6e0,0x0042e980,0x0042e6e0
 1390,function,"eastl::vector<Fesl::PendingTransaction,eastl::fixed_vector_allocator<92,128,4,0,1,eastl::allocator>>::DoDestroyValues",,0x0042e7f0,0x0042ea90,0x0042e7f0
@@ -14380,7 +14380,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 14379,function,SyncAlign::IsRatePositive,,0x0069f810,0x00590980,0x0069f810
 14380,function,SyncAlign::IsRateNegative,,0x0069f840,0x005909b0,0x0069f840
 14381,function,CreaturePool::CreaturePool(const std::wstring&),,0x0069f870,0x005909e0,0x0069f870
-14382,function,ClampedUnitFloat::SetValue,,0x0069f8d0,0x00590a40,0x0069f8d0
+14382,function,SubActionProgress::SetValue,"GOG allocates 24 bytes at 0x006AB46D. The constructor passes this at 0x006A9697. The setter clears interrupted at +0x14 for non-endpoints and sets the float attribute at +4 through slot 21. StoreProgress calls it at 0x007A3154, 0x007A316A and 0x007A317B. Same setter bytes and constructor call in EA and Steam.",0x0069f8d0,0x00590a40,0x0069f8d0
 14383,function,CCCreature::StaticClassInfo,,0x0069f930,0x00590aa0,0x0069f930
 14384,function,"std::pair<const ECBase::ECString,Resources>::pair",,0x0069f990,0x00590b00,0x0069f990
 14385,function,Gff4::Handle::SetReferenceNull,,0x0069f9f0,0x00590b60,0x0069f9f0
@@ -28561,7 +28561,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 28560,function,,,0x0095dd50,0x00935520,0x0095dd50
 28561,function,GFxTextureGlyphData::GetTextureGlyphScale,,0x0095dd70,0x00935540,0x0095dd70
 28562,function,,,0x0095dd90,0x00935560,0x0095dd90
-28563,function,,,0x0095dda0,0x008ee790,0x0095dda0
+28563,function,"std::ghash_node<GFxResourceId,GFxResourcePtr<GFxImageResource>,std::gfixed_size_hash<GFxResourceId> >::operator=(const node_ref&)",Folded hash node assignment from separate key and value pointers. GOG add<node_ref> calls at 0x00963714 and 0x0096376B for image resources and 0x0091A107 and 0x0091A157 for GFxResourceHandle. VC8 matches all 68 bytes.,0x0095dda0,0x008ee790,0x0095dda0
 28564,function,,,0x0095ddf0,0x00935570,0x0095ddf0
 28565,function,,,0x0095de70,0x009355f0,0x0095de70
 28566,function,"GFxPathDataDecoder<GPodBVector<unsigned char,12>>::ReadUInt30",,0x0095dee0,0x00935660,0x0095dee0
@@ -28571,7 +28571,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 28570,function,,,0x0095e1d0,0x00935950,0x0095e1d0
 28571,function,,,0x0095e230,0x009359b0,0x0095e230
 28572,function,,,0x0095e2b0,0x00935a30,0x0095e2b0
-28573,function,,,0x0095e300,0x008ee830,0x0095e300
+28573,function,"std::ghash_node<GFxResourceId,GFxResourcePtr<GFxImageResource>,std::gfixed_size_hash<GFxResourceId> >::operator=(const ghash_node&)","Folded full node copy. GOG copies ID at +0, resource type at +4 and pointer at +8 with AddRef before Release. Called at 0x009625F2 and 0x0096264B for image resources and 0x00919A43 and 0x00919A8E for GFxResourceHandle. VC8 matches all 67 bytes.",0x0095e300,0x008ee830,0x0095e300
 28574,function,GFxFont::GetCharRanges,,0x0095e350,0x00935a80,0x0095e350
 28575,function,GFxFont::`scalar deleting destructor',,0x0095e370,0x00935aa0,0x0095e370
 28576,function,,,0x0095e3a0,0x00935ad0,0x0095e3a0
