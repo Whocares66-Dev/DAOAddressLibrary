@@ -4909,7 +4909,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 4908,function,"std::basic_istream<wchar_t,std::char_traits<wchar_t>>::get",,0x004d29a0,0x00819870,0x004d29a0
 4909,function,"std::basic_istream<wchar_t,std::char_traits<wchar_t>>::peek","Its whole body is a jmp to ID 4905; INFERRED from shape (medium): thunk of FUN_004d2870; callers use result as isdigit(peek)/==WEOF at stream end; int __fastcall(std::wistream*) (decomp-agent, 2026-12-02)",0x004d29c0,0x00819890,0x004d29c0
 4910,function,WideStringStream::AtEnd,"INFERRED name: __thiscall on the wrapper, plain ret: true when the stream'""'""'s eofbit is set (through its virtual base, 0x004D29D7), else when the next character (0x004D29C0) is WEOF (0xFFFF). Caller: Joint::SetProperty (0x0083A760) (decomp-agent, read 2026-11-24)",0x004d29d0,0x008198a0,0x004d29d0
-4911,function,"std::operator>>(std::basic_istream<wchar_t,std::char_traits<wchar_t>>&,unsigned char&)",reads an unsigned int from a wide stream and stores its low byte,0x004d29f0,0x008198c0,0x004d29f0
+4911,function,"operator>>(std::basic_istream<wchar_t,std::char_traits<wchar_t>>&,unsigned char&)","Inferred engine extractor. The XML reader, character conversion and message reader pass a wide stream and an unsigned byte by reference. It extracts an unsigned int, stores its low byte and returns the stream. VC8 defines its unsigned char overload for narrow streams only.",0x004d29f0,0x008198c0,0x004d29f0
 4912,function,WideStringStream::WideStringStream,"__thiscall, plain ret: basic_stringstream(3, 1) (0x00412D80) on this, returns this. Its 60 callers call it directly on locals, and nothing stores its address, so it is not a compiler-made default-constructor closure; code that declares a plain std::wstringstream calls 0x00412D80 itself with push 3 (18 callers). WideStringStream is an INFERRED class name (decomp-agent, 2026-11-24, after ResetWideStringStream): an engine wrapper whose only member is a std::wstringstream at +0, 0x88 bytes (read 2026-11-24)",0x004d2a20,0x008198f0,0x004d2a20
 4913,function,WideStringStream::GetLine,,0x004d2a30,0x00819900,0x004d2a30
 4914,function,Math::CollisionObject::SetMatrixA,,0x004d2a60,0x0081c4f0,0x004d2a60
@@ -7069,7 +7069,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 7068,function,Eclipse::IGraphicsInternal::CreateSceneCamera,,0x00527530,0x0072e490,0x00527530
 7069,function,Eclipse::IGraphicsInternal::DestroyScene,,0x005275b0,0x0072e530,0x005275b0
 7070,function,Eclipse::IGraphicsInternal::CreateModelNodeFromFile,"Slot 34 of IGraphicsInternal's table 0x00AF6D2C, after CreateModelNodeFromNames (33) and so not an overload of CreateModelNode (32), which MSVC would have grouped beside it. Six arguments (ret 0x18): it appends '.mmh' to the model name it is given (0x00527694, 0x005276F2) before building the node, where CreateModelNode (0x00527EF0) takes no name. CreateModelNodeFromFile is an INFERRED name. It was named CreateModelNode (decomp-agent, 2026-11-24)",0x005275c0,0x0072e540,0x005275c0
-7071,function,Eclipse::IGraphicsInternal::SetFlag_BF7B74,,0x00527750,0x0072e6d0,0x00527750
+7071,function,Eclipse::IGraphicsInternal::SetAnimationEnabled,Inferred name from DebugOptions EnableAnimation. InitializeGraphics reads CClientOptions+0x6F4 and dispatches IGraphicsInternal slot 40 to this forwarder for ID 7752.,0x00527750,0x0072e6d0,0x00527750
 7072,function,Eclipse::IGraphicsInternal::SetSimplePixelShaders,,0x00527760,0x0072e6e0,0x00527760
 7073,function,Eclipse::IGraphicsInternal::SetFlag_0xC6,,0x00527770,0x0072e6f0,0x00527770
 7074,function,Eclipse::IGraphicsInternal::SetFlag_0xC7,,0x00527780,0x0072e700,0x00527780
@@ -7750,7 +7750,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 7749,function,GraphicsStructures::Object::SetGroupsMask,,0x00542920,0x00744140,0x00542920
 7750,function,GraphicsStructures::Object::HasTriggerSubObject,,0x00542950,0x00744170,0x00542950
 7751,function,GraphicsStructures::Object::SetForceUpdate,,0x00542960,0x00744180,0x00542960
-7752,function,Stub::SetByte_0xBF7B74,,0x00542970,0x00744190,0x00542970
+7752,function,GraphicsStructures::SetAnimationEnabled,Free __cdecl setter for ID 96314. Name and namespace inferred from the EnableAnimation option via ID 7071 and the GraphicsStructures Object translation unit. No receiver or class ownership established.,0x00542970,0x00744190,0x00542970
 7753,function,GraphicsStructures::Object::MarkDirtyIfShown,,0x00542980,0x007441a0,0x00542980
 7754,function,GraphicsStructures::Object::GetSoundMaterial,,0x005429c0,0x007441e0,0x005429c0
 7755,function,GraphicsStructures::Object::SetClothSimulationInTree,,0x005429e0,0x00744200,0x005429e0
@@ -9241,8 +9241,8 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 9240,function,GraphicsStructures::ClothAttachment::ClothAttachment(const GraphicsStructures::ClothAttachment&),,0x0058c230,0x00786cd0,0x0058c230
 9241,function,std::allocator<GraphicsStructures::ClothAttachment>::allocate,,0x0058c2b0,0x004ebaf0,0x0058c2b0
 9242,function,GraphicsStructures::ReadMatrix4x4,,0x0058c320,0x00786d50,0x0058c320
-9243,function,"std::_Copy_opt<GraphicsStructures::ClothAttachment *,GraphicsStructures::ClothAttachment *>",,0x0058c3a0,0x00786dd0,0x0058c3a0
-9244,function,"std::copy_backward<GraphicsStructures::ClothAttachment *,GraphicsStructures::ClothAttachment *>",,0x0058c400,0x00786ef0,0x0058c400
+9243,function,"std::_Copy_opt<GraphicsStructures::ClothAttachment *,GraphicsStructures::ClothAttachment *,std::forward_iterator_tag>","VC8 emits the forward-iterator overload here. The random-access overload calls it at GOG 0x0058C72E, EA 0x0078723E.",0x0058c3a0,0x00786dd0,0x0058c3a0
+9244,function,"std::_Copy_backward_opt<GraphicsStructures::ClothAttachment *,GraphicsStructures::ClothAttachment *,std::forward_iterator_tag>","VC8 emits the forward-iterator overload here. The random-access overload calls it at GOG 0x0058C7DE, EA 0x0078734E.",0x0058c400,0x00786ef0,0x0058c400
 9245,function,GraphicsStructures::ObjectNodeTerrainBlueprint::ObjectNodeTerrainBlueprint,,0x0058c460,0x00786f50,0x0058c460
 9246,function,GraphicsStructures::ObjectNodeTerrainBlueprint::~ObjectNodeTerrainBlueprint,,0x0058c4e0,0x00786fd0,0x0058c4e0
 9247,function,GraphicsStructures::ObjectNodeTerrainBlueprint::`scalar deleting destructor',,0x0058c570,0x00787060,0x0058c570
@@ -9289,7 +9289,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 9288,function,std::vector<GraphicsStructures::ClothAttachment>::_Tidy,,0x0058d420,0x00788090,0x0058d420
 9289,function,std::vector<GraphicsStructures::ClothAttachment>::erase,,0x0058d470,0x007880e0,0x0058d470
 9290,function,"std::_Uninit_copy<GraphicsStructures::ClothAttachment*,GraphicsStructures::ClothAttachment*>",,0x0058d4f0,0x00788190,0x0058d4f0
-9291,function,,,0x0058d520,0x007881d0,0x0058d520
+9291,function,std::vector<unsigned int>::_Insert<unsigned int *>,The forward-iterator range insertion called by _Assign at GOG 0x0058E0C2. Its 484 bytes match VC8 for unsigned int pointers.,0x0058d520,0x007881d0,0x0058d520
 9292,function,std::vector<GraphicsStructures::TriangleIndices16>::_Insert_n,,0x0058d710,0x007883c0,0x0058d710
 9293,function,,,0x0058d8bb,0x0078856b,0x0058d8bb
 9294,function,,,0x0058d8c7,0x00788577,0x0058d8c7
@@ -9301,12 +9301,12 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 9300,function,std::vector<?>::insert,,0x0058ddd0,0x00788d80,0x0058ddd0
 9301,function,std::vector<GraphicsStructures::ClothAttachment>::resize,,0x0058de80,0x00788e30,0x0058de80
 9302,function,std::vector<GraphicsStructures::ClothAttachment>::insert,,0x0058dfb0,0x00788f60,0x0058dfb0
-9303,function,std::vector<unsigned int>::assign,,0x0058e070,0x00789020,0x0058e070
+9303,function,std::vector<unsigned int>::_Assign<unsigned int *>,The VC8 input_iterator_tag helper uses three stack arguments and calls _Insert at GOG 0x0058E0C2.,0x0058e070,0x00789020,0x0058e070
 9304,function,std::vector<?>::push_back,,0x0058e0d0,0x00789080,0x0058e0d0
 9305,function,std::vector<GraphicsStructures::ClothAttachment>::push_back,,0x0058e170,0x00789120,0x0058e170
 9306,function,ECBase::ECDynArray<GraphicsStructures::TriangleIndices16>::ECDynArray(unsigned int),,0x0058e220,0x007891d0,0x0058e220
 9307,function,std::vector<GraphicsStructures::TriangleIndices16>::resize,,0x0058e290,0x00789240,0x0058e290
-9308,function,GraphicsStructures::AssignUIntVectorFromArray,,0x0058e2b0,0x00789260,0x0058e2b0
+9308,function,ECBase::ECDynArray<unsigned int>::Assign,"Inferred overload name. At GOG 0x005951D4 and EA 0x00790184 the sole caller passes the mesh boneIndices array as this, then a pointer to its source elements and their count on the stack. A null pointer leaves the array unchanged. Otherwise the member calls the vector range assignment helper.",0x0058e2b0,0x00789260,0x0058e2b0
 9309,function,ECBase::ECDynArray<GraphicsStructures::ClothAttachment>::ECDynArray(unsigned int),,0x0058e2d0,0x00789280,0x0058e2d0
 9310,function,std::vector<?>::resize,,0x0058e340,0x007892f0,0x0058e340
 9311,function,std::vector<GraphicsStructures::ModelExport>::resize,,0x0058e370,0x00789320,0x0058e370
@@ -17770,7 +17770,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 17769,function,CAppearance::SlotOfInventorySlot,,0x007480d0,0x00653f30,0x007480d0
 17770,function,CAppearance::EquipmentPartName,,0x00748120,0x00653f80,0x00748120
 17771,function,CAppearance::HeadPartName,,0x00748160,0x00653fc0,0x00748160
-17772,function,TintBlock::CopyColors,,0x007481a0,0x00654000,0x007481a0
+17772,function,CAppearance::CopyColors,,0x007481a0,0x00654000,0x007481a0
 17773,function,CAppearance::ClearSlots,,0x00748240,0x006540a0,0x00748240
 17774,function,TintBlock::TintBlock,,0x00748280,0x00654150,0x00748280
 17775,function,AppearanceCache::AppearanceEntry::Load,,0x00748370,0x00654240,0x00748370
@@ -17783,8 +17783,8 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 17782,function,CAppearance::GetTattooMaskFile,,0x007486c0,0x00654590,0x007486c0
 17783,function,CAppearance::GetBodyTintMaskFile,,0x00748790,0x00654660,0x00748790
 17784,function,TintFile::GetFileNameFromGdaRow,,0x00748860,0x00654730,0x00748860
-17785,function,TintBlock::CopySkinColor,,0x007488f0,0x006547c0,0x007488f0
-17786,function,TintBlock::CopyOtherColors,,0x00748930,0x00654800,0x00748930
+17785,function,CAppearance::CopySkinColor,,0x007488f0,0x006547c0,0x007488f0
+17786,function,CAppearance::CopyOtherColors,,0x00748930,0x00654800,0x00748930
 17787,function,CAppearance::ClearInventorySlot,,0x007489c0,0x00654890,0x007489c0
 17788,function,CAppearance::SizeFromAprBase,,0x00748a40,0x00654980,0x00748a40
 17789,function,CAppearance::ReadFromGff3,,0x00748ae0,0x00654a20,0x00748ae0
@@ -18088,12 +18088,12 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 18087,function,PlotManager::IsCodexType,,0x0075bcb0,0x006a6f10,0x0075bcb0
 18088,function,PlotManager::IsTutorialType,,0x0075bcf0,0x006a6f50,0x0075bcf0
 18089,function,LocalisedString::ReadGFF4,,0x0075bd30,0x006a6f90,0x0075bd30
-18090,function,"std::pair<std::wstring const,PlotManager::PlotEntry>::pair",,0x0075bde0,0x006a7040,0x0075bde0
+18090,function,"std::_Construct<std::pair<ECBase::ECString const,PlotManager::PlotEntry>,std::pair<ECBase::ECString const,PlotManager::PlotEntry>>","VC8 std::_Construct called by ID 18095 with two stack arguments, destination and source. Copies the ECString via ID 4535 and six PlotEntry words. Plain ret.",0x0075bde0,0x006a7040,0x0075bde0
 18091,function,LocalisedString::ReadGFF4,,0x0075be70,0x006a70d0,0x0075be70
 18092,function,PlotManager::RunPlotScript,,0x0075bea0,0x006a7100,0x0075bea0
-18093,function,"std::list<std::pair<std::wstring const,PlotManager::PlotEntry>>::_Buynode",,0x0075c010,0x006a7270,0x0075c010
+18093,function,"std::list<std::pair<ECBase::ECString const,PlotManager::PlotEntry>>::_Buynode",ID 18123 calls this no-argument overload to allocate the 0x3C-byte list head.,0x0075c010,0x006a7270,0x0075c010
 18094,function,Gff4::StructReader::ReadLocalisedString,,0x0075c030,0x006a7290,0x0075c030
-18095,function,"std::list<std::pair<std::wstring const,PlotManager::PlotEntry>>::_Buynode",,0x0075c0c0,0x006a7320,0x0075c0c0
+18095,function,"std::list<std::pair<ECBase::ECString const,PlotManager::PlotEntry>>::_Buynode",ID 18124 calls this overload to allocate a 0x3C-byte node and copy the pair via ID 18090. Ret 0xC.,0x0075c0c0,0x006a7320,0x0075c0c0
 18096,function,Catch_All@0075c13c,,0x0075c13c,0x006a739c,0x0075c13c
 18097,function,Gff4::StructReader::GetLocalisedString,,0x0075c160,0x006a73c0,0x0075c160
 18098,function,Plots::GetPlotStruct,,0x0075c1b0,0x006a7410,0x0075c1b0
@@ -18118,11 +18118,11 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 18117,function,Plots::GetFlagAssistAdvancesPlot,,0x0075ca20,0x006a7c80,0x0075ca20
 18118,function,Plots::GetFlagIdByIndex,,0x0075ca80,0x006a7ce0,0x0075ca80
 18119,function,PlotManager::GetPlotGuidByResRef,"this = the PlotManager. ret 8, arguments (resref in, GUID out) as pointers to strings. Walks every plot entry that has a resource, reads plot 0 of that resource (field 3, the template resref), and when it equals the argument string overwrites it with the entry key (the GUID); true when found.",0x0075cb30,0x006a7d90,0x0075cb30
-18120,function,std::list<?>::_Incsize,,0x0075ccd0,0x006a7f30,0x0075ccd0
+18120,function,"std::list<std::pair<ECBase::ECString const,PlotManager::PlotEntry>>::_Incsize",ID 18124 calls this list size update twice. Matched to VC8 std::list for PlotManager's plot map.,0x0075ccd0,0x006a7f30,0x0075ccd0
 18121,function,"ECBase::ECHashMap<ECBase::ECString,?>::~ECHashMap","The map's destructor: the key string at +0x28, then the hash table's buckets (+0x14) and list (+4). Shared by instantiations with a 4-byte value: PlotManager::~PlotManager calls it last (0x0075EA3C), and so does CCArea::~CCArea (0x0068AE79) (vm-agent, read 2026-11-25); DAODecomp's <ECString,int> and <ECString,ECDynArray<unsigned int>*> destructors both compile to its 131 bytes (decomp-agent, 2026-12-08).",0x0075cd70,0x00807b50,0x0075cd70
 18122,function,PlotManager::WriteToSave,"Writes the plot map (0x4011; each name 0x4012, words 0x4013..0x4016) and, where the struct has field 0x4089, the unread codex entry names from Journal::GetUnreadCodexEntryNames (0x0075D006)",0x0075ce00,0x006a7fd0,0x0075ce00
 18123,function,"stdext::_Hash<stdext::_Hmap_traits<ECBase::ECString,PlotManager::PlotEntry>>::_Hash","constructs the plot manager's hash_map: a list head, 9 buckets, load counters of 1",0x0075d0d0,0x006a82a0,0x0075d0d0
-18124,function,,,0x0075d150,0x006a8320,0x0075d150
+18124,function,"stdext::_Hash<stdext::_Hmap_traits<ECBase::ECString,PlotManager::PlotEntry>>::insert","ID 18127 passes a pair to this VC8 unique hash insert, which calls _Buynode (ID 18095) and _Incsize (ID 18120) and returns an iterator and bool pair. Ret 8.",0x0075d150,0x006a8320,0x0075d150
 18125,function,ECBase::ECDynArray<Resources>::Clear,"The element is the 4-byte Resources class, with a destructor: it resizes with resize(n, Resources()) through 0x00576DA0 and destroys Resources elements, where unsigned int has none. It was named ECDynArray<unsigned int>::Clear (vm-agent, 2026-11-25)",0x0075d700,0x006a88d0,0x0075d700
 18126,function,PlotManager::BuildSaveTemplate,,0x0075d7f0,0x006a89c0,0x0075d7f0
 18127,function,"stdext::hash_map<ECBase::ECString,PlotManager::PlotEntry>::operator[]",,0x0075d950,0x006a8b20,0x0075d950
@@ -20110,7 +20110,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 20109,function,"std::_Uninit_fill_n<GUI::HeadPreset::Texture *,unsigned int,GUI::HeadPreset::Texture>",,0x007b4830,0x00692700,0x007b4830
 20110,function,Catch_All@007b489b,,0x007b489b,0x0069276b,0x007b489b
 20111,function,"std::_Uninit_fill_n<SmartData::Attribute<float,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification> *,unsigned int,SmartData::Attribute<float,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>",,0x007b48d0,0x006927a0,0x007b48d0
-20112,function,"std::_Uninit_fill_n<std::pair<std::wstring,int> *,unsigned int,std::pair<std::wstring,int>>",,0x007b4900,0x006927d0,0x007b4900
+20112,function,"std::_Uninit_fill_n<std::pair<ECBase::ECString,unsigned int> *,unsigned int,std::pair<ECBase::ECString,unsigned int>>",,0x007b4900,0x006927d0,0x007b4900
 20113,function,Catch_All@007b4974,,0x007b4974,0x00692844,0x007b4974
 20114,function,GUI::GUIPaperdoll::HandleMessage_SetCameraPresetMessage,,0x007b49b0,0x00692880,0x007b49b0
 20115,function,"Map<unsigned int,RefHandle>::GetOrDefault",,0x007b49d0,0x0083af70,0x007b49d0
@@ -20160,7 +20160,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 20159,function,"std::vector<SmartData::Attribute<float,?,?,SmartData::ObserverNotification>>::_Insert_n",,0x007b5f00,0x00694050,0x007b5f00
 20160,function,,,0x007b6086,0x006941d6,0x007b6086
 20161,function,,,0x007b6108,0x00694258,0x007b6108
-20162,function,std::vector<?>::_Insert_n,,0x007b6190,0x006942e0,0x007b6190
+20162,function,"std::vector<std::pair<ECBase::ECString,unsigned int>>::_Insert_n",,0x007b6190,0x006942e0,0x007b6190
 20163,function,,,0x007b631f,0x0069446f,0x007b631f
 20164,function,,,0x007b63a8,0x006944f8,0x007b63a8
 20165,function,"std::vector<SmartData::Attribute<float,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>::operator=",,0x007b6430,0x00694580,0x007b6430
@@ -21620,7 +21620,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 21619,function,GUI::GUIPaperdoll::GetPortraitExpression,,0x007fe9c0,0x006eb590,0x007fe9c0
 21620,function,GUI::GUIPaperdoll::SliderValueFromWeight,,0x007fe9e0,0x006eb5b0,0x007fe9e0
 21621,function,GUI::GUIPaperdoll::SliderWeightFromValue,,0x007febb0,0x006eb780,0x007febb0
-21622,function,GUI::GUIPaperdoll::TattooEntry::TattooEntry,,0x007fec70,0x006eb840,0x007fec70
+21622,function,"std::make_pair<ECBase::ECString,unsigned int>",,0x007fec70,0x006eb840,0x007fec70
 21623,function,GUI::GUIPaperdoll::SavePortraitSettingsToPlayerChar,,0x007fecf0,0x006eb8c0,0x007fecf0
 21624,function,GUI::GUIPaperdoll::ClearPlayerCharMorph,,0x007feed0,0x006ebaa0,0x007feed0
 21625,function,GUI::HasSavedPlayerMorph,,0x007fef20,0x006ebaf0,0x007fef20
@@ -21686,7 +21686,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 21685,function,std::vector<GUI::HeadPreset::MaterialValue>::insert,,0x00800340,0x006ecee0,0x00800340
 21686,function,std::vector<GUI::HeadPreset::MaterialVector>::insert,,0x008003d0,0x006ecf70,0x008003d0
 21687,function,std::vector<GUI::HeadPreset::Texture>::insert,,0x00800480,0x006ed020,0x00800480
-21688,function,std::vector<GUI::GUIPaperdoll::TattooEntry>::insert,,0x00800530,0x006ed0d0,0x00800530
+21688,function,"std::vector<std::pair<ECBase::ECString,unsigned int>>::insert",,0x00800530,0x006ed0d0,0x00800530
 21689,function,std::vector<GUI::GUIPaperdoll::SliderEntry>::insert,,0x008005c0,0x006ed160,0x008005c0
 21690,function,GUI::ComposeMorphTask::ReloadPartModel,,0x00800670,0x006ed210,0x00800670
 21691,function,ECBase::ECDynArray<GUI::HeadPreset::MaterialValue>::operator=,Called at 0x00809CFE in the sequence of three head preset assignments. GOG calls the corresponding vector assignment 0x007FFF10 and returns this. The typed VC8 array operator matches all 19 bytes.,0x008007c0,0x006ed360,0x008007c0
@@ -21695,11 +21695,11 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 21694,function,std::vector<GUI::HeadPreset::MaterialValue>::push_back,,0x00800820,0x006ed3c0,0x00800820
 21695,function,std::vector<GUI::HeadPreset::MaterialVector>::push_back,,0x008008b0,0x006ed450,0x008008b0
 21696,function,std::vector<GUI::HeadPreset::Texture>::push_back,,0x00800950,0x006ed4f0,0x00800950
-21697,function,std::vector<GUI::GUIPaperdoll::TattooEntry>::push_back,,0x008009f0,0x006ed590,0x008009f0
+21697,function,"std::vector<std::pair<ECBase::ECString,unsigned int>>::push_back",,0x008009f0,0x006ed590,0x008009f0
 21698,function,std::vector<GUI::GUIPaperdoll::SliderEntry>::push_back,,0x00800a80,0x006ed620,0x00800a80
 21699,function,GUI::CharGenMorphConfig::HandleElement,,0x00800b20,0x006ed6c0,0x00800b20
 21700,function,ECBase::ECDynArray<ECBase::ECString>::`default constructor closure',GOG pushes zero and calls 0x0040D670. The array construction calls at 0x00802D19 and 0x00802D35 use this closure for six 0x10-byte elements and destructor 0x004072E0. The VC8 closure matches all 8 bytes.,0x00802220,0x006eedc0,0x00802220
-21701,function,"std::vector<std::pair<std::wstring,int>>::resize",,0x00802230,0x006eedd0,0x00802230
+21701,function,"std::vector<std::pair<ECBase::ECString,unsigned int>>::resize(unsigned int)",,0x00802230,0x006eedd0,0x00802230
 21702,function,GUI::CharGenMorphConfig::StartElementCallback,,0x00802260,0x006eee00,0x00802260
 21703,function,GUI::CharGenMorphConfig::Load,,0x00802290,0x006eee30,0x00802290
 21704,function,GUI::GUIPaperdoll::SetMorphTexture,,0x00802870,0x006ef410,0x00802870
@@ -24049,7 +24049,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 24048,function,D3DDriver::D3DVertexDeclaration::`scalar deleting destructor',Runs ~D3DVertexDeclaration (0x00879FE0) and frees the object when the flag bit is set.,0x0087a060,0x00481250,0x0087a060
 24049,function,D3DDriver::ShaderConstantTable::GetRegisterCount,,0x0087a080,0x00481270,0x0087a080
 24050,function,D3DDriver::ShaderConstantTable::FindParameterByName,,0x0087a0a0,0x00481290,0x0087a0a0
-24051,function,"std::iter_swap<D3DDriver::ShaderConstant*,D3DDriver::ShaderConstant*>",,0x0087a160,0x00481390,0x0087a160
+24051,function,std::swap<D3DDriver::ShaderConstant>,,0x0087a160,0x00481390,0x0087a160
 24052,function,"std::_Push_heap<D3DDriver::ShaderConstant*,int,D3DDriver::ShaderConstant>",,0x0087a270,0x004814a0,0x0087a270
 24053,function,"std::_Rotate<D3DDriver::ShaderConstant*,int,D3DDriver::ShaderConstant>",,0x0087a370,0x004815a0,0x0087a370
 24054,function,"std::_Med3<D3DDriver::ShaderConstant*,std::less<D3DDriver::ShaderConstant>>",,0x0087a560,0x00481790,0x0087a560
@@ -28218,9 +28218,9 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 28217,function,,,0x0094a210,0x00921940,0x0094a210
 28218,function,GFxPathData::PathsIterator::AddForTessellation,,0x0094a320,0x00921a50,0x0094a320
 28219,function,,,0x0094a470,0x00921ba0,0x0094a470
-28220,function,,,0x0094a480,0x00921c00,0x0094a480
+28220,function,GFxShapeBase::TessellatePaths<GFxSwfPathData>,Inferred from SWF path iteration. Calls AddForTessellation at 0x0094A576 and TessellateImpl at 0x0094A53E and 0x0094A590. Called by both GFxConstShape slot 4 overrides.,0x0094a480,0x00921c00,0x0094a480
 28221,function,,,0x0094a5e0,0x00921d60,0x0094a5e0
-28222,function,,,0x0094a640,0x00921dc0,0x0094a640
+28222,function,GFxShapeBase::TessellatePaths<GFxPathData>,Inferred from native path iteration. Calls AddForTessellation at 0x0094A75E and TessellateImpl at 0x0094A70A and 0x0094A77E. Called by both GFxShape slot 4 overrides.,0x0094a640,0x00921dc0,0x0094a640
 28223,function,,,0x0094a7d0,0x00921f50,0x0094a7d0
 28224,function,,,0x0094a830,0x00921fb0,0x0094a830
 28225,function,,,0x0094aa90,0x00922210,0x0094aa90
@@ -28233,16 +28233,16 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 28232,function,GFxPathPacker::LineToAbs,,0x0094c290,0x00923a10,0x0094c290
 28233,function,GFxPathPacker::CurveToAbs,,0x0094c2b0,0x00923a30,0x0094c2b0
 28234,function,GFxPathPacker::ClosePath,,0x0094c2e0,0x00923a60,0x0094c2e0
-28235,function,,,0x0094c300,0x00923a80,0x0094c300
+28235,function,GFxConstShapeNoStyles::Tessellate,Inferred from vtable slot 4 at 0x00B4C48C. Calls 0x0094A480 with 100.0f as the bounds margin.,0x0094c300,0x00923a80,0x0094c300
 28236,function,,,0x0094c330,0x00923ab0,0x0094c330
 28237,function,,,0x0094c350,0x00923ad0,0x0094c350
 28238,function,GFxShapeNoStyles::GFxShapeNoStyles,,0x0094c380,0x00923b00,0x0094c380
 28239,function,,,0x0094c3b0,0x00923b30,0x0094c3b0
 28240,function,GFxShapeNoStyles::`scalar deleting destructor',,0x0094c3c0,0x00923b40,0x0094c3c0
-28241,function,,,0x0094c3f0,0x00923b70,0x0094c3f0
+28241,function,GFxShapeNoStyles::Tessellate,Inferred from vtable slot 4 at 0x00B4C434. Calls 0x0094A640 with 100.0f as the bounds margin.,0x0094c3f0,0x00923b70,0x0094c3f0
 28242,function,,,0x0094c420,0x00923ba0,0x0094c420
-28243,function,,,0x0094c440,0x00923bc0,0x0094c440
-28244,function,,,0x0094c470,0x00923bf0,0x0094c470
+28243,function,GFxConstShapeWithStyles::Tessellate,Inferred from vtable slot 4 at 0x00B4C4E4. Calls 0x0094A480 with MaxStrokeExtent at +0x48 as the bounds margin.,0x0094c440,0x00923bc0,0x0094c440
+28244,function,GFxShapeWithStyles::Tessellate,Inferred from vtable slot 4 at 0x00B4C53C. Calls 0x0094A640 with MaxStrokeExtent at +0x74 as the bounds margin.,0x0094c470,0x00923bf0,0x0094c470
 28245,function,,,0x0094c4a0,0x00923c20,0x0094c4a0
 28246,function,,,0x0094c4c0,0x00923c40,0x0094c4c0
 28247,function,,,0x0094c4f0,0x00923c70,0x0094c4f0
@@ -30076,8 +30076,8 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 30075,function,,,0x009ae590,0x00984ce0,0x009ae590
 30076,function,GFxIMEManager::IsCandidateListLoaded,"Scaleform GFxIMEManager::IsCandidateListLoaded() const: reads _global.gfx_ime_candidate_list_state, checks movie level 9999 (0x270F) and state == 2.0; called by GFxIMEManager::SetCandidateListStyle/GetCandidateListStyle.",0x009ae730,0x00984e80,0x009ae730
 30077,function,,,0x009ae7b0,0x00984f00,0x009ae7b0
-30078,function,GFxIMEManager::SetCandidateListStyle,"INFERRED from shape (medium): calls IsCandidateListActive then vfunc 0x5c; companion of 009AE820; bool (...) (decomp-agent, 2026-12-02)",0x009ae7e0,0x00984f30,0x009ae7e0
-30079,function,GFxIMEManager::GetCandidateListStyle,"INFERRED from shape (medium): vfunc 0x60 after check; bool (...) (decomp-agent, 2026-12-02)",0x009ae820,0x00984f70,0x009ae820
+30078,function,GFxIMEManager::SetCandidateListStyle,SDK method. Calls IsCandidateListLoaded at 0x009AE7FA before dispatch to OnCandidateListStyleChanged at vtable offset 0x5C.,0x009ae7e0,0x00984f30,0x009ae7e0
+30079,function,GFxIMEManager::GetCandidateListStyle,SDK method. Calls IsCandidateListLoaded at 0x009AE823 before dispatch to OnCandidateListStyleRequest at vtable offset 0x60.,0x009ae820,0x00984f70,0x009ae820
 30080,function,,,0x009ae860,0x00984fb0,0x009ae860
 30081,function,,,0x009ae890,0x00984fe0,0x009ae890
 30082,function,,,0x009ae9c0,0x00985110,0x009ae9c0
@@ -59156,20 +59156,20 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 59155,function,,,0x00ad6880,0x00ad0850,0x00ad6880
 59156,function,,,0x00ad6890,0x00ad0860,0x00ad6890
 59157,function,,,0x00ad68a0,0x00ad2860,0x00ad68a0
-59158,function,,,0x00ad68b0,0x00ad1df0,0x00ad68b0
-59159,function,,,0x00ad68c0,0x00ad1e00,0x00ad68c0
-59160,function,,,0x00ad68d0,0x00ad1e10,0x00ad68d0
-59161,function,,,0x00ad68e0,0x00ad1e20,0x00ad68e0
-59162,function,,,0x00ad68f0,0x00ad1e30,0x00ad68f0
-59163,function,,,0x00ad6900,0x00ad1e40,0x00ad6900
-59164,function,,,0x00ad6910,0x00ad1e50,0x00ad6910
-59165,function,,,0x00ad6920,0x00ad1e60,0x00ad6920
-59166,function,,,0x00ad6930,0x00ad1e70,0x00ad6930
-59167,function,,,0x00ad6940,0x00ad1e80,0x00ad6940
-59168,function,,,0x00ad6950,0x00ad1e90,0x00ad6950
-59169,function,,,0x00ad6960,0x00ad1ea0,0x00ad6960
-59170,function,,,0x00ad6970,0x00ad1eb0,0x00ad6970
-59171,function,,,0x00ad6980,0x00ad1ec0,0x00ad6980
+59158,function,`dynamic atexit destructor for 'DoLoginMessage::GetName::s_name'',,0x00ad68b0,0x00ad1df0,0x00ad68b0
+59159,function,`dynamic atexit destructor for 'DoLogoutMessage::GetName::s_name'',,0x00ad68c0,0x00ad1e00,0x00ad68c0
+59160,function,`dynamic atexit destructor for 'DoCancelLoginMessage::GetName::s_name'',,0x00ad68d0,0x00ad1e10,0x00ad68d0
+59161,function,`dynamic atexit destructor for 'BeginAccountCreationFlowMessage::GetName::s_name'',,0x00ad68e0,0x00ad1e20,0x00ad68e0
+59162,function,`dynamic atexit destructor for 'DoCreateAccountMessage::GetName::s_name'',,0x00ad68f0,0x00ad1e30,0x00ad68f0
+59163,function,`dynamic atexit destructor for 'CancelAccountCreationMessage::GetName::s_name'',,0x00ad6900,0x00ad1e40,0x00ad6900
+59164,function,`dynamic atexit destructor for 'ViewTOSMessage::GetName::s_name'',,0x00ad6910,0x00ad1e50,0x00ad6910
+59165,function,`dynamic atexit destructor for 'CancelTOSMessage::GetName::s_name'',,0x00ad6920,0x00ad1e60,0x00ad6920
+59166,function,`dynamic atexit destructor for 'AcceptTOSMessage::GetName::s_name'',,0x00ad6930,0x00ad1e70,0x00ad6930
+59167,function,`dynamic atexit destructor for 'UpdateCountrySelectionMessage::GetName::s_name'',,0x00ad6940,0x00ad1e80,0x00ad6940
+59168,function,`dynamic atexit destructor for 'UpdateLanguageSelectionMessage::GetName::s_name'',,0x00ad6950,0x00ad1e90,0x00ad6950
+59169,function,`dynamic atexit destructor for 'ErrorResultMessage::GetName::s_name'',,0x00ad6960,0x00ad1ea0,0x00ad6960
+59170,function,`dynamic atexit destructor for 'HandleOptionChangesMessage::GetName::s_name'',,0x00ad6970,0x00ad1eb0,0x00ad6970
+59171,function,`dynamic atexit destructor for 'SetForwardingIdMessage::GetName::s_name'',,0x00ad6980,0x00ad1ec0,0x00ad6980
 59172,function,`dynamic atexit destructor for 'SmartData::IndexedPointerMemberLookup<ECBase::ECDynArray<GUIISOEntry*>>::GetMemberName::s_name'',Static wstring assigned the decimal text of the index parameter on each call and returned as the member name.,0x00ad6990,0x00ad1ed0,0x00ad6990
 59173,function,,,0x00ad69a0,0x00ad1c60,0x00ad69a0
 59174,function,,,0x00ad69b0,0x00ad1c70,0x00ad69b0
@@ -59495,133 +59495,133 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 59494,function,,,0x00ad7e50,,0x00ad7e50
 59495,function,,,0x00ad7e60,,0x00ad7e60
 59496,function,,,0x00ad7e70,,0x00ad7e70
-59497,function,,,0x00ad7e80,0x00ad0870,0x00ad7e80
-59498,function,,,0x00ad7e90,0x00ad0880,0x00ad7e90
-59499,function,,,0x00ad7ea0,0x00ad0890,0x00ad7ea0
-59500,function,,,0x00ad7eb0,0x00ad08a0,0x00ad7eb0
-59501,function,,,0x00ad7ec0,0x00ad08b0,0x00ad7ec0
-59502,function,,,0x00ad7ed0,0x00ad08c0,0x00ad7ed0
-59503,function,,,0x00ad7ee0,0x00ad08d0,0x00ad7ee0
-59504,function,,,0x00ad7ef0,0x00ad08f0,0x00ad7ef0
-59505,function,,,0x00ad7f00,0x00ad0900,0x00ad7f00
-59506,function,,,0x00ad7f10,0x00ad0910,0x00ad7f10
-59507,function,,,0x00ad7f20,0x00ad0920,0x00ad7f20
-59508,function,,,0x00ad7f30,0x00ad0930,0x00ad7f30
-59509,function,,,0x00ad7f40,0x00ad0940,0x00ad7f40
-59510,function,,,0x00ad7f50,0x00ad0950,0x00ad7f50
-59511,function,,,0x00ad7f60,0x00ad0960,0x00ad7f60
-59512,function,,,0x00ad7f70,0x00ad0970,0x00ad7f70
-59513,function,,,0x00ad7f80,0x00ad0980,0x00ad7f80
-59514,function,,,0x00ad7f90,0x00ad0990,0x00ad7f90
-59515,function,,,0x00ad7fa0,0x00ad09a0,0x00ad7fa0
-59516,function,,,0x00ad7fb0,0x00ad09b0,0x00ad7fb0
-59517,function,,,0x00ad7fc0,0x00ad09c0,0x00ad7fc0
-59518,function,,,0x00ad7fd0,0x00ad09d0,0x00ad7fd0
-59519,function,,,0x00ad7fe0,0x00ad09e0,0x00ad7fe0
-59520,function,,,0x00ad7ff0,0x00ad09f0,0x00ad7ff0
-59521,function,,,0x00ad8000,0x00ad0a00,0x00ad8000
-59522,function,,,0x00ad8010,0x00ad0a10,0x00ad8010
-59523,function,,,0x00ad8020,0x00ad0a20,0x00ad8020
-59524,function,,,0x00ad8030,0x00ad0a30,0x00ad8030
-59525,function,,,0x00ad8040,0x00ad0a40,0x00ad8040
-59526,function,,,0x00ad8050,0x00ad0a50,0x00ad8050
-59527,function,,,0x00ad8060,0x00ad0a60,0x00ad8060
-59528,function,,,0x00ad8070,0x00ad0a70,0x00ad8070
-59529,function,,,0x00ad8080,0x00ad0a80,0x00ad8080
-59530,function,,,0x00ad8090,0x00ad0a90,0x00ad8090
-59531,function,,,0x00ad80a0,0x00ad0aa0,0x00ad80a0
-59532,function,,,0x00ad80b0,0x00ad0ab0,0x00ad80b0
-59533,function,,,0x00ad80c0,0x00ad0ac0,0x00ad80c0
-59534,function,,,0x00ad80d0,0x00ad0ad0,0x00ad80d0
-59535,function,,,0x00ad80e0,0x00ad0ae0,0x00ad80e0
-59536,function,,,0x00ad80f0,0x00ad0b10,0x00ad80f0
-59537,function,,,0x00ad8100,0x00ad0b20,0x00ad8100
-59538,function,,,0x00ad8110,0x00ad0b30,0x00ad8110
-59539,function,,,0x00ad8120,0x00ad0b40,0x00ad8120
-59540,function,,,0x00ad8130,0x00ad0b50,0x00ad8130
-59541,function,,,0x00ad8140,0x00ad0b60,0x00ad8140
-59542,function,,,0x00ad8150,0x00ad0b70,0x00ad8150
-59543,function,,,0x00ad8160,0x00ad0b80,0x00ad8160
-59544,function,,,0x00ad8170,0x00ad0b90,0x00ad8170
-59545,function,,,0x00ad8180,0x00ad0ba0,0x00ad8180
-59546,function,,,0x00ad8190,0x00ad0bb0,0x00ad8190
-59547,function,,,0x00ad81a0,0x00ad0bc0,0x00ad81a0
-59548,function,,,0x00ad81b0,0x00ad0bd0,0x00ad81b0
-59549,function,,,0x00ad81c0,0x00ad0be0,0x00ad81c0
-59550,function,,,0x00ad81d0,0x00ad0bf0,0x00ad81d0
-59551,function,,,0x00ad81e0,0x00ad0c00,0x00ad81e0
-59552,function,,,0x00ad81f0,0x00ad0c10,0x00ad81f0
-59553,function,,,0x00ad8200,0x00ad0c20,0x00ad8200
-59554,function,,,0x00ad8210,0x00ad0c30,0x00ad8210
-59555,function,,,0x00ad8220,0x00ad0c50,0x00ad8220
-59556,function,,,0x00ad8230,0x00ad0c60,0x00ad8230
-59557,function,,,0x00ad8240,0x00ad0c70,0x00ad8240
-59558,function,,,0x00ad8250,0x00ad0c80,0x00ad8250
-59559,function,,,0x00ad8260,0x00ad0c90,0x00ad8260
-59560,function,,,0x00ad8270,0x00ad0ca0,0x00ad8270
-59561,function,,,0x00ad8280,0x00ad0cb0,0x00ad8280
-59562,function,,,0x00ad8290,0x00ad0cc0,0x00ad8290
-59563,function,,,0x00ad82a0,0x00ad0ce0,0x00ad82a0
-59564,function,,,0x00ad82b0,0x00ad0cf0,0x00ad82b0
-59565,function,,,0x00ad82c0,0x00ad0d00,0x00ad82c0
-59566,function,,,0x00ad82d0,0x00ad0d10,0x00ad82d0
-59567,function,,,0x00ad82e0,0x00ad0d30,0x00ad82e0
-59568,function,,,0x00ad82f0,0x00ad0d40,0x00ad82f0
-59569,function,,,0x00ad8300,0x00ad0d50,0x00ad8300
-59570,function,,,0x00ad8310,0x00ad0d60,0x00ad8310
-59571,function,,,0x00ad8320,0x00ad0d70,0x00ad8320
-59572,function,,,0x00ad8330,0x00ad0d80,0x00ad8330
-59573,function,,,0x00ad8340,0x00ad0d90,0x00ad8340
-59574,function,,,0x00ad8350,0x00ad0da0,0x00ad8350
-59575,function,,,0x00ad8360,0x00ad0db0,0x00ad8360
-59576,function,,,0x00ad8370,0x00ad0df0,0x00ad8370
-59577,function,,,0x00ad8380,0x00ad0e00,0x00ad8380
-59578,function,,,0x00ad8390,0x00ad0e10,0x00ad8390
-59579,function,,,0x00ad83a0,0x00ad0e20,0x00ad83a0
-59580,function,,,0x00ad83b0,0x00ad0e30,0x00ad83b0
-59581,function,,,0x00ad83c0,0x00ad0e40,0x00ad83c0
-59582,function,,,0x00ad83d0,0x00ad0e50,0x00ad83d0
-59583,function,,,0x00ad83e0,0x00ad0e60,0x00ad83e0
-59584,function,,,0x00ad83f0,0x00ad0e70,0x00ad83f0
-59585,function,,,0x00ad8400,0x00ad0e80,0x00ad8400
-59586,function,,,0x00ad8410,0x00ad0e90,0x00ad8410
-59587,function,,,0x00ad8420,0x00ad0eb0,0x00ad8420
-59588,function,,,0x00ad8430,0x00ad0ec0,0x00ad8430
-59589,function,,,0x00ad8440,0x00ad0ed0,0x00ad8440
-59590,function,,,0x00ad8450,0x00ad0ef0,0x00ad8450
-59591,function,,,0x00ad8460,0x00ad0f00,0x00ad8460
-59592,function,,,0x00ad8470,0x00ad0f10,0x00ad8470
-59593,function,,,0x00ad8480,0x00ad0f20,0x00ad8480
-59594,function,,,0x00ad8490,0x00ad0f30,0x00ad8490
-59595,function,,,0x00ad84a0,0x00ad0f40,0x00ad84a0
-59596,function,,,0x00ad84b0,0x00ad0f50,0x00ad84b0
-59597,function,,,0x00ad84c0,0x00ad0f60,0x00ad84c0
-59598,function,,,0x00ad84d0,0x00ad0f70,0x00ad84d0
-59599,function,,,0x00ad84e0,0x00ad0f80,0x00ad84e0
-59600,function,,,0x00ad84f0,0x00ad0f90,0x00ad84f0
-59601,function,,,0x00ad8500,0x00ad0fa0,0x00ad8500
-59602,function,,,0x00ad8510,0x00ad0fb0,0x00ad8510
-59603,function,,,0x00ad8520,0x00ad0fc0,0x00ad8520
-59604,function,,,0x00ad8530,0x00ad0fe0,0x00ad8530
-59605,function,,,0x00ad8540,0x00ad0ff0,0x00ad8540
-59606,function,,,0x00ad8550,0x00ad1000,0x00ad8550
-59607,function,,,0x00ad8560,0x00ad1040,0x00ad8560
-59608,function,,,0x00ad8570,0x00acfc50,0x00ad8570
-59609,function,,,0x00ad8580,0x00ad1050,0x00ad8580
-59610,function,,,0x00ad8590,0x00ad1060,0x00ad8590
-59611,function,,,0x00ad85a0,0x00ad1070,0x00ad85a0
-59612,function,,,0x00ad85b0,0x00ad10a0,0x00ad85b0
-59613,function,,,0x00ad85c0,0x00ad10b0,0x00ad85c0
+59497,function,`dynamic atexit destructor for 'SetGameModeMessage::GetName::s_name'',,0x00ad7e80,0x00ad0870,0x00ad7e80
+59498,function,`dynamic atexit destructor for 'PerformDefaultActionOnTargetMessage::GetName::s_name'',,0x00ad7e90,0x00ad0880,0x00ad7e90
+59499,function,`dynamic atexit destructor for 'PerformSecondaryActionOnTargetMessage::GetName::s_name'',,0x00ad7ea0,0x00ad0890,0x00ad7ea0
+59500,function,`dynamic atexit destructor for 'PreMoveCharacterToLocationMessage::GetName::s_name'',,0x00ad7eb0,0x00ad08a0,0x00ad7eb0
+59501,function,`dynamic atexit destructor for 'MoveCharacterToLocationMessage::GetName::s_name'',,0x00ad7ec0,0x00ad08b0,0x00ad7ec0
+59502,function,`dynamic atexit destructor for 'ToggleRunWalkMessage::GetName::s_name'',,0x00ad7ed0,0x00ad08c0,0x00ad7ed0
+59503,function,`dynamic atexit destructor for 'ToggleTacticalCameraMessage::GetName::s_name'',,0x00ad7ee0,0x00ad08d0,0x00ad7ee0
+59504,function,`dynamic atexit destructor for 'CursorMovedMessage::GetName::s_name'',,0x00ad7ef0,0x00ad08f0,0x00ad7ef0
+59505,function,`dynamic atexit destructor for 'NextPageMessage::GetName::s_name'',,0x00ad7f00,0x00ad0900,0x00ad7f00
+59506,function,`dynamic atexit destructor for 'PrevPageMessage::GetName::s_name'',,0x00ad7f10,0x00ad0910,0x00ad7f10
+59507,function,`dynamic atexit destructor for 'GUICursorLeftButtonDownMessage::GetName::s_name'',,0x00ad7f20,0x00ad0920,0x00ad7f20
+59508,function,`dynamic atexit destructor for 'GUICursorLeftButtonUpMessage::GetName::s_name'',,0x00ad7f30,0x00ad0930,0x00ad7f30
+59509,function,`dynamic atexit destructor for 'GUICursorLeftButtonDblClickMessage::GetName::s_name'',,0x00ad7f40,0x00ad0940,0x00ad7f40
+59510,function,`dynamic atexit destructor for 'GUICursorMiddleButtonDownMessage::GetName::s_name'',,0x00ad7f50,0x00ad0950,0x00ad7f50
+59511,function,`dynamic atexit destructor for 'GUICursorMiddleButtonUpMessage::GetName::s_name'',,0x00ad7f60,0x00ad0960,0x00ad7f60
+59512,function,`dynamic atexit destructor for 'GUICursorMiddleButtonDblClickMessage::GetName::s_name'',,0x00ad7f70,0x00ad0970,0x00ad7f70
+59513,function,`dynamic atexit destructor for 'GUICursorRightButtonDownMessage::GetName::s_name'',,0x00ad7f80,0x00ad0980,0x00ad7f80
+59514,function,`dynamic atexit destructor for 'GUICursorRightButtonUpMessage::GetName::s_name'',,0x00ad7f90,0x00ad0990,0x00ad7f90
+59515,function,`dynamic atexit destructor for 'GUICursorRightButtonDblClickMessage::GetName::s_name'',,0x00ad7fa0,0x00ad09a0,0x00ad7fa0
+59516,function,`dynamic atexit destructor for 'GUICursorMovedMessage::GetName::s_name'',,0x00ad7fb0,0x00ad09b0,0x00ad7fb0
+59517,function,`dynamic atexit destructor for 'GUICursorScrollUpMessage::GetName::s_name'',,0x00ad7fc0,0x00ad09c0,0x00ad7fc0
+59518,function,`dynamic atexit destructor for 'GUICursorScrollDownMessage::GetName::s_name'',,0x00ad7fd0,0x00ad09d0,0x00ad7fd0
+59519,function,`dynamic atexit destructor for 'ActivateLinearTargetModeMessage::GetName::s_name'',,0x00ad7fe0,0x00ad09e0,0x00ad7fe0
+59520,function,`dynamic atexit destructor for 'ActivateAnalogTargetModeMessage::GetName::s_name'',,0x00ad7ff0,0x00ad09f0,0x00ad7ff0
+59521,function,`dynamic atexit destructor for 'SkipDialogMessage::GetName::s_name'',,0x00ad8000,0x00ad0a00,0x00ad8000
+59522,function,`dynamic atexit destructor for 'SelectResponseMessage::GetName::s_name'',,0x00ad8010,0x00ad0a10,0x00ad8010
+59523,function,`dynamic atexit destructor for 'RequestTargetMessage::GetName::s_name'',,0x00ad8020,0x00ad0a20,0x00ad8020
+59524,function,`dynamic atexit destructor for 'PerformAbilityMessage::GetName::s_name'',,0x00ad8030,0x00ad0a30,0x00ad8030
+59525,function,`dynamic atexit destructor for 'GiftItemMessage::GetName::s_name'',,0x00ad8040,0x00ad0a40,0x00ad8040
+59526,function,`dynamic atexit destructor for 'IsValidTargetMessage::GetName::s_name'',,0x00ad8050,0x00ad0a50,0x00ad8050
+59527,function,`dynamic atexit destructor for 'SelectNextHostileTargetMessage::GetName::s_name'',,0x00ad8060,0x00ad0a60,0x00ad8060
+59528,function,`dynamic atexit destructor for 'SelectPreviousHostileTargetMessage::GetName::s_name'',,0x00ad8070,0x00ad0a70,0x00ad8070
+59529,function,`dynamic atexit destructor for 'SelectNextUsableObjectMessage::GetName::s_name'',,0x00ad8080,0x00ad0a80,0x00ad8080
+59530,function,`dynamic atexit destructor for 'SelectPreviousUsableObjectMessage::GetName::s_name'',,0x00ad8090,0x00ad0a90,0x00ad8090
+59531,function,`dynamic atexit destructor for 'SelectNextCreatureTargetMessage::GetName::s_name'',,0x00ad80a0,0x00ad0aa0,0x00ad80a0
+59532,function,`dynamic atexit destructor for 'SelectPreviousCreatureTargetMessage::GetName::s_name'',,0x00ad80b0,0x00ad0ab0,0x00ad80b0
+59533,function,`dynamic atexit destructor for 'ToggleFullScreenGUIMessage::GetName::s_name'',,0x00ad80c0,0x00ad0ac0,0x00ad80c0
+59534,function,`dynamic atexit destructor for 'DisplayLastFullScreenGUIMessage::GetName::s_name'',,0x00ad80d0,0x00ad0ad0,0x00ad80d0
+59535,function,`dynamic atexit destructor for 'ToggleMainInterfaceMessage::GetName::s_name'',,0x00ad80e0,0x00ad0ae0,0x00ad80e0
+59536,function,`dynamic atexit destructor for 'PopGUIScreenMessage::GetName::s_name'',,0x00ad80f0,0x00ad0b10,0x00ad80f0
+59537,function,`dynamic atexit destructor for 'ConsumeTutorialMessage::GetName::s_name'',,0x00ad8100,0x00ad0b20,0x00ad8100
+59538,function,`dynamic atexit destructor for 'CycleFullScreenGUILeftMessage::GetName::s_name'',,0x00ad8110,0x00ad0b30,0x00ad8110
+59539,function,`dynamic atexit destructor for 'CycleFullScreenGUIRightMessage::GetName::s_name'',,0x00ad8120,0x00ad0b40,0x00ad8120
+59540,function,`dynamic atexit destructor for 'SetSaveLoadModeMessage::GetName::s_name'',,0x00ad8130,0x00ad0b50,0x00ad8130
+59541,function,`dynamic atexit destructor for 'DeleteSaveGameMessage::GetName::s_name'',,0x00ad8140,0x00ad0b60,0x00ad8140
+59542,function,`dynamic atexit destructor for 'SaveKeyFrameMessage::GetName::s_name'',,0x00ad8150,0x00ad0b70,0x00ad8150
+59543,function,`dynamic atexit destructor for 'RefreshHeroesMessage::GetName::s_name'',,0x00ad8160,0x00ad0b80,0x00ad8160
+59544,function,`dynamic atexit destructor for 'RefreshHeroesForImportMessage::GetName::s_name'',,0x00ad8170,0x00ad0b90,0x00ad8170
+59545,function,`dynamic atexit destructor for 'SelectHeroMessage::GetName::s_name'',,0x00ad8180,0x00ad0ba0,0x00ad8180
+59546,function,`dynamic atexit destructor for 'DeleteHeroMessage::GetName::s_name'',,0x00ad8190,0x00ad0bb0,0x00ad8190
+59547,function,`dynamic atexit destructor for 'UpdateHeroAppearanceMessage::GetName::s_name'',,0x00ad81a0,0x00ad0bc0,0x00ad81a0
+59548,function,`dynamic atexit destructor for 'ImportHeroMessage::GetName::s_name'',,0x00ad81b0,0x00ad0bd0,0x00ad81b0
+59549,function,`dynamic atexit destructor for 'UsePlotActionMessage::GetName::s_name'',,0x00ad81c0,0x00ad0be0,0x00ad81c0
+59550,function,`dynamic atexit destructor for 'AcquireItemMessage::GetName::s_name'',,0x00ad81d0,0x00ad0bf0,0x00ad81d0
+59551,function,`dynamic atexit destructor for 'AcquireAllItemsMessage::GetName::s_name'',,0x00ad81e0,0x00ad0c00,0x00ad81e0
+59552,function,`dynamic atexit destructor for 'DropItemMessage::GetName::s_name'',,0x00ad81f0,0x00ad0c10,0x00ad81f0
+59553,function,`dynamic atexit destructor for 'EquipItemMessage::GetName::s_name'',,0x00ad8200,0x00ad0c20,0x00ad8200
+59554,function,`dynamic atexit destructor for 'UnequipItemMessage::GetName::s_name'',,0x00ad8210,0x00ad0c30,0x00ad8210
+59555,function,`dynamic atexit destructor for 'SwitchWeaponSetNowMessage::GetName::s_name'',,0x00ad8220,0x00ad0c50,0x00ad8220
+59556,function,`dynamic atexit destructor for 'DisplayContextMenuMessage::GetName::s_name'',,0x00ad8230,0x00ad0c60,0x00ad8230
+59557,function,`dynamic atexit destructor for 'HideContextMenuMessage::GetName::s_name'',,0x00ad8240,0x00ad0c70,0x00ad8240
+59558,function,`dynamic atexit destructor for 'PerformUseObjectMessage::GetName::s_name'',,0x00ad8250,0x00ad0c80,0x00ad8250
+59559,function,`dynamic atexit destructor for 'InventoryClosedMessage::GetName::s_name'',,0x00ad8260,0x00ad0c90,0x00ad8260
+59560,function,`dynamic atexit destructor for 'SelectCharacterMessage::GetName::s_name'',,0x00ad8270,0x00ad0ca0,0x00ad8270
+59561,function,`dynamic atexit destructor for 'SelectNextCharacterMessage::GetName::s_name'',,0x00ad8280,0x00ad0cb0,0x00ad8280
+59562,function,`dynamic atexit destructor for 'SelectPreviousCharacterMessage::GetName::s_name'',,0x00ad8290,0x00ad0cc0,0x00ad8290
+59563,function,`dynamic atexit destructor for 'ToggleFullPartySelectMessage::GetName::s_name'',,0x00ad82a0,0x00ad0ce0,0x00ad82a0
+59564,function,`dynamic atexit destructor for 'ToggleHoldPartyMessage::GetName::s_name'',,0x00ad82b0,0x00ad0cf0,0x00ad82b0
+59565,function,`dynamic atexit destructor for 'SelectPartyMemberUnderCursorMessage::GetName::s_name'',,0x00ad82c0,0x00ad0d00,0x00ad82c0
+59566,function,`dynamic atexit destructor for 'SelectHostileUnderCursorMessage::GetName::s_name'',,0x00ad82d0,0x00ad0d10,0x00ad82d0
+59567,function,`dynamic atexit destructor for 'CenterOnObjectUnderCursorMessage::GetName::s_name'',,0x00ad82e0,0x00ad0d30,0x00ad82e0
+59568,function,`dynamic atexit destructor for 'CenterOnMainPartyMemberMessage::GetName::s_name'',,0x00ad82f0,0x00ad0d40,0x00ad82f0
+59569,function,`dynamic atexit destructor for 'CenterOnObjectMessage::GetName::s_name'',,0x00ad8300,0x00ad0d50,0x00ad8300
+59570,function,`dynamic atexit destructor for 'AcceptChantersQuestMessage::GetName::s_name'',,0x00ad8310,0x00ad0d60,0x00ad8310
+59571,function,`dynamic atexit destructor for 'ClearChanterBoardMessage::GetName::s_name'',,0x00ad8320,0x00ad0d70,0x00ad8320
+59572,function,`dynamic atexit destructor for 'ApplyPartyPickerChangesMessage::GetName::s_name'',,0x00ad8330,0x00ad0d80,0x00ad8330
+59573,function,`dynamic atexit destructor for 'MakeDonationMessage::GetName::s_name'',,0x00ad8340,0x00ad0d90,0x00ad8340
+59574,function,`dynamic atexit destructor for 'MarkCodexAsReadMessage::GetName::s_name'',,0x00ad8350,0x00ad0da0,0x00ad8350
+59575,function,`dynamic atexit destructor for 'MarkAllCodexAsReadMessage::GetName::s_name'',,0x00ad8360,0x00ad0db0,0x00ad8360
+59576,function,`dynamic atexit destructor for 'PauseMessage::GetName::s_name'',,0x00ad8370,0x00ad0df0,0x00ad8370
+59577,function,`dynamic atexit destructor for 'UnpauseMessage::GetName::s_name'',,0x00ad8380,0x00ad0e00,0x00ad8380
+59578,function,`dynamic atexit destructor for 'UserTogglePauseMessage::GetName::s_name'',,0x00ad8390,0x00ad0e10,0x00ad8390
+59579,function,`dynamic atexit destructor for 'RefreshCreditEntriesMessage::GetName::s_name'',,0x00ad83a0,0x00ad0e20,0x00ad83a0
+59580,function,`dynamic atexit destructor for 'ShowCreditsMessage::GetName::s_name'',,0x00ad83b0,0x00ad0e30,0x00ad83b0
+59581,function,`dynamic atexit destructor for 'RimLoadedMessage::GetName::s_name'',,0x00ad83c0,0x00ad0e40,0x00ad83c0
+59582,function,`dynamic atexit destructor for 'RimUnloadedMessage::GetName::s_name'',,0x00ad83d0,0x00ad0e50,0x00ad83d0
+59583,function,`dynamic atexit destructor for 'CameraZoomInMessage::GetName::s_name'',,0x00ad83e0,0x00ad0e60,0x00ad83e0
+59584,function,`dynamic atexit destructor for 'CameraZoomOutMessage::GetName::s_name'',,0x00ad83f0,0x00ad0e70,0x00ad83f0
+59585,function,`dynamic atexit destructor for 'PerformAbilityOnTargetUnderCursorMessage::GetName::s_name'',,0x00ad8400,0x00ad0e80,0x00ad8400
+59586,function,`dynamic atexit destructor for 'CancelAbilityTargetingMessage::GetName::s_name'',,0x00ad8410,0x00ad0e90,0x00ad8410
+59587,function,`dynamic atexit destructor for 'PerformSecondaryActionOnTargetUnderCursorMessage::GetName::s_name'',,0x00ad8420,0x00ad0eb0,0x00ad8420
+59588,function,`dynamic atexit destructor for 'PerformAbilityOnSelectedTargetMessage::GetName::s_name'',,0x00ad8430,0x00ad0ec0,0x00ad8430
+59589,function,`dynamic atexit destructor for 'PerformAbilityOnPlayerMessage::GetName::s_name'',,0x00ad8440,0x00ad0ed0,0x00ad8440
+59590,function,`dynamic atexit destructor for 'ShowFloatyMessage::GetName::s_name'',,0x00ad8450,0x00ad0ef0,0x00ad8450
+59591,function,`dynamic atexit destructor for 'HideFloatyMessage::GetName::s_name'',,0x00ad8460,0x00ad0f00,0x00ad8460
+59592,function,`dynamic atexit destructor for 'ShowAllFloatiesMessage::GetName::s_name'',,0x00ad8470,0x00ad0f10,0x00ad8470
+59593,function,`dynamic atexit destructor for 'HideAllFloatiesMessage::GetName::s_name'',,0x00ad8480,0x00ad0f20,0x00ad8480
+59594,function,`dynamic atexit destructor for 'SkipCutsceneMessage::GetName::s_name'',,0x00ad8490,0x00ad0f30,0x00ad8490
+59595,function,`dynamic atexit destructor for 'SkipMovieMessage::GetName::s_name'',,0x00ad84a0,0x00ad0f40,0x00ad84a0
+59596,function,`dynamic atexit destructor for 'ShutDownToStartMenuMessage::GetName::s_name'',,0x00ad84b0,0x00ad0f50,0x00ad84b0
+59597,function,`dynamic atexit destructor for 'LeftThumbstickMessage::GetName::s_name'',,0x00ad84c0,0x00ad0f60,0x00ad84c0
+59598,function,`dynamic atexit destructor for 'RightThumbstickMessage::GetName::s_name'',,0x00ad84d0,0x00ad0f70,0x00ad84d0
+59599,function,`dynamic atexit destructor for 'TeleportPlayerMessage::GetName::s_name'',,0x00ad84e0,0x00ad0f80,0x00ad84e0
+59600,function,`dynamic atexit destructor for 'DeathResurrectPartyMessage::GetName::s_name'',,0x00ad84f0,0x00ad0f90,0x00ad84f0
+59601,function,`dynamic atexit destructor for 'ExitToStartMenuMessage::GetName::s_name'',,0x00ad8500,0x00ad0fa0,0x00ad8500
+59602,function,`dynamic atexit destructor for 'SetClientOptionMessage::GetName::s_name'',,0x00ad8510,0x00ad0fb0,0x00ad8510
+59603,function,`dynamic atexit destructor for 'RestoreDefaultsMessage::GetName::s_name'',,0x00ad8520,0x00ad0fc0,0x00ad8520
+59604,function,`dynamic atexit destructor for 'CharGenGoBackMessage::GetName::s_name'',,0x00ad8530,0x00ad0fe0,0x00ad8530
+59605,function,`dynamic atexit destructor for 'HideAbilityHeaderMessage::GetName::s_name'',,0x00ad8540,0x00ad0ff0,0x00ad8540
+59606,function,`dynamic atexit destructor for 'ShowAbilityHeaderMessage::GetName::s_name'',,0x00ad8550,0x00ad1000,0x00ad8550
+59607,function,`dynamic atexit destructor for 'ShowAllGuiLabelsMessage::GetName::s_name'',,0x00ad8560,0x00ad1040,0x00ad8560
+59608,function,`dynamic atexit destructor for 'RawInputMessage::GetName::s_name'',,0x00ad8570,0x00acfc50,0x00ad8570
+59609,function,`dynamic atexit destructor for 'EnableKeyRemappingMessage::GetName::s_name'',,0x00ad8580,0x00ad1050,0x00ad8580
+59610,function,`dynamic atexit destructor for 'DisableKeyRemappingMessage::GetName::s_name'',,0x00ad8590,0x00ad1060,0x00ad8590
+59611,function,`dynamic atexit destructor for 'SubmitPartyChangesMessage::GetName::s_name'',,0x00ad85a0,0x00ad1070,0x00ad85a0
+59612,function,`dynamic atexit destructor for 'ClearPartyPickerMessage::GetName::s_name'',,0x00ad85b0,0x00ad10a0,0x00ad85b0
+59613,function,`dynamic atexit destructor for 'OpenConsoleMessage::GetName::s_name'',,0x00ad85c0,0x00ad10b0,0x00ad85c0
 59614,function,,,0x00ad85d0,0x00ad2350,0x00ad85d0
 59615,function,,,0x00ad85e0,0x00ad2360,0x00ad85e0
 59616,function,,,0x00ad85f0,0x00ad23f0,0x00ad85f0
 59617,function,`dynamic atexit destructor for 'SmartData::IndexedPointerMemberLookup<ECBase::ECDynArray<PartyTacticEntry*>>::GetMemberName::s_name'',Static wstring assigned the decimal text of the index parameter on each call and returned as the member name.,0x00ad8600,0x00ad25a0,0x00ad8600
-59618,function,,,0x00ad8610,0x00ad25b0,0x00ad8610
-59619,function,,,0x00ad8620,0x00ad25c0,0x00ad8620
-59620,function,,,0x00ad8630,0x00ad25d0,0x00ad8630
-59621,function,,,0x00ad8640,0x00ad25e0,0x00ad8640
-59622,function,,,0x00ad8650,0x00ad25f0,0x00ad8650
-59623,function,,,0x00ad8660,0x00ad2600,0x00ad8660
+59618,function,`dynamic atexit destructor for 'DirtyPresetMessage::GetName::s_name'',,0x00ad8610,0x00ad25b0,0x00ad8610
+59619,function,`dynamic atexit destructor for 'LoadPresetMessage::GetName::s_name'',,0x00ad8620,0x00ad25c0,0x00ad8620
+59620,function,`dynamic atexit destructor for 'SavePresetMessage::GetName::s_name'',,0x00ad8630,0x00ad25d0,0x00ad8630
+59621,function,`dynamic atexit destructor for 'SetBehaviourMessage::GetName::s_name'',,0x00ad8640,0x00ad25e0,0x00ad8640
+59622,function,`dynamic atexit destructor for 'RefreshTacticsDataMessage::GetName::s_name'',,0x00ad8650,0x00ad25f0,0x00ad8650
+59623,function,`dynamic atexit destructor for 'ValidateActionMessage::GetName::s_name'',,0x00ad8660,0x00ad2600,0x00ad8660
 59624,function,,,0x00ad8670,0x00ad2610,0x00ad8670
 59625,function,,,0x00ad8680,0x00ad2620,0x00ad8680
 59626,function,,,0x00ad8690,0x00ad2630,0x00ad8690
@@ -96312,7 +96312,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 96311,data,GraphicsStructures::EmitterUpdateTask::typeinfo,,0x00bf7b00,0x00c087ac,0x00bf7b00
 96312,data,GraphicsStructures::ObjectNodeEmitter::typeinfo,,0x00bf7b34,0x00c08638,0x00bf7b34
 96313,data,ECBase::ECDynArray<GraphicsStructures::EmitterAttachmentShape>::s_default,12-byte out-of-range fallback element for ECDynArray<EmitterAttachmentShape>::operator[] in ObjectNodeEmitter::BindToPhysicsShapes (0x005420F0: +0xDF/+0x115/+0x14A/+0x181); previously named s_scratchShapeBinding.,0x00bf7b68,0x00c087e0,0x00bf7b68
-96314,data,,,0x00bf7b74,0x00c076df,0x00bf7b74
+96314,data,g_objectAnimationEnabled,Inferred name. ID 7752 stores the DebugOptions EnableAnimation value in this byte. Its initial value is true. No direct read found in GOG EA or Steam.,0x00bf7b74,0x00c076df,0x00bf7b74
 96315,data,GraphicsStructures::IObjectNodeFunctor::typeinfo,,0x00bf7b78,0x00c076e0,0x00bf7b78
 96316,data,Graphics::IAnimatable::typeinfo,,0x00bf7bac,0x00c07714,0x00bf7bac
 96317,data,Graphics::IBaseObject::typeinfo,,0x00bf7bd0,0x00c07738,0x00bf7bd0
