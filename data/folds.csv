@@ -24,6 +24,8 @@ id,name,evidence
 5566,Messages::InputStringDataStream::ReadByte,decomp-agent's matched callers call it so (2026-11-22)
 6577,Physics::PhysicsAllocator::mallocDEBUG,"slot 0 of PhysicsAllocator's vftable 0x00B26BFC; it pops 0x14, five arguments (decomp-agent, 2026-11-22)"
 7511,std::vector<?>::vector,decomp-agent's matched callers call it so (2026-11-22)
+7655,GraphicsStructures::Array<Vector3>::operator[],"The 12-byte stride at 0x0053DD20 is shared by Vector3 and Array<Math::Point4f>. 12 calls per build carry this COFF type. AgeMapKey.cpp calls it at GOG 0x00540B6E, EA 0x0077C89E and Steam 0x00540B6E."
+7655,GraphicsStructures::Array<GraphicsStructures::Array<Math::Point4f>>::operator[],"The 12-byte stride at 0x0053DD20 is shared by Vector3 and Array<Math::Point4f>. 2 calls per build carry this COFF type. ConstructMorphMergeObjectTask.cpp calls it at GOG 0x00578D38, EA 0x00756188 and Steam 0x00578D38."
 8771,GraphicsStructures::Array<Vector3f>::operator[],"47 direct calls per build. AgeMapKey.cpp calls this specialization at GOG 0x0053F49C, EA 0x0077B13C and Steam 0x0053F49C. The VC8 COFF relocation names Array<Vector3f> and all three specializations fold to the same subscript."
 8771,GraphicsStructures::Array<Math::Point4f>::operator[],"17 direct calls per build. ConstructMorphMergeObjectTask.cpp calls this specialization at GOG 0x00578C43, EA 0x00756093 and Steam 0x00578C43. The VC8 COFF relocation names Array<Math::Point4f> and all three specializations fold to the same subscript."
 8771,GraphicsStructures::Array<Math::PointUA4f>::operator[],"7 direct calls per build. CDataArrays.cpp calls this specialization at GOG 0x00A5A7F9, EA 0x00700FE9 and Steam 0x00A5A7F9. The VC8 COFF relocation names Array<Math::PointUA4f> and all three specializations fold to the same subscript."
@@ -137,8 +139,6 @@ id,name,evidence
 12640,ECBase::ECDynArray<CreatureProperty*>::At,0x00642E20 is COMDAT-folded ECBase::ECDynArray<T>::At(unsigned int) called by CreatureProperties::Get* (2026-11-27)
 3869,ECBase::ECDynArray<AddInItem>::ECDynArray,0x004A2960 is ECBase::ECDynArray<AddInItem>::ECDynArray(unsigned int) called by OfferManager::OfferManager 0x004A48C0 (2026-11-27)
 3808,ECBase::ECDynArray<Offer>::ECDynArray,0x0049D9D0 is ECBase::ECDynArray<Offer>::ECDynArray(unsigned int) called by OfferManager::OfferManager 0x004A48C0 (2026-11-27)
-33393,GraphicsStructures::Array<Math::Vector4f>::Array,0x00A59F60 is GraphicsStructures::Array<T> copy ctor calling Array::operator= in CDataArrays::CDataArrays 0x00A5B4A0 (2026-11-27)
-33404,GraphicsStructures::Array<Math::Vector4f>::Array,0x00A5A840 is GraphicsStructures::Array<T> copy ctor calling Array::operator= in CDataArrays::CDataArrays 0x00A5B4A0 (2026-11-27)
 8526,GraphicsStructures::ExportValue::Init2,"0x00565E50 is void __thiscall ExportValue::Init2(void*, wchar_t*) in src/Rendering/ExportValue.cpp and BuildExportValues 0x005665B0 (2026-11-27)"
 8527,GraphicsStructures::ExportValue::Init2,"0x00565E90 is void __thiscall ExportValue::Init2(float*, wchar_t*) in src/Rendering/ExportValue.cpp and BuildExportValues 0x005665B0 (2026-11-27)"
 8516,GraphicsStructures::ExportValue::InitScalar2,"0x00565A00 is void __thiscall ExportValue::InitScalar2(float*, wchar_t*) in src/Rendering/ExportValue.cpp and BuildExportValues 0x005665B0 (2026-11-27)"

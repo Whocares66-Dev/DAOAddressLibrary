@@ -5381,7 +5381,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 5380,function,"stdext::_Unchecked_move_backward<?*,?*>","Its bytes are stdext::_Unchecked_move_backward's (and std::_Move_backward's, the same code) as VC8 compiles them for an element with an out-of-line copy; std::copy_backward's are other code of the same length. Compiled and compared 2026-11-20 (decomp-agent asked: every model's copy_backward was 2 bytes off). Was named std::copy<?*,?*>.",0x004e46b0,0x0082a3d0,0x004e46b0
 5381,function,CTlkTable::Create,Creates a TlkFile for a loaded rim. The sole caller restores the table in ECX at 0x004E57AD and appends the returned file to the entries at table+0x24. The factory passes a separate 0x24-byte allocation to TlkFile::TlkFile at 0x004E47AA.,0x004e46e0,0x0082a400,0x004e46e0
 5382,function,TlkFile::FindString,,0x004e47f0,0x0082a510,0x004e47f0
-5383,function,std::vector<?>::_Ufill,,0x004e4950,0x0082a670,0x004e4950
+5383,function,std::vector<CTlkTable::TlkEntry>::_Ufill,The two calls at 0x004E4FA8 and 0x004E50AC are both in the TlkEntry vector insertion routine. VC8 emits the same 54-byte helper for this 12-byte element.,0x004e4950,0x0082a670,0x004e4950
 5384,function,CTlkTable::GetString,,0x004e4990,0x0082a6b0,0x004e4990
 5385,function,std::vector<CTlkTable::TlkEntry>::_Destroy,,0x004e4a20,0x0082a740,0x004e4a20
 5386,function,std::vector<CTlkTable::TlkEntry>::_Tidy,,0x004e4a50,0x0082a770,0x004e4a50
@@ -5395,7 +5395,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 5394,function,std::uninitialized_copy<CTlkTable::TlkEntry*>,,0x004e4de0,0x0082ab00,0x004e4de0
 5395,function,std::vector<CTlkTable::TlkEntry>::clear,,0x004e4e10,0x0082ab30,0x004e4e10
 5396,function,CTlkTable::HandleMessage_RimUnloadedMessage,,0x004e4e50,0x0082ab70,0x004e4e50
-5397,function,std::vector<?>::_Insert_n,,0x004e4e60,0x0082ab80,0x004e4e60
+5397,function,std::vector<CTlkTable::TlkEntry>::_Insert_n,The TlkEntry vector calls this from insert at 0x004E529C and resize at 0x004E5368. The 758-byte VC8 function includes the exception handlers at 0x004E502A and 0x004E50D3. Its calls to _Ufill are at 0x004E4FA8 and 0x004E50AC.,0x004e4e60,0x0082ab80,0x004e4e60
 5398,function,,,0x004e502a,0x0082ad4a,0x004e502a
 5399,function,,,0x004e50d3,0x0082adf3,0x004e50d3
 5400,function,CTlkTable::RegisterHandler_RimUnloadedMessage,,0x004e5160,0x0082ae80,0x004e5160
@@ -6068,20 +6068,20 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 6067,function,Stub::GetByte_0x10,"Two-instruction body (mov al,[ecx+0x10]; ret) shared by unrelated classes: Graphics::MaterialObject::IsValid and slot 3 (IsValid) of MapItemIteratorImpl 0x00B1CF1C (so also SlotItemIteratorImpl), where it is the valid byte at +0x10.",0x004fe920,0x00661070,0x004fe920
 6068,function,Graphics::MaterialObject::SetOverride,,0x004fe930,0x007e6cc0,0x004fe930
 6069,function,Graphics::MaterialObject::SetSemantic,,0x004fe940,0x007e6cd0,0x004fe940
-6070,function,"std::_Tree<std::_Tmap_traits<unsigned int,Math::Float4>>::_Min",,0x004fe950,0x006d62e0,0x004fe950
+6070,function,"std::_Tree<std::_Tmap_traits<unsigned int,Math::VectorUA4f>>::_Min",The scalar map erase at 0x004FF9A0 calls _Min at 0x004FFA8D. Other node types share this code.,0x004fe950,0x006d62e0,0x004fe950
 6071,function,"std::_Tree<std::_Tmap_traits<unsigned int,?>>::const_iterator::_Dec",,0x004fe970,0x006b4950,0x004fe970
 6072,function,Graphics::MaterialTextureDeclaration::MaterialTextureDeclaration,,0x004fea00,0x007e6ce0,0x004fea00
 6073,function,"std::_Copy_opt<Graphics::MaterialTextureDeclaration*,Graphics::MaterialTextureDeclaration*>",,0x004fea70,0x007e6d50,0x004fea70
 6074,function,"std::_Copy_backward_opt<Graphics::MaterialTextureDeclaration*,Graphics::MaterialTextureDeclaration*>",,0x004feac0,0x007e6da0,0x004feac0
 6075,function,"std::fill<Graphics::MaterialTextureDeclaration*,Graphics::MaterialTextureDeclaration>",,0x004feb10,0x007e6e40,0x004feb10
-6076,function,"std::_Tree<std::_Tmap_traits<unsigned int,Math::Float4>>::_Buynode",,0x004feb60,0x007e6e90,0x004feb60
-6077,function,"std::_Tree<std::_Tmap_traits<unsigned int,Math::Float4>>::_Buynode",,0x004feba0,0x007e6ed0,0x004feba0
+6076,function,"std::_Tree<std::_Tmap_traits<unsigned int,Math::VectorUA4f>>::_Buynode()",Sentinel allocation called at 0x00501118 by the constructor of vector4Defaults at MaterialObject +0xB0.,0x004feb60,0x007e6e90,0x004feb60
+6077,function,"std::_Tree<std::_Tmap_traits<unsigned int,Math::VectorUA4f>>::_Buynode(_Nodeptr,_Nodeptr,_Nodeptr,const value_type&,char)",Value node allocation. The call at 0x004FEC0C copies its Math::VectorUA4f via 0x00933D70.,0x004feba0,0x007e6ed0,0x004feba0
 6078,function,,,0x004fec31,0x007e6f61,0x004fec31
 6079,function,"std::copy<Graphics::MaterialTextureDeclaration*,Graphics::MaterialTextureDeclaration*>",,0x004fec50,0x007e6f80,0x004fec50
 6080,function,"std::_Uninit_copy<Graphics::MaterialTextureDeclaration*,Graphics::MaterialTextureDeclaration*>",,0x004feca0,0x007e6fd0,0x004feca0
 6081,function,,,0x004fed09,0x007e7039,0x004fed09
-6082,function,"std::_Tree<std::_Tmap_traits<unsigned int,Math::Float4>>::find",,0x004fed40,0x007e7460,0x004fed40
-6083,function,"std::_Tree<std::_Tmap_traits<unsigned int,Math::Float4>>::_Copy",,0x004fedb0,0x007e7070,0x004fedb0
+6082,function,"std::_Tree<std::_Tmap_traits<unsigned int,Math::VectorUA4f>>::find",The lookup at 0x004FF140 calls this body at 0x004FF16A. Scalar and array lookups fold together.,0x004fed40,0x007e7460,0x004fed40
+6083,function,"std::_Tree<std::_Tmap_traits<unsigned int,Math::VectorUA4f>>::_Copy(_Nodeptr,_Nodeptr)",Recursive node copy. Calls _Buynode at 0x004FEE00 and recurses at 0x004FEE20 and 0x004FEE2E.,0x004fedb0,0x007e7070,0x004fedb0
 6084,function,,,0x004fee4d,0x007e710d,0x004fee4d
 6085,function,"std::copy_backward<Graphics::MaterialTextureDeclaration*,Graphics::MaterialTextureDeclaration*>",,0x004fee70,0x007e71f0,0x004fee70
 6086,function,std::_Destroy_range<Graphics::MaterialTextureDeclaration*>,,0x004feec0,0x007e7240,0x004feec0
@@ -6089,8 +6089,8 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 6088,function,,,0x004fef9b,0x007e731b,0x004fef9b
 6089,function,Graphics::MaterialObject::CollectResourceFootprint,,0x004fefd0,0x007e7350,0x004fefd0
 6090,function,"Map<unsigned int,Multithreading::SynchSafePointer<Graphics::Texture>>::Find","Inferred specialization. Calls at 0x004F308A, 0x004FF358 and 0x004FF7E1 all reference the texture map lookup. VC8 returns the iterator and validity flag in 96 bytes.",0x004ff0e0,0x007e00f0,0x004ff0e0
-6091,function,"Map<unsigned int,Math::Float4>::Find",,0x004ff140,0x007e7a50,0x004ff140
-6092,function,"std::_Tree<std::_Tmap_traits<unsigned int,Math::Float4>>::_Copy",,0x004ff1a0,0x007e74d0,0x004ff1a0
+6091,function,"Map<unsigned int,Math::VectorUA4f>::Find",FindVector4Parameter calls this at 0x004FF2EB on vector4Defaults (+0xB0). ProvideParameter also calls this at 0x004FF81A and uses the folded array-map lookup at 0x004FF853.,0x004ff140,0x007e7a50,0x004ff140
+6092,function,"std::_Tree<std::_Tmap_traits<unsigned int,Math::VectorUA4f>>::_Copy(const _Myt&)",The scalar Map::operator= calls here at 0x00501187. Calls the recursive overload at 0x004FF1B6.,0x004ff1a0,0x007e74d0,0x004ff1a0
 6093,function,Graphics::MaterialObject::GetTextureParameter,,0x004ff220,0x007e75d0,0x004ff220
 6094,function,Graphics::MaterialObject::FindFloatParameter,,0x004ff250,0x007e7600,0x004ff250
 6095,function,Graphics::MaterialObject::FindVector4Parameter,,0x004ff2c0,0x007e7670,0x004ff2c0
@@ -6126,7 +6126,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 6125,function,ECBase::ECDynArray<?>::operator=,,0x00500a30,0x007e8c00,0x00500a30
 6126,function,std::vector<Math::Matrix4x4f>::push_back,,0x00500a50,0x007e8c20,0x00500a50
 6127,function,"std::map<unsigned int,?>::~map",,0x00500ae0,0x007e92f0,0x00500ae0
-6128,function,"std::map<unsigned int,Math::Float4>::operator[]",,0x00500b20,0x007e8cb0,0x00500b20
+6128,function,"std::map<unsigned int,Math::VectorUA4f>::operator[]",SetVector4Parameter passes vector4Defaults at +0xB0 to this lookup at 0x005015F8 and assigns the value at 0x005015FF.,0x00500b20,0x007e8cb0,0x00500b20
 6129,function,ECBase::ECDynArray<Graphics::MaterialTextureDeclaration>::ECDynArray(unsigned int),"ECDynArray'""'""'s own count constructor; MaterialObject'""'""'s constructor builds declaredTextures (+0x10C, an ECDynArray<Graphics::MaterialTextureDeclaration>) with it (0x005023CD). It was named ECDynArray<MaterialTextureRequest> (decomp-agent, read 2026-11-24)",0x00500bb0,0x007e8d40,0x00500bb0
 6130,function,ECBase::ECDynArray<Graphics::MaterialTextureDeclaration>::Clear,MaterialObject::ClearParameters at 0x00501CB3 and Load at 0x005030AD clear declaredTextures at +0x10C. The resize branch constructs a MaterialTextureDeclaration at 0x00500D00.,0x00500c20,0x007e8db0,0x00500c20
 6131,function,Multithreading::SynchSafePointerList<Graphics::MaterialObject>::~SynchSafePointerList,,0x00500d30,0x007e8ec0,0x00500d30
@@ -6134,35 +6134,35 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 6133,function,Graphics::MaterialObject::SetFloatParameter,,0x00500fd0,0x007e9160,0x00500fd0
 6134,function,Graphics::MaterialObject::SetSoundTypeParameter,,0x00501010,0x007e91a0,0x00501010
 6135,function,Graphics::MaterialObject::SetMatrixParameter,,0x00501050,0x007e91e0,0x00501050
-6136,function,"Map<unsigned int,Math::Float4>::Map","The Map'""'""'s default (ret 0x10, by value) is pushed by MaterialObject'""'""'s constructor as 16 bytes with no constructor call (0x00502314 sub esp,0x10): a trivially built Math::Float4, not a VectorUA4f, whose default constructor is out of line (0x004621A0). It was named Map<unsigned int,Math::VectorUA4f>::Map (decomp-agent, read 2026-11-24)",0x005010f0,0x007e9280,0x005010f0
-6137,function,"Map<unsigned int,Math::Float4>::operator=","Copies the map tree (0x5001D0, 0x4FF1A0), defaultKey at +0xC, and defaultValue at +0x10 via Math::VectorUA4f assignment (0x933D70); sibling of 0x005026F0.",0x00501160,0x007e9330,0x00501160
-6138,function,"std::_Tree<std::_Tmap_traits<unsigned int,ECBase::ECDynArray<Math::Float4>>>::_Erase",,0x005011b0,0x007e9380,0x005011b0
-6139,function,"std::map<unsigned int,ECBase::ECDynArray<Math::Float4>>::erase","Erases one node: unlinks and rebalances it, fixes the head's leftmost and rightmost, frees it, returns the next node; throws ""invalid map/set<T> iterator"" on the head (isnil +0x21)",0x005011f0,0x007e93c0,0x005011f0
+6136,function,"Map<unsigned int,Math::VectorUA4f>::Map",MaterialObject reserves a 16-byte default at 0x00502314 and calls this at 0x0050232A on +0xB0. VectorUA4f() leaves components unwritten. The constructor at 0x004621A0 instead takes a source pointer and returns with ret 4.,0x005010f0,0x007e9280,0x005010f0
+6137,function,"Map<unsigned int,Math::VectorUA4f>::operator=",MaterialObject::Load calls here at 0x00502EE5. Copies the map tree at 0x00501187 and assigns the Math::VectorUA4f default at 0x00501199.,0x00501160,0x007e9330,0x00501160
+6138,function,"std::_Tree<std::_Tmap_traits<unsigned int,ECBase::ECDynArray<Math::VectorUA4f>>>::_Erase",Recursively releases array-valued nodes. The call at 0x005011D1 destroys the ECDynArray and 0x0050165A invokes this helper for a full erase.,0x005011b0,0x007e9380,0x005011b0
+6139,function,"std::_Tree<std::_Tmap_traits<unsigned int,ECBase::ECDynArray<Math::VectorUA4f>>>::erase(iterator)",Erases one node and destroys the array at 0x0050146D. The range overload calls this body at 0x005016B7.,0x005011f0,0x007e93c0,0x005011f0
 6140,function,Multithreading::SynchSafePointerList<Graphics::MaterialObject>::SynchSafePointerList,,0x005014c0,0x007e9690,0x005014c0
 6141,function,Multithreading::SynchSafePointerList<Graphics::MaterialObject>::`scalar deleting destructor',,0x00501510,0x007e96e0,0x00501510
 6142,function,Graphics::MaterialObject::SetMaterial,,0x00501540,0x007e9710,0x00501540
 6143,function,Graphics::MaterialObject::SetVector4Parameter,,0x005015d0,0x007e97a0,0x005015d0
-6144,function,"std::map<unsigned int,ECBase::ECDynArray<Math::Float4>>::erase(iterator,iterator)","Erases [first,last): the whole tree at once (_Erase of the root, head relinked, size 0) when the range is begin..end, else one by one. The tree'""'""'s own erase, which the inline Map destructor in ~MaterialObject calls with (begin, end) at 0x0050258C. It was named Map<unsigned int,ECDynArray<VectorUA4f>>::erase(first,last) (decomp-agent, read 2026-11-24)",0x00501610,0x007e97e0,0x00501610
-6145,function,"Map<unsigned int,ECBase::ECDynArray<Math::Float4>>::_Buynode","Allocates a 0x24-byte node (left, parent, right, key, ECDynArray<VectorUA4f> value copied, colour +0x20, isnil +0x21 = 0)",0x005016e0,0x007e98b0,0x005016e0
+6144,function,"std::_Tree<std::_Tmap_traits<unsigned int,ECBase::ECDynArray<Math::VectorUA4f>>>::erase(iterator,iterator)",Range erase for MaterialObject::vector4ArrayDefaults at +0x90. The destructor calls it at 0x0050258C. The full-range path calls _Erase at 0x0050165A.,0x00501610,0x007e97e0,0x00501610
+6145,function,"std::_Tree<std::_Tmap_traits<unsigned int,ECBase::ECDynArray<Math::VectorUA4f>>>::_Buynode",Allocates a 0x24-byte node. The call at 0x0050174C copy-constructs its ECDynArray<Math::VectorUA4f> value at 0x004F3720.,0x005016e0,0x007e98b0,0x005016e0
 6146,function,Catch_All@00501771,_Buynode's catch(...): frees the node and rethrows,0x00501771,0x007e9941,0x00501771
-6147,function,"Map<unsigned int,ECBase::ECDynArray<Math::Float4>>::_Copy_nodes","Copies a subtree recursively (nodes by _Buynode 6145), its root's parent set to the given node",0x00501790,0x007e9960,0x00501790
+6147,function,"std::_Tree<std::_Tmap_traits<unsigned int,ECBase::ECDynArray<Math::VectorUA4f>>>::_Copy(_Nodeptr,_Nodeptr)",Copies a subtree. Calls _Buynode at 0x005017E0 and recurses at 0x00501800 and 0x0050180E.,0x00501790,0x007e9960,0x00501790
 6148,function,Catch_All@0050182d,_Copy_nodes' catch(...): erases what was copied and rethrows,0x0050182d,0x007e99fd,0x0050182d
-6149,function,"std::map<unsigned int,ECBase::ECDynArray<Math::Float4>>::_Insert","Links a new node (6145) under the given parent, left or right, and rebalances; throws length_error past 0x0CCCCCCB elements",0x00501850,0x007e9a20,0x00501850
+6149,function,"std::_Tree<std::_Tmap_traits<unsigned int,ECBase::ECDynArray<Math::VectorUA4f>>>::_Insert",Links an array-valued node and rebalances the tree. Calls _Buynode at 0x005018DF.,0x00501850,0x007e9a20,0x00501850
 6150,function,Graphics::MaterialObject::ClearParameters,,0x00501a50,0x007e9c20,0x00501a50
-6151,function,"Map<unsigned int,ECBase::ECDynArray<Math::Float4>>::_Tidy",,0x00501cc0,0x007e9e90,0x00501cc0
-6152,function,"std::_Tree<std::map<unsigned int,ECBase::ECDynArray<Math::Float4>>>::_Copy","The tree's recursive node copy, which Map<unsigned int,ECDynArray<Float4>>::operator= (0x005026F0) calls: std::map's own _Tree::_Copy, not a member of the engine's Map. It was named Map<unsigned int,ECBase::ECDynArray<Math::Float4>>::_Copy (decomp-agent, 2026-11-24)",0x00501d00,0x007e9ed0,0x00501d00
+6151,function,"std::map<unsigned int,ECBase::ECDynArray<Math::VectorUA4f>>::~map",The map constructor at 0x00501F00 registers the std::map member destructor for unwinding. Its cleanup at 0x00A7DDBB jumps here. _Tree::~_Tree and _Tree::_Tidy fold with this code.,0x00501cc0,0x007e9e90,0x00501cc0
+6152,function,"std::_Tree<std::_Tmap_traits<unsigned int,ECBase::ECDynArray<Math::VectorUA4f>>>::_Copy(const _Myt&)",Copies the tree for Map::operator= at 0x00502717. Calls the recursive node overload at 0x00501D16.,0x00501d00,0x007e9ed0,0x00501d00
 6153,function,"std::map<unsigned int,Multithreading::SynchSafePointer>::_Copy","Copies a subtree recursively; its nodes hold a SynchSafePointer (0x1C-byte nodes, isnil +0x19), not this file's Map's",0x00501d80,0x007e9f50,0x00501d80
 6154,retired,,,,,
-6155,function,"std::map<unsigned int,ECBase::ECDynArray<Math::Float4>>::insert","insert(value): finds the place by key (unsigned compare, 0x00501E64) and inserts with _Insert unless the key is there; returns pair<iterator,bool>",0x00501e40,0x007ea010,0x00501e40
-6156,function,"Map<unsigned int,ECBase::ECDynArray<Math::Float4>>::Map","Its default is built by ECDynArray<Math::Float4>'""'""'s count constructor (0x00502304 call 0x0046C3B0) in MaterialObject'""'""'s constructor: the value type is ECDynArray<Math::Float4>. It was named Map<unsigned int,ECBase::ECDynArray<Math::VectorUA4f>>::Map (decomp-agent, read 2026-11-24)",0x00501f00,0x007ea0d0,0x00501f00
-6157,function,"Map<unsigned int,ECBase::ECDynArray<Math::Float4>>::~Map",,0x00501fa0,0x007ea170,0x00501fa0
+6155,function,"std::_Tree<std::_Tmap_traits<unsigned int,ECBase::ECDynArray<Math::VectorUA4f>>>::insert(const value_type&)","Inserts a value, returning an iterator and success flag. Calls _Insert at 0x00501E9E.",0x00501e40,0x007ea010,0x00501e40
+6156,function,"Map<unsigned int,ECBase::ECDynArray<Math::VectorUA4f>>::Map",MaterialObject constructs vector4ArrayDefaults at +0x90 with this call at 0x0050230F. The array assignment at 0x00501F72 targets 0x004F3CE0. The count constructor folds with the Float4 instance at 0x0046C3B0.,0x00501f00,0x007ea0d0,0x00501f00
+6157,function,"Map<unsigned int,ECBase::ECDynArray<Math::VectorUA4f>>::~Map",Destroys the default array at 0x00501FA9 and erases the tree at 0x00501FBE. MaterialObject cleanup jumps here at 0x00A7DE62.,0x00501fa0,0x007ea170,0x00501fa0
 6158,function,"std::map<unsigned int,Multithreading::SynchSafePointer>::_Copy","Copies another map's tree into this one (6153), then sets the head's leftmost and rightmost and the size",0x00501fe0,0x007ea1b0,0x00501fe0
-6159,function,"Map<unsigned int,ECBase::ECDynArray<Math::Float4>>::insert(hint,value)","insert(where, value): inserts beside the hint when the key fits there, else falls back to insert(value) 6155",0x00502060,0x007ea230,0x00502060
+6159,function,"std::_Tree<std::_Tmap_traits<unsigned int,ECBase::ECDynArray<Math::VectorUA4f>>>::insert(iterator,const value_type&)",The hinted insert for vector4ArrayDefaults. Called by operator[] at 0x005026A8. Falls back to insert(value) at 0x005021FD.,0x00502060,0x007ea230,0x00502060
 6160,function,Graphics::MaterialObject::MaterialObject,,0x00502220,0x007ea3f0,0x00502220
 6161,function,Graphics::MaterialObject::`scalar deleting destructor'`adjustor{288}',,0x00502420,0x007ea5f0,0x00502420
 6162,function,Graphics::MaterialObject::~MaterialObject,,0x00502430,0x007ea600,0x00502430
-6163,function,"Map<unsigned int,ECBase::ECDynArray<Math::Float4>>::operator[]",,0x00502610,0x007ea7e0,0x00502610
-6164,function,"Map<unsigned int,ECBase::ECDynArray<Math::Float4>>::operator=",,0x005026f0,0x007ea8c0,0x005026f0
+6163,function,"std::map<unsigned int,ECBase::ECDynArray<Math::VectorUA4f>>::operator[]",SetVector4ArrayParameter calls this at 0x00502798 and assigns the result at 0x0050279F. The insertion path copies an ECDynArray<Math::VectorUA4f> at 0x00502690.,0x00502610,0x007ea7e0,0x00502610
+6164,function,"Map<unsigned int,ECBase::ECDynArray<Math::VectorUA4f>>::operator=",MaterialObject::Load calls this at 0x00502ED3. Copies the tree at 0x00502717 and assigns the default array at 0x00502729.,0x005026f0,0x007ea8c0,0x005026f0
 6165,function,Graphics::MaterialObject::`scalar deleting destructor',,0x00502740,0x007ea910,0x00502740
 6166,function,Graphics::MaterialObject::SetVector4ArrayParameter,,0x00502770,0x007ea940,0x00502770
 6167,function,"Map<unsigned int,Multithreading::SynchSafePointer<Graphics::Texture>>::operator=","Copies the map tree (0x4F44E0, 0x501FE0), defaultKey at +0xC, and defaultValue at +0x10 via SynchSafePointer::operator= (0x4F4710).",0x005027b0,0x007ea980,0x005027b0
@@ -6293,10 +6293,10 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 6292,function,Graphics::MaterialObjectBuilderXML2::EndElement,,0x005077f0,0x007f18b0,0x005077f0
 6293,function,Graphics::MaterialObjectBuilderXML2::~MaterialObjectBuilderXML2,,0x00507c30,0x007f1cf0,0x00507c30
 6294,function,Graphics::MaterialObjectBuilderXML2::`scalar deleting destructor',,0x00507cc0,0x007f1d80,0x00507cc0
-6295,function,std::vector<Math::Float4>::insert,,0x00507ce0,0x00506310,0x00507ce0
-6296,function,std::vector<Math::Float4>::push_back,,0x00507d70,0x00506570,0x00507d70
+6295,function,std::vector<Math::VectorUA4f>::insert,MaterialObjectBuilderXML2 vector-array insertion. The call at 0x00507D30 goes to the shared Float4 _Insert_n at 0x0046C090.,0x00507ce0,0x00506310,0x00507ce0
+6296,function,std::vector<Math::VectorUA4f>::push_back,MaterialObjectBuilderXML2::ReadAttributes appends one parsed vector at 0x005084FC to the array passed to SetVector4ArrayParameter at 0x0050797C. Other 16-byte vector push_back instances may fold here.,0x00507d70,0x00506570,0x00507d70
 6297,function,Graphics::MaterialObjectBuilderXML2::StartElement,,0x00507e00,0x007f1da0,0x00507e00
-6298,function,ECBase::ECDynArray<Math::Float4>::Clear,"__thiscall, ret 4, a bool, as ECDynArray'""'""'s other Clear(bool) members: frees (0x0046BD80, operator delete) or resizes to 0 (0x0046C2F0). Math::Float4 (INFERRED type name, decomp-agent's math work, 2026-11-23): a trivial 16-byte element, not Math::Vector4f. resize(n) (0x0046C420) passes it by value as 16 uninitialised bytes (sub esp,0x10, no stores), which a 16-aligned Vector4f cannot be (read 2026-11-23)",0x00507f00,0x007f1ea0,0x00507f00
+6298,function,ECBase::ECDynArray<Math::VectorUA4f>::Clear,MaterialObjectBuilderXML2::ReadAttributes clears the Vector4fArray buffer at 0x0050848C. Its resize call at 0x00507FC6 folds with the Float4 instance at 0x0046C2F0.,0x00507f00,0x007f1ea0,0x00507f00
 6299,function,Graphics::MaterialObjectBuilderXML2::MaterialObjectBuilderXML2,,0x00507fe0,0x007f1f80,0x00507fe0
 6300,function,Graphics::MaterialObjectBuilderXML2::MaterialObjectBuilderXML2,,0x00508110,0x007f20b0,0x00508110
 6301,function,Graphics::MaterialObjectBuilderXML2::ReadAttributes,,0x00508220,0x007f21c0,0x00508220
@@ -11092,7 +11092,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 11091,function,std::set<int>::~set,"Eight VC8 cleanup paths destroy disabledEvents in CCModule (+0x178), CCArea (+0x3A8) and CCObject (+0x28C). Each reaches this 52-byte body in GOG and Steam at 0x00601A70 and EA at 0x005A2300. The CCModule constructor cleanup jumps here from 0x00A94515 in GOG and Steam and 0x00A78F35 in EA.",0x00601a70,0x005a2300,0x00601a70
 11092,function,ECBase::ECDynArray<CCModule::TagIndexEntry>::ECDynArray(unsigned int),,0x00601ab0,0x004effd0,0x00601ab0
 11093,function,ECBase::ECDynArray<CCModule::TagIndexEntry>::InsertAt,"The same code as ECDynArray<CTlkTable::TlkEntry>::InsertAt (0x004E56E0) for a larger element, registers allocated differently: insert or push_back of its own vector (read 2026-11-23)",0x00601b10,0x004f0030,0x00601b10
-11094,function,ECBase::ECDynArray<Gff4::StructReader>::ECDynArray(unsigned int),"ECDynArray'""'""'s own count constructor: zeroes +4, +8, +0xC, then resize(count) (0x006014D0); ret 4. VC8'""'""'s vector(n) never calls resize. CCModule::CCModule builds its member with it (decomp-agent, read 2026-11-24)",0x00601ba0,0x004f00c0,0x00601ba0
+11094,function,ECBase::ECDynArray<Gff4::ListReader>::ECDynArray(unsigned int),"The sole direct caller in all three editions is CCModule::CCModule+0x1CB (GOG and Steam 0x006045DB, EA 0x004F2B6B), with this at module+0x32C. ReadCifAreaLists reads the count through the first word of each 16-byte element and calls ListReader::GetStructElement (0x00604C8A, EA 0x004F321A). GetAreaRowByTag uses the same ListReader default. The 120-byte VC8 count constructor matches in all three editions.",0x00601ba0,0x004f00c0,0x00601ba0
 11095,function,"std::_Copy_opt<CCModule::AreaListEntry*,CCModule::AreaListEntry*>",,0x00601c20,0x004f01b0,0x00601c20
 11096,function,"std::_Copy_backward_opt<CCModule::AreaListEntry*,CCModule::AreaListEntry*>",,0x00601c90,0x004f0220,0x00601c90
 11097,function,CCModule::RegisterEventListener,,0x00601d00,0x004f0290,0x00601d00
@@ -14523,11 +14523,11 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 14522,function,"SmartData::Attribute<Equipment*,SmartData::IndexedPointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::Attribute",,0x006a4650,0x005957e0,0x006a4650
 14523,function,"SmartData::Attribute<Equipment*,SmartData::IndexedPointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::GetMemberCount",,0x006a4680,0x0064b4b0,0x006a4680
 14524,function,"SmartData::Attribute<Equipment*,SmartData::IndexedPointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::`scalar deleting destructor'",,0x006a4690,0x00595830,0x006a4690
-14525,function,SmartData::IndexedPointerMemberLookup<Equipment>::GetMemberName,,0x006a46a0,0x00595840,0x006a46a0
+14525,function,SmartData::IndexedPointerMemberLookup<Equipment*>::GetMemberName,"Attribute<Equipment*> slot 7 (ID 14541) passes the IndexedPointerMemberLookup<Equipment*> base (RTTI ID 97214) at this+0xC in ECX, the pointer from Get and the index on the stack. Direct call at GOG and Steam 0x006A4AD1 and EA 0x00595C91. VC8 matches 128 bytes with 11 relocations. Returns a pointer to a static ECBase::ECString (ID 101442).",0x006a46a0,0x00595840,0x006a46a0
 14526,function,"SmartData::Attribute<Inventory*,SmartData::IndexedPointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::Attribute",,0x006a4720,0x005958c0,0x006a4720
 14527,function,SmartData::PointerArrayMemberIteratorImpl<Equipment>::GetValue,,0x006a4750,0x00659340,0x006a4750
 14528,function,"SmartData::Attribute<Inventory*,SmartData::IndexedPointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::`scalar deleting destructor'",,0x006a4760,0x00595910,0x006a4760
-14529,function,SmartData::IndexedPointerMemberLookup<Inventory>::GetMemberName,,0x006a4770,0x00595920,0x006a4770
+14529,function,SmartData::IndexedPointerMemberLookup<Inventory*>::GetMemberName,"Attribute<Inventory*> slot 7 (ID 14544) passes the IndexedPointerMemberLookup<Inventory*> base (RTTI ID 97218) at this+0xC in ECX, the pointer from Get and the index on the stack. Direct call at GOG and Steam 0x006A4B81 and EA 0x00595D41. VC8 matches 128 bytes with 11 relocations. Returns a pointer to a static ECBase::ECString (ID 101444).",0x006a4770,0x00595920,0x006a4770
 14530,function,"SmartData::Attribute<PartyTactics*,SmartData::PointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::Attribute",,0x006a47f0,0x005959a0,0x006a47f0
 14531,function,"SmartData::Attribute<PartyTactics*,SmartData::PointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::`scalar deleting destructor'",,0x006a4820,0x005959f0,0x006a4820
 14532,function,ECBase::ECDynArray<?*>::At,,0x006a4830,0x00595a00,0x006a4830
@@ -16889,7 +16889,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 16888,function,"SmartData::Attribute<FilteredGroupedItemView*,SmartData::IndexedPointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::HasMember",,0x007294a0,0x006353a0,0x007294a0
 16889,function,"SmartData::Attribute<FilteredGroupedItemView*,SmartData::IndexedPointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::GetMemberCount",,0x007294c0,0x006353c0,0x007294c0
 16890,function,"SmartData::Attribute<FilteredGroupedItemView*,SmartData::IndexedPointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::`scalar deleting destructor'",,0x007294d0,0x006353d0,0x007294d0
-16891,function,SmartData::IndexedPointerMemberLookup<FilteredGroupedItemView*>::GetMemberName,"Sole caller is SmartData::Attribute<FilteredGroupedItemView*,SmartData::IndexedPointerMemberLookup,...>::GetMemberName (0x00729AF0); formats index into function-static ECString s_buffer (0x00C367B0) via ECString::IntToWide.",0x007294f0,0x006353f0,0x007294f0
+16891,function,SmartData::IndexedPointerMemberLookup<FilteredGroupedItemView*>::GetMemberName,ID 16905 passes the view and index to the lookup. ECBase::ECString::IntToWide writes the index to the function-static s_name (ID 101777).,0x007294f0,0x006353f0,0x007294f0
 16892,function,GUI::GUIStore::~GUIStore,,0x00729570,0x00635470,0x00729570
 16893,function,GUI::GUIStore::`scalar deleting destructor'`adjustor{28}',,0x00729620,0x00635530,0x00729620
 16894,function,GUI::GUIStore::`scalar deleting destructor'`adjustor{32}',,0x00729630,0x00635540,0x00729630
@@ -17876,7 +17876,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 17875,function,CCPlaceable::SetCollisionBlocking,,0x0074d350,0x006592b0,0x0074d350
 17876,function,"SmartData::Attribute<ItemRepository*,SmartData::IndexedPointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::Attribute",,0x0074d3b0,0x00659310,0x0074d3b0
 17877,function,"SmartData::Attribute<ItemRepository*,SmartData::IndexedPointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::`scalar deleting destructor'",,0x0074d3e0,0x00659350,0x0074d3e0
-17878,function,SmartData::IndexedPointerMemberLookup<ItemRepository>::GetMemberName,,0x0074d3f0,0x00659360,0x0074d3f0
+17878,function,SmartData::IndexedPointerMemberLookup<ItemRepository*>::GetMemberName,The Attribute<ItemRepository*> vtable points to ID 17881. It passes the item repository and index to this lookup. RTTI identifies its base as IndexedPointerMemberLookup<ItemRepository*>.,0x0074d3f0,0x00659360,0x0074d3f0
 17879,function,FixedArray<Pathfinding::AreaGridEntry*>::DeleteElements,,0x0074d470,0x006593e0,0x0074d470
 17880,function,"SmartData::Attribute<ItemRepository*,SmartData::IndexedPointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::~Attribute",,0x0074d4b0,0x00659420,0x0074d4b0
 17881,function,"SmartData::Attribute<ItemRepository*,SmartData::IndexedPointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::GetMemberName",,0x0074d510,0x00659480,0x0074d510
@@ -21008,7 +21008,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 21007,function,EC::Cutscene::Actor::SetModel,,0x007de970,0x006c5dc0,0x007de970
 21008,function,EC::Cutscene::Actor::AddAction,,0x007deac0,0x006c5f10,0x007deac0
 21009,function,EC::Cutscene::Actor::ActionJumpToCamera::PlaceStageCamera,,0x007deaf0,0x006c5f40,0x007deaf0
-21010,function,"stdext::_Hash<stdext::_Hmap_traits<ECBase::ECString,Multithreading::SynchSafePointer<Animation::AnimationTree>>>::~_Hash",,0x007decb0,0x006c6100,0x007decb0
+21010,function,"stdext::hash_map<ECBase::ECString,Multithreading::SynchSafePointer<Animation::AnimationTree>,ECBase::ECHashParams<ECBase::ECString>>::~hash_map",ECHashMap constructor and destructor unwind through the direct stdext::hash_map base destructor at 0x00ABAF8B and 0x00ABAFC3. The _Hash destructor folds with this 59-byte body.,0x007decb0,0x006c6100,0x007decb0
 21011,function,"std::map<unsigned int,CutscenePlayer::ActorDependencyList>::_Tidy","Erases every node (0x007D9B70), deletes the head and zeroes head and size; the unwind funclet 0x00ABAFF8 of the map constructor 0x007DF5D0 jumps here.",0x007decf0,0x006c6140,0x007decf0
 21012,function,"std::map<std::wstring,?>::insert",,0x007ded30,0x006c6180,0x007ded30
 21013,function,"std::map<?,?>::_Insert",,0x007deee0,0x006c6330,0x007deee0
@@ -33391,7 +33391,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 33390,function,CDataArrays::NotEquals,,0x00a59e30,0x00700480,0x00a59e30
 33391,function,GraphicsStructures::Array<Vector3f>::operator=,"The shape of Array<Math::Point4f>::operator= (0x005728C0), 67 of 67 instructions; builds its elements at 0x00A59EC5. Vector3f (INFERRED type name, decomp-agent's math work, 2026-11-23; nothing in the exe names it) is a __declspec(align(16)) {x, y, z}, 16 bytes: its elements are built by Vector3f::Vector3f (0x00451950, x, y, z zeroed, w untouched) through the vector constructor iterator with size 0x10. Vector3 stays the name of the 12-byte type until its size is proven (read 2026-11-23)",0x00a59e50,0x007004b0,0x00a59e50
 33392,function,CDataArrays::GetVector,,0x00a59f10,0x00700570,0x00a59f10
-33393,function,ECBase::ECDynArray<Math::Vector4f>::ECDynArray,,0x00a59f60,0x007005c0,0x00a59f60
+33393,function,GraphicsStructures::Array<Vector3f>::Array(const GraphicsStructures::Array<Vector3f>&),CDataArrays copies vectors at +0x18 through 0x00A5B698. The constructor clears data and calls Array<Vector3f>::operator= at 0x00A59F6E. Its 16-byte elements use Vector3f::Vector3f (0x00451950).,0x00a59f60,0x007005c0,0x00a59f60
 33394,function,GraphicsStructures::Array<?>::~Array,"As 0x0053FD60 (Array<?>::~Array) for 16-byte elements with an empty destructor (Stub::NoOp 0x005BDCF0) (decomp-agent, read 2026-11-24)",0x00a59f80,0x00700730,0x00a59f80
 33395,function,GraphicsStructures::Array<Math::PointUA4f>::SetCapacity,"builds its elements at 0x00A5A014. Math::PointUA4f (INFERRED type name, decomp-agent's math work, 2026-11-23): an unaligned homogeneous point with a (0, 0, 0, 1) default and an empty destructor. __ehvec_ctor (0x008E6707) builds the elements with 0x00462180, folded with Point4f's constructor, and Stub::NoOp 0x005BDCF0, behind a count cookie; Array<Math::Point4f> uses the plain vector constructor iterator and no destructor (read 2026-11-23)",0x00a59fb0,0x00700760,0x00a59fb0
 33396,function,GraphicsStructures::Array<Math::PointUA4f>::PushBack,ReadFromSave appends a quaternion from GetListElementQuaternion at 0x00A5BF16 using the array at +0x1C. Grows using Array<Math::PointUA4f>::SetCapacity at 0x00A59FB0 and writes four floats at data + size * 16. The vector path at 0x00A5BFB8 calls 0x00572830.,0x00a5a0b0,0x00700860,0x00a5a0b0
@@ -33402,8 +33402,8 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 33401,function,CDataArrays::GetObject,,0x00a5a2b0,0x00700aa0,0x00a5a2b0
 33402,function,CDataArrays::GetString,,0x00a5a2e0,0x00700ad0,0x00a5a2e0
 33403,function,CDataArrays::Equals,,0x00a5a3a0,0x00700b90,0x00a5a3a0
-33404,function,ECBase::ECDynArray<Math::Vector4f>::ECDynArray,,0x00a5a840,0x00701060,0x00a5a840
-33405,function,GraphicsStructures::Array<Math::Vector4f>::Array,,0x00a5a860,0x00701080,0x00a5a860
+33404,function,GraphicsStructures::Array<Math::PointUA4f>::Array(const GraphicsStructures::Array<Math::PointUA4f>&),CDataArrays copies quaternions at +0x1C through 0x00A5B6E8. The constructor clears data and calls Array<Math::PointUA4f>::operator= at 0x00A5A84E. Its elements use the constructor and destructor pair 0x00462180 and 0x005BDCF0.,0x00a5a840,0x00701060,0x00a5a840
+33405,function,GraphicsStructures::Array<Math::PointUA4f>::Array,CDataArrays::ReadFromSave passes zero at 0x00A5BECE for the quaternion array at +0x1C. The constructor accepts an unsigned capacity and calls Array<Math::PointUA4f>::SetCapacity at 0x00A5A878 for a nonzero value.,0x00a5a860,0x00701080,0x00a5a860
 33406,function,Gff4::BlockRef::SetListElementFloat,,0x00a5a890,0x007010b0,0x00a5a890
 33407,function,Gff4::BlockRef::GetStructFieldRef,,0x00a5a8e0,0x00567be0,0x00a5a8e0
 33408,function,Gff4::BlockRef::SetListElementVector4,,0x00a5a960,0x00701100,0x00a5a960
@@ -59286,8 +59286,8 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 59285,function,,,0x00ad70d0,0x00ad1630,0x00ad70d0
 59286,function,,,0x00ad70e0,0x00ad1640,0x00ad70e0
 59287,function,,,0x00ad70f0,0x00ad1650,0x00ad70f0
-59288,function,`dynamic atexit destructor for 'SmartData::IndexedPointerMemberLookup<Inventory>::GetMemberName::s_name'',Static wstring assigned the decimal text of the index parameter on each call and returned as the member name.,0x00ad7110,0x00ad1670,0x00ad7110
-59289,function,`dynamic atexit destructor for 'SmartData::IndexedPointerMemberLookup<Equipment>::GetMemberName::s_name'',Static wstring assigned the decimal text of the index parameter on each call and returned as the member name.,0x00ad7120,0x00ad1680,0x00ad7120
+59288,function,`dynamic atexit destructor for 'SmartData::IndexedPointerMemberLookup<Inventory*>::GetMemberName::s_name'',Exit callback registered by SmartData::IndexedPointerMemberLookup<Inventory*>::GetMemberName (ID 14529) via atexit (ID 25735). Loads the address of s_name (ID 101444) into ECX and jumps to the shared string destructor (ID 4498).,0x00ad7110,0x00ad1670,0x00ad7110
+59289,function,`dynamic atexit destructor for 'SmartData::IndexedPointerMemberLookup<Equipment*>::GetMemberName::s_name'',Exit callback registered by SmartData::IndexedPointerMemberLookup<Equipment*>::GetMemberName (ID 14525) via atexit (ID 25735). Loads the address of s_name (ID 101442) into ECX and jumps to the shared string destructor (ID 4498).,0x00ad7120,0x00ad1680,0x00ad7120
 59290,function,"`dynamic atexit destructor for 'SmartData::IndexedMemberLookup<ECBase::ECDynArray<SmartData::Attribute<short,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>>::GetMemberName::s_name''",Static wstring assigned the decimal text of the index parameter on each call and returned as the member name.,0x00ad7130,0x00ad1690,0x00ad7130
 59291,function,`dynamic atexit destructor for 'SmartData::IndexedPointerMemberLookup<ECBase::ECDynArray<EffectGUIInfo*>>::GetMemberName::s_name'',Static wstring assigned the decimal text of the index parameter on each call and returned as the member name.,0x00ad7140,0x00ad16a0,0x00ad7140
 59292,function,`dynamic atexit destructor for 'SmartData::IndexedPointerMemberLookup<ECBase::ECDynArray<ClassRank*>>::GetMemberName::s_name'',Static wstring assigned the decimal text of the index parameter on each call and returned as the member name.,0x00ad7150,0x00ad16b0,0x00ad7150
@@ -59396,7 +59396,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 59395,function,,,0x00ad77d0,0x00ad1f30,0x00ad77d0
 59396,function,,,0x00ad77e0,0x00ad1f40,0x00ad77e0
 59397,function,,,0x00ad77f0,0x00ad1f50,0x00ad77f0
-59398,function,`dynamic atexit destructor for 'SmartData::IndexedPointerMemberLookup<FilteredGroupedItemView*>::GetMemberName::s_buffer'',Destroys the function-static ECString 0x00C367B0 of IndexedPointerMemberLookup<FilteredGroupedItemView*>::GetMemberName at exit.,0x00ad7800,0x00ad1f60,0x00ad7800
+59398,function,`dynamic atexit destructor for 'SmartData::IndexedPointerMemberLookup<FilteredGroupedItemView*>::GetMemberName::s_name'',Destroys the function-static ECString 0x00C367B0 of IndexedPointerMemberLookup<FilteredGroupedItemView*>::GetMemberName at exit.,0x00ad7800,0x00ad1f60,0x00ad7800
 59399,function,,,0x00ad7810,0x00ad1f70,0x00ad7810
 59400,function,`dynamic atexit destructor for 'SmartData::IndexedPointerMemberLookup<ECBase::ECDynArray<GUI::TournamentScoreboardEntry*>>::GetMemberName::s_name'',Static wstring assigned the decimal text of the index parameter on each call and returned as the member name.,0x00ad7820,0x00ad1f80,0x00ad7820
 59401,function,`dynamic atexit destructor for 'SmartData::IndexedPointerMemberLookup<ECBase::ECDynArray<GUI::ChampionshipScoreboardEntry*>>::GetMemberName::s_name'',Static wstring assigned the decimal text of the index parameter on each call and returned as the member name.,0x00ad7830,0x00ad1f90,0x00ad7830
@@ -59429,7 +59429,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 59428,function,,,0x00ad79f0,0x00ad2140,0x00ad79f0
 59429,function,,,0x00ad7a10,0x00ad2160,0x00ad7a10
 59430,function,`dynamic atexit destructor for 'g_appearanceCache'',,0x00ad7a20,0x00ad2170,0x00ad7a20
-59431,function,`dynamic atexit destructor for 'SmartData::IndexedPointerMemberLookup<ItemRepository>::GetMemberName::s_name'',Static wstring assigned the decimal text of the index parameter on each call and returned as the member name.,0x00ad7a30,0x00ad2180,0x00ad7a30
+59431,function,`dynamic atexit destructor for 'SmartData::IndexedPointerMemberLookup<ItemRepository*>::GetMemberName::s_name'',Destroys the function-static ECBase::ECString (ID 101905) at exit.,0x00ad7a30,0x00ad2180,0x00ad7a30
 59432,function,,,0x00ad7a40,,0x00ad7a40
 59433,function,,,0x00ad7a50,,0x00ad7a50
 59434,function,,,0x00ad7a60,,0x00ad7a60
@@ -100322,7 +100322,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 100321,data,Graphics::MaterialStateOverride::SetOpacity::s_guard,guard of the static above,0x00c30428,0x00c23e08,0x00c30428
 100322,data,Graphics::MaterialStateOverride::s_defaultEntry,"The name stands: the global is the out-of-range default entry of the override's array, and every reference is in Rebuild. The container is {data,count} with 12-byte entries, not a vector; Graphics::MaterialPassStateArray::s_default would keep the array's class.",0x00c3042c,0x00c23e0c,0x00c3042c
 100323,data,,,0x00c30430,0x00c23e10,0x00c30430
-100324,data,ECBase::ECDynArray<Math::VectorUA4f>::s_default,"A Math::VectorUA4f (16 bytes, unaligned float4) returned by ECDynArray<VectorUA4f>::At 0x004F28A0 for an out-of-range index and written into by SetVector4ArrayParameter 0x004F489E and by ProvideRemoteMaterialParams 0x004F909E (71 users in all: the shader-parameter providers).",0x00c30438,0x00c1a3e0,0x00c30438
+100324,data,ECBase::ECDynArray<Math::VectorUA4f>::s_default,The shared 16-byte fallback. SetVector4ArrayParameter loads the fallback source at 0x004F489E and destination at 0x004F48BE before assigning at 0x004F48C4. ProvideRemoteMaterialParams uses the same address at 0x004F909E.,0x00c30438,0x00c1a3e0,0x00c30438
 100325,data,ECBase::ECDynArray<Graphics::MaterialTextureDeclaration>::s_default,"A 0x40-byte element built by WStringPair::WStringPair in the initializer 0x00acefa0, returned by MaterialObjectInstance::ApplyDeclaredTextures (0x004f63b9) for the vector of MaterialObject::GetDeclaredTextures, which structs.csv types as std::vector<MaterialTextureDeclaration> (sar 6).",0x00c30448,0x00c23e18,0x00c30448
 100326,data,Graphics::ParseMaterialCategories::s_buffer,"A wchar_t[512] scratch (0x400 bytes): ParseMaterialCategories 0x004F6B70 copies a category list into it, terminates it (0x004F6B84) and tokenises it with the delimiters at 0x00AF0C98.",0x00c30488,0x00c24650,0x00c30488
 100327,data,Graphics::MaterialSemantic::s_nextInstanceId,Dword: the MaterialSemantic constructor 0x004F6C0B gives each instance the current value (stored at +0x28) and adds 1 (0x004F6C21).,0x00c30888,0x00c24a50,0x00c30888
@@ -101440,10 +101440,10 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 101439,data,ApplyFacialHairColor::s_guard,function-static guard word for s_facialHairColourKey,0x00c355ac,0x00c1eab0,0x00c355ac
 101440,data,ECBase::ECDynArray<ClassRank*>::s_default,,0x00c355b0,0x00c1eab4,0x00c355b0
 101441,data,ECBase::ECDynArray<EffectGUIInfo*>::s_default,"Null pointer (4 bytes, zero bss) returned for an out-of-range index of the effect-info array, read by SmartData::PointerArrayMemberIteratorImpl<ECDynArray<EffectGUIInfo*>>::GetValue (0x006AF1F0) and by FindInListByAttribute0x58 (0x006AD2A0).",0x00c355b4,0x00c1eab8,0x00c355b4
-101442,data,SmartData::IndexedPointerMemberLookup<Equipment>::GetMemberName::s_name,"std::wstring (0x1c) function static: the decimal string of the index, built by ScriptBackend::ForScript_IntToString 0x004c2b10 at 0x006a46ff and returned by SmartData::IndexedPointerMemberLookup<Equipment>::GetMemberName (ID 14525) as the member's name; constructed on first call by std::wstring::wstring at 0x006a46d3 (under the guard dword of the row beside), destroyed at exit by the atexit stub 0x00ad7120.",0x00c355b8,0x00c1eabc,0x00c355b8
-101443,data,SmartData::IndexedPointerMemberLookup<Equipment>::GetMemberName::s_guard,"4-byte (a dword whose bit 0 is the flag) MSVC guard for the function static s_name (ID 101442) of SmartData::IndexedPointerMemberLookup<Equipment>::GetMemberName: tested at 0x006a46c5, set at 0x006a46cd on the first call, cleared by the exception funclet 0x00aa0ee0 if the constructor throws.",0x00c355d4,0x00c1ead8,0x00c355d4
-101444,data,SmartData::IndexedPointerMemberLookup<Inventory>::GetMemberName::s_name,"std::wstring (0x1c) function static: the decimal string of the index, built by ScriptBackend::ForScript_IntToString 0x004c2b10 at 0x006a47cf and returned by SmartData::IndexedPointerMemberLookup<Inventory>::GetMemberName (ID 14529) as the member's name; constructed on first call by std::wstring::wstring at 0x006a47a3 (under the guard dword of the row beside), destroyed at exit by the atexit stub 0x00ad7110.",0x00c355d8,0x00c1eadc,0x00c355d8
-101445,data,SmartData::IndexedPointerMemberLookup<Inventory>::GetMemberName::s_guard,"4-byte (a dword whose bit 0 is the flag) MSVC guard for the function static s_name (ID 101444) of SmartData::IndexedPointerMemberLookup<Inventory>::GetMemberName: tested at 0x006a4795, set at 0x006a479d on the first call, cleared by the exception funclet 0x00aa0f10 if the constructor throws.",0x00c355f4,0x00c1eaf8,0x00c355f4
+101442,data,SmartData::IndexedPointerMemberLookup<Equipment*>::GetMemberName::s_name,Function-local ECBase::ECString (0x1C bytes) returned by SmartData::IndexedPointerMemberLookup<Equipment*>::GetMemberName (ID 14525). On first use the guard (ID 101443) controls construction via ID 4497 and registration of the exit callback (ID 59289). The call at GOG 0x006A4704 converts the index with ECBase::ECString::IntToWide (ID 4548).,0x00c355b8,0x00c1eabc,0x00c355b8
+101443,data,SmartData::IndexedPointerMemberLookup<Equipment*>::GetMemberName::s_guard,"MSVC guard for the static s_name (ID 101442) in SmartData::IndexedPointerMemberLookup<Equipment*>::GetMemberName (ID 14525). Bit 0 of this dword is tested at GOG 0x006A46C5 and set at 0x006A46CD. If construction throws, the unwind funclet at GOG 0x00AA0EE0 clears that bit.",0x00c355d4,0x00c1ead8,0x00c355d4
+101444,data,SmartData::IndexedPointerMemberLookup<Inventory*>::GetMemberName::s_name,Function-local ECBase::ECString (0x1C bytes) returned by SmartData::IndexedPointerMemberLookup<Inventory*>::GetMemberName (ID 14529). On first use the guard (ID 101445) controls construction via ID 4497 and registration of the exit callback (ID 59288). The call at GOG 0x006A47D4 converts the index with ECBase::ECString::IntToWide (ID 4548).,0x00c355d8,0x00c1eadc,0x00c355d8
+101445,data,SmartData::IndexedPointerMemberLookup<Inventory*>::GetMemberName::s_guard,"MSVC guard for the static s_name (ID 101444) in SmartData::IndexedPointerMemberLookup<Inventory*>::GetMemberName (ID 14529). Bit 0 of this dword is tested at GOG 0x006A4795 and set at 0x006A479D. If construction throws, the unwind funclet at GOG 0x00AA0F10 clears that bit.",0x00c355f4,0x00c1eaf8,0x00c355f4
 101446,data,,,0x00c355f8,0x00c1eafc,0x00c355f8
 101447,data,ApplyTattooTintParameters::s_tattooParametersParamName,"std::wstring (0x1C) L""mml_vTattooParameters"" built under guard 0x00C35618 in ApplyTattooTintParameters (0x006AB170) and destroyed by the atexit function 0x00AD70E0; the material parameter name it sets.",0x00c355fc,0x00c1eb00,0x00c355fc
 101448,data,ApplyTattooTintParameters::s_guard,function-static guard word for s_tattooParametersKey,0x00c35618,0x00c1eb1c,0x00c35618
@@ -101775,8 +101775,8 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 101774,data,CloseStoreMessage::GetType::s_guard,"Bit 0 guard of GetType's one-time write of CloseStoreMessage::s_classInfo.parent; the same bit is tested by InitType, RegisterHandler_CloseStoreMessage, which inline the same link.",0x00c3678c,0x00c200c8,0x00c3678c
 101775,data,CloseStoreMessage::GetName::s_name,"The function-static string (0x1c bytes, an ECString) GetName builds once from its literal and returns by address; an atexit destructor frees it",0x00c36790,0x00c200cc,0x00c36790
 101776,data,CloseStoreMessage::GetName::s_guard,Bit 0 guard of GetName's function-static string CloseStoreMessage::GetName::s_name; the atexit destructor clears it,0x00c367ac,0x00c200e8,0x00c367ac
-101777,data,SmartData::IndexedPointerMemberLookup<FilteredGroupedItemView*>::GetMemberName::s_buffer,Function-static ECString (0x1c bytes) formatted with the index in IndexedPointerMemberLookup<FilteredGroupedItemView*>::GetMemberName (0x007294F0) and returned by address; destroyed by atexit destructor 0x00AD7800.,0x00c367b0,0x00c200ec,0x00c367b0
-101778,data,SmartData::IndexedPointerMemberLookup<FilteredGroupedItemView*>::GetMemberName::s_guard,"4-byte (bit 0) MSVC guard for function-static s_buffer (ID 101777) of IndexedPointerMemberLookup<FilteredGroupedItemView*>::GetMemberName: tested at 0x00729515, set at 0x0072951D, cleared by EH funclet 0x00AAD7A0.",0x00c367cc,0x00c20108,0x00c367cc
+101777,data,SmartData::IndexedPointerMemberLookup<FilteredGroupedItemView*>::GetMemberName::s_name,Function-static ECString (0x1c bytes) formatted with the index in IndexedPointerMemberLookup<FilteredGroupedItemView*>::GetMemberName (0x007294F0) and returned by address; destroyed by atexit destructor 0x00AD7800.,0x00c367b0,0x00c200ec,0x00c367b0
+101778,data,SmartData::IndexedPointerMemberLookup<FilteredGroupedItemView*>::GetMemberName::s_guard,Bit 0 guards initialization of s_name (ID 101777). The exception funclet (ID 50075) clears the bit if construction throws.,0x00c367cc,0x00c20108,0x00c367cc
 101779,data,TestMessage::GetType::s_guard,"Bit 0 guard of GetType's one-time write of TestMessage::s_classInfo.parent; the same bit is tested by InitType, RegisterHandler_TestMessage, which inline the same link.",0x00c367d0,0x00c2010c,0x00c367d0
 101780,data,TestMessage::GetName::s_name,"The function-static string (0x1c bytes, an ECString) GetName builds once from its literal and returns by address; an atexit destructor frees it",0x00c367d4,0x00c20110,0x00c367d4
 101781,data,TestMessage::GetName::s_guard,Bit 0 guard of GetName's function-static string TestMessage::GetName::s_name; the atexit destructor clears it,0x00c367f0,0x00c2012c,0x00c367f0
@@ -101903,8 +101903,8 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 101902,data,InventoryClosedMessage::GetType::s_guard,"Bit 0 guard of GetType's one-time write of InventoryClosedMessage::s_classInfo.parent; the same bit is tested by InitType, RegisterHandler_InventoryClosedMessage, which inline the same link. It is also the outer guard of the nested GameMessage link (Messages::GameMessage::s_classInfoParentSet).",0x00c36e88,0x00c1c6b0,0x00c36e88
 101903,data,CCPlaceable::StaticClassInfo::s_guard,function-static guard word for CCPlaceable's class-info build,0x00c36e8c,0x00c207b8,0x00c36e8c
 101904,data,FixedArray<Pathfinding::AreaGridEntry*>::s_default,,0x00c36e90,0x00c207bc,0x00c36e90
-101905,data,SmartData::IndexedPointerMemberLookup<ItemRepository>::GetMemberName::s_name,"std::wstring (0x1c) function static: the decimal string of the index, built by ScriptBackend::ForScript_IntToString 0x004c2b10 at 0x0074d44f and returned by SmartData::IndexedPointerMemberLookup<ItemRepository>::GetMemberName (ID 17878) as the member's name; constructed on first call by std::wstring::wstring at 0x0074d423 (under the guard dword of the row beside), destroyed at exit by the atexit stub 0x00ad7a30.",0x00c36e94,0x00c207c0,0x00c36e94
-101906,data,SmartData::IndexedPointerMemberLookup<ItemRepository>::GetMemberName::s_guard,"4-byte (a dword whose bit 0 is the flag) MSVC guard for the function static s_name (ID 101905) of SmartData::IndexedPointerMemberLookup<ItemRepository>::GetMemberName: tested at 0x0074d415, set at 0x0074d41d on the first call, cleared by the exception funclet 0x00ab0950 if the constructor throws.",0x00c36eb0,0x00c207dc,0x00c36eb0
+101905,data,SmartData::IndexedPointerMemberLookup<ItemRepository*>::GetMemberName::s_name,Function-static ECBase::ECString (0x1c bytes). ID 17878 formats the index with ECBase::ECString::IntToWide (ID 4548) and returns its address. ID 59431 destroys it at exit.,0x00c36e94,0x00c207c0,0x00c36e94
+101906,data,SmartData::IndexedPointerMemberLookup<ItemRepository*>::GetMemberName::s_guard,Bit 0 guards initialization of s_name (ID 101905). The exception funclet (ID 50841) clears the bit if construction throws.,0x00c36eb0,0x00c207dc,0x00c36eb0
 101907,data,ECBase::ECDynArray<Math::Vector4f*>::s_default,null element for a vector of pointers to 16-byte points; element type (inferred),0x00c36eb4,0x00c207e0,0x00c36eb4
 101908,data,,,0x00c36eb8,,0x00c36eb8
 101909,data,,,0x00c36ef0,,0x00c36ef0
