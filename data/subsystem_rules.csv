@@ -128,7 +128,6 @@ XML_Document_Node,Resources,engine XML parser
 CBWC*,Resources,BioWare cipher Xor/Blowfish; beside 2DA code
 CVirtualMachine*,Scripting,"VM, script commands and backends"
 CClientVirtualMachineCommands,Scripting,"VM, script commands and backends"
-ScriptCommand,Scripting,"VM, script commands and backends"
 ScriptBackend,Scripting,"VM, script commands and backends"
 ScriptArray,Scripting,"VM, script commands and backends"
 CScriptEvent,Scripting,"VM, script commands and backends"
@@ -530,7 +529,6 @@ NameRegistry::*,Core,"0x00a32360 NameRegistry::Bucket::~Bucket: engine base libr
 Online::*,Online,0x00475170 Online::EntitlementInfo::EntitlementInfo_copy: the Online namespace: HTTP requests and entitlements; HttpRecord is the element of the queue HttpManager::QueueRequest keeps
 stdext::*,ThirdParty:STL,"0x0054B420 stdext::hash_map's and _Hash's instantiations: MSVC's stdext extensions, as std::*"
 IsCreatureHostile,AI,0x0064B900: reads the two creatures' groups (+0x3C0) and looks the pair up in AIMaster::FindHostilityRow / HostilityRow::IsHostileTo; the hostility table is AIMaster's
-IsObjectInArea,World,"0x0065C7D0: compares an object's area (vftable +0x18 then +0xA0, or +8) with the area given; a world query, its one caller ScriptCommand::APPLYEFFECTATLOCATION 0x0065C933"
 IsObjectOnScreen,World,"0x007C4D20: projects the object's position through g_graphics' view and tests EclipseGame's client rect; same object file as World::DistanceToCamera 0x007C4E20 and World::ObjectScreenX 0x007C4EB0, which the World rule places"
 OpenWebPage,App,"0x004796B0: ShellExecuteW(""open"") on a URL containing ""http""; the platform layer, called from GUI menus (0x0060B68E) and PRCGUIShared (0x004B2B79)"
 Unwind@005c81c0,Compiler:EHFunclets,"0x005C81C0: an exception-unwind funclet (Unwind@), as every other"
