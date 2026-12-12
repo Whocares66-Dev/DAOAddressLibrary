@@ -684,11 +684,11 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 683,function,GJPEGInput::`scalar deleting destructor',,0x0041b7c0,0x0041bac0,0x0041b7c0
 684,function,,,0x0041b7e0,0x0041bae0,0x0041b7e0
 685,function,,,0x0041b7f0,0x0041baf0,0x0041b7f0
-686,function,,,0x0041b810,0x0041bb10,0x0041b810
+686,function,GJPEGSystem::SetSystem,The GFxJpegSupport constructor passes the JPEG system at 0x00C3FAD8. Assigns the reference-counted pointer at 0x00C1D9B8.,0x0041b810,0x0041bb10,0x0041b810
 687,function,GJPEGSystem::~GJPEGSystem,,0x0041b840,0x0041bb40,0x0041b840
 688,function,GJPEGSystem::`scalar deleting destructor',,0x0041b850,0x0041bb50,0x0041b850
-689,function,,,0x0041b870,0x0041bb70,0x0041b870
-690,function,,,0x0041b8b0,0x0041bbb0,0x0041b8b0
+689,function,GJPEGInput::Create,GImage::ReadJpeg calls this at 0x0041A5B6. Checks the file and calls slot 1 of the installed JPEG system at 0x00C1D9B8.,0x0041b870,0x0041bb70,0x0041b870
+690,function,GJPEGInput::CreateSwfJpeg2HeaderOnly,GFxJpegSupport::CreateSwfJpeg2HeaderOnly jumps here. Checks the file and calls slot 3 of the installed JPEG system at 0x00C1D9B8.,0x0041b8b0,0x0041bbb0,0x0041b8b0
 691,function,GFile::GFile,,0x0041b8f0,0x0041bbf0,0x0041b8f0
 692,function,GDelegatedFile::GetFilePath,RTTI GDelegatedFile (GFile vftable slot 1),0x0041b910,0x0041bc10,0x0041b910
 693,function,GSysFile::IsValid,Returns whether the wrapped file (+0x10) is there and its IsValid (slot 2) says so; the build exports it under this name,0x0041b920,0x0041bf20,0x0041b920
@@ -3253,7 +3253,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 3252,function,Catch_All@00479e99,,0x00479e99,0x00854109,0x00479e99
 3253,function,"std::_Uninit_copy<OnlineRec24*,OnlineRec24*>",,0x00479ed0,0x00854140,0x00479ed0
 3254,function,Catch_All@00479f47,,0x00479f47,0x008541b7,0x00479f47
-3255,function,std::list<std::wstring>::_Buynode,,0x00479f80,0x004cb8b0,0x00479f80
+3255,function,std::list<IniSectionEntry>::_Buynode,The sole call at GOG 0x0048442A comes from the list<IniSectionEntry> range insertion at 0x004843B0. VC8 emits a 124-byte member and a 22-byte catch in OnlineFeatures.cpp. EA 0x004CB8B0 constructs via ID 3161 at 0x004CA470. The separate list<ECBase::ECString> uses ID 103294 in EA. GOG and Steam fold just those two construction calls.,0x00479f80,0x004cb8b0,0x00479f80
 3256,function,Catch_All@00479ffc,,0x00479ffc,0x004cb92c,0x00479ffc
 3257,function,"std::_Median<OnlineFeatures::Achievement**,AchievementLess>",,0x0047a020,0x008541f0,0x0047a020
 3258,function,"std::_Make_heap<OnlineFeatures::Achievement**,int,OnlineFeatures::Achievement*,AchievementLess>",,0x0047a0d0,0x008542a0,0x0047a0d0
@@ -3364,7 +3364,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 3363,function,std::list<?>::_Incsize,,0x00481a80,0x00712bf0,0x00481a80
 3364,function,std::vector<PrereqItem>::_Ucopy,,0x00481b20,0x004c34c0,0x00481b20
 3365,function,std::_Sort<?>,,0x00481b50,0x0085b1e0,0x00481b50
-3366,function,std::list<?>::_Incsize,,0x00481c40,0x004cc580,0x00481c40
+3366,function,std::list<IniSectionEntry>::_Incsize,"The sole GOG and Steam call at 0x00484436 grows the IniSectionEntry list by one. VC8 matches 160 bytes. EA calls 0x004CC580 at 0x004CD5F6, shared with the separate GOG helper at 0x004C67A0.",0x00481c40,0x004cc580,0x00481c40
 3367,function,,,0x00481ce0,0x004019b0,0x00481ce0
 3368,function,DADM::~DADM,,0x00481cf0,0x0085b2d0,0x00481cf0
 3369,function,OnlineFeatures::LoadProfile,,0x00481d30,0x0085b310,0x00481d30
@@ -3414,7 +3414,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 3413,function,std::vector<OnlineRec84>::resize,,0x004840e0,0x0085ca30,0x004840e0
 3414,function,std::vector<OnlineRec84>::insert,,0x004841d0,0x0085cb20,0x004841d0
 3415,function,std::vector<OnlineFeatures::Achievement>::resize,,0x00484280,0x0085cbd0,0x00484280
-3416,function,std::list<?>::_Insert,,0x004843b0,0x004cd570,0x004843b0
+3416,function,std::list<IniSectionEntry>::_Insert,"The list copy constructor at 0x00485D50 calls this range insert at 0x00485DAC. The VC8 forward iterator overload invokes _Buynode at 0x0048442A and _Incsize at 0x00484436. Its 170-byte body and unwind path match in GOG, EA and Steam.",0x004843b0,0x004cd570,0x004843b0
 3417,function,,,0x0048445a,0x004cd61a,0x0048445a
 3418,function,AddInItem::~AddInItem,,0x004844d0,0x0085cd00,0x004844d0
 3419,function,AddInRecord::~AddInRecord,,0x00484600,0x004c39a0,0x00484600
@@ -3440,7 +3440,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 3439,function,std::vector<OnlineFeatures::Achievement>::resize(unsigned int),,0x00485770,0x0085d480,0x00485770
 3440,function,"stdext::hash_map<?,?>::insert",,0x004857a0,0x004feb00,0x004857a0
 3441,function,,,0x00485c80,0x0085d4b0,0x00485c80
-3442,function,std::list<std::wstring>::list,,0x00485d50,0x004d0250,0x00485d50
+3442,function,std::list<IniSectionEntry>::list(const std::list<IniSectionEntry> &),"The ECList<IniSectionEntry> copy constructor calls this base copy at GOG 0x00488BFE. It initializes the head and calls the range insert at 0x00485DAC. The 119-byte body and catch match in GOG, EA and Steam.",0x00485d50,0x004d0250,0x00485d50
 3443,function,Catch_All@00485dc7,,0x00485dc7,0x004d02c7,0x00485dc7
 3444,function,Online::DatedRecord::operator=,,0x00485de0,0x0085d580,0x00485de0
 3445,function,"std::_Copy_opt<Online::DatedRecord*,Online::DatedRecord*>",,0x00485e70,0x0085d610,0x00485e70
@@ -3476,7 +3476,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 3475,function,Online::TextTable::TextTable_name,,0x00488930,0x004949f0,0x00488930
 3476,function,"stdext::hash_map<ECBase::ECString,ECBase::ECString>::operator[]",,0x004889d0,0x0076aa40,0x004889d0
 3477,function,"stdext::hash_map<unsigned int,Messages::MessageFactoryEntry>::operator[]",,0x00488ac0,0x004ffed0,0x00488ac0
-3478,function,"std::pair<std::list<std::wstring>,std::wstring>::pair(const std::pair<std::list<std::wstring>,std::wstring>&)",,0x00488bd0,0x004d08d0,0x00488bd0
+3478,function,ECBase::ECList<IniSectionEntry>::ECList(const ECBase::ECList<IniSectionEntry> &),"The outer pair copy calls this member at GOG 0x00489392. It copies the std::list<IniSectionEntry> base at 0x00488BFE and the fallback at +0xC via ECString at 0x00488C12. The VC8 copy constructor matches all 93 bytes in GOG, EA and Steam.",0x00488bd0,0x004d08d0,0x00488bd0
 3479,function,"std::_Copy<Online::DatedRecord*,Online::DatedRecord*>",,0x00488c30,0x0085fb70,0x00488c30
 3480,function,"std::_Copy_backward<Online::DatedRecord*,Online::DatedRecord*>",,0x00488c90,0x0085fbd0,0x00488c90
 3481,function,OnlineFeatures::ProcessHttpResponses,,0x00488cf0,0x0085fc30,0x00488cf0
@@ -3486,7 +3486,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 3485,function,OnlineFeatures::DefineSaveprofileAchievementStruct,"Inferred from the profile builder chain. The caller passes the OnlineFeatures receiver in ECX for the call at 0x00489B18. Takes the rooted file on the stack, ret 4.",0x00489160,0x008600a0,0x00489160
 3486,function,"ECBase::ECHashMap<ECBase::ECString,ECBase::ECString>::ECHashMap","One constructor for the engine's hash map with a default (ret 0x1C): _Hash(traits, allocator) 0x00484C80 on this, the default key string at +0x28, the default value (here an ECString) from the argument; the same shape as the other ECHashMap<K,V>::ECHashMap rows (decomp-agent batch 18, 2026-12-08).",0x00489200,0x00860140,0x00489200
 3487,function,MessageFactoryRegistry::RegisterText<ReConnectMessage>,,0x00489290,0x008601d0,0x00489290
-3488,function,"std::pair<std::wstring,std::pair<std::list<std::wstring>,std::wstring>>::pair(const std::pair<std::wstring,std::pair<std::list<std::wstring>,std::wstring>>&)",,0x00489350,0x004d0d20,0x00489350
+3488,function,"std::pair<ECBase::ECString,ECBase::ECList<IniSectionEntry> >::pair(const std::pair<ECBase::ECString,ECBase::ECList<IniSectionEntry> > &)","Copies the key at GOG 0x0048937E and the ECList<IniSectionEntry> member at 0x00489392. ListWithDefault calls it at 0x0048A8CC and ListQueue::PopFront at 0x004E288B, 0x004E28B2 and 0x004E28D0. VC8 matches all 93 bytes in GOG, EA and Steam.",0x00489350,0x004d0d20,0x00489350
 3489,function,ParseBoolFromWString,,0x004893b0,0x004c8220,0x004893b0
 3490,function,FormatBoolToWString,,0x00489460,0x004c82d0,0x00489460
 3491,function,"std::list<std::pair<std::wstring,?>>::clear",,0x00489550,0x004d0840,0x00489550
@@ -4423,7 +4423,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 4422,function,"std::map<unsigned int,std::deque<Multithreading::Task *>,std::greater<unsigned int>>::insert",,0x004bded0,0x00800060,0x004bded0
 4423,function,Multithreading::ThreadManager::ThreadManager,,0x004be090,0x00800220,0x004be090
 4424,function,Multithreading::ThreadManager::CreateThread,,0x004be1a0,0x00800330,0x004be1a0
-4425,function,Multithreading::TaskQueueVector::DeleteAll,,0x004be350,0x008004e0,0x004be350
+4425,function,ECBase::ECDynArray<Multithreading::TaskQueue*>::DeleteAll,ThreadManager::~ThreadManager calls DeleteAll(false) on the array at +0x14 at GOG 0x004BE5AB and EA 0x0080073B. The VC8 pointer array template matches all 277 bytes. Its destructor and the worker queue array destructor share 0x0046C760 on normal and unwind paths.,0x004be350,0x008004e0,0x004be350
 4426,function,"std::map<unsigned int,std::deque<Multithreading::Task *>,std::greater<unsigned int>>::operator[]",,0x004be470,0x00800600,0x004be470
 4427,function,Multithreading::ThreadManager::~ThreadManager,,0x004be560,0x008006f0,0x004be560
 4428,function,Multithreading::ThreadManager::`scalar deleting destructor',,0x004be5f0,0x00800780,0x004be5f0
@@ -4627,7 +4627,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 4626,function,"std::pair<std::wstring,?>::pair",,0x004c5490,0x00806950,0x004c5490
 4627,function,std::list<?>::_Buynode,,0x004c5510,0x007c1210,0x004c5510
 4628,function,"std::list<std::pair<std::wstring,?>>::_Buynode",,0x004c5530,0x00405bb0,0x004c5530
-4629,function,std::list<ECBase::ECString>::_Buynode,The only two direct calls come from ECString list push_back at GOG 0x004C68F4 and push_front at 0x004DFE16. Both VC8 objects emit the same 146-byte node allocator with an ECString construction call. EA and Steam agree.,0x004c5550,0x008069d0,0x004c5550
+4629,function,std::list<ECBase::ECString>::_Buynode,"VC8 emits a 124-byte member followed by a 22-byte catch at GOG 0x004C55CC. Both list<ECBase::ECString> callers, push_back at 0x004C68F4 and push_front at 0x004DFE16, agree in GOG and Steam. EA calls 0x008069D0 from 0x00807CB4 and 0x00813CC6 and constructs the element via ID 103294. The separate list<IniSectionEntry> at 0x00479F80 uses ID 3161 in EA.",0x004c5550,0x008069d0,0x004c5550
 4630,function,,,0x004c55cc,0x00806a4c,0x004c55cc
 4631,function,ECResMan::IsValidResourceName,,0x004c55f0,0x00806a70,0x004c55f0
 4632,function,ECResMan::ResMan::ListNames,,0x004c56b0,0x00806b30,0x004c56b0
@@ -4663,7 +4663,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 4662,function,,,0x004c7080,0x00808440,0x004c7080
 4663,function,"stdext::hash_map<ECBase::ECString,Core::ListQueue<ECResMan::ResourceSource*>*>::operator[]",,0x004c7630,0x00808a30,0x004c7630
 4664,function,"stdext::hash_map<ECBase::ECString,ECResMan::RimEntry>::operator[]",,0x004c7700,0x00808b00,0x004c7700
-4665,function,ECResMan::RimMap::RimMap,,0x004c77f0,0x00808bf0,0x004c77f0
+4665,function,"ECBase::ECHashMap<ECBase::ECString,ECResMan::RimEntry>::ECHashMap",ResMan constructs its map at +0x90 at GOG 0x004C7939 and EA 0x00808D39. The 129-byte VC8 constructor builds the hash table with 0x004C7000 and a default key at +0x28 with 0x004C0D90. It copies a 20-byte RimEntry at +0x44. The map destructor at 0x0075CD70 handles the unwind at 0x00A7AB85.,0x004c77f0,0x00808bf0,0x004c77f0
 4666,function,ECResMan::ResMan::ResMan,,0x004c7880,0x00808c80,0x004c7880
 4667,function,ECResMan::Manager,,0x004c7990,0x00808d90,0x004c7990
 4668,function,ECResMan::ResMan::ReleaseSourceRef,,0x004c7a10,0x00808e10,0x004c7a10
@@ -5124,7 +5124,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 5123,function,"std::_Make_heap<Gff4::Field *,bool (__cdecl*)(Gff4::Field const &,Gff4::Field const &),Gff4::Field,int>",,0x004d97b0,0x0081d5d0,0x004d97b0
 5124,function,Gff4::File::SetFileTypeAndVersion,,0x004d9820,0x0082cdd0,0x004d9820
 5125,function,Gff4::File::SetPlatform,,0x004d9830,0x0082cde0,0x004d9830
-5126,function,"std::map<unsigned int,Gff4::Block *>::begin",,0x004d9840,0x0082cdf0,0x004d9840
+5126,function,"Map<unsigned int,Gff4::Block *>::Begin",Inferred name. ShiftData calls at 0x004DCA25 on the children map. Writes valid at iterator +8 and writes the tree and first node only if nonempty. VC8 matches 34 bytes.,0x004d9840,0x0082cdf0,0x004d9840
 5127,function,"std::_Equal<Gff4::Field *,Gff4::Field *>",,0x004d9870,0x004b75d0,0x004d9870
 5128,function,"std::_Unguarded_partition<Gff4::Field *,bool (__cdecl*)(Gff4::Field const &,Gff4::Field const &)>",,0x004d98f0,0x0081d640,0x004d98f0
 5129,function,"std::_Insertion_sort<Gff4::Field *,bool (__cdecl*)(Gff4::Field const &,Gff4::Field const &)>",,0x004d9bb0,0x0081d900,0x004d9bb0
@@ -5176,25 +5176,25 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 5175,function,Gff4::RootedFile::IsRootBlockValid,"mov eax,[ecx+0x30], then 0x004DB100 with it: reads RootedFile'""'""'s rootBlock (+0x30), past Gff4::File'""'""'s 0x2C bytes, so RootedFile'""'""'s. It was named Gff4::File::IsRootBlockValid (decomp-agent, read 2026-11-24)",0x004db5b0,0x0082e3a0,0x004db5b0
 5176,function,"Map<unsigned int,Gff4::Block *>::EraseAndAdvance","Inferred name. Block::ResizeData passes the children map at +0x14 and iterator at 0x004DC8A1. Clears valid at +8, calls erase at 0x004DB5F9, returns the next iterator with valid set unless at end. VC8 matches 120 bytes.",0x004db5c0,0x0082e3b0,0x004db5c0
 5177,function,"std::map<?,?>::insert",,0x004db640,0x006e0ef0,0x004db640
-5178,function,,,0x004db700,0x0082e430,0x004db700
-5179,function,,,0x004db7b0,0x0082e4e0,0x004db7b0
+5178,function,"std::_Median<Gff4::Field *,Gff4::File::FieldLess>",The field partition calls this at 0x004DBAE9. All five outgoing calls target the FieldLess _Med3 at 0x004DB470. VC8 matches 176 bytes.,0x004db700,0x0082e430,0x004db700
+5179,function,"std::_Adjust_heap<Gff4::Field *,int,Gff4::Field,Gff4::File::FieldLess>",Both _Make_heap and _Sort_heap call this. The comparison targets File::FieldLess at 0x004DAB30 and the sift calls _Push_heap at 0x004DB520. VC8 matches 182 bytes.,0x004db7b0,0x0082e4e0,0x004db7b0
 5180,function,std::vector<?>::operator=,,0x004db870,0x004b8110,0x004db870
 5181,function,"Map<unsigned int,Gff4::Block *>::Insert","Inferred name. Block::ShiftData calls at 0x004DCB5D. Builds the key and child pointer pair, calls 0x004DB640 and returns the inserted flag at +8. VC8 matches 45 bytes.",0x004db9d0,0x0082e5a0,0x004db9d0
 5182,function,ECBase::ECDynArray<Gff4::Field>::operator=,"As 0x004DE3A0, over the 12-byte-element vector::operator= (0x004DB870), Gff4::Field'""'""'s, as ECDynArray<Gff4::Field>'""'""'s copy constructor (0x004DBDE0) (decomp-agent, read 2026-11-24)",0x004dba00,0x004b8440,0x004dba00
 5183,function,ECBase::ECDynArray<Gff4::Template>::IndexOf,Inferred name. Called at 0x004DF171 in Gff4::File::AddBuiltTemplate. Searches via 0x004DB380 and returns -1 at end or the byte delta divided by 32 at 0x004DBAA1.,0x004dba20,0x004b7cf0,0x004dba20
-5184,function,,,0x004dbab0,0x0082e5d0,0x004dbab0
-5185,function,,,0x004dbd70,0x0082e890,0x004dbd70
+5184,function,"std::_Unguarded_partition<Gff4::Field *,Gff4::File::FieldLess>",Called from _Sort at 0x004DDA94. The median targets 0x004DB700 and comparisons target File::FieldLess at 0x004DAB30. VC8 matches 701 bytes.,0x004dbab0,0x0082e5d0,0x004dbab0
+5185,function,"std::_Make_heap<Gff4::Field *,int,Gff4::Field,Gff4::File::FieldLess>",The heap fallback in _Sort calls this. The call at 0x004DBDC6 targets the FieldLess _Adjust_heap at 0x004DB7B0. VC8 matches 103 bytes.,0x004dbd70,0x0082e890,0x004dbd70
 5186,function,ECBase::ECDynArray<Gff4::Field>::ECDynArray(const ECBase::ECDynArray<Gff4::Field>&),"ECDynArray'""'""'s own copy constructor: zeroes +4, +8, +0xC, then vector::operator= (0x004DB870, 12-byte elements) from the other; ret 4. VC8'""'""'s vector copy constructor never calls operator=. Its callers copy a Gff4::Template'""'""'s field array (+0x10) with it, so the element is Gff4::Field (decomp-agent, read 2026-11-24)",0x004dbde0,0x004b8460,0x004dbde0
 5187,function,,,0x004dbe40,0x00481f30,0x004dbe40
 5188,function,,,0x004dbe50,0x004b88d0,0x004dbe50
 5189,function,,,0x004dbea0,0x0081ec80,0x004dbea0
 5190,function,,,0x004dbef0,0x004b85f0,0x004dbef0
 5191,function,Gff4::RootedFile::Write,"INFERRED from shape (medium): calls ComputeHeaderSize, WriteHeader, WriteBlock, AssignBlockOffsets, vector::resize; callers SaveGame::Write; uint __thiscall(std::vector<unsigned char>&) (decomp-agent, 2026-12-02)",0x004dbf40,0x0082e900,0x004dbf40
-5192,function,,,0x004dc000,0x0082eaa0,0x004dc000
+5192,function,"Map<unsigned int,Gff4::Block *>::Map","Inferred name. SetChild and ShiftData pass a null default at 0x004DC585 and 0x004DC9F5. Builds the tree head at +4, zeroes size at +8 and stores the default child at +0x10. VC8 matches 52 bytes.",0x004dc000,0x0082eaa0,0x004dc000
 5193,function,,,0x004dc040,0x004b8580,0x004dc040
-5194,function,,,0x004dc0b0,0x0082eae0,0x004dc0b0
+5194,function,"std::_Sort_heap<Gff4::Field *,Gff4::File::FieldLess>",The heap fallback in _Sort calls this. The call at 0x004DC11C targets the FieldLess _Adjust_heap at 0x004DB7B0. VC8 matches 145 bytes.,0x004dc0b0,0x0082eae0,0x004dc0b0
 5195,function,"Gff4::Template::AddField(int,int,int)",,0x004dc150,0x004b8710,0x004dc150
-5196,function,"std::map<?,?>::`scalar deleting destructor'",,0x004dc1c0,0x0082eb80,0x004dc1c0
+5196,function,"Map<unsigned int,Gff4::Block *>::`scalar deleting destructor'","Inferred specialization. SetChild, ResizeData and ShiftData call at 0x004DC627, 0x004DC903 and 0x004DCB10. Erases the range, frees the tree head and deletes the map when flag bit 0 is set. VC8 matches 72 bytes.",0x004dc1c0,0x0082eb80,0x004dc1c0
 5197,function,Gff4::Block::RemoveChild,,0x004dc210,0x0082ebd0,0x004dc210
 5198,function,,,0x004dc2d0,0x004b86e0,0x004dc2d0
 5199,function,std::vector<Gff4::Template>::_Tidy,"VC8'""'""'s _Tidy with Template'""'""'s implicit destructor inlined: for each 0x20-byte element from [this+4] to [this+8], its field array at +0x10 through 0x0046C760; then operator delete and +4, +8, +0xC zeroed; plain ret. ECDynArray<Gff4::Template>'""'""'s destructor (0x004DDC20) jumps to it (decomp-agent, read 2026-11-24)",0x004dc300,0x004b8dc0,0x004dc300
@@ -5205,7 +5205,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 5204,function,Gff4::Block::SetChild,"INFERRED name: makes the block'""'""'s children map (+0x14) if it has none (operator new, 0x004DC000), looks the key up (Map<unsigned int,?>::TryFind 0x004F2F00), frees a child already there (0x004DC430) and stores the new one (decomp-agent, read 2026-11-24)",0x004dc530,0x0082ed90,0x004dc530
 5205,function,Gff4::Block::RemoveChild,"INFERRED name: looks the key up in the children map (+0x14, TryFind 0x004F2F00); when found, frees that child (0x004DC430) and erases the entry (0x00680220) (decomp-agent, read 2026-11-24)",0x004dc680,0x0082eee0,0x004dc680
 5206,function,Gff4::Block::ResizeData,"INFERRED name: allocates a new buffer, copies the old bytes and clears the rest (0x008E19E0, 0x008E3030), stores the new size (+0xC) and buffer (+0x10) and frees the old one (decomp-agent, read 2026-11-24)",0x004dc750,0x0082efb0,0x004dc750
-5207,function,,,0x004dc930,0x0082f190,0x004dc930
+5207,function,Gff4::Block::ShiftData,"Inferred name. RemoveListElement calls at 0x004DD88A with the following position and negative element size. Checks bounds against +0x0C, shifts the data at +8 and remaps child keys. VC8 matches 567 bytes.",0x004dc930,0x0082f190,0x004dc930
 5208,retired,,,,,
 5209,function,Gff4::File::ConvertToType,,0x004dcb70,0x0082f3d0,0x004dcb70
 5210,function,Gff4::File::ConvertValue,,0x004dcf00,0x0082f760,0x004dcf00
@@ -5363,7 +5363,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 5362,function,MD5::Update,"Appends bytes to the 64-byte buffer, running Transform on each full block.",0x004e3f50,0x0083f640,0x004e3f50
 5363,function,MD5::Final,"Pads to 56 mod 64, appends the bit length, runs Transform and leaves the 16-byte digest at +0x98.",0x004e4060,0x0083f750,0x004e4060
 5364,function,MD5::HashString,"MD5 of a string (converted by 0x004C3AE0), copying the 16 digest bytes to the output.",0x004e41a0,0x0083f890,0x004e41a0
-5365,function,Resources::Release`adjustor{4}',,0x004e4220,0x0082a050,0x004e4220
+5365,function,CTlkTable::TlkEntry::~TlkEntry,"The eight-byte destructor adds 4 for TlkEntry::res and jumps to Resources::~Resources at 0x004D5890. All five calls are unwind paths for vector<TlkEntry>::_Insert_n, resize, CTlkTable::HandleMessage, LoadFile and SetGender. VC8 emits this destructor in CTlkTable.cpp. All five references agree in GOG, EA and Steam.",0x004e4220,0x0082a050,0x004e4220
 5366,function,RimLoadedMessage::GetType,,0x004e4230,0x0050a880,0x004e4230
 5367,function,RimUnloadedMessage::GetType,,0x004e4270,0x0050a9f0,0x004e4270
 5368,function,"std::basic_iostream<char,std::char_traits<char>>::~basic_iostream",,0x004e42b0,0x0082a060,0x004e42b0
@@ -11654,7 +11654,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 11653,function,ECBase::ECDynArray<CameraRigBehaviour*>::At,Inferred accessor. The call at 0x006C3C42 dereferences the returned pointer slot. The fallback at 0x00616C66 returns the CameraRigBehaviour* default at 0x00C33AE4.,0x00616c40,0x00505850,0x00616c40
 11654,function,Console::AddRecipe,,0x00616c70,0x00505880,0x00616c70
 11655,function,ECBase::ECDynArray<std::wstring>::RemoveAt,,0x00616d90,0x00505d50,0x00616d90
-11656,function,Core::ListQueue<std::wstring>::PopFront,,0x00616e50,0x00505e10,0x00616e50
+11656,function,Core::ListQueue<ECBase::ECString>::PopFront,"CSAreaList::ReadAreas passes its ECResMan::NameList at 0x006FC28E. Its base is Core::ListQueue<ECBase::ECString>. PopFront copies and removes the first string, returning its fallback for an empty queue. The hidden return buffer accounts for ret 4.",0x00616e50,0x00505e10,0x00616e50
 11657,function,std::vector<std::wstring>::resize,,0x00616f20,0x00506740,0x00616f20
 11658,function,ILodRecycler::~ILodRecycler,,0x00616f50,0x006d61f0,0x00616f50
 11659,function,ILodRecycler::`scalar deleting destructor',,0x00616f60,0x006d6200,0x00616f60
@@ -12498,12 +12498,12 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 12497,function,FloatyLayer::CalcDistanceScale,,0x0063bfa0,0x00526c60,0x0063bfa0
 12498,function,FloatyLayer::CalcNearScale,,0x0063c020,0x00526ce0,0x0063c020
 12499,function,FloatyLayer::WorldToStage,,0x0063c0a0,0x00526d60,0x0063c0a0
-12500,function,ECBase::ECDynArray<StatsFloaty*>::operator[],,0x0063c140,0x00526e00,0x0063c140
-12501,function,ECBase::ECDynArray<MessageFloaty*>::operator[],,0x0063c170,0x00526e30,0x0063c170
-12502,function,ECBase::ECDynArray<IconFloaty*>::operator[],,0x0063c1a0,0x00526e60,0x0063c1a0
-12503,function,ECBase::ECDynArray<ActionBarFloaty*>::operator[],,0x0063c1d0,0x00526e90,0x0063c1d0
-12504,function,ECBase::ECDynArray<OffscreenIndicatorFloaty*>::operator[],,0x0063c200,0x00526ec0,0x0063c200
-12505,function,ECBase::ECDynArray<DebugWorldSpaceTextFloaty*>::operator[],,0x0063c230,0x00526ef0,0x0063c230
+12500,function,ECBase::ECDynArray<StatsFloaty*>::At,Acquire at 0x0063D3F0 calls this element-address accessor after growing the pool. Its out-of-range address is 0x00C34654. Same call site as ChunkPool<Alert>::Acquire and ChunkPool<CameraRigBehaviour>::Acquire.,0x0063c140,0x00526e00,0x0063c140
+12501,function,ECBase::ECDynArray<MessageFloaty*>::At,Acquire at 0x0063D590 calls this element-address accessor after growing the pool. Its out-of-range address is 0x00C34658. Same call site as ChunkPool<Alert>::Acquire and ChunkPool<CameraRigBehaviour>::Acquire.,0x0063c170,0x00526e30,0x0063c170
+12502,function,ECBase::ECDynArray<IconFloaty*>::At,Acquire at 0x0063D730 calls this element-address accessor after growing the pool. Its out-of-range address is 0x00C3465C. Same call site as ChunkPool<Alert>::Acquire and ChunkPool<CameraRigBehaviour>::Acquire.,0x0063c1a0,0x00526e60,0x0063c1a0
+12503,function,ECBase::ECDynArray<ActionBarFloaty*>::At,Acquire at 0x0063D8D0 calls this element-address accessor after growing the pool. Its out-of-range address is 0x00C34660. Same call site as ChunkPool<Alert>::Acquire and ChunkPool<CameraRigBehaviour>::Acquire.,0x0063c1d0,0x00526e90,0x0063c1d0
+12504,function,ECBase::ECDynArray<OffscreenIndicatorFloaty*>::At,Acquire at 0x0063DA70 calls this element-address accessor after growing the pool. Its out-of-range address is 0x00C34664. Same call site as ChunkPool<Alert>::Acquire and ChunkPool<CameraRigBehaviour>::Acquire.,0x0063c200,0x00526ec0,0x0063c200
+12505,function,ECBase::ECDynArray<DebugWorldSpaceTextFloaty*>::At,Acquire at 0x0063DC10 calls this element-address accessor after growing the pool. Its out-of-range address is 0x00C34668. Same call site as ChunkPool<Alert>::Acquire and ChunkPool<CameraRigBehaviour>::Acquire.,0x0063c230,0x00526ef0,0x0063c230
 12506,function,FloatyLayer::DisplayStatusMessage,,0x0063c260,0x00526f20,0x0063c260
 12507,function,"std::_Distance2<std::_Tree_const_iterator<std::_Tmap_traits<unsigned int,Floaty *>>,unsigned int>",,0x0063c2e0,0x007dff40,0x0063c2e0
 12508,function,FloatyLayer::HasDescriptionFloaty,,0x0063c320,0x00526fa0,0x0063c320
@@ -12843,7 +12843,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 12842,function,CVirtualMachineCommands::GetGameDefinedStructureName,,0x0064ddd0,0x00539fe0,0x0064ddd0
 12843,function,ShowPartyPickerMessage::GetType,,0x0064dea0,0x00509c10,0x0064dea0
 12844,function,ShowPartyPickerMessage::InitType,,0x0064dee0,0x00509c50,0x0064dee0
-12845,function,Messages::Message::~Message,"No code of its own: one jmp to the function of the same name at 0x004D20A0 (ID 4884), whose callers pass their arguments the same way. Whether the source has it as a function of its own is not known: many such forwarders are (2026-12-02) (decomp-agent, 2026-11-20)",0x0064df40,0x00539ef0,0x0064df40
+12845,function,Messages::Message::~Message,Shared destructor tail jump to Messages::Message::~Message (ID 4884). The unwind paths for SHOWPARTYPICKERGUI and PrintToLogWindowMessage reach this entry at 0x0064DF40 in GOG and Steam and 0x00539EF0 in EA.,0x0064df40,0x00539ef0,0x0064df40
 12846,function,ScriptCommand::PRINTINTEGER,,0x0064df50,0x0053a0b0,0x0064df50
 12847,function,ScriptCommand::PRINTFLOAT,,0x0064dfa0,0x0053a100,0x0064dfa0
 12848,function,ScriptCommand::PRINTSTRING,,0x0064e0f0,0x0053a250,0x0064e0f0
@@ -13105,7 +13105,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 13104,function,ScriptCommand::STORESETMARKUP,,0x0065aad0,0x005468a0,0x0065aad0
 13105,function,ScriptCommand::STOREGETMARKUP_STOREGETMARKDOWN,"Registered for both COMMAND_STOREGETMARKUP (452, handler pushed at 0x006778D9) and COMMAND_STOREGETMARKDOWN (313, handler pushed at 0x00677905) in InitializeCommands 0x00675210, but it pushes Store+0x478 (maxBuyPrice, the field STOREGETMAXBUYPRICE 0x0065A9F0 reads), not markUp (+0x454) or markDown (+0x464); 100 when there is no store (STOREGETMAXBUYPRICE gives -1). The setters STORESETMARKUP 0x0065AAD0 and STORESETMARKDOWN 0x0065ABC0 do write +0x454 and +0x464 (slot +0x54 of the attribute).",0x0065ab50,0x00546830,0x0065ab50
 13106,function,ScriptCommand::STORESETMARKDOWN,,0x0065abc0,0x00546920,0x0065abc0
-13107,function,ScriptCommand::OPENITEMUPGRADEGUI,,0x0065ac40,0x005469a0,0x0065ac40
+13107,function,CVirtualMachineCmdImplementer::OPENITEMUPGRADEGUI,"Shared owner inferred from two VM tables. Client slot 0x91 at 0x006DBB07 and game slot 0x27C at 0x00677931 both use 0x0065AC40. Their dispatchers supply the command implementer as this and pass two ints. The handler ignores this. Folding of separate handlers remains possible.",0x0065ac40,0x005469a0,0x0065ac40
 13108,function,ScriptCommand::LOCATION,,0x0065ace0,0x00546a40,0x0065ace0
 13109,function,ScriptCommand::ISLOCATIONVALID,,0x0065ae20,0x00546b80,0x0065ae20
 13110,function,ScriptCommand::ISLOCATIONSAFE,,0x0065af40,0x00546ca0,0x0065af40
@@ -13911,12 +13911,12 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 13910,function,GameModeDialog::`scalar deleting destructor',,0x0068f0b0,0x0057b050,0x0068f0b0
 13911,function,GameModeDialog::GetClassInfo,,0x0068f0c0,0x0057b070,0x0068f0c0
 13912,function,GameModeDialog::RegisterHandler_SelectResponseMessage,,0x0068f0f0,0x0057b0a0,0x0068f0f0
-13913,function,std::list::_Buynode,,0x0068f180,0x00405d60,0x0068f180
-13914,function,std::fill,,0x0068f1c0,0x00575a00,0x0068f1c0
+13913,function,"std::list<std::pair<unsigned int const,AmbientDialogEntry *> >::_Buynode",The list range insertion (ID 13918) calls this node allocator at 0x0068F37A. The VC8 list holds pairs of an unsigned key and an ambient dialog entry pointer. Other eight-byte elements share this helper.,0x0068f180,0x00405d60,0x0068f180
+13914,function,"std::fill<std::_Vector_iterator<stdext::_Hash<stdext::_Hmap_traits<unsigned int,AmbientDialogEntry *> >::_List_position>,std::list<std::pair<unsigned int const,AmbientDialogEntry *> >::_Iterator<1> >",The hash copy (ID 15891) fills the bucket vector at 0x006FEC77 using a list iterator. The same code serves several mapped types.,0x0068f1c0,0x00575a00,0x0068f1c0
 13915,function,GameModeDialog::RegisterHandler_SkipDialogMessage,,0x0068f1f0,0x0057b130,0x0068f1f0
 13916,function,GameModeDialog::RegisterMessageHandlers,,0x0068f280,0x0057b1c0,0x0068f280
 13917,function,GameModeDialog::RegisterClass,,0x0068f2a0,0x0057b1e0,0x0068f2a0
-13918,function,std::list<?>::_Insert,,0x0068f300,0x0057b240,0x0068f300
+13918,function,"std::list<std::pair<unsigned int const,AmbientDialogEntry *> >::_Insert<std::list<std::pair<unsigned int const,AmbientDialogEntry *> >::_Const_iterator<1> >",The hash copy (ID 15891) inserts the const iterator range at 0x006FEB77. It advances the source iterator at 0x0068F3E6 (ID 15886). GameModeDialog uses the same copy path.,0x0068f300,0x0057b240,0x0068f300
 13919,function,,,0x0068f3aa,0x0057b2ea,0x0068f3aa
 13920,function,GameModeDialog::ResetConversationState,"Resets the conversation state: timer, speaker, owner and line ids to -1, and the counters",0x0068f420,0x0057b360,0x0068f420
 13921,function,GameModeDialog::AbortConversation,,0x0068f470,0x0057b3b0,0x0068f470
@@ -13944,7 +13944,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 13943,function,ConversationData::ConversationData,,0x006903f0,0x0057c410,0x006903f0
 13944,function,ConversationData::AddResponse,,0x00690670,0x0057c690,0x00690670
 13945,function,ConversationData::ClearResponses,,0x00690700,0x0057c720,0x00690700
-13946,function,stdext::_Hash::_Hash(const stdext::_Hash&),,0x00690730,0x0057c750,0x00690730
+13946,function,stdext::_Hash::_Hash(const stdext::_Hash&),GameModeDialog copies two hash tables at 0x00691B3E and 0x00691B55. The constructor calls ID 15891 at 0x00690784. Only the eight-byte size of the key and value pair is established.,0x00690730,0x0057c750,0x00690730
 13947,function,ConversationData::Clone,,0x006907a0,0x0057c7c0,0x006907a0
 13948,function,GameModeDialog::AddResponse,,0x00690810,0x0057c830,0x00690810
 13949,function,GameModeDialog::ShowResponses,,0x00690b70,0x0057cb90,0x00690b70
@@ -15581,7 +15581,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 15580,function,SmartData::PointerArrayMemberIteratorImpl<ECBase::ECDynArray<CodexGroup*>>::GetValue,,0x006eeff0,0x005e0aa0,0x006eeff0
 15581,function,ECBase::ECDynArray<ConversationRecord*>::GetLast,,0x006ef030,0x005e0ae0,0x006ef030
 15582,function,"SmartData::Attribute<ECBase::ECDynArray<ConversationRecord*>,SmartData::IndexedPointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::~Attribute",,0x006ef090,0x005e0b40,0x006ef090
-15583,function,Stub::GetAddress_0x4,,0x006ef100,0x00425780,0x006ef100
+15583,function,Stub::GetAddress_0x4,Returns this + 4. Different getters share these four bytes. MaterialTechnique uses slot +0x08 and the IAttribute subobjects in PartyTacticEntry and PartyTactics use +0x48. The base IAttribute table itself points to ReturnZero at +0x48.,0x006ef100,0x00425780,0x006ef100
 15584,function,"SmartData::Attribute<ECBase::ECDynArray<ConversationRecord*>,SmartData::IndexedPointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::`scalar deleting destructor'",,0x006ef110,0x005e0bb0,0x006ef110
 15585,function,SmartData::IndexedPointerMemberLookup<ECBase::ECDynArray<ConversationRecord*>>::GetMemberName,,0x006ef120,0x005e0bc0,0x006ef120
 15586,function,"SmartData::Attribute<ECBase::ECDynArray<ConversationRecord*>,SmartData::IndexedPointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::GetMemberName",,0x006ef1a0,0x005e0c40,0x006ef1a0
@@ -20649,28 +20649,28 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 20648,function,EC::Cutscene::Actor::ActionJumpToPlace::OnBind,,0x007cd3c0,0x006b4790,0x007cd3c0
 20649,function,EC::Cutscene::Actor::ActionSetFog::Reset,,0x007cd3f0,0x006b47c0,0x007cd3f0
 20650,function,SoundEmitter::SetFromRotation,,0x007cd400,0x006b47d0,0x007cd400
-20651,function,"std::_Tree<std::_Tmap_traits<std::wstring,EC::Cutscene::Actor::FollowerAniHackEntry>>::_Rrotate",,0x007cd460,0x006b4830,0x007cd460
-20652,function,"std::_Tree<std::_Tmap_traits<std::wstring,EC::Cutscene::Actor::ActionFrameBufferEffect::ParameterValue>>::_Min",,0x007cd4c0,0x006b4890,0x007cd4c0
-20653,function,"std::_Tree<std::_Tmap_traits<std::wstring,EC::Cutscene::Actor::ActionFrameBufferEffect::ParameterValue>>::_Rrotate",,0x007cd4e0,0x006b48b0,0x007cd4e0
-20654,function,"std::_Tree<std::_Tmap_traits<std::wstring,EC::Cutscene::Actor::FollowerAniHackEntry>>::_Max",,0x007cd540,0x006b4910,0x007cd540
-20655,function,"std::_Tree<std::_Tmap_traits<std::wstring,EC::Cutscene::Actor::FollowerAniHackEntry>>::_Min",,0x007cd560,0x006b4930,0x007cd560
-20656,function,"std::_Tree<std::_Tmap_traits<std::wstring,EC::Cutscene::Actor::FollowerAniHackEntry>>::const_iterator::_Dec",,0x007cd580,0x006b49e0,0x007cd580
-20657,function,"std::_Tree<std::_Tmap_traits<std::wstring,EC::Cutscene::Actor::FollowerAniHackEntry>>::const_iterator::_Inc",,0x007cd610,0x006b4a70,0x007cd610
-20658,function,"std::_Tree<std::_Tmap_traits<std::wstring,EC::Cutscene::Actor::ActionFrameBufferEffect::ParameterValue>>::_Max",,0x007cd680,0x006b4ae0,0x007cd680
-20659,function,"std::_Tree<std::_Tmap_traits<std::wstring,EC::Cutscene::Actor::ActionFrameBufferEffect::ParameterValue>>::const_iterator::_Dec",,0x007cd6a0,0x006b4b00,0x007cd6a0
+20651,function,"std::_Tree<std::_Tmap_traits<ECBase::ECString,EC::Cutscene::Actor::FollowerAniHackEntry> >::_Rrotate","VC8 calls at 0x007D9E24, 0x007D9E55, 0x007D9EB8, 0x007DE6F3, 0x007DE721 in IDs 20933, 21001.",0x007cd460,0x006b4830,0x007cd460
+20652,function,"std::_Tree<std::_Tmap_traits<ECBase::ECString,EC::Cutscene::Actor::ActionFrameBufferEffect::ParameterValue> >::_Min",VC8 call at 0x007D499D in ID 20840.,0x007cd4c0,0x006b4890,0x007cd4c0
+20653,function,"std::_Tree<std::_Tmap_traits<ECBase::ECString,EC::Cutscene::Actor::ActionFrameBufferEffect::ParameterValue> >::_Rrotate","VC8 calls at 0x007D4A91, 0x007D4AC2, 0x007D4B1E, 0x007D54F3, 0x007D5521 in IDs 20840, 20854.",0x007cd4e0,0x006b48b0,0x007cd4e0
+20654,function,"std::_Tree<std::_Tmap_traits<ECBase::ECString,EC::Cutscene::Actor::FollowerAniHackEntry> >::_Max",VC8 call at 0x007D9D4E in ID 20933.,0x007cd540,0x006b4910,0x007cd540
+20655,function,"std::_Tree<std::_Tmap_traits<ECBase::ECString,EC::Cutscene::Actor::FollowerAniHackEntry> >::_Min",VC8 call at 0x007D9D2A in ID 20933.,0x007cd560,0x006b4930,0x007cd560
+20656,function,"std::_Tree<std::_Tmap_traits<ECBase::ECString,EC::Cutscene::Actor::FollowerAniHackEntry> >::const_iterator::_Dec","VC8 calls at 0x007DEE5A, 0x007DF7A2 in IDs 21012, 21022.",0x007cd580,0x006b49e0,0x007cd580
+20657,function,"std::_Tree<std::_Tmap_traits<ECBase::ECString,EC::Cutscene::Actor::FollowerAniHackEntry> >::const_iterator::_Inc","VC8 calls at 0x007D9CC9, 0x007DE579, 0x007DF820 in IDs 20933, 21000, 21022.",0x007cd610,0x006b4a70,0x007cd610
+20658,function,"std::_Tree<std::_Tmap_traits<ECBase::ECString,EC::Cutscene::Actor::ActionFrameBufferEffect::ParameterValue> >::_Max",VC8 call at 0x007D49C1 in ID 20840.,0x007cd680,0x006b4ae0,0x007cd680
+20659,function,"std::_Tree<std::_Tmap_traits<ECBase::ECString,EC::Cutscene::Actor::ActionFrameBufferEffect::ParameterValue> >::const_iterator::_Dec","VC8 calls at 0x007D675A, 0x007D6CF2 in IDs 20871, 20878.",0x007cd6a0,0x006b4b00,0x007cd6a0
 20660,function,std::vector<CutscenePlayer::BindRecord>::size,VC8 call at 0x007DFA6A in ID 21024. The BindRecord caller uses 76-byte elements. Other 76-byte element types fold here.,0x007cd730,0x0068f6d0,0x007cd730
 20661,function,WStringArray::WStringArray,,0x007cd750,0x006b4bb0,0x007cd750
 20662,function,EC::Cutscene::Actor::ClipRecord::ClipRecord,,0x007cd7f0,0x006b4c50,0x007cd7f0
 20663,function,GetDoubleAtOffset,,0x007cd860,0x004b2a50,0x007cd860
 20664,function,std::_Allocate<CutscenePlayer::BindRecord>,VC8 call at 0x007DFA76 in ID 21024. The BindRecord caller uses 76-byte elements. Other 76-byte element types fold here.,0x007cd870,0x006ac170,0x007cd870
-20665,function,std::allocator<Elem24>::allocate,,0x007cd8d0,0x0048d890,0x007cd8d0
+20665,function,std::_Allocate<EC::Cutscene::Actor::ActionFrameBufferEffect::ParameterValue>,VC8 call at 0x007D5A2F in ID 20860.,0x007cd8d0,0x0048d890,0x007cd8d0
 20666,function,"std::find<EC::Cutscene::Actor::ClipRecord*,EC::Cutscene::Actor::ClipRecord>",,0x007cd930,0x006b4d00,0x007cd930
 20667,function,"std::_Copy_opt<EC::Cutscene::Actor::ClipRecord*,EC::Cutscene::Actor::ClipRecord*,std::forward_iterator_tag>",VC8 call at 0x007CEFEE in ID 20712. This is the worker with the forward iterator tag.,0x007cd9a0,0x006b4d70,0x007cd9a0
 20668,function,"std::_Copy_opt<EC::Cutscene::Actor::BlendGadRecord*,EC::Cutscene::Actor::BlendGadRecord*,std::forward_iterator_tag>",VC8 call at 0x007D001E in ID 20743. This is the worker with the forward iterator tag.,0x007cd9f0,0x006b4dc0,0x007cd9f0
 20669,function,"std::_Copy_backward_opt<EC::Cutscene::Actor::ClipRecord*,EC::Cutscene::Actor::ClipRecord*,std::forward_iterator_tag>",VC8 call at 0x007CF15E in ID 20716. This is the worker with the forward iterator tag.,0x007cda70,0x006b4e90,0x007cda70
 20670,function,"std::_Copy_backward_opt<EC::Cutscene::Actor::BlendGadRecord*,EC::Cutscene::Actor::BlendGadRecord*,std::forward_iterator_tag>",VC8 call at 0x007CF1BE in ID 20717. This is the worker with the forward iterator tag.,0x007cdac0,0x006b4ee0,0x007cdac0
-20671,function,"std::_Push_heap<float*,int,float>",,0x007cdb40,0x006b4f60,0x007cdb40
-20672,function,std::_Rotate<float*>,,0x007cdba0,0x006b4fc0,0x007cdba0
+20671,function,"std::_Push_heap<float*,int,float,std::less<float> >",VC8 call at 0x007CF2BF in ID 20719.,0x007cdb40,0x006b4f60,0x007cdb40
+20672,function,"std::_Rotate<float*,int,float>",VC8 call at 0x007D1885 in ID 20784.,0x007cdba0,0x006b4fc0,0x007cdba0
 20673,function,CutscenePlayer::SetStage,,0x007cdc40,0x006b5060,0x007cdc40
 20674,function,CutscenePlayer::GetCameraView,,0x007cdc90,0x006b50b0,0x007cdc90
 20675,function,EC::Cutscene::Actor::GetMappedCreature,,0x007cdd10,0x006b5130,0x007cdd10
@@ -20698,22 +20698,22 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 20697,function,EC::Cutscene::Actor::ActionAnimateFace::Stop,,0x007ce960,0x006b5d80,0x007ce960
 20698,function,EC::Cutscene::Actor::ActionAnimateFace::SetPaused,,0x007ce990,0x006b5db0,0x007ce990
 20699,function,EC::Cutscene::Actor::ActionAnimateFace::Update,,0x007ce9a0,0x006b5dc0,0x007ce9a0
-20700,function,std::_Vector_const_iterator<Elem>::operator*,,0x007ceae0,0x007dfa30,0x007ceae0
-20701,function,"std::_Tree<std::_Tmap_traits<std::wstring,EC::Cutscene::Actor::ActionFrameBufferEffect::ParameterValue>>::const_iterator::_Inc",,0x007ceb10,0x006b5f00,0x007ceb10
-20702,function,"std::_Tree<std::_Tmap_traits<std::wstring,EC::Cutscene::Actor::FollowerAniHackEntry>>::_Lrotate",,0x007ceb80,0x006b5f70,0x007ceb80
-20703,function,"std::_Tree<std::_Tmap_traits<std::wstring,EC::Cutscene::Actor::ActionFrameBufferEffect::ParameterValue>>::_Lrotate",,0x007cebd0,0x006b5fc0,0x007cebd0
-20704,function,"std::_Tree<std::_Tmap_traits<std::wstring,EC::Cutscene::Actor::ActionFrameBufferEffect::ParameterValue>>::_Node::_Node",,0x007cec20,0x006b6010,0x007cec20
+20700,function,std::_Vector_const_iterator<GraphicsStructures::ObjectNodeCrust*>::operator*,VC8 call at 0x007D3D6A in ID 20824.,0x007ceae0,0x007dfa30,0x007ceae0
+20701,function,"std::_Tree<std::_Tmap_traits<ECBase::ECString,EC::Cutscene::Actor::ActionFrameBufferEffect::ParameterValue> >::const_iterator::_Inc","VC8 calls at 0x007D4939, 0x007D5379, 0x007D6D70, 0x007DBFB5 in IDs 20840, 20853, 20878, 20962.",0x007ceb10,0x006b5f00,0x007ceb10
+20702,function,"std::_Tree<std::_Tmap_traits<ECBase::ECString,EC::Cutscene::Actor::FollowerAniHackEntry> >::_Lrotate","VC8 calls at 0x007D9DF1, 0x007D9E40, 0x007D9E9E, 0x007DE6D5 in IDs 20933, 21001.",0x007ceb80,0x006b5f70,0x007ceb80
+20703,function,"std::_Tree<std::_Tmap_traits<ECBase::ECString,EC::Cutscene::Actor::ActionFrameBufferEffect::ParameterValue> >::_Lrotate","VC8 calls at 0x007D4A62, 0x007D4AAB, 0x007D4B06, 0x007D54D5 in IDs 20840, 20854.",0x007cebd0,0x006b5fc0,0x007cebd0
+20704,function,"std::_Tree_nod<std::_Tmap_traits<ECBase::ECString,EC::Cutscene::Actor::ActionFrameBufferEffect::ParameterValue> >::_Node::_Node",VC8 call at 0x007CFFB2 in ID 20741.,0x007cec20,0x006b6010,0x007cec20
 20705,function,Gff4::StructReader::ReadDouble,,0x007cec90,0x004b2b20,0x007cec90
 20706,function,WStringArray::Clear,,0x007cece0,0x006b6080,0x007cece0
 20707,function,WStringArray::Resize,,0x007ced20,0x006b60c0,0x007ced20
 20708,function,ECBase::ECDynArray<EC::Cutscene::Actor::Action*>::At,,0x007cee30,0x006b61d0,0x007cee30
 20709,function,FixedArray<double>::Resize,,0x007cee60,0x006b6200,0x007cee60
-20710,function,std::_Vector_const_iterator<?>::operator!=,,0x007cef80,0x007609f0,0x007cef80
+20710,function,std::list<EC::Cutscene::Actor*>::_Const_iterator<1>::operator!=,"VC8 calls at 0x007D6011, 0x007D6052 in ID 20867.",0x007cef80,0x007609f0,0x007cef80
 20711,function,WStringArray::~WStringArray,"Jumps to WStringArray::Clear (0x007CECE0, destroys 0x1C-byte ECString elements). Called on ActionPlayAnimation+0x78 at 0x007D9617 and VisualEffectEntry+0xB4 at 0x007EAED1 during destruction, also reached from unwind code at 0x00ABA5BF. Inferred from GOG and VC8.",0x007cefb0,0x006b6320,0x007cefb0
 20712,function,"std::_Copy_opt<EC::Cutscene::Actor::ClipRecord*,EC::Cutscene::Actor::ClipRecord*>",VC8 call at 0x007D4BBF in ID 20841.,0x007cefc0,0x006b6330,0x007cefc0
 20713,function,"std::_Fill<EC::Cutscene::Actor::ClipRecord*,EC::Cutscene::Actor::ClipRecord>",,0x007cf020,0x006b6390,0x007cf020
 20714,function,"std::_Fill<EC::Cutscene::Actor::BlendGadRecord*,EC::Cutscene::Actor::BlendGadRecord>",,0x007cf070,0x006b63e0,0x007cf070
-20715,function,std::_Copy_backward<Elem24*>,,0x007cf0d0,0x0048d970,0x007cf0d0
+20715,function,"std::_Copy_backward_opt<EC::Cutscene::Actor::ActionFrameBufferEffect::ParameterValue*,EC::Cutscene::Actor::ActionFrameBufferEffect::ParameterValue*>",VC8 call at 0x007D12E2 in ID 20776.,0x007cf0d0,0x0048d970,0x007cf0d0
 20716,function,"std::_Copy_backward_opt<EC::Cutscene::Actor::ClipRecord*,EC::Cutscene::Actor::ClipRecord*>",VC8 call at 0x007D1312 in ID 20777.,0x007cf130,0x006b64a0,0x007cf130
 20717,function,"std::_Copy_backward_opt<EC::Cutscene::Actor::BlendGadRecord*,EC::Cutscene::Actor::BlendGadRecord*>",VC8 call at 0x007D1342 in ID 20778.,0x007cf190,0x006b6500,0x007cf190
 20718,function,"std::_Med3<float*,std::less<float>>",,0x007cf1f0,0x006b6560,0x007cf1f0
@@ -20736,18 +20736,18 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 20735,function,EC::Cutscene::Actor::ActionOrientationFollowsCurve::Update,,0x007cfd60,0x006b7120,0x007cfd60
 20736,function,EC::Cutscene::Actor::ActionDrawWeapon::AttachSlot,,0x007cfdb0,0x006b7170,0x007cfdb0
 20737,function,Clip::EventKey::GetString,,0x007cfe70,0x004b5d90,0x007cfe70
-20738,function,std::list<Elem36>::_Buynode,,0x007cfeb0,0x006b7230,0x007cfeb0
-20739,function,"std::_Tree<std::_Tmap_traits<std::wstring,EC::Cutscene::Actor::FollowerAniHackEntry>>::_Buynode",,0x007cfed0,0x006b7250,0x007cfed0
-20740,function,"std::_Tree<std::_Tmap_traits<std::wstring,EC::Cutscene::Actor::ActionFrameBufferEffect::ParameterValue>>::_Buynode",,0x007cff10,0x006b7290,0x007cff10
-20741,function,"std::_Tree<std::_Tmap_traits<std::wstring,EC::Cutscene::Actor::ActionFrameBufferEffect::ParameterValue>>::_Buynode",,0x007cff50,0x006b72d0,0x007cff50
+20738,function,"std::list<std::pair<ECBase::ECString const,Multithreading::SynchSafePointer<Animation::AnimationTree> > >::_Buynode",VC8 call at 0x007DE490 in ID 20999.,0x007cfeb0,0x006b7230,0x007cfeb0
+20739,function,"std::_Tree<std::_Tmap_traits<ECBase::ECString,EC::Cutscene::Actor::FollowerAniHackEntry> >::_Buynode",VC8 call at 0x007E0DFF in ID 21035.,0x007cfed0,0x006b7250,0x007cfed0
+20740,function,"std::_Tree<std::_Tmap_traits<ECBase::ECString,EC::Cutscene::Actor::ActionFrameBufferEffect::ParameterValue> >::_Buynode",VC8 call at 0x007D9A0E in ID 20929.,0x007cff10,0x006b7290,0x007cff10
+20741,function,"std::_Tree<std::_Tmap_traits<ECBase::ECString,EC::Cutscene::Actor::ActionFrameBufferEffect::ParameterValue> >::_Buynode",VC8 call at 0x007D543F in ID 20854.,0x007cff50,0x006b72d0,0x007cff50
 20742,function,Catch_All@007cffcd,,0x007cffcd,0x006b734d,0x007cffcd
 20743,function,"stdext::unchecked_copy<EC::Cutscene::Actor::BlendGadRecord*,EC::Cutscene::Actor::BlendGadRecord*>","VC8 calls at 0x007D4C1A, 0x007D7A13 in IDs 20842, 20898. The relocation in the BlendGadRecord erase operation selects stdext::unchecked_copy.",0x007cfff0,0x006b73b0,0x007cfff0
-20744,function,std::_Uninit_fill_n<Elem24*>,,0x007d0050,0x0048da70,0x007d0050
+20744,function,"std::_Uninit_fill_n<EC::Cutscene::Actor::ActionFrameBufferEffect::ParameterValue*,unsigned int,EC::Cutscene::Actor::ActionFrameBufferEffect::ParameterValue>","VC8 calls at 0x007D6F11, 0x00847C62 in IDs 20881, 22964.",0x007d0050,0x0048da70,0x007d0050
 20745,function,std::_Uninit_copy<EC::Cutscene::Actor::ClipRecord*>,,0x007d00a0,0x006b7410,0x007d00a0
 20746,function,Catch_All@007d0109,,0x007d0109,0x006b7479,0x007d0109
 20747,function,"std::_Uninit_copy<EC::Cutscene::Actor::BlendGadRecord*,EC::Cutscene::Actor::BlendGadRecord*,std::allocator<EC::Cutscene::Actor::BlendGadRecord> >","VC8 calls at 0x007D420E, 0x007D5D24, 0x007D5D4F in IDs 20832, 20863.",0x007d0140,0x006b74b0,0x007d0140
 20748,function,"std::_Median<float*,std::less<float>>",,0x007d01c0,0x006b7530,0x007d01c0
-20749,function,"std::_Make_heap<float*,std::less<float>>",,0x007d0270,0x006b75e0,0x007d0270
+20749,function,"std::_Make_heap<float*,int,float,std::less<float> >",VC8 call at 0x007D517F in ID 20848.,0x007d0270,0x006b75e0,0x007d0270
 20750,function,EC::Cutscene::Curve::GetVertexTime,,0x007d02c0,0x006b7630,0x007d02c0
 20751,function,EC::Cutscene::Curve::GetVertexValue,,0x007d0310,0x006b7680,0x007d0310
 20752,function,CutscenePlayer::FindActorJumpedToPlaceAt,,0x007d0360,0x006b76d0,0x007d0360
@@ -20774,7 +20774,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 20773,function,EC::Cutscene::Actor::ActionDrawWeapon::Update,,0x007d1210,0x006b8580,0x007d1210
 20774,function,EC::Cutscene::Actor::ActionDrawWeapon::Reset,,0x007d1260,0x006b85d0,0x007d1260
 20775,function,EC::Cutscene::Actor::ActionAutoAdjustHeight::Update,,0x007d1280,0x006b85f0,0x007d1280
-20776,function,"stdext::_Unchecked_move_backward<Elem24*,Elem24*>","Its bytes are stdext::_Unchecked_move_backward's (and std::_Move_backward's, the same code) as VC8 compiles them for an element with an out-of-line copy; std::copy_backward's are other code of the same length. Compiled and compared 2026-11-20 (decomp-agent asked: every model's copy_backward was 2 bytes off). Was named std::copy_backward<Elem24*,Elem24*>.",0x007d12c0,0x0048db30,0x007d12c0
+20776,function,"stdext::_Unchecked_move_backward<EC::Cutscene::Actor::ActionFrameBufferEffect::ParameterValue*,EC::Cutscene::Actor::ActionFrameBufferEffect::ParameterValue*>","VC8 call at 0x007D5B92 in ID 20860. Its bytes are stdext::_Unchecked_move_backward's (and std::_Move_backward's, the same code) as VC8 compiles them for an element with an out-of-line copy; std::copy_backward's are other code of the same length. Compiled and compared 2026-11-20. Was named std::copy_backward<Elem24*,Elem24*>.",0x007d12c0,0x0048db30,0x007d12c0
 20777,function,"stdext::_Unchecked_move_backward<EC::Cutscene::Actor::ClipRecord*,EC::Cutscene::Actor::ClipRecord*>","Its bytes are stdext::_Unchecked_move_backward's (and std::_Move_backward's, the same code) as VC8 compiles them for an element with an out-of-line copy; std::copy_backward's are other code of the same length. Compiled and compared 2026-11-20 (decomp-agent asked: every model's copy_backward was 2 bytes off). Was named std::copy_backward<EC.Cutscene.Actor.ClipRecord*,EC.Cutscene.Actor.ClipRecord*>.",0x007d12f0,0x006b8630,0x007d12f0
 20778,function,"stdext::_Unchecked_move_backward<EC::Cutscene::Actor::BlendGadRecord*,EC::Cutscene::Actor::BlendGadRecord*>","Its bytes are stdext::_Unchecked_move_backward's (and std::_Move_backward's, the same code) as VC8 compiles them for an element with an out-of-line copy; std::copy_backward's are other code of the same length. Compiled and compared 2026-11-20 (decomp-agent asked: every model's copy_backward was 2 bytes off). Was named std::copy_backward<EC::Cutscene::Actor::BlendGadRecord*,EC::Cutscene::Actor::BlendGadRecord*>.",0x007d1320,0x006b8660,0x007d1320
 20779,function,"std::_Destroy_range<EC::Cutscene::Actor::ClipRecord,std::allocator<EC::Cutscene::Actor::ClipRecord> >","VC8 calls at 0x007D40B0, 0x007D4BD1, 0x007D4DD9, 0x007D55C6, 0x007D5792, 0x007D78BF in IDs 20826, 20841, 20843, 20855, 20857, 20896.",0x007d1350,0x006b8690,0x007d1350
@@ -20810,14 +20810,14 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 20809,function,EC::Cutscene::Actor::ActionLightColor::Update,,0x007d3580,0x006ba8c0,0x007d3580
 20810,function,EC::Cutscene::Actor::ActionLinkToActor::Reset,,0x007d35f0,0x006ba930,0x007d35f0
 20811,function,EC::Cutscene::Actor::GetStagePlacePosition,,0x007d3600,0x006ba940,0x007d3600
-20812,function,std::vector<?>::begin,,0x007d3640,0x007f5c00,0x007d3640
-20813,function,"std::map<std::wstring,EC::Cutscene::Actor::FollowerAniHackEntry>::_Lbound",,0x007d3670,0x006ba980,0x007d3670
-20814,function,"std::map<std::wstring,EC::Cutscene::Actor::ActionFrameBufferEffect::ParameterValue>::_Lbound",,0x007d3730,0x006baa40,0x007d3730
-20815,function,"std::map<std::wstring,EC::Cutscene::Actor::ActionFrameBufferEffect::ParameterValue>::_Erase",,0x007d37f0,0x006bab00,0x007d37f0
+20812,function,std::vector<GraphicsStructures::ObjectNodeCrust*>::begin,VC8 call at 0x007D3D63 in ID 20824.,0x007d3640,0x007f5c00,0x007d3640
+20813,function,"std::_Tree<std::_Tmap_traits<ECBase::ECString,EC::Cutscene::Actor::FollowerAniHackEntry> >::_Lbound","VC8 calls at 0x007D483D, 0x007E08C6 in IDs 20839, 21030.",0x007d3670,0x006ba980,0x007d3670
+20814,function,"std::_Tree<std::_Tmap_traits<ECBase::ECString,EC::Cutscene::Actor::ActionFrameBufferEffect::ParameterValue> >::_Lbound",VC8 call at 0x007D757E in ID 20891.,0x007d3730,0x006baa40,0x007d3730
+20815,function,"std::_Tree<std::_Tmap_traits<ECBase::ECString,EC::Cutscene::Actor::ActionFrameBufferEffect::ParameterValue> >::_Erase","VC8 calls at 0x007D3807, 0x007D532A in IDs 20815, 20853.",0x007d37f0,0x006bab00,0x007d37f0
 20816,function,ECBase::ECDynArray<float>::VectorContains,Actor::CollectStepTimes calls the float array membership test four times. ECBase::ECDynArray<float> is the receiver and the time argument is a const reference.,0x007d3830,0x006bab40,0x007d3830
 20817,function,ECBase::ECDynArray<float>::Back,,0x007d38b0,0x006babc0,0x007d38b0
 20818,function,ECBase::ECDynArray<EC::Cutscene::Actor::ClipRecord>::IndexOf,"GOG 0x007DB6E5 passes Actor::clipRecords (+0x528) in ECX and one ClipRecord by reference. Calls std::find at 0x007D393D, returns -1 or the index (stride 68), ret 4. VC8 ECDynArray::IndexOf matches all 151 bytes and ActionPlayAnimation::Update matches all 1280.",0x007d3910,0x006bac60,0x007d3910
-20819,function,std::_Sort_heap<float *>,,0x007d39b0,0x006bad00,0x007d39b0
+20819,function,"std::_Sort_heap<float*,std::less<float> >",VC8 call at 0x007D518E in ID 20848.,0x007d39b0,0x006bad00,0x007d39b0
 20820,function,CutscenePlayer::UpdateLodPositions,,0x007d3a10,0x006bad60,0x007d3a10
 20821,function,EC::Cutscene::Actor::GetExtendedGadOrientation,,0x007d3a90,0x006bade0,0x007d3a90
 20822,function,EC::Cutscene::Actor::ResetClipGads,,0x007d3bc0,0x006baf10,0x007d3bc0
@@ -20826,9 +20826,9 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 20825,function,"std::pair<std::wstring,RefHandle>::~pair",,0x007d4040,0x004b33b0,0x007d4040
 20826,function,std::vector<EC::Cutscene::Actor::ClipRecord>::_Destroy,,0x007d40a0,0x006bb3f0,0x007d40a0
 20827,function,std::vector<EC::Cutscene::Actor::BlendGadRecord>::_Ufill,,0x007d40c0,0x006bb410,0x007d40c0
-20828,function,std::vector<Elem24>::erase,,0x007d4100,0x0048dbc0,0x007d4100
+20828,function,std::vector<EC::Cutscene::Actor::ActionFrameBufferEffect::ParameterValue>::erase,VC8 call at 0x007D6938 in ID 20873.,0x007d4100,0x0048dbc0,0x007d4100
 20829,function,std::vector<EC::Cutscene::Actor::ClipRecord>::_Ufill,,0x007d4150,0x006bb450,0x007d4150
-20830,function,std::vector<Elem24>::_Ucopy,,0x007d4190,0x006bb490,0x007d4190
+20830,function,std::vector<EC::Cutscene::Actor::ActionFrameBufferEffect::ParameterValue>::_Umove<EC::Cutscene::Actor::ActionFrameBufferEffect::ParameterValue*>,"VC8 calls at 0x007D5B1E, 0x007D5B81 in ID 20860.",0x007d4190,0x006bb490,0x007d4190
 20831,function,std::vector<EC::Cutscene::Actor::ClipRecord>::_Umove<EC::Cutscene::Actor::ClipRecord*>,"VC8 calls at 0x007D4E6C, 0x007D4EFE in ID 20843.",0x007d41c0,0x006bb4c0,0x007d41c0
 20832,function,std::vector<EC::Cutscene::Actor::BlendGadRecord>::_Umove<EC::Cutscene::Actor::BlendGadRecord*>,"VC8 calls at 0x007D5E0E, 0x007D5E86 in ID 20863.",0x007d41f0,0x006bb4f0,0x007d41f0
 20833,function,EC::Cutscene::Actor::SetVisible,,0x007d4220,0x006bb520,0x007d4220
@@ -20837,62 +20837,62 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 20836,function,EC::Cutscene::Actor::ActionChangeVisibility::Reset,,0x007d44d0,0x006bb7d0,0x007d44d0
 20837,function,EC::Cutscene::Actor::ActionFrameBufferEffect::Update,,0x007d4500,0x006bb800,0x007d4500
 20838,function,EC::Cutscene::Actor::ActionFrameBufferEffect::Reset,,0x007d4800,0x006bbb00,0x007d4800
-20839,function,"std::_Tree<std::_Tmap_traits<std::wstring,EC::Cutscene::Actor::FollowerAniHackEntry>>::find",,0x007d4830,0x006bbb30,0x007d4830
-20840,function,"std::map<std::wstring,?>::erase",,0x007d48b0,0x006bbbb0,0x007d48b0
+20839,function,"std::_Tree<std::_Tmap_traits<ECBase::ECString,EC::Cutscene::Actor::FollowerAniHackEntry> >::find",VC8 call at 0x007D524A in ID 20851.,0x007d4830,0x006bbb30,0x007d4830
+20840,function,"std::_Tree<std::_Tmap_traits<ECBase::ECString,EC::Cutscene::Actor::ActionFrameBufferEffect::ParameterValue> >::erase",VC8 call at 0x007D5387 in ID 20853.,0x007d48b0,0x006bbbb0,0x007d48b0
 20841,function,std::vector<EC::Cutscene::Actor::ClipRecord>::erase,"VC8 calls at 0x007D5698, 0x007D58E0, 0x007D7878 in IDs 20856, 20859, 20896.",0x007d4b80,0x006bbec0,0x007d4b80
 20842,function,std::vector<EC::Cutscene::Actor::BlendGadRecord>::erase,VC8 call at 0x007D6ADC in ID 20875.,0x007d4bf0,0x006bbf30,0x007d4bf0
 20843,function,std::vector<EC::Cutscene::Actor::ClipRecord>::_Insert_n,"VC8 calls at 0x007D506E, 0x007D587A in IDs 20847, 20859.",0x007d4c40,0x006bbf80,0x007d4c40
 20844,function,,,0x007d4e0f,0x006bc14f,0x007d4e0f
 20845,function,,,0x007d4ebe,0x006bc1fe,0x007d4ebe
-20846,function,std::list<?>::_Incsize,,0x007d4f60,0x006bc2a0,0x007d4f60
+20846,function,std::list<EC::Cutscene::Actor*>::_Incsize,VC8 call at 0x007D5FE6 in ID 20867.,0x007d4f60,0x006bc2a0,0x007d4f60
 20847,function,std::vector<EC::Cutscene::Actor::ClipRecord>::insert,VC8 call at 0x007D5F52 in ID 20866.,0x007d5000,0x006bc340,0x007d5000
-20848,function,"std::_Sort<float *,int>",,0x007d50b0,0x006bc3f0,0x007d50b0
-20849,function,,,0x007d51a0,0x006bc4e0,0x007d51a0
+20848,function,"std::_Sort<float*,int,std::less<float> >","VC8 calls at 0x007D511E, 0x007D512F, 0x007DA18B, 0x007DCD10 in IDs 20848, 20939, 20976.",0x007d50b0,0x006bc3f0,0x007d50b0
+20849,function,EC::Cutscene::Actor::FollowerAniHackEntry::~FollowerAniHackEntry,"VC8 calls at 0x007D52B3, 0x007D9ECE, 0x007E095A, 0x007E0E72, 0x007E0EC5 in IDs 20852, 20933, 21030, 21035, 21036.",0x007d51a0,0x006bc4e0,0x007d51a0
 20850,function,,,0x007d5210,0x006bc550,0x007d5210
 20851,function,WStringMap<EC::Cutscene::Actor::FollowerAniHackEntry>::Find,,0x007d5220,0x006bc560,0x007d5220
-20852,function,,,0x007d5280,0x006bc5c0,0x007d5280
-20853,function,"std::map<std::wstring,EC::Cutscene::Actor::ActionFrameBufferEffect::ParameterValue>::erase",,0x007d52e0,0x006bc620,0x007d52e0
-20854,function,"std::map<?,?>::_Insert",,0x007d53b0,0x006bc6f0,0x007d53b0
+20852,function,"std::pair<ECBase::ECString const,EC::Cutscene::Actor::FollowerAniHackEntry>::~pair",VC8 call at 0x007E0946 in ID 21030.,0x007d5280,0x006bc5c0,0x007d5280
+20853,function,"std::_Tree<std::_Tmap_traits<ECBase::ECString,EC::Cutscene::Actor::ActionFrameBufferEffect::ParameterValue> >::erase",VC8 call at 0x007D9AD2 in ID 20930.,0x007d52e0,0x006bc620,0x007d52e0
+20854,function,"std::_Tree<std::_Tmap_traits<ECBase::ECString,EC::Cutscene::Actor::ActionFrameBufferEffect::ParameterValue> >::_Insert","VC8 calls at 0x007D6733, 0x007D6796, 0x007D6C1F, 0x007D6C71, 0x007D6CC5, 0x007D6D23, 0x007D6D38, 0x007D6DAF, 0x007D6DC4 in IDs 20871, 20878.",0x007d53b0,0x006bc6f0,0x007d53b0
 20855,function,std::vector<EC::Cutscene::Actor::ClipRecord>::~vector,,0x007d55b0,0x006bbe80,0x007d55b0
 20856,function,ECBase::ECDynArray<EC::Cutscene::Actor::ClipRecord>::RemoveAt,"Bounds-checks the index against the vector of 0x44-byte records (size by the imul 0x78787879 divide), then erases that one element (0x007D4B80); Actor::RemoveAnimationsNotCovering calls it at 0x007D6126 on Actor+0x528 (clipRecords). Name INFERRED.",0x007d55f0,0x006bc8f0,0x007d55f0
 20857,function,std::vector<EC::Cutscene::Actor::ClipRecord>::reserve,VC8 call at 0x007D6809 in ID 20872.,0x007d56b0,0x006bc9b0,0x007d56b0
 20858,function,,,0x007d57da,0x006bcada,0x007d57da
 20859,function,std::vector<EC::Cutscene::Actor::ClipRecord>::resize,"VC8 calls at 0x007D6E91, 0x007D7917 in IDs 20880, 20896.",0x007d57f0,0x006bcaf0,0x007d57f0
-20860,function,,,0x007d5910,0x006bcc10,0x007d5910
+20860,function,std::vector<EC::Cutscene::Actor::ActionFrameBufferEffect::ParameterValue>::_Insert_n,"VC8 calls at 0x007D68C3, 0x007D69CE in IDs 20873, 20874.",0x007d5910,0x006bcc10,0x007d5910
 20861,function,,,0x007d5ad4,0x006bcdd4,0x007d5ad4
 20862,function,,,0x007d5ae0,0x006bcde0,0x007d5ae0
 20863,function,std::vector<EC::Cutscene::Actor::BlendGadRecord>::_Insert_n,"VC8 calls at 0x007D6A75, 0x007D6B5E in IDs 20875, 20876. The call to size at 0x007D5CF2 reaches ID 3231, folded with ECDynArray<OnlineRec24>::GetCount.",0x007d5bd0,0x006bced0,0x007d5bd0
 20864,function,,,0x007d5dc9,0x006bd0c9,0x007d5dc9
 20865,function,,,0x007d5dd5,0x006bd0d5,0x007d5dd5
 20866,function,std::vector<EC::Cutscene::Actor::ClipRecord>::push_back,,0x007d5ec0,0x006bd1c0,0x007d5ec0
-20867,function,std::list<?>::_Insert,,0x007d5f60,0x006bd260,0x007d5f60
+20867,function,std::list<EC::Cutscene::Actor*>::_Insert<std::list<EC::Cutscene::Actor*>::_Const_iterator<1> >,"VC8 calls at 0x007D6BF5, 0x007D704C in IDs 20877, 20883. EA separates this copy at 0x006BD260 for the actor list.",0x007d5f60,0x006bd260,0x007d5f60
 20868,function,,,0x007d600a,0x006bd30a,0x007d600a
 20869,function,EC::Cutscene::Actor::RemoveAnimationsNotCovering,,0x007d6080,0x006bd380,0x007d6080
 20870,function,EC::Cutscene::Actor::UpdatePose,"Plays the actor's pose, previous-pose and transition clips (poses 450/454/458, clip names 478/494/4B0, delay 4D8, transition length 4D0); runs only for an actor with a pose (+0x450). The follower rule is one branch near its end (+0x4E0 gates SetRootWeightById at 0x007D652C). Called by UpdateBetweenCategories at 0x007D863B with ECX the actor.",0x007d6140,0x006bd440,0x007d6140
-20871,function,"std::map<std::wstring,?>::insert",,0x007d6630,0x006bd930,0x007d6630
+20871,function,"std::_Tree<std::_Tmap_traits<ECBase::ECString,EC::Cutscene::Actor::ActionFrameBufferEffect::ParameterValue> >::insert",VC8 call at 0x007D6DDD in ID 20878.,0x007d6630,0x006bd930,0x007d6630
 20872,function,ECBase::ECDynArray<EC::Cutscene::Actor::ClipRecord>::ReserveIfAboveSize,,0x007d67e0,0x006bdae0,0x007d67e0
 20873,function,std::vector<EC::Cutscene::Actor::ActionFrameBufferEffect::ParameterValue>::resize,"resize(n, value) of 0x18-byte ParameterValues",0x007d6820,0x006bdb20,0x007d6820
 20874,function,std::vector<EC::Cutscene::Actor::ActionFrameBufferEffect::ParameterValue>::insert,"insert(where, value) of one ParameterValue through _Insert_n",0x007d6960,0x006bdc60,0x007d6960
 20875,function,std::vector<EC::Cutscene::Actor::BlendGadRecord>::resize,"resize(n, value) of 0x24-byte BlendGadRecords",0x007d6a10,0x006bdd10,0x007d6a10
 20876,function,std::vector<EC::Cutscene::Actor::BlendGadRecord>::insert,"insert(where, value) of one BlendGadRecord through _Insert_n",0x007d6af0,0x006bddf0,0x007d6af0
-20877,function,std::list<Elem>::assign,"empties the list, then inserts a range into it",0x007d6ba0,0x006bdea0,0x007d6ba0
-20878,function,"std::map<std::wstring,?>::insert",,0x007d6c00,0x006bdf00,0x007d6c00
-20879,function,"std::_Tree<std::pair<unsigned int const,CutscenePlayer::ActorDependencyList>>::_Erase",,0x007d6e00,0x006be100,0x007d6e00
+20877,function,std::list<EC::Cutscene::Actor*>::_Assign<std::list<EC::Cutscene::Actor*>::_Const_iterator<1> >,VC8 call at 0x007DA00C in ID 20935. The actor queue assignment (ID 20935) clears the list and inserts the new range through this member. EA separates ID 103304.,0x007d6ba0,0x006bdea0,0x007d6ba0
+20878,function,"std::_Tree<std::_Tmap_traits<ECBase::ECString,EC::Cutscene::Actor::ActionFrameBufferEffect::ParameterValue> >::insert",VC8 call at 0x007D75ED in ID 20891.,0x007d6c00,0x006bdf00,0x007d6c00
+20879,function,"std::_Tree<std::_Tmap_traits<EC::Cutscene::Actor*,Core::ListQueue<EC::Cutscene::Actor*> > >::_Erase","VC8 calls at 0x007D6E17, 0x007D9BBA in IDs 20879, 20932.",0x007d6e00,0x006be100,0x007d6e00
 20880,function,ECBase::ECDynArray<EC::Cutscene::Actor::ClipRecord>::ECDynArray(unsigned int),,0x007d6e40,0x006be140,0x007d6e40
 20881,function,std::vector<EC::Cutscene::Actor::ActionFrameBufferEffect::ParameterValue>::push_back,,0x007d6eb0,0x006be1f0,0x007d6eb0
 20882,function,std::vector<EC::Cutscene::Actor::BlendGadRecord>::push_back,,0x007d6f50,0x006be290,0x007d6f50
-20883,function,std::list<Elem>::list,,0x007d6ff0,0x006be330,0x007d6ff0
+20883,function,std::list<EC::Cutscene::Actor*>::list,VC8 call at 0x007D7B89 in ID 103352. ID 103352 calls this list copy at EA 0x006BE330.,0x007d6ff0,0x006be330,0x007d6ff0
 20884,function,Catch_All@007d7067,,0x007d7067,0x006be3a7,0x007d7067
 20885,function,CutscenePlayer::BindRecord::BindRecord,,0x007d7080,0x006be3c0,0x007d7080
 20886,function,CutscenePlayer::BindRecord::operator=,,0x007d7100,0x006be440,0x007d7100
 20887,function,EC::Cutscene::Actor::CollectDependencies,,0x007d7180,0x006be4c0,0x007d7180
 20888,function,EC::Cutscene::Actor::ActionLinkToActor::CollectDependencies,,0x007d7210,0x006be550,0x007d7210
 20889,function,"std::_Tree<std::_Tmap_traits<std::wstring,EC::Cutscene::Actor::ActionFrameBufferEffect::ParameterValue>>::~_Tree",,0x007d7240,0x006be580,0x007d7240
-20890,function,"std::map<unsigned int,CutscenePlayer::ActorDependencyList>::erase",,0x007d7280,0x006be5c0,0x007d7280
-20891,function,"std::map<std::wstring,EC::Cutscene::Actor::ActionFrameBufferEffect::ParameterValue>::operator[]",,0x007d7550,0x006be890,0x007d7550
+20890,function,"std::_Tree<std::_Tmap_traits<EC::Cutscene::Actor*,Core::ListQueue<EC::Cutscene::Actor*> > >::erase","VC8 calls at 0x007D9C17, 0x007E2F44 in IDs 20932, 21045.",0x007d7280,0x006be5c0,0x007d7280
+20891,function,"std::map<ECBase::ECString,EC::Cutscene::Actor::ActionFrameBufferEffect::ParameterValue>::operator[]",VC8 call at 0x007DBE63 in ID 20962.,0x007d7550,0x006be890,0x007d7550
 20892,function,EC::Cutscene::Actor::FollowerAniHackEntry::FollowerAniHackEntry,,0x007d7640,0x006be980,0x007d7640
-20893,function,std::list<Elem>::clear,,0x007d76b0,0x006be9f0,0x007d76b0
-20894,function,"std::pair<std::wstring,EC::Cutscene::Actor::FollowerAniHackEntry>::pair",,0x007d7740,0x006bea80,0x007d7740
+20893,function,"std::list<std::pair<ECBase::ECString const,Multithreading::SynchSafePointer<Animation::AnimationTree> > >::clear","VC8 calls at 0x007DECD4, 0x007DF59D in IDs 21010, 21019.",0x007d76b0,0x006be9f0,0x007d76b0
+20894,function,"std::pair<ECBase::ECString const,EC::Cutscene::Actor::FollowerAniHackEntry>::pair",VC8 call at 0x007DD424 in ID 20989.,0x007d7740,0x006bea80,0x007d7740
 20895,function,ECBase::ECDynArray<EC::Cutscene::Actor::ActionFrameBufferEffect::ParameterValue>::ECDynArray(unsigned int),,0x007d77a0,0x006bebf0,0x007d77a0
 20896,function,ECBase::ECDynArray<EC::Cutscene::Actor::ClipRecord>::Clear,"ECDynArray'""'""'s Clear(bool): a byte argument (0x007D7848) chooses between freeing the storage and clearing the elements; ret 4; ECDynArray<unsigned int>::Clear'""'""'s sequence (0x00634F20). Actor::Reset calls it. It was named std::vector<ClipRecord>::_Tidy (decomp-agent, read 2026-11-24)",0x007d7820,0x006bec70,0x007d7820
 20897,function,ECBase::ECDynArray<EC::Cutscene::Actor::BlendGadRecord>::ECDynArray(unsigned int),,0x007d7940,0x006bed90,0x007d7940
@@ -20929,10 +20929,10 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 20928,function,EC::Cutscene::Actor::ActionAnimateFace::~ActionAnimateFace,,0x007d98d0,0x006c0d20,0x007d98d0
 20929,function,WStringMap<EC::Cutscene::Actor::ActionFrameBufferEffect::ParameterValue>::WStringMap,Called at 0x007DBCE6. The constructor initializes the map head at +4 and the ECString at +0x0C and copies the 24-byte default value to +0x28. The 205-byte VC8 constructor matches all three builds.,0x007d99b0,0x006c0e00,0x007d99b0
 20930,function,WStringMap<EC::Cutscene::Actor::ActionFrameBufferEffect::ParameterValue>::~WStringMap,The cleanup call at 0x007DC055 destroys the ECString at +0x0C and clears the map rooted at +4. The 130-byte VC8 destructor matches all three builds.,0x007d9a80,0x006c0ed0,0x007d9a80
-20931,function,"std::pair<std::wstring const,EC::Cutscene::Actor::FollowerAniHackEntry>::pair",,0x007d9b10,0x006c0f60,0x007d9b10
+20931,function,"std::pair<ECBase::ECString const,EC::Cutscene::Actor::FollowerAniHackEntry>::pair",VC8 call at 0x007E0919 in ID 21030.,0x007d9b10,0x006c0f60,0x007d9b10
 20932,function,"std::_Tree<std::_Tmap_traits<EC::Cutscene::Actor*,Core::ListQueue<EC::Cutscene::Actor*> > >::erase",CutscenePlayer dependency processing erases the iterator range from the tree keyed by EC::Cutscene::Actor pointers. The mapped value is a Core::ListQueue of actor pointers.,0x007d9b70,0x006c0fc0,0x007d9b70
-20933,function,,,0x007d9c40,0x006c1090,0x007d9c40
-20934,function,"std::_Tree<std::_Tmap_traits<std::wstring,EC::Cutscene::Actor::FollowerAniHackEntry>>::_Erase",,0x007d9f30,0x006c1380,0x007d9f30
+20933,function,"std::_Tree<std::_Tmap_traits<ECBase::ECString,EC::Cutscene::Actor::FollowerAniHackEntry> >::erase",VC8 call at 0x007DE587 in ID 21000.,0x007d9c40,0x006c1090,0x007d9c40
+20934,function,"std::_Tree<std::_Tmap_traits<ECBase::ECString,EC::Cutscene::Actor::FollowerAniHackEntry> >::_Erase","VC8 calls at 0x007D9F6F, 0x007DE52A in IDs 20934, 21000.",0x007d9f30,0x006c1380,0x007d9f30
 20935,function,Core::ListQueue<EC::Cutscene::Actor*>::operator=,The dependency map constructor (ID 21020) assigns the default actor queue through this helper. GOG and Steam fold it with ID 103307. EA calls ID 20877 here and ID 103304 from the unsigned queue assignment.,0x007d9ff0,0x006c1440,0x007d9ff0
 20936,function,"std::fill<CutscenePlayer::BindRecord*,CutscenePlayer::BindRecord>","VC8 calls at 0x007DFBCE, 0x007DFC28 in ID 21024.",0x007da020,0x006c1470,0x007da020
 20937,function,std::_Uninit_fill_n<CutscenePlayer::BindRecord*>,,0x007da050,0x006c14a0,0x007da050
@@ -20987,7 +20987,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 20986,function,EC::Cutscene::Actor::ActionAnimateFace::ActionAnimateFace,,0x007dd1b0,0x006c4600,0x007dd1b0
 20987,function,EC::Cutscene::Actor::ActionAnimateFace::`scalar deleting destructor',,0x007dd380,0x006c47d0,0x007dd380
 20988,function,std::list<Elem36>::_Tidy,,0x007dd3a0,0x006c47f0,0x007dd3a0
-20989,function,"std::_Tree<std::_Tmap_traits<std::wstring,EC::Cutscene::Actor::FollowerAniHackEntry>>::_Buynode",,0x007dd3c0,0x006c4810,0x007dd3c0
+20989,function,"std::_Tree<std::_Tmap_traits<ECBase::ECString,EC::Cutscene::Actor::FollowerAniHackEntry> >::_Buynode",VC8 call at 0x007DE63F in ID 21001.,0x007dd3c0,0x006c4810,0x007dd3c0
 20990,function,Catch_All@007dd449,,0x007dd449,0x006c4899,0x007dd449
 20991,function,std::vector<CutscenePlayer::BindRecord>::_Destroy,"VC8 calls at 0x007DFB03, 0x007DFB3A, 0x007DFBED in ID 21024.",0x007dd460,0x006c48b0,0x007dd460
 20992,function,"stdext::_Unchecked_move_backward<CutscenePlayer::BindRecord*,CutscenePlayer::BindRecord*>","Its bytes are stdext::_Unchecked_move_backward's (and std::_Move_backward's, the same code) as VC8 compiles them for an element with an out-of-line copy; std::copy_backward's are other code of the same length. Compiled and compared 2026-11-20 (decomp-agent asked: every model's copy_backward was 2 bytes off). Was named std::copy_backward<CutscenePlayer::BindRecord*,CutscenePlayer::BindRecord*>.",0x007dd490,0x006c48e0,0x007dd490
@@ -20998,9 +20998,9 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 20997,function,EC::Cutscene::Actor::ActionJumpToCamera::ApplyLookAtHeight,,0x007de060,0x006c54b0,0x007de060
 20998,function,EC::Cutscene::Actor::ActionJumpToCamera::ApplyLookAtPitch,,0x007de220,0x006c5670,0x007de220
 20999,function,"stdext::_Hash<stdext::_Hmap_traits<ECBase::ECString,Multithreading::SynchSafePointer<Animation::AnimationTree>>>::_Hash",,0x007de460,0x006c58b0,0x007de460
-21000,function,,,0x007de4e0,0x006c5930,0x007de4e0
-21001,function,"std::map<std::wstring,?>::_Insert",,0x007de5b0,0x006c5a00,0x007de5b0
-21002,function,"std::map<?,?>::_Buynode",,0x007de7b0,0x006c5c00,0x007de7b0
+21000,function,"std::_Tree<std::_Tmap_traits<ECBase::ECString,EC::Cutscene::Actor::FollowerAniHackEntry> >::erase",VC8 call at 0x007E0EEF in ID 21036.,0x007de4e0,0x006c5930,0x007de4e0
+21001,function,"std::_Tree<std::_Tmap_traits<ECBase::ECString,EC::Cutscene::Actor::FollowerAniHackEntry> >::_Insert","VC8 calls at 0x007DEE33, 0x007DEE96, 0x007DF6CF, 0x007DF721, 0x007DF775, 0x007DF7D3, 0x007DF7E8, 0x007DF85F, 0x007DF874 in IDs 21012, 21022.",0x007de5b0,0x006c5a00,0x007de5b0
+21002,function,"std::_Tree<std::_Tmap_traits<EC::Cutscene::Actor*,Core::ListQueue<EC::Cutscene::Actor*> > >::_Buynode",VC8 call at 0x007DEF6F in ID 21013.,0x007de7b0,0x006c5c00,0x007de7b0
 21003,function,,,0x007de841,0x006c5c91,0x007de841
 21004,function,std::vector<CutscenePlayer::BindRecord>::_Tidy,,0x007de860,0x006c5cb0,0x007de860
 21005,function,std::vector<CutscenePlayer::BindRecord>::_Ufill,"VC8 calls at 0x007DFAAE, 0x007DFBB1 in ID 21024.",0x007de8b0,0x006c5d00,0x007de8b0
@@ -21010,8 +21010,8 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 21009,function,EC::Cutscene::Actor::ActionJumpToCamera::PlaceStageCamera,,0x007deaf0,0x006c5f40,0x007deaf0
 21010,function,"stdext::hash_map<ECBase::ECString,Multithreading::SynchSafePointer<Animation::AnimationTree>,ECBase::ECHashParams<ECBase::ECString>>::~hash_map",ECHashMap constructor and destructor unwind through the direct stdext::hash_map base destructor at 0x00ABAF8B and 0x00ABAFC3. The _Hash destructor folds with this 59-byte body.,0x007decb0,0x006c6100,0x007decb0
 21011,function,"std::map<unsigned int,CutscenePlayer::ActorDependencyList>::_Tidy","Erases every node (0x007D9B70), deletes the head and zeroes head and size; the unwind funclet 0x00ABAFF8 of the map constructor 0x007DF5D0 jumps here.",0x007decf0,0x006c6140,0x007decf0
-21012,function,"std::map<std::wstring,?>::insert",,0x007ded30,0x006c6180,0x007ded30
-21013,function,"std::map<?,?>::_Insert",,0x007deee0,0x006c6330,0x007deee0
+21012,function,"std::_Tree<std::_Tmap_traits<ECBase::ECString,EC::Cutscene::Actor::FollowerAniHackEntry> >::insert",VC8 call at 0x007DF88D in ID 21022.,0x007ded30,0x006c6180,0x007ded30
+21013,function,"std::_Tree<std::_Tmap_traits<EC::Cutscene::Actor*,Core::ListQueue<EC::Cutscene::Actor*> > >::_Insert","VC8 calls at 0x007DF90E, 0x007E09AF, 0x007E09F8, 0x007E0A3D, 0x007E0A85, 0x007E0A9C, 0x007E0AFF, 0x007E0B14 in IDs 21023, 21031.",0x007deee0,0x006c6330,0x007deee0
 21014,function,ECBase::ECDynArray<CutscenePlayer::BindRecord>::~ECDynArray,VC8 call at 0x007E18A0 in ID 21039. The destructor is a five-byte tail jump to the BindRecord vector cleanup (ID 21004).,0x007df0e0,0x006c6db0,0x007df0e0
 21015,function,std::vector<CutscenePlayer::BindRecord>::_Umove<CutscenePlayer::BindRecord*>,"VC8 calls at 0x007DFB86, 0x007DFC0A in ID 21024.",0x007df0f0,0x006c6530,0x007df0f0
 21016,function,CutscenePlayer::ApplyHenchmanActions,,0x007df120,0x006c6560,0x007df120
@@ -21020,8 +21020,8 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 21019,function,"ECBase::ECHashMap<ECBase::ECString,Multithreading::SynchSafePointer<Animation::AnimationTree>>::~ECHashMap",,0x007df530,0x006c6970,0x007df530
 21020,function,"Map<EC::Cutscene::Actor*,Core::ListQueue<EC::Cutscene::Actor*> >::Map",The dependency-map constructor takes the default queue by value and assigns it using ID 20935. The key is an EC::Cutscene::Actor pointer.,0x007df5d0,0x006c6a10,0x007df5d0
 21021,function,"std::map<unsigned int,CutscenePlayer::ActorDependencyList>::~map",,0x007df670,0x006c6ab0,0x007df670
-21022,function,"std::map<std::wstring,?>::insert",,0x007df6b0,0x006c6af0,0x007df6b0
-21023,function,"std::map<?,?>::insert",,0x007df8b0,0x006c6cf0,0x007df8b0
+21022,function,"std::_Tree<std::_Tmap_traits<ECBase::ECString,EC::Cutscene::Actor::FollowerAniHackEntry> >::insert",VC8 call at 0x007E0930 in ID 21030.,0x007df6b0,0x006c6af0,0x007df6b0
+21023,function,"std::_Tree<std::_Tmap_traits<EC::Cutscene::Actor*,Core::ListQueue<EC::Cutscene::Actor*> > >::insert",VC8 call at 0x007E0B2D in ID 21031.,0x007df8b0,0x006c6cf0,0x007df8b0
 21024,function,std::vector<CutscenePlayer::BindRecord>::_Insert_n,"VC8 calls at 0x007E0BDA, 0x007E0CDE in IDs 21032, 21033.",0x007df970,0x006c6dc0,0x007df970
 21025,function,,,0x007dfb2f,0x006c6f7f,0x007dfb2f
 21026,function,,,0x007dfbd8,0x006c7028,0x007dfbd8
@@ -21029,7 +21029,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 21028,function,EC::Cutscene::Actor::~Actor,,0x007e04e0,0x006c7930,0x007e04e0
 21029,function,"std::_Tree<std::_Tmap_traits<std::wstring,EC::Cutscene::Actor::FollowerAniHackEntry>>::_Tidy",,0x007e0850,0x006c7ca0,0x007e0850
 21030,function,"std::map<ECBase::ECString,EC::Cutscene::Actor::FollowerAniHackEntry>::operator[]",Actor::FindFollowerAniHackEntry (ID 21041) calls this three times. The map uses ECBase::ECString keys and FollowerAniHackEntry values.,0x007e0890,0x006c7ce0,0x007e0890
-21031,function,"std::map<?,?>::insert",,0x007e0990,0x006c7de0,0x007e0990
+21031,function,"std::_Tree<std::_Tmap_traits<EC::Cutscene::Actor*,Core::ListQueue<EC::Cutscene::Actor*> > >::insert",VC8 call at 0x007E0FB8 in ID 21037.,0x007e0990,0x006c7de0,0x007e0990
 21032,function,std::vector<CutscenePlayer::BindRecord>::resize,,0x007e0b50,0x006c7fa0,0x007e0b50
 21033,function,std::vector<CutscenePlayer::BindRecord>::insert,,0x007e0c70,0x006c80c0,0x007e0c70
 21034,function,CutscenePlayer::AddActor,,0x007e0d20,0x006c8170,0x007e0d20
@@ -22011,7 +22011,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 22010,function,Animation::RandomWaveController<float>::RandomWaveController,,0x008155f0,0x00a66700,0x008155f0
 22011,function,Animation::RandomWaveController<float>::Update,,0x008156e0,0x00a667f0,0x008156e0
 22012,function,Gff4::StructReader::GetGenericRef,,0x00815800,0x004b59d0,0x00815800
-22013,function,Animation::ModelAnimationNode::~ModelAnimationNode,,0x00815860,0x004b5a50,0x00815860
+22013,function,Animation::ModelAnimationNode::ModelAnimationNode,Installs the ModelAnimationNode vftable and returns this. ModelAnimation::Load passes this constructor and the distinct destructor body (ID 22014) to the vector constructor for 0x20-byte nodes. GOG and Steam push the destructor at 0x00816250 and the constructor at 0x00816255. EA does so at 0x004B6690 and 0x004B6695.,0x00815860,0x004b5a50,0x00815860
 22014,function,Graphics::IMemoryFootprint::~IMemoryFootprint,,0x00815870,0x004bbf70,0x00815870
 22015,function,Animation::ModelAnimationNode::`vector deleting destructor',,0x00815880,0x004b5a70,0x00815880
 22016,function,Animation::ModelAnimation::GetMemoryFootprint,,0x008158e0,0x004b5ad0,0x008158e0
@@ -26917,11 +26917,11 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 26916,function,GFxImageCreator::LoadBuiltinImage,"Scaleform 2.1.57 unique string match: ""Default image loader failed to load '%s'""",0x0090c680,0x008e3340,0x0090c680
 26917,function,GFxLoader::GFxLoader,,0x0090c7a0,0x008e3460,0x0090c7a0
 26918,function,GFxImageCreator::CreateImage,,0x0090c8b0,0x008e3570,0x0090c8b0
-26919,function,,,0x0090cb00,0x008e37c0,0x0090cb00
-26920,function,,,0x0090cb10,0x008e37d0,0x0090cb10
-26921,function,,,0x0090cb20,0x008e37e0,0x0090cb20
-26922,function,,,0x0090cbe0,0x008e38a0,0x0090cbe0
-26923,function,,,0x0090cc40,0x008e3900,0x0090cc40
+26919,function,GFxJpegSupport::ReadJpeg,GFxJpegSupport vtable slot 2 at 0x00AF5334. GFxImageCreator::LoadBuiltinImage invokes this at 0x0090C70A for JPEG files. Jumps to GImage::ReadJpeg.,0x0090cb00,0x008e37c0,0x0090cb00
+26920,function,GFxJpegSupport::CreateSwfJpeg2HeaderOnly,GFxJpegSupport vtable slot 1 at 0x00AF5330. GFx_JpegTablesLoader invokes this at 0x00910750. Jumps to GJPEGInput::CreateSwfJpeg2HeaderOnly.,0x0090cb10,0x008e37d0,0x0090cb10
+26921,function,GFxJpegSupport::ReadSwfJpeg2WithTables,GFxJpegSupport vtable slot 4 at 0x00AF533C. GFx_DefineBitsJpegLoader invokes this at 0x00910819 with the saved JPEG input. Decodes RGB scanlines into a GImage.,0x0090cb20,0x008e37e0,0x0090cb20
+26922,function,GFxJpegSupport::ReadSwfJpeg2,GFxJpegSupport vtable slot 3 at 0x00AF5338. GFx_DefineBitsJpeg2Loader invokes this at 0x00910900. Creates a JPEG input and calls slot 4 to decode the image.,0x0090cbe0,0x008e38a0,0x0090cbe0
+26923,function,GFxJpegSupport::ReadSwfJpeg3,GFxJpegSupport vtable slot 5 at 0x00AF5340. GFx_DefineBitsJpeg3Loader invokes this at 0x00912073. Decodes RGB scanlines into an ARGB image before the loader applies the separate alpha channel.,0x0090cc40,0x008e3900,0x0090cc40
 26924,function,,,0x0090cd80,0x008e3a40,0x0090cd80
 26925,function,,,0x0090cdb0,0x008e3a70,0x0090cdb0
 26926,function,,,0x0090cde0,0x008e3aa0,0x0090cde0
@@ -27053,9 +27053,9 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 27052,function,GFxImageFileInfo::`scalar deleting destructor',,0x00910670,0x008e7980,0x00910670
 27053,function,GFxButtonCharacterDef::GetBoundsLocal,"Scaleform 2.1.57 exact vftable (9/9 slots, 0 anchors, 0 conflicts): GFxButtonCharacterDef slot 5",0x009106d0,0x00949740,0x009106d0
 27054,function,,,0x009106f0,0x008e79e0,0x009106f0
-27055,function,,,0x00910700,0x008e79f0,0x00910700
-27056,function,,,0x00910760,0x008e7a50,0x00910760
-27057,function,,,0x00910850,0x008e7b40,0x00910850
+27055,function,GFx_JpegTablesLoader,SWF loader table slot 8 at 0x00C16DD0. Reads the JPEG tables for a nonempty tag and stores a header-only JPEG input. Gets JPEG support at +0x2C.,0x00910700,0x008e79f0,0x00910700
+27056,function,GFx_DefineBitsJpegLoader,SWF loader table slot 6 at 0x00C16DC8. Reads an image with shared JPEG tables when available and passes it to AddImageResource.,0x00910760,0x008e7a50,0x00910760
+27057,function,GFx_DefineBitsJpeg2Loader,SWF loader table slot 21 at 0x00C16E04. The parse log names GFx_DefineBitsJpeg2Loader. The loader reads JPEG data and calls AddImageResource.,0x00910850,0x008e7b40,0x00910850
 27058,function,,,0x00910930,0x008e7c20,0x00910930
 27059,function,,,0x00910940,0x008ef670,0x00910940
 27060,function,,,0x00910950,0x008e7c30,0x00910950
@@ -27083,7 +27083,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 27082,function,,,0x00911b20,0x008e8e70,0x00911b20
 27083,function,GFxTextureGlyphData::GFxTextureGlyphData,,0x00911bc0,0x008e8f10,0x00911bc0
 27084,function,GFx_UndoAlphaPremultiply,,0x00911c10,0x008e8f60,0x00911c10
-27085,function,,,0x00911f80,0x008e92d0,0x00911f80
+27085,function,GFx_DefineBitsJpeg3Loader,SWF loader table slot 35 at 0x00C16E3C. The parse log names GFx_DefineBitsJpeg3Loader. The loader reads JPEG data and applies the separate alpha channel.,0x00911f80,0x008e92d0,0x00911f80
 27086,function,GFx_DefineBitsLossless2Loader,,0x00912110,0x008e9460,0x00912110
 27087,function,,,0x00912770,0x008e9ac0,0x00912770
 27088,function,GFxTextureGlyphData::`scalar deleting destructor',,0x00912f30,0x008ea280,0x00912f30
@@ -27390,7 +27390,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 27389,function,GFxMovieDefBindStates::`scalar deleting destructor',,0x0091e090,0x008f5500,0x0091e090
 27390,function,GFxImageFileResourceCreator::CreateResource,"RTTI GFxImageFileResourceCreator vftable slot 3; logs ""Failed to load image '""",0x0091e0b0,0x008f5520,0x0091e0b0
 27391,function,GFxImageFileResourceCreator::CreateImageFileResourceData,,0x0091e460,0x008f58d0,0x0091e460
-27392,function,,,0x0091e4b0,0x008f5920,0x0091e4b0
+27392,function,GFxImageResourceCreator::CreateResource,GFxImageResourceCreator vtable slot 3 at 0x00B49204. Passes the JPEG and PNG support states at +0x2C and +0x34 to the image creator and constructs a GFxImageResource.,0x0091e4b0,0x008f5920,0x0091e4b0
 27393,function,GFxImageResourceCreator::CreateImageResourceData,,0x0091e5b0,0x008f5a20,0x0091e5b0
 27394,function,,,0x0091e620,0x008f5a90,0x0091e620
 27395,function,,,0x0091e7b0,0x008f5c20,0x0091e7b0
@@ -29467,15 +29467,15 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 29466,function,,,0x00989500,0x0095fb30,0x00989500
 29467,function,,,0x00989570,0x0095fba0,0x00989570
 29468,function,"std::garray_base<GRangeData<GPtr<GFxTextFormat> >,std::garray<GRangeData<GPtr<GFxTextFormat> > > >::remove","INFERRED from shape (medium): release element then memmove 12-byte records down; void (uint) (decomp-agent, 2026-12-02)",0x00989720,0x0095fd50,0x00989720
-29469,function,GRangeDataArray::InsertAt,"INFERRED from shape (medium): resize then memmove up, construct at index; void (uint, const T&) (decomp-agent, 2026-12-02)",0x00989790,0x0095fdc0,0x00989790
+29469,function,"std::garray_base<GRangeData<GPtr<GFxTextFormat> >,std::garray<GRangeData<GPtr<GFxTextFormat> > > >::insert","The format-run iterators at 0x00989AE0 and 0x00989B00 call this member with the current or following index. Resizes the array through 0x00986B80, shifts 12-byte ranges and retains the GPtr at +8.",0x00989790,0x0095fdc0,0x00989790
 29470,function,GFxTextFormat::GFxTextFormat,,0x00989810,0x0095fe40,0x00989810
 29471,function,,,0x009898a0,0x0095fed0,0x009898a0
 29472,function,GFxTextParagraph::CreatePosition,,0x009898c0,0x0095fef0,0x009898c0
 29473,function,GFxStyledText::GetText,,0x00989900,0x0095ff30,0x00989900
 29474,function,,,0x00989a00,0x00960030,0x00989a00
 29475,function,GFxSGMLStackElemDesc<char>::GFxSGMLStackElemDesc,,0x00989a30,0x00960060,0x00989a30
-29476,function,,,0x00989ae0,0x00960110,0x00989ae0
-29477,function,,,0x00989b00,0x00960130,0x00989b00
+29476,function,"GRangeDataArray<GPtr<GFxTextFormat>,std::garray<GRangeData<GPtr<GFxTextFormat> > > >::Iterator::InsertBefore",Passes the format range and current index to the garray_base insert at 0x00989790.,0x00989ae0,0x00960110,0x00989ae0
+29477,function,"GRangeDataArray<GPtr<GFxTextFormat>,std::garray<GRangeData<GPtr<GFxTextFormat> > > >::Iterator::InsertAfter",Adds one to the iterator index and passes the format range and resulting index to the garray_base insert at 0x00989790.,0x00989b00,0x00960130,0x00989b00
 29478,function,,,0x00989b20,0x00960150,0x00989b20
 29479,function,GFxSGMLStackElemDesc<wchar_t>::GFxSGMLStackElemDesc,"Zeroes +0..+8, constructs GFxTextFormat at +0x10 and GFxTextParagraphFormat at +0x3C; called by std::garray<GFxSGMLStackElemDesc<wchar_t>>::resize_impl (0x0098B040); verified byte-identical in GFxStyledText_unit.cpp (2026-12-03)",0x00989b40,0x00960170,0x00989b40
 29480,function,,,0x00989bd0,0x00960200,0x00989bd0
@@ -29514,18 +29514,18 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 29513,function,,,0x0098bd90,0x009623c0,0x0098bd90
 29514,function,GFxStyledText::SetTextFormat,,0x0098be70,0x009624a0,0x0098be70
 29515,function,GFxStyledText::SetParagraphFormat,,0x0098bf30,0x00962560,0x0098bf30
-29516,function,,,0x0098bfc0,0x009625f0,0x0098bfc0
+29516,function,GFxStyledText::SetDefaultTextFormat(const GFxTextFormat&),Const reference overload. Copies formats with an image and clears the image descriptor before calling GFxTextAllocator::AllocateTextFormat at 0x0098B7D0.,0x0098bfc0,0x009625f0,0x0098bfc0
 29517,function,GFxStyledText::SetDefaultParagraphFormat,,0x0098c0b0,0x009626e0,0x0098c0b0
-29518,function,,,0x0098c0e0,0x00962710,0x0098c0e0
+29518,function,GFxStyledText::SetDefaultTextFormat(const GFxTextFormat*),Pointer overload. Calls the const reference overload at 0x0098BFC0 for an image format and otherwise assigns the format with reference counting.,0x0098c0e0,0x00962710,0x0098c0e0
 29519,function,,,0x0098c160,0x00962790,0x0098c160
 29520,function,std::garray<GFxStyledText::ParagraphPtrWrapper>::resize_impl,"INFERRED from shape (medium): resizes pointer array, destroying paragraphs (FreeTabs, 0x10 format array) when shrinking; void (uint) (decomp-agent, 2026-12-02)",0x0098c1b0,0x009627e0,0x0098c1b0
 29521,function,GFxStyledText::Clear,,0x0098c2b0,0x009628e0,0x0098c2b0
-29522,function,"std::garray_base<GFxStyledText::ParagraphPtrWrapper,std::garray<GFxStyledText::ParagraphPtrWrapper> >::insert","INFERRED from shape (medium): Resize+memmove 4-byte slots; void (uint, T*) (decomp-agent, 2026-12-02)",0x0098c2f0,0x00962920,0x0098c2f0
+29522,function,"std::garray_base<GFxStyledText::ParagraphPtrWrapper,std::garray<GFxStyledText::ParagraphPtrWrapper> >::insert",InsertNewParagraph and InsertCopyOfParagraph call this member at 0x0098C5B8 and 0x0098C69A. Resizes through 0x0098C1B0 and transfers ownership from the source wrapper.,0x0098c2f0,0x00962920,0x0098c2f0
 29523,function,GArray<GFxTextParagraph*>::RemoveAt,"INFERRED from shape (medium): destroy paragraph then memmove; void (uint) (decomp-agent, 2026-12-02)",0x0098c350,0x00962980,0x0098c350
 29524,function,,,0x0098c3d0,0x00962a00,0x0098c3d0
 29525,function,,,0x0098c4a0,0x00962ad0,0x0098c4a0
 29526,function,GFxStyledText::InsertNewParagraph,,0x0098c550,0x00962b80,0x0098c550
-29527,function,,,0x0098c630,0x00962c60,0x0098c630
+29527,function,GFxStyledText::InsertCopyOfParagraph,Appends through 0x0098C4A0 for an end iterator. Otherwise allocates a paragraph copy at 0x0098B930 and inserts its owning wrapper through 0x0098C2F0.,0x0098c630,0x00962c60,0x0098c630
 29528,function,GFxStyledText::AppendString,,0x0098c6f0,0x00962d20,0x0098c6f0
 29529,function,GFxStyledText::AppendString,,0x0098c950,0x00962f80,0x0098c950
 29530,function,GFxStyledText::EnsureTermNull,,0x0098cb70,0x009631a0,0x0098cb70
@@ -60380,7 +60380,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 60379,data,Messages::IObservable::vftable,,0x00addcb8,0x00ad7ccc,0x00addcb8
 60380,data,Messages::Observable::vftable,,0x00addccc,0x00ad7ce0,0x00addccc
 60381,data,GAcquireInterface::vftable,,0x00addce0,0x00ad7cf4,0x00addce0
-60382,data,SmartData::IAttribute::vftable,"IAttribute slot map read 2026-11-16 (offset: meaning): +0x00 FindMember(id); +0x04 destructor; +0x08 HasMember; +0x0C AddMember(id,attr); +0x10 RemoveMember; +0x14 SetMemberName(name,id); +0x18 GetMemberId(name) (TokenManager::ResolvePath 0x005C6C80 calls it when +0x20 answers false); +0x1C GetMemberName; +0x20 members-found-by-name-hash (Stub::ReturnTrue for the named map, Stub::ReturnFalse otherwise); +0x24 NotifyObservers; +0x28 SetFromText; +0x2C GetTextInto; +0x30 GetText; +0x34 GetNumber; +0x38 GetTypeTag; +0x3C SetFromAttribute; +0x40 member count (Stub::ReturnZero); +0x44 CreateMemberIterator; +0x48 GetObservable (Stub::GetAddress_0x4: this+4); +0x4C GetOwner (SmartObject::GetOwner: this-0x1C, 0x005C5A60); +0x50 no-op; +0x54 Set(value).",0x00addcfc,0x00ad7d0c,0x00addcfc
+60382,data,SmartData::IAttribute::vftable,"Base table. Slots +0x00 through +0x3C point to _purecall except for the scalar deleting destructor at +0x04. GetMemberCount, CreateMemberIterator, GetObservable and GetOwner at +0x40 through +0x4C all return zero. RefreshData at +0x50 returns immediately. The next word points into .rdata. The IAttribute tables for PartyTacticEntry and PartyTactics instead use ID 15583 at +0x48, SmartObject::GetOwner at +0x4C and the attribute setter at +0x54.",0x00addcfc,0x00ad7d0c,0x00addcfc
 60383,data,IGUISystem::vftable_at_20,,0x00addd54,0x00ad7d64,0x00addd54
 60384,data,IGUISystem::vftable_at_1c,,0x00addd6c,0x00ad7d7c,0x00addd6c
 60385,data,IGUISystem::vftable_at_8,,0x00adddc8,0x00ad7dd8,0x00adddc8
@@ -62901,9 +62901,9 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 62900,data,,,0x00af0460,0x00b1b410,0x00af0460
 62901,data,,,0x00af0461,0x00b1b411,0x00af0461
 62902,data,,,0x00af0462,0x00b1b412,0x00af0462
-62903,data,,,0x00af0464,0x00b1b414,0x00af0464
-62904,data,,,0x00af0468,0x00b1b418,0x00af0468
-62905,data,,,0x00af046c,0x00b1b41c,0x00af046c
+62903,data,,"32-bit value 1. The three GOG references are ErfSource::Add at 0x004D17DA, Resources::FindFast at 0x004D5AA4 and CTlkTable::Create at 0x004E4736. FindFast passes it as the read queue priority to ResMan::FindResource. EA and Steam have the same three references.",0x00af0464,0x00b1b414,0x00af0464
+62904,data,,"32-bit value 2. All 14 references pass it to Resources::FindNoWait. ResMan::FindResource forwards this argument to Resource::StartLoad, then through DirectorySource::RequestRead to the queue priority stored at GOG 0x004E9C57. EA and Steam agree.",0x00af0468,0x00b1b418,0x00af0468
+62905,data,,"32-bit value 3. All 65 callers of Resources::Find supply it as the read priority. ModuleResourceManager also passes it to Resources::FindNoWait, independently of the wait flag. GOG, EA and Steam each have 66 references.",0x00af046c,0x00b1b41c,0x00af046c
 62906,data,ECFileAccess::FileAccess::vftable,,0x00af0474,0x00b1b424,0x00af0474
 62907,data,,,0x00af0478,0x00ae7b84,0x00af0478
 62908,data,,,0x00af0480,0x00aea06c,0x00af0480
@@ -69991,7 +69991,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 69990,data,D3DDriver::D3DGraphicsDriverManager::vftable,,0x00b2db7c,0x00ae36a4,0x00b2db7c
 69991,data,Graphics::VertexStreamMask::s_usageBit,"table of 14 u32: the single bit (1 to 0x2000) of each vertex usage, 0 as the end. AddUsage ORs it into the mask (0x00867EF4) and HasUsage ANDs it (0x00867F64)",0x00b2dbc4,0x00ae47a4,0x00b2dbc4
 69992,data,D3DDriver::D3DGraphicsDriver::s_primitiveTypeToD3D,"table of 6 u32 {4,5,6,2,3,1}: the engine's primitive kind to D3DPRIMITIVETYPE (triangle list, strip, fan, line list, line strip, point list). Read by CreateBatch, CreateBatchWithPrimitive and CreateIndexedBatch (mov esi at 0x0086A794, 0x0086A9D4, 0x0086AC14)",0x00b2dc00,0x00ae36f0,0x00b2dc00
-69993,data,D3DDriver::D3DGraphicsDriver::CreateIndexStream::s_indexFormatToD3D,"table of 2 u32 {0x65, 0x66}: the engine's index width to D3DFORMAT INDEX16 and INDEX32. mov edi at 0x0086A41A",0x00b2dc18,0x00ae3708,0x00b2dc18
+69993,data,s_indexFormatToD3D,"table of 2 u32 {0x65, 0x66}: the engine's index width to D3DFORMAT INDEX16 and INDEX32. mov edi at 0x0086A41A",0x00b2dc18,0x00ae3708,0x00b2dc18
 69994,data,D3DDriver::D3DGraphicsDriver::s_poolToD3D,"table of 4 u32 {0,1,2,3}: the engine's pool kind to D3DPOOL (default, managed, system memory, scratch). Passed as the pool argument of the device's CreateTexture (slot +0x5C) in CreateTexture2D (0x00869005) and CreateTextureCubeMap (0x00869407)",0x00b2dc20,0x00ae3710,0x00b2dc20
 69995,data,D3DDriver::D3DGraphicsDriver::SetRenderState::s_renderStateToD3D,"table of 67 u32 D3DRENDERSTATETYPE values (7, 8, 9, 0xE, 0xF, 0x13, 0x14, 0x16 ... 0xCD), indexed by the engine's render state; SetRenderState passes the entry to the state cache (mov edx at 0x00868EB8)",0x00b2dc30,0x00ae3720,0x00b2dc30
 69996,data,D3DDriver::D3DGraphicsDriver::s_samplerStateToD3D,"table of 12 u32 {1,2,3,5,6,7,8,9,10,11,12,4}: the engine's sampler state to D3DSAMPLERSTATETYPE (address U, V, W, then mag, min, mip filter, mip bias, max mip level, max anisotropy, sRGB, element index, border colour last), 0 as the end. Read by SetSamplerState and SetSamplerStateUnchecked (0x00868F40, 0x00868F86)",0x00b2dd3c,0x00ae382c,0x00b2dd3c
@@ -70062,8 +70062,8 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 70061,data,D3DDriver::D3DUmbraRenderer::vftable,,0x00b2eb5c,0x00ae46a4,0x00b2eb5c
 70062,data,D3DDriver::D3DSwapChain::SaveToFile::s_formatToD3D,"a second copy of the engine-format to D3DFORMAT table (41 u32, the same values as 69997, in the swap chain's translation unit). SaveToFile indexes it with the format being saved (mov edx at 0x00879861)",0x00b2eb90,0x00ae46d8,0x00b2eb90
 70063,data,D3DDriver::D3DSaveSurfaceTask::vftable,,0x00b2ec38,0x00ae478c,0x00b2ec38
-70064,data,D3DDriver::D3DVertexDeclaration::CreateDeviceDeclaration::s_elementTypeToD3D,"table of 18 entries, read as the low byte of each u32 (movzx at 0x00879E66): 0 to 17 in order, the engine's vertex element type to D3DDECLTYPE. An identity map, so the engine's enum is D3D's",0x00b2ec50,0x00ae47e0,0x00b2ec50
-70065,data,D3DDriver::D3DVertexDeclaration::CreateDeviceDeclaration::s_elementUsageToD3D,"table of 14 entries, low byte of each u32 read (movzx at 0x00879E76): 0 to 13 in order, the engine's vertex element usage to D3DDECLUSAGE. An identity map",0x00b2ec98,0x00ae4828,0x00b2ec98
+70064,data,s_elementTypeToD3D,"table of 18 entries, read as the low byte of each u32 (movzx at 0x00879E66): 0 to 17 in order, the engine's vertex element type to D3DDECLTYPE. An identity map, so the engine's enum is D3D's",0x00b2ec50,0x00ae47e0,0x00b2ec50
+70065,data,s_elementUsageToD3D,"table of 14 entries, low byte of each u32 read (movzx at 0x00879E76): 0 to 13 in order, the engine's vertex element usage to D3DDECLUSAGE. An identity map",0x00b2ec98,0x00ae4828,0x00b2ec98
 70066,data,D3DDriver::D3DVertexDeclaration::vftable_at_c,,0x00b2ecd4,0x00ae4864,0x00b2ecd4
 70067,data,D3DDriver::D3DVertexDeclaration::vftable,,0x00b2ece0,0x00ae4870,0x00b2ece0
 70068,data,D3DDriver::ShaderConstantTable::ReadConstants::s_registerSetKind,"table of 3 u32 {2,1,0}: a compiled constant's D3DXREGISTER_SET (bool, int4, float4) to the engine's constant kind (float 0, int 1, bool 2), INFERRED. mov edx at 0x0087B361, next to a test for a sampler set (3)",0x00b2ecfc,0x00ae488c,0x00b2ecfc
@@ -103350,7 +103350,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 103349,function,Multithreading::SynchSafePointer<?>::SynchSafePointer,,0x00534a70,0x00699110,0x00534a70
 103350,function,Multithreading::SynchSafePointer::SynchSafePointer,,0x004f71a0,0x00699250,0x004f71a0
 103351,function,Multithreading::SynchSafePointer<?>::operator=(T*),"The same GOG body as ID 2380 (0x00458420), which the linker folded there; EA keeps it apart (0x00699f40). Its name follows 2380's: see that row (2026-11-24)",0x00458420,0x00699f40,0x00458420
-103352,function,Elem16::Elem16,,0x007d7b80,0x006befd0,0x007d7b80
+103352,function,Core::ListQueue<EC::Cutscene::Actor*>::ListQueue,"VC8 calls at 0x007DE81C, 0x007E0FA0 in IDs 21002, 21037. The actor queue copy in ID 21037 and ID 21002 calls the list copy at ID 20883. GOG and Steam fold this with ID 20900. EA uses 0x006BEFD0 for this copy and 0x00452E80 for the unsigned queue.",0x007d7b80,0x006befd0,0x007d7b80
 103353,function,std::vector<?>::_Insert_n,,0x005d2520,0x006fc190,0x005d2520
 103354,function,std::vector<?>::push_back,,0x006f1340,0x006fc520,0x006f1340
 103355,function,WStringMap<?>::Insert,"The same GOG body as ID 33521 (0x00A5FEE0), which the linker folded there; EA keeps it apart (0x006ff4f0). Its name follows 33521's: see that row (2026-11-24)",0x00a5fee0,0x006ff4f0,0x00a5fee0
@@ -104403,4 +104403,4 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 104402,function,,,0x00501e1d,0x007e9fed,0x00501e1d
 104403,function,GameModeCharGen::SetFinished,"Stores 1 in GameModeCharGen +0x86 (finished) and returns. Reached only by the tail jump at 0x0060B241 in GUI::DragonAgeGUISystem::FinishFullScreenGUIForMode, with ecx = the character-generation mode; it follows the destructor's own tail jump with no padding, which is why it had no ID until 2026-11-16.",0x00719290,0x0060a3f0,0x00719290
 104404,function,CNetLayerInternal::ReceiveTcpSocket,"The internal half of CNetLayer::ReceiveTcpSocket (0x00A34760), which loads ecx from its +8 and tail-jumps here. For the socket slot *socketIndex: when its state word at this+0xCF0+4*i is 1, selects for reading on the socket at this+0xCD0+4*i and, if it is readable, recv's up to *size bytes into *buffer. Answers -1 where select or recv fails or the peer closed, 1 with *size set to what arrived, 0 when nothing is waiting. It follows the function before it with no padding after that one's tail jump, which is why it had no ID until 2026-11-16.",0x00a43ba0,0x008471c0,0x00a43ba0
-104405,function,,"Follows GImage::ReadTga (0x00419F80, 1584 bytes) immediately at 16-byte boundary 0x0041A5B0 with no padding (2026-11-27).",0x0041a5b0,,0x0041a5b0
+104405,function,GImage::ReadJpeg,"Follows GImage::ReadTga (0x00419F80, 1584 bytes) immediately at 16-byte boundary 0x0041A5B0 with no padding (2026-11-27). GFxJpegSupport::ReadJpeg jumps here in all three builds. EA 0x008E37C0 jumps to 0x0041A8B0. All 161 bytes match after resolving the two calls to GJPEGInput::Create and GImage::Create.",0x0041a5b0,0x0041a8b0,0x0041a5b0

@@ -3223,7 +3223,7 @@ id,subsystem,class,how
 3252,ThirdParty:STL,std,owner
 3253,ThirdParty:STL,std,name
 3254,ThirdParty:STL,std,owner
-3255,ThirdParty:STL,std::list<std::wstring>,name
+3255,ThirdParty:STL,std::list<IniSectionEntry>,name
 3256,ThirdParty:STL,std::list<std::wstring>,owner
 3257,ThirdParty:STL,std,name
 3258,ThirdParty:STL,std,name
@@ -3334,7 +3334,7 @@ id,subsystem,class,how
 3363,ThirdParty:STL,std::list<?>,name
 3364,ThirdParty:STL,std::vector<PrereqItem>,name
 3365,ThirdParty:STL,std,name
-3366,ThirdParty:STL,std::list<?>,name
+3366,ThirdParty:STL,std::list<IniSectionEntry>,name
 3367,Compiler,,range
 3368,Online,DADM,name
 3369,Online,OnlineFeatures,name
@@ -3384,7 +3384,7 @@ id,subsystem,class,how
 3413,ThirdParty:STL,std::vector<OnlineRec84>,name
 3414,ThirdParty:STL,std::vector<OnlineRec84>,name
 3415,ThirdParty:STL,std::vector<OnlineFeatures::Achievement>,name
-3416,ThirdParty:STL,std::list<?>,name
+3416,ThirdParty:STL,std::list<IniSectionEntry>,name
 3417,ThirdParty:STL,std::list<?>,owner
 3418,Online,AddInItem,name
 3419,Resources,AddInRecord,name
@@ -3410,7 +3410,7 @@ id,subsystem,class,how
 3439,ThirdParty:STL,std::vector<OnlineFeatures::Achievement>,name
 3440,ThirdParty:STL,"stdext::hash_map<?,?>",name
 3441,ThirdParty:Fesl,Fesl::FeslDateTime,builds
-3442,ThirdParty:STL,std::list<std::wstring>,name
+3442,ThirdParty:STL,std::list<IniSectionEntry>,name
 3443,ThirdParty:STL,std::list<std::wstring>,owner
 3444,Online,Online::DatedRecord,name
 3445,ThirdParty:STL,std,name
@@ -3444,7 +3444,7 @@ id,subsystem,class,how
 3475,Online,Online::TextTable,name
 3476,ThirdParty:STL,"stdext::hash_map<ECBase::ECString,ECBase::ECString>",name
 3477,ThirdParty:STL,"stdext::hash_map<unsigned int,Messages::MessageFactoryEntry>",name
-3478,ThirdParty:STL,"std::pair<std::list<std::wstring>,std::wstring>",name
+3478,Core,ECBase::ECList<IniSectionEntry>,name
 3479,ThirdParty:STL,std,name
 3480,ThirdParty:STL,std,name
 3481,Online,OnlineFeatures,name
@@ -3454,7 +3454,7 @@ id,subsystem,class,how
 3485,Online,OnlineFeatures,name
 3486,Core,"ECBase::ECHashMap<ECBase::ECString,ECBase::ECString>",name
 3487,Messaging,MessageFactoryRegistry,name
-3488,ThirdParty:STL,"std::pair<std::wstring,std::pair<std::list<std::wstring>,std::wstring>>",name
+3488,ThirdParty:STL,"std::pair<ECBase::ECString,ECBase::ECList<IniSectionEntry> >",name
 3489,ThirdParty:STL,,between
 3490,ThirdParty:STL,,between
 3491,ThirdParty:STL,"std::list<std::pair<std::wstring,?>>",name
@@ -4387,7 +4387,7 @@ id,subsystem,class,how
 4422,ThirdParty:STL,"std::map<unsigned int,std::deque<Multithreading::Task *>,std::greater<unsigned int>>",name
 4423,Core,Multithreading::ThreadManager,name
 4424,Core,Multithreading::ThreadManager,name
-4425,Core,Multithreading::TaskQueueVector,name
+4425,Core,ECBase::ECDynArray<Multithreading::TaskQueue*>,name
 4426,ThirdParty:STL,"std::map<unsigned int,std::deque<Multithreading::Task *>,std::greater<unsigned int>>",name
 4427,Core,Multithreading::ThreadManager,name
 4428,Core,Multithreading::ThreadManager,name
@@ -4622,7 +4622,7 @@ id,subsystem,class,how
 4662,ThirdParty:STL,,string
 4663,ThirdParty:STL,"stdext::hash_map<ECBase::ECString,Core::ListQueue<ECResMan::ResourceSource*>*>",name
 4664,ThirdParty:STL,"stdext::hash_map<ECBase::ECString,ECResMan::RimEntry>",name
-4665,Resources,ECResMan::RimMap,name
+4665,Core,"ECBase::ECHashMap<ECBase::ECString,ECResMan::RimEntry>",name
 4666,Resources,ECResMan::ResMan,name
 4667,Resources,ECResMan,name
 4668,Resources,ECResMan::ResMan,name
@@ -5076,7 +5076,7 @@ id,subsystem,class,how
 5123,ThirdParty:STL,std,name
 5124,Resources,Gff4::File,name
 5125,Resources,Gff4::File,name
-5126,ThirdParty:STL,"std::map<unsigned int,Gff4::Block *>",name
+5126,Core,"Map<unsigned int,Gff4::Block *>",name
 5127,ThirdParty:STL,std,name
 5128,ThirdParty:STL,std,name
 5129,ThirdParty:STL,std,name
@@ -5126,27 +5126,27 @@ id,subsystem,class,how
 5173,ThirdParty:STL,std,name
 5174,ThirdParty:STL,std,name
 5175,Resources,Gff4::RootedFile,name
-5176,ThirdParty:STL,,string
+5176,Core,"Map<unsigned int,Gff4::Block *>",name
 5177,ThirdParty:STL,"std::map<?,?>",name
-5178,ThirdParty:STL,,range
-5179,ThirdParty:STL,,range
+5178,ThirdParty:STL,std,name
+5179,ThirdParty:STL,std,name
 5180,ThirdParty:STL,std::vector<?>,name
-5181,ThirdParty:STL,,range
+5181,Core,"Map<unsigned int,Gff4::Block *>",name
 5182,Core,ECBase::ECDynArray<Gff4::Field>,name
 5183,ThirdParty:STL,,range
-5184,ThirdParty:STL,,range
-5185,ThirdParty:STL,,range
+5184,ThirdParty:STL,std,name
+5185,ThirdParty:STL,std,name
 5186,Core,ECBase::ECDynArray<Gff4::Field>,name
 5187,ThirdParty:STL,,range
 5188,ThirdParty:STL,,range
 5189,ThirdParty:STL,,range
 5190,ThirdParty:STL,,range
 5191,Resources,Gff4::RootedFile,name
-5192,ThirdParty:STL,,range
+5192,Core,"Map<unsigned int,Gff4::Block *>",name
 5193,ThirdParty:STL,,range
-5194,ThirdParty:STL,,range
+5194,ThirdParty:STL,std,name
 5195,Resources,Gff4::Template,name
-5196,ThirdParty:STL,"std::map<?,?>",name
+5196,Core,"Map<unsigned int,Gff4::Block *>",name
 5197,Resources,Gff4::Block,name
 5198,unknown,,
 5199,ThirdParty:STL,std::vector<Gff4::Template>,name
@@ -5157,7 +5157,7 @@ id,subsystem,class,how
 5204,Resources,Gff4::Block,name
 5205,Resources,Gff4::Block,name
 5206,Resources,Gff4::Block,name
-5207,ThirdParty:STL,,range
+5207,Resources,Gff4::Block,name
 5209,Resources,Gff4::File,name
 5210,Resources,Gff4::File,name
 5212,Resources,Gff4::File,name
@@ -5312,7 +5312,7 @@ id,subsystem,class,how
 5362,Core,MD5,range
 5363,Core,MD5,range
 5364,Core,MD5,range
-5365,Resources,Resources,name
+5365,Resources,CTlkTable::TlkEntry,name
 5366,Messaging,RimLoadedMessage,name
 5367,Messaging,RimUnloadedMessage,name
 5368,ThirdParty:STL,"std::basic_iostream<char,std::char_traits<char>>",name
@@ -11581,7 +11581,7 @@ id,subsystem,class,how
 11653,Core,ECBase::ECDynArray<CameraRigBehaviour*>,name
 11654,Core,Console,between
 11655,Core,ECBase::ECDynArray<std::wstring>,name
-11656,Core,Core::ListQueue<std::wstring>,name
+11656,Core,Core::ListQueue<ECBase::ECString>,name
 11657,ThirdParty:STL,std::vector<std::wstring>,name
 11658,Rendering,ILodRecycler,name
 11659,Rendering,ILodRecycler,name
@@ -13029,7 +13029,7 @@ id,subsystem,class,how
 13104,Scripting,ScriptCommand,name
 13105,Scripting,ScriptCommand,name
 13106,Scripting,ScriptCommand,name
-13107,Scripting,ScriptCommand,name
+13107,Scripting,CVirtualMachineCmdImplementer,name
 13108,Scripting,ScriptCommand,name
 13109,Scripting,ScriptCommand,name
 13110,Scripting,ScriptCommand,name
@@ -54915,8 +54915,8 @@ id,subsystem,class,how
 55157,Rendering,TexManager::TexturePool,owner
 55158,Rendering,TexManager::TexturePool,owner
 55159,Rendering,TexManager::TexturePool,owner
-55160,Resources,ECResMan::RimMap,owner
-55161,Resources,ECResMan::RimMap,owner
+55160,Core,"ECBase::ECHashMap<ECBase::ECString,ECResMan::RimEntry>",owner
+55161,Core,"ECBase::ECHashMap<ECBase::ECString,ECResMan::RimEntry>",owner
 55162,Rendering,TexManager::TextureLoadTask,owner
 55163,Rendering,TexManager::TextureLoadTask,owner
 55164,Rendering,TexManager::TextureLoadTask,owner
