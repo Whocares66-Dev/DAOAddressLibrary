@@ -8618,7 +8618,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 8617,function,Stub::DestructString_0x1C,,0x00569390,0x00760a50,0x00569390
 8618,function,Stub::CopyFields_0x04_0x20,,0x005693a0,0x00760a60,0x005693a0
 8619,function,std::_List_const_iterator<?>::operator--,,0x005693e0,0x00403dc0,0x005693e0
-8620,function,Vec16_AtOrDefault,,0x00569410,0x00484f80,0x00569410
+8620,function,ECBase::ECDynArray<Math::VectorUA4f>::GetAt,"INFERRED. All six GOG calls are in FacialAnimationPlayer::ApplyPose (0x0084F5FA through 0x0084F6DA) on vector parameter weights. Tests (last-first)/16, returns first + 16*index or 0x00C30438. Shares the fallback with At at 0x004F28A0. GetAt names the distinct 49-byte body with the index in ESI.",0x00569410,0x00484f80,0x00569410
 8621,function,Gff4::FlatRef::SetVector4FieldById,,0x00569450,0x00760aa0,0x00569450
 8622,function,Graphics::IMemoryFootprint::`scalar deleting destructor',,0x00569490,0x00744400,0x00569490
 8623,function,"std::pair<const ECBase::ECString,GraphicsStructures::Morph::NodeInfo>::pair",,0x005694b0,0x00760ae0,0x005694b0
@@ -23104,7 +23104,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 23103,function,FacialAnimation::FacialAnimationPlayer::IsPlaying,,0x0084e890,0x00484c80,0x0084e890
 23104,function,FacialAnimation::FacialAnimationPlayer::GetAnimDuration,,0x0084e8b0,0x00484ca0,0x0084e8b0
 23105,function,OC3Ent::Face::FxAnimGroupNode::Construct,,0x0084e900,0x00484cf0,0x0084e900
-23106,function,FacialAnimation::FacialAnimationPlayer::BoneArray::At,,0x0084e960,0x00484d50,0x0084e960
+23106,function,ECBase::ECDynArray<FacialAnimation::FacialAnimationPlayer::PoseEntry>::At,INFERRED from matching ECDynArray instantiations in DAODecomp. 0x0084E98B multiplies the index by 0x58. The out-of-range path returns 0x00C13888 at 0x0084E997.,0x0084e960,0x00484d50,0x0084e960
 23107,function,FacialAnimation::FacialAnimationPlayer::PoseEntry::operator=,,0x0084e9a0,0x00484dd0,0x0084e9a0
 23108,function,FacialAnimation::FacialAnimationPlayer::BindBone,,0x0084ea30,0x00484ee0,0x0084ea30
 23109,function,"std::_Copy_opt<FacialAnimation::FacialAnimationPlayer::PoseEntry *,FacialAnimation::FacialAnimationPlayer::PoseEntry *>",,0x0084ead0,0x00485030,0x0084ead0
@@ -23125,9 +23125,9 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 23124,function,,,0x0084f37c,0x00485cbc,0x0084f37c
 23125,function,std::vector<FacialAnimation::FacialAnimationPlayer::PoseEntry>::resize,,0x0084f470,0x00485e70,0x0084f470
 23126,function,FacialAnimation::FacialAnimationPlayer::ApplyPose,,0x0084f550,0x00485f80,0x0084f550
-23127,function,FacialAnimation::FacialAnimationPlayer::PoseVector::PoseVector,,0x008507c0,0x004871f0,0x008507c0
-23128,function,FacialAnimation::FacialAnimationPlayer::PoseVector::Resize,,0x00850850,0x00487280,0x00850850
-23129,function,FacialAnimation::FacialAnimationPlayer::PoseVector::Clear,,0x00850890,0x004872c0,0x00850890
+23127,function,ECBase::ECDynArray<FacialAnimation::FacialAnimationPlayer::PoseEntry>::ECDynArray(unsigned int),INFERRED from matching ECDynArray instantiations in DAODecomp. 0x008509CC loads player +0x14 for the call at 0x008509E2. Initializes vector storage and passes a 0x58-byte default pose to resize at 0x00850827 for a nonzero count.,0x008507c0,0x004871f0,0x008507c0
+23128,function,ECBase::ECDynArray<FacialAnimation::FacialAnimationPlayer::PoseEntry>::Resize,INFERRED from matching ECDynArray instantiations in DAODecomp. 0x00851382 loads player +0x14 for the call at 0x00851385. Constructs a 0x58-byte pose and calls vector resize at 0x0085087B.,0x00850850,0x00487280,0x00850850
+23129,function,ECBase::ECDynArray<FacialAnimation::FacialAnimationPlayer::PoseEntry>::Clear,INFERRED from matching ECDynArray instantiations in DAODecomp. Player destructor passes false for the array at +0x14 at 0x00850B37..0x00850B3E. Checks the release byte at 0x008508B8 and uses erase and swap or resize.,0x00850890,0x004872c0,0x00850890
 23130,function,FacialAnimation::FacialAnimationPlayer::FacialAnimationPlayer,,0x008509a0,0x004873d0,0x008509a0
 23131,function,FacialAnimation::FacialAnimationPlayer::GetString_BC,,0x00850ae0,0x00487510,0x00850ae0
 23132,function,FacialAnimation::FacialAnimationPlayer::~FacialAnimationPlayer,,0x00850af0,0x00487520,0x00850af0
@@ -98691,7 +98691,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 98690,data,FacialAnimation::FacialAnimationBlueprint::typeinfo,,0x00c137e4,0x00becc84,0x00c137e4
 98691,data,FacialAnimation::IFacialAnimationPlayer::typeinfo,,0x00c1381c,0x00beccbc,0x00c1381c
 98692,data,FacialAnimation::FacialAnimationPlayer::typeinfo,,0x00c13854,0x00beccf4,0x00c13854
-98693,data,FacialAnimation::FacialAnimationPlayer::BoneArray::s_default,"The 88-byte (0x58) element BoneArray::At returns when the index is out of range, zeroed except two floats of 1.0 at +0x10 and +0x44; read at 20 sites of FacialAnimationPlayer.",0x00c13888,0x00becd28,0x00c13888
+98693,data,ECBase::ECDynArray<FacialAnimation::FacialAnimationPlayer::PoseEntry>::s_default,INFERRED from matching ECDynArray instantiations in DAODecomp. 0x0084E997 returns this fallback when the index is out of bounds. GOG data has 1.0f only at +0x10 and +0x38 (the two rotation W fields). The other bytes of the 0x58-byte entry are zero.,0x00c13888,0x00becd28,0x00c13888
 98694,data,XMLParser2::ExpatParser::ExpatParser::s_memorySuite,"expat memory handling suite of three function pointers, 12 bytes",0x00c138e0,0x00c16b50,0x00c138e0
 98695,data,XMLParser2::ExpatParser::ExpatParser::s_memorySuite2,"a second identical expat memory suite {0x413660, 0x4136a0, 0x4136c0}, 12 bytes; the rest of the gap is RTTI names",0x00c138ec,0x00c16b5c,0x00c138ec
 98696,data,XMLParser2::IXMLParser::typeinfo,,0x00c138f8,0x00c16b68,0x00c138f8

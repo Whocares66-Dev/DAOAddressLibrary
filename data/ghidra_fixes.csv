@@ -199,7 +199,7 @@ address,what,value,why
 0x0084E790,signature,bool __thiscall f(void* this),plain ret; paragon-agent's #351 animation readers; convention and ret checked in the exe 2026-10-31
 0x0084E900,convention,__cdecl,"plain ret; the caller cleans the argument (add esp,8 after FxAlloc + this call); paragon-agent's #351 animation readers; convention and ret checked in the exe 2026-10-31"
 0x0084E900,signature,void __cdecl f(void* node),"one stack argument, read at 0x84E922; paragon-agent's #351 animation readers; convention and ret checked in the exe 2026-10-31"
-0x0084E960,signature,"Bone * __thiscall f(void* this, unsigned int i)",ret 4; paragon-agent's #351 animation readers; convention and ret checked in the exe 2026-10-31; a void * here is the class DAODecomp's matching definition gives
+0x0084E960,signature,"FacialAnimation::FacialAnimationPlayer::PoseEntry * __thiscall f(void* this, unsigned int i)",INFERRED. Returns a pointer to the 0x58-byte entry or the default at 0x00C13888. ECDynArray<PoseEntry>::At matches all 64 bytes including ret 4.
 0x0084EE40,signature,"void __thiscall f(void* this, int* size, int unused)",ret 8; adds to *[esp+4]; paragon-agent's #351 animation readers; convention and ret checked in the exe 2026-10-31
 0x008507C0,signature,"void* __thiscall f(void* this, unsigned int count)",ret 4; paragon-agent's #351 animation readers; convention and ret checked in the exe 2026-10-31
 0x00850850,signature,"void __thiscall f(void* this, unsigned int count)",ret 4; ecx passed through to 0x0084F470; paragon-agent's #351 animation readers; convention and ret checked in the exe 2026-10-31
