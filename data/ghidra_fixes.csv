@@ -1591,7 +1591,7 @@ address,what,value,why
 0x004E5F70,signature,void* __thiscall f(void* this),thiscall at 0x004E5F70
 0x004E6000,signature,void __thiscall f(void* this),thiscall at 0x004E6000
 0x004E6060,signature,void* __thiscall f(void* this),thiscall at 0x004E6060
-0x004E6550,signature,"bool __stdcall f(Resource *resource, unsigned int a, unsigned int b, unsigned int c)","ret 0x10 at 0x004E656C, al cleared at 0x004E656F, no ecx read; a void * here is the class DAODecomp's matching definition gives"
+0x004E6550,signature,"bool __thiscall f(ECResMan::ResourceSource *this, Resource *resource, unsigned int length, unsigned int fileSize, unsigned char *bytes)",DirectorySource::Add at 0x004D02CC and ErfSource::Add at 0x004D194B restore this in ECX after pushing four arguments. Both calls are also present in Steam and EA. The callee loads resource into ECX and forwards the other arguments to Resource::ReplaceBuffer at 0x004BEF40.
 0x004E65B0,signature,void __thiscall f(void* this),thiscall at 0x004E65B0
 0x004E65D0,signature,void __thiscall f(void* this),thiscall at 0x004E65D0
 0x004E6600,signature,int __thiscall f(void* this),thiscall at 0x004E6600
@@ -6996,10 +6996,10 @@ address,what,value,why
 0x00648C00,signature,"void __stdcall f(void *outHits, void *centre, float radius, unsigned int mask)",World::OverlapSphere: see proto
 0x00648C30,signature,bool __thiscall f(void *this),std::vector<Math::CollisionOutputParameter>::empty: ecx read as this
 0x00648DA0,signature,"bool __stdcall f(void *from, void *to, float arg3, unsigned int mask)",World::IsRayClear: see proto
-0x00648F90,signature,"void __thiscall f(void *this, unsigned int count)",std::vector<Math::CollisionOutputParameter>::resize: ecx read as this
+0x00648F90,signature,"void __thiscall f(void *this, unsigned int n)",ECBase::ECDynArray<Math::CollisionOutputParameter>::Reserve(unsigned int) matches 39 bytes. Compares n with the count of 0x40-byte hits and jumps to vector::reserve at 0x00648FAF.
 0x006490B0,signature,"bool __thiscall f(void *this, float *outPos, float *p0, float *p1, float radius, unsigned int mask, int mode)",World::SweepCapsuleNearest: ecx read as this
 0x006493E0,signature,"bool __thiscall f(void *this, float *outPos, float *centre, float radius, unsigned int mask)",World::OverlapSphereNearest: ecx read as this
-0x006496C0,signature,"void __thiscall f(void *this, char freeStorage)",std::vector<Math::CollisionOutputParameter>::_Tidy: ecx read as this
+0x006496C0,signature,"void __thiscall f(void *this, bool release)",ECBase::ECDynArray<Math::CollisionOutputParameter>::Clear(bool) matches 216 bytes. Tests the release flag at 0x006496E8 and returns with ret 4. World::Raycast and SoundOcclusionCache::Query pass zero.
 0x00649990,signature,"void __stdcall f(int kind, void *payload)",ClientAIMaster::DiscardDelayedPayload: see proto
 0x006499B0,signature,void * __cdecl f(void),std::list<void *>::_Buynode: see proto
 0x006499D0,signature,"bool __thiscall f(void *this, int day, int time)",ClientAIMaster::IsFrontEventDue: ecx read as this
@@ -9251,7 +9251,7 @@ address,what,value,why
 0x007A1410,signature,"int __thiscall f(void *this, void *holder, void *effect)","ID 19774 EffectsManager::RemoveDeathEffectHandler: ret and ecx read in the exe, 0x007A1410-0x007A1500"
 0x007A5A30,signature,"void __cdecl f(void *actor, void *clipRequest, unsigned char *outPlacement)","ID 19845 CSSubActionHandler::ComputeClipPlacement: ret and ecx read in the exe, 0x007A5A30-0x007A5E74"
 0x007A81E0,signature,"void *__thiscall f(void *this, void *outIterator, void *whereVec, int wherePtr, void *value)","ID 19874 std::vector: ret and ecx read in the exe, 0x007A81E0-0x007A826F"
-0x007A8270,signature,"void __thiscall f(void *this, unsigned int n, const unsigned int *value)","ID 19875 std::vector: ret and ecx read in the exe, 0x007A8270-0x007A832F"
+0x007A8270,signature,"void __thiscall f(void *this, unsigned int n, int value)",ID 19875 passes the 32-bit ProgressType by value. The constructor pushes zero at 0x007A998F. At 0x007A82B0 resize takes the address of its stack argument for _Insert_n and returns with ret 8.
 0x007ABCB0,signature,"bool __thiscall f(void *this, const void *other)","ID 19898 CScriptLocation::Equals: ret and ecx read in the exe, 0x007ABCB0-0x007ABCFF"
 0x007ABD20,signature,"unsigned int __thiscall f(void *this, void *gff, unsigned int structId)","ID 19900 CScriptLocation::ReadFromGff: ret and ecx read in the exe, 0x007ABD20-0x007ABE0F"
 0x007ABE10,signature,"unsigned int __thiscall f(void *this, void *gff, void *gffStruct)","ID 19901 CScriptLocation::WriteToGff: ret and ecx read in the exe, 0x007ABE10-0x007ABEBF"
@@ -19863,7 +19863,7 @@ address,what,value,why
 0x007EE9A0,signature,void __thiscall f(void *this),proven by DAODecomp: its definition `void CameraControllerBase::ResetBehind()` (member) compiles to this function's bytes; ret plain read in the code
 0x007EED30,signature,bool __thiscall f(void *this),proven by DAODecomp: its definition `bool Conversation::BeginOnce()` (member) compiles to this function's bytes; ret plain read in the code
 0x007EF660,signature,"bool __thiscall f(void *this, unsigned int line)",proven by DAODecomp: its definition `bool Conversation::IsLineAmbient(unsigned int line)` (member) compiles to this function's bytes; ret 0x4 read in the code
-0x007F0050,signature,"int __thiscall f(void *this, unsigned int line)",proven by DAODecomp: its definition `int Conversation::GetAnimation(unsigned int index)` (member; declared with `line`) compiles to this function's bytes; ret 0x4 read in the code; callers use eax (0x006FE795 cmp eax,-1)
+0x007F0050,signature,"int __thiscall f(void *this, unsigned int line)","proven by DAODecomp: its definition `int Conversation::GetAnimation(unsigned int index)` (member; declared with `line`) compiles to this function's bytes; ret 0x4 read in the code; callers use eax (0x006FE795 cmp eax,-1)"
 0x007F00A0,signature,"bool __thiscall f(void *this, unsigned int line)",proven by DAODecomp: its definition `bool Conversation::GetRevertAnim(unsigned int param_2)` (member; declared with `line`) compiles to this function's bytes; ret 0x4 read in the code
 0x007F84A0,signature,void * __thiscall f(void *this),proven by DAODecomp: its definition `FilteredGroupedItemView::Entry::Entry()` (member) compiles to this function's bytes; ret plain read in the code
 0x007F8540,signature,void __thiscall f(void *this),proven by DAODecomp: its definition `FilteredGroupedItemView::Entry::~Entry()` (member) compiles to this function's bytes; ret plain read in the code
@@ -21019,7 +21019,7 @@ address,what,value,why
 0x006ACEB0,signature,"bool __thiscall f(void *this, CCItem *item, float param2)","proven by DAODecomp: its definition `bool CCCreature::MeetsItemRequirement(CCItem* item, float param2)` (member) compiles to this function's bytes; ret 0x8 read in the code"
 0x006AD200,signature,bool __thiscall f(void *this),proven by DAODecomp: its definition `bool CCCreature::CanGlow()` (member) compiles to this function's bytes; ret plain read in the code
 0x006AD4D0,signature,"int __thiscall f(void *this, void *it)",proven by DAODecomp: its definition `int DefaultSet::Next(std::_Tree_const_iterator<int>* it)` (member) compiles to this function's bytes; ret 0x4 read in the code
-0x006B0F10,signature,void __thiscall f(void *this),proven by DAODecomp: its definition `ECBase::ECHashMap<ECBase::ECString,Resources>::~ECHashMap()` (member) compiles to this function's bytes; ret plain read in the code
+0x006B0F10,signature,void __thiscall f(void *this),"proven by DAODecomp: its definition `ECBase::ECHashMap<ECBase::ECString,Resources>::~ECHashMap()` (member) compiles to this function's bytes; ret plain read in the code"
 0x006B2220,signature,void __thiscall f(void *this),proven by DAODecomp: its definition `void CCCreature::SyncPositionFromController()` (member) compiles to this function's bytes; ret plain read in the code
 0x006B75B0,signature,"bool __thiscall f(void *this, int msg)",proven by DAODecomp: its definition `bool CCCreature::HandleMessage_HideAbilityHeaderMessage(int msg)` (member) compiles to this function's bytes; ret 0x4 read in the code
 0x006C2220,signature,"bool __thiscall f(void *this, float dt, ScalarBlend *b)","proven by DAODecomp: its definition `bool CameraRig::UpdateScalarBlend(float dt, ScalarBlend* b)` (member) compiles to this function's bytes; ret 0x8 read in the code"

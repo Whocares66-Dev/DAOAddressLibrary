@@ -5436,7 +5436,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 5435,function,Multithreading::Semaphore::~Semaphore,CloseHandle on the handle.,0x004e64f0,0x0083dae0,0x004e64f0
 5436,function,Multithreading::Semaphore::Wait,WaitForSingleObject with a timeout; true only for result 0 (signalled).,0x004e6500,0x0083daf0,0x004e6500
 5437,function,Multithreading::Semaphore::Release,"Calls ReleaseSemaphore(handle at this+0, count argument, null) and answers true; the release half of Semaphore::Wait (0x004E6500), used by ThreadManager::QueueTask 0x004BE68E and RequestShutdown 0x004BC431 to wake workers.",0x004e6530,0x0083db20,0x004e6530
-5438,function,Resource::ReplaceBufferIfValid,,0x004e6550,0x0083dcc0,0x004e6550
+5438,function,ECResMan::ResourceSource::ReplaceBufferIfValid,,0x004e6550,0x0083dcc0,0x004e6550
 5439,function,ECResMan::ResourceSource::Lock,,0x004e6580,0x0083dcf0,0x004e6580
 5440,function,ECResMan::ResourceSource::Unlock,,0x004e65a0,0x0083dd10,0x004e65a0
 5441,function,ECResMan::ResourceSource::AddReference,,0x004e65b0,0x0083dd20,0x004e65b0
@@ -9867,7 +9867,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 9866,function,"std::_Insertion_sort<?*,bool(*)(?,?)>",,0x005b7910,0x00720120,0x005b7910
 9867,function,"std::_Sort_heap<?*,bool(*)(?,?)>",,0x005b79c0,0x006abef0,0x005b79c0
 9868,function,"Map<int,?>::TryFind",,0x005b7a10,0x007179b0,0x005b7a10
-9869,function,std::vector<Math::CollisionOutputParameter>::_Tidy,Virtual element destruction at 0x005B7A8B with 0x40-byte stride and storage release at 0x005B7A98. OverlapSphereNearest calls this at 0x0064974F. The hit array destructor (ID 9880) jumps here. Matches VC8 cleanup for the typed hit vector.,0x005b7a70,0x00531580,0x005b7a70
+9869,function,std::vector<Math::CollisionOutputParameter>::_Tidy,Virtual element destruction at 0x005B7A8B with 0x40-byte stride and storage release at 0x005B7A98. ECDynArray::Clear(true) (ID 12712) calls this at 0x0064974F. The hit array destructor (ID 9880) jumps here. Matches VC8 cleanup for the typed hit vector.,0x005b7a70,0x00531580,0x005b7a70
 9870,function,SoundManager::UnregisterInstance,,0x005b7ac0,0x007201d0,0x005b7ac0
 9871,function,WStringMap<?>::ClearAndDeleteValues,,0x005b7bc0,0x007202d0,0x005b7bc0
 9872,function,"std::map<std::wstring,?>::erase",,0x005b7c50,0x00819050,0x005b7c50
@@ -11528,7 +11528,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 11527,function,GUI::DragonAgeGUISystem::RegisterHandler_DialogBoxClosedMessage,,0x0060ff50,0x004fe620,0x0060ff50
 11528,function,std::list<GuiListEntry>::~list,,0x0060ffe0,0x004fe870,0x0060ffe0
 11529,function,ECBase::ECDynArray<?>::ECDynArray(const ECBase::ECDynArray<?>&),"ECDynArray'""'""'s own copy constructor: zeroes +4, +8, +0xC, then vector::operator= (0x0072BB00, element type not known); ret 4 (decomp-agent, read 2026-11-24)",0x00610000,0x005ef1f0,0x00610000
-11530,function,std::vector<unsigned int>::resize,,0x00610060,0x0075f7d0,0x00610060
+11530,function,ECBase::ECDynArray<unsigned int>::Resize,"CCItem::SetMaterialType at GOG 0x007566B3 and LoadFromStruct at 0x00758880 pass the size and fill value. Both call the five-byte ECDynArray wrapper that jumps to vector::resize at 0x005D26E0. Their EA calls at 0x00664EC3 and 0x00667090 reach 0x0075F7D0, separate from 103332.",0x00610060,0x0075f7d0,0x00610060
 11531,function,stdext::_Hash<GUI::SharedMapHashTraits>::_Hash,,0x00610070,0x004fe960,0x00610070
 11532,function,"SmartData::Attribute<ECBase::ECDynArray<GUI::HighlightInfo*>,SmartData::IndexedPointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::Attribute",,0x00610100,0x004fea60,0x00610100
 11533,function,"stdext::hash_map<?,?>::insert",,0x00610180,0x004feb00,0x00610180
@@ -12704,13 +12704,13 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 12703,function,std::vector<Math::CollisionOutputParameter>::empty,,0x00648c30,0x00811da0,0x00648c30
 12704,function,World::RaycastClosest,,0x00648c60,0x005312b0,0x00648c60
 12705,function,World::IsRayClear,,0x00648da0,0x005313f0,0x00648da0
-12706,function,std::vector<?>::reserve,,0x00648e70,0x005315e0,0x00648e70
+12706,function,std::vector<Math::CollisionOutputParameter>::reserve,"VC8 matches 263 bytes plus a 22-byte catch block for a vector of 0x40-byte collision hits. The only direct caller is the ECDynArray reserve wrapper (ID 12708), which jumps here at GOG and Steam 0x00648FAF and EA 0x005317FF.",0x00648e70,0x005315e0,0x00648e70
 12707,function,,,0x00648f77,0x005316e7,0x00648f77
-12708,function,std::vector<Math::CollisionOutputParameter>::resize,,0x00648f90,0x005317e0,0x00648f90
+12708,function,ECBase::ECDynArray<Math::CollisionOutputParameter>::Reserve,The 39-byte VC8 wrapper compares n with (last - first) / 64 and jumps to vector::reserve (ID 12706) only when n is larger. World::Raycast reserves 32 hits at GOG and Steam 0x00649836 and EA 0x00532196. SoundOcclusionCache reserves 48 at 0x00A2C6E1 and EA 0x0083D641.,0x00648f90,0x005317e0,0x00648f90
 12709,function,World::RaycastObjectIds,,0x00648fc0,0x00531920,0x00648fc0
 12710,function,World::SweepCapsuleNearest,,0x006490b0,0x00531a10,0x006490b0
 12711,function,World::OverlapSphereNearest,,0x006493e0,0x00531d40,0x006493e0
-12712,function,std::vector<Math::CollisionOutputParameter>::_Tidy,,0x006496c0,0x00532020,0x006496c0
+12712,function,ECBase::ECDynArray<Math::CollisionOutputParameter>::Clear,"The 216-byte VC8 Clear(bool release) tests a byte at 0x006496E8. False resizes a nonempty hit array to zero at 0x0064977E. True swaps out the storage and calls vector::_Tidy at 0x0064974F. World::Raycast and SoundOcclusionCache::Query pass false at GOG and Steam 0x00649967 and 0x00A2C77A, EA 0x005322C7 and 0x0083D6DA.",0x006496c0,0x00532020,0x006496c0
 12713,function,World::Raycast,,0x006497a0,0x00532100,0x006497a0
 12714,function,ClientAIMaster::DiscardDelayedPayload,,0x00649990,0x005322f0,0x00649990
 12715,function,std::list<void *>::_Buynode,,0x006499b0,0x006185c0,0x006499b0
@@ -14766,7 +14766,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 14765,function,"SmartData::Attribute<ECBase::ECDynArray<EffectGUIInfo*>,SmartData::IndexedPointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::GetMemberName",,0x006af1a0,0x005a04a0,0x006af1a0
 14766,function,"SmartData::Attribute<ECBase::ECDynArray<EffectGUIInfo*>,SmartData::IndexedPointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::CreateMemberIterator",,0x006af1c0,0x005a04c0,0x006af1c0
 14767,function,SmartData::PointerArrayMemberIteratorImpl<ECBase::ECDynArray<EffectGUIInfo*>>::GetValue,,0x006af1f0,0x005a04f0,0x006af1f0
-14768,function,"std::vector<SmartData::Attribute<unsigned int,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>::_Tidy","No code of its own: one jmp to the function of the same name at 0x00768F20 (ID 18350), whose callers pass their arguments the same way. Whether the source has it as a function of its own is not known: many such forwarders are (2026-12-02) (decomp-agent, 2026-11-20)",0x006af230,0x00693600,0x006af230
+14768,function,ECBase::ECDynArray<SmartData::Attribute<short>>::~ECDynArray,"Seven CCCreature relocations select the short attribute array destructor, including GOG 0x006B002E and its EA counterpart 0x005A185E. The five-byte wrapper jumps to vector::_Tidy (18350). The linker folds other attribute arrays and the corresponding vector destructors here.",0x006af230,0x00693600,0x006af230
 14769,function,"SmartData::Attribute<ECBase::ECDynArray<CCreatureAttribute*>,SmartData::IndexedPointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::`scalar deleting destructor'",,0x006af240,0x005a0560,0x006af240
 14770,function,"SmartData::Attribute<ECBase::ECDynArray<ClassRank*>,SmartData::IndexedPointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::`scalar deleting destructor'",,0x006af260,0x005a0580,0x006af260
 14771,function,"SmartData::Attribute<ECBase::ECDynArray<EffectGUIInfo*>,SmartData::IndexedPointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::`scalar deleting destructor'",,0x006af280,0x005a05a0,0x006af280
@@ -14815,7 +14815,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 14814,function,,,0x006b08e0,0x005a2160,0x006b08e0
 14815,function,CCCreature::HandleMessage_ShowAbilityHeaderMessage,,0x006b0980,0x005a2200,0x006b0980
 14816,function,"stdext::_Hash<stdext::_Hmap_traits<ECBase::ECString,Resources>>::~_Hash",,0x006b0a40,0x005a22c0,0x006b0a40
-14817,function,std::vector<TintBlock>::_Tidy,"No code of its own: one jmp to the function of the same name at 0x006AF8F0 (ID 14783), whose callers pass their arguments the same way. Whether the source has it as a function of its own is not known: many such forwarders are (2026-12-02) (decomp-agent, 2026-11-20)",0x006b0a80,0x005a1b80,0x006b0a80
+14817,function,ECBase::ECDynArray<TintBlock>::~ECDynArray,CAppearance::SetupHeadParts at GOG 0x006BFEC5 and 0x006C044C and BuildAppearanceModel at 0x006C126D and 0x006C1277 call the TintBlock array destructor. The five-byte VC8 wrapper jumps to vector::_Tidy at 0x006AF8F0 (14783).,0x006b0a80,0x005a1b80,0x006b0a80
 14818,function,"std::vector<SmartData::Attribute<short,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>::operator=",,0x006b0a90,0x005a2340,0x006b0a90
 14819,function,"std::vector<SmartData::Attribute<short,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>::resize",,0x006b0be0,0x005a25c0,0x006b0be0
 14820,function,"std::vector<SmartData::Attribute<short,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>::insert",,0x006b0cd0,0x005a26b0,0x006b0cd0
@@ -15642,7 +15642,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 15641,function,"std::_Make_heap<CodexEntry**,int,CodexEntry*,CodexEntryNameLess>",,0x006f0640,0x005e20c0,0x006f0640
 15642,function,"Map<ECBase::ECString,ECBase::ECDynArray<ECBase::ECString>>::TryFind",,0x006f0680,0x005e2100,0x006f0680
 15643,function,"std::pair<ECBase::ECString const,ECBase::ECDynArray<ECBase::ECString>>::~pair",,0x006f06e0,0x005e2160,0x006f06e0
-15644,function,"std::vector<SmartData::Attribute<TlkString,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>::_Tidy","No code of its own: one jmp to the function of the same name at 0x006EF2B0 (ID 15593), whose callers pass their arguments the same way. Whether the source has it as a function of its own is not known: many such forwarders are (2026-12-02) (decomp-agent, 2026-11-20)",0x006f0740,0x005e21c0,0x006f0740
+15644,function,ECBase::ECDynArray<SmartData::Attribute<TlkString>>::~ECDynArray,CodexEntry construction at GOG 0x006F28F3 and the enclosing SmartData attribute destructor at 0x006F0C1E call this TlkString attribute array destructor. Its five-byte VC8 body jumps to vector::_Tidy at 0x006EF2B0 (15593).,0x006f0740,0x005e21c0,0x006f0740
 15645,function,"std::vector<SmartData::Attribute<TlkString,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>::_Tidy","No code of its own: one jmp to the function of the same name at 0x006F0740 (ID 15644), whose callers pass their arguments the same way. Whether the source has it as a function of its own is not known: many such forwarders are (2026-12-02) (decomp-agent, 2026-11-20)",0x006f0750,0x005e21d0,0x006f0750
 15646,function,"std::vector<SmartData::Attribute<TlkString,?,?,SmartData::ObserverNotification>>::_Insert_n",,0x006f0760,0x005e2230,0x006f0760
 15647,function,,,0x006f092c,0x005e23fc,0x006f092c
@@ -17609,7 +17609,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 17608,function,"SmartData::Attribute<PlotItems*,SmartData::IndexedPointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::CreateMemberIterator",,0x0073fc40,0x0064b7b0,0x0073fc40
 17609,function,Inventory::Save,,0x0073fc70,0x0064b7e0,0x0073fc70
 17610,retired,,,,,
-17611,function,ECBase::ECDynArray<?>::Contains,,0x0073fd60,0x0064b8d0,0x0073fd60
+17611,function,ECBase::ECDynArray<SmartData::Attribute<int>>::Contains,"All five direct GOG and Steam calls use the signed int SmartData attribute specialization. Inventory::CraftRecipe calls at 0x0073FE5D, CCItem at 0x00755E95, 0x0075630D and 0x0075684F, and FilteredGroupedItemView at 0x007FB6EC. The same five EA sites reach 0x0064B8D0. The retained VC8 body matches 99 bytes and five relocations.",0x0073fd60,0x0064b8d0,0x0073fd60
 17612,function,"std::_Copy_opt<unsigned int *,unsigned int *>",,0x0073fdd0,0x007e4cd0,0x0073fdd0
 17613,function,Inventory::CraftRecipe,,0x0073fe00,0x0064b940,0x0073fe00
 17614,function,Inventory::~Inventory,,0x00740200,0x0064bf80,0x00740200
@@ -18026,7 +18026,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 18025,function,CCItem::`scalar deleting destructor',,0x007564f0,0x00664d00,0x007564f0
 18026,function,ECBase::ECDynArray<SmartData::Attribute<int>>::ReserveIfAboveSize,CCItem::ReadFields calls this at 0x0075770E and 0x00757718 for the property ID and power arrays. LoadFromStruct repeats the pair at 0x0075855C and 0x00758566. Compares count with (end-begin)/16 before jumping to reserve 0x007563D0. Inferred from GOG and matched VC8 instantiation.,0x00756510,0x00664d20,0x00756510
 18027,function,CCItem::SetMaterialType,"__thiscall on a CCItem (ret 4): removes the wearer's item stats (CCCreatureStats::ApplyItemStats with -1), stores the new material type through the attribute at +0x4FC, applies the stats again with +1, refreshes the wearer's appearance slot material and resizes the rune slot list for the new material. Also the item's own loaders call it (CCItem::LoadFromStruct 0x00758778, ReadFields, CopyFrom), besides ScriptCommand::SETITEMMATERIALTYPE.",0x00756540,0x00664d50,0x00756540
-18028,function,ECBase::ECDynArray<?>::Clear,,0x00756700,0x00664f10,0x00756700
+18028,function,ECBase::ECDynArray<EffectMatcher>::Clear,CCItem::RemovePropertyEffects at GOG and Steam 0x00757DB4 and EA 0x006665C4 is the sole direct caller. The base ECDynArray<EffectMatcher>::Clear(bool) method on a 12-byte matcher array matches all 250 GOG bytes and seven relocations.,0x00756700,0x00664f10,0x00756700
 18029,function,CCItem::AddProperty,,0x00756800,0x00665010,0x00756800
 18030,function,CCItem::CollectProperties,"__thiscall on a CCItem (ret 8: vector<unsigned>* out, includeRunes): appends each property id of the item's list (+0x680) not yet in out; with includeRunes == 1 recurses into the rune items (+0x4BC).",0x00756950,0x00665160,0x00756950
 18031,function,CCItem::CCItem,,0x00756a40,0x00665250,0x00756a40
@@ -19476,7 +19476,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 19475,function,std::vector<EquipmentSet>::_Tidy,,0x00797ff0,0x006696f0,0x00797ff0
 19476,function,DirtyFlaggable::~DirtyFlaggable,,0x00798040,0x00669740,0x00798040
 19477,function,DirtyFlaggable::`scalar deleting destructor',,0x00798060,0x00669760,0x00798060
-19478,function,std::vector<EquipmentSet>::_Tidy,"No code of its own: one jmp to the function of the same name at 0x00797FF0 (ID 19475), whose callers pass their arguments the same way. Whether the source has it as a function of its own is not known: many such forwarders are (2026-12-02) (decomp-agent, 2026-11-20)",0x007980a0,0x006697a0,0x007980a0
+19478,function,ECBase::ECDynArray<EquipmentSet>::~ECDynArray,Equipment::~Equipment calls the weaponSets destructor at GOG 0x007980F5 and EA 0x006697F5. The VC8 ECDynArray<EquipmentSet> destructor jumps to vector::_Tidy at GOG 0x00797FF0 (19475).,0x007980a0,0x006697a0,0x007980a0
 19479,function,Equipment::~Equipment,,0x007980b0,0x006697b0,0x007980b0
 19480,function,Equipment::GetItemByIndex,,0x00798150,0x00669850,0x00798150
 19481,function,Equipment::`scalar deleting destructor'`adjustor{8}',,0x00798160,0x00669860,0x00798160
@@ -19869,12 +19869,12 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 19868,function,CSSubActionHandler::UseObject,,0x007a78f0,0x00678e20,0x007a78f0
 19869,function,"std::map<?,?>::erase",,0x007a7c00,0x00719220,0x007a7c00
 19870,function,"std::map<unsigned int,std::pair<unsigned int,unsigned int>>::erase(iterator,iterator)","VC8'""'""'s _Tree::erase(iterator, iterator), ret 0x14 (hidden result, two iterators): the whole tree through _Erase (0x007A5F80) when the range is begin..end, else erase(iterator) (0x007A7C00) for each, stepping with _Inc (0x007A2330). ~CombatAnimPicker (0x007AAB16) calls it; decomp-agent'""'""'s compile of that destructor with the real VC8 map lands this call here (decomp-agent, 2026-11-24; read 2026-11-24)",0x007a7ec0,0x007195d0,0x007a7ec0
-19871,function,std::vector<?>::_Insert_n,,0x007a7f90,0x00679130,0x007a7f90
+19871,function,std::vector<CSSubActionHandler::ProgressType>::_Insert_n,"Only the ProgressType insert and resize (IDs 19874 and 19875) call this helper, at GOG and Steam 0x007A8230 and 0x007A82BC and EA 0x006793D0 and 0x0067945C. Both VC8 relocations select the same 592-byte ProgressType _Insert_n.",0x007a7f90,0x00679130,0x007a7f90
 19872,function,,,0x007a8104,0x006792a4,0x007a8104
 19873,function,,,0x007a8110,0x006792b0,0x007a8110
-19874,function,std::vector<unsigned int>::insert,,0x007a81e0,0x00679380,0x007a81e0
-19875,function,std::vector<unsigned int>::resize,,0x007a8270,0x00679410,0x007a8270
-19876,function,std::vector<unsigned int>::push_back,,0x007a8330,0x006794d0,0x007a8330
+19874,function,std::vector<CSSubActionHandler::ProgressType>::insert,The only caller is the ProgressType push_back (ID 19876) at GOG and Steam 0x007A83A5 and EA 0x00679545. The 137-byte VC8 insert takes the value by const reference and calls _Insert_n (ID 19871).,0x007a81e0,0x00679380,0x007a81e0
+19875,function,std::vector<CSSubActionHandler::ProgressType>::resize,"The only caller is the ProgressType array constructor (ID 19884) at GOG and Steam 0x007A9993 and EA 0x0067AB33. The 179-byte VC8 resize takes a count and a ProgressType value, then uses the address of that value for _Insert_n (ID 19871) when growing.",0x007a8270,0x00679410,0x007a8270
+19876,function,std::vector<CSSubActionHandler::ProgressType>::push_back,CSSubActionHandler::Initialize inserts ProgressType_Conjure (7) into progressTypes at this+0x50. The only direct call is GOG and Steam 0x007ABB75 and EA 0x0067CDF5. The 130-byte VC8 ProgressType push_back calls insert (ID 19874).,0x007a8330,0x006794d0,0x007a8330
 19877,function,CCItem::AddReservationIfAbsent,,0x007a83c0,0x00679560,0x007a83c0
 19878,function,CSSubActionHandler::UseAbilityPending,,0x007a83f0,0x00679590,0x007a83f0
 19879,function,CSSubActionHandler::Swing,,0x007a87c0,0x00679960,0x007a87c0
@@ -19882,7 +19882,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 19881,function,CSSubActionHandler::CreaturesInTheWayInCombat,,0x007a8ff0,0x0067a190,0x007a8ff0
 19882,function,CSSubActionHandler::MoveUpdate,,0x007a9130,0x0067a2d0,0x007a9130
 19883,function,ChunkPool<SubAction>::ChunkPool,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C36C0C ECDynArray<SubAction*>::s_default; 144 bytes; masked bytes = ChunkPool<CameraRigBehaviour>::ChunkPool. Was SubActionPool::SubActionPool (decomp-agent, 2026-12-03; masked bytes checked here)",0x007a98c0,0x0067aa60,0x007a98c0
-19884,function,ECBase::ECDynArray<unsigned int>::ECDynArray(unsigned int),,0x007a9950,0x0067aaf0,0x007a9950
+19884,function,ECBase::ECDynArray<CSSubActionHandler::ProgressType>::ECDynArray(unsigned int),"The only caller constructs CSSubActionHandler::progressTypes at this+0x50 with count zero, at GOG and Steam 0x007AB87A and EA 0x0067CAFA. VC8 emits the 93-byte ProgressType constructor with a call to ID 19875. The integer arrays in Initialize instead call ID 336 at GOG 0x007ABB80 and EA 0x0067CE00.",0x007a9950,0x0067aaf0,0x007a9950
 19885,function,CSSubActionHandler::MoveToLocation,,0x007a99b0,0x0067ab50,0x007a99b0
 19886,function,CSSubActionHandler::MoveToMultiLocations,,0x007a9bd0,0x0067ad70,0x007a9bd0
 19887,function,CSSubActionHandler::ApproachRanged,,0x007aa200,0x0067b3a0,0x007aa200
@@ -103330,7 +103330,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 103329,function,,,,0x004c9a40,
 103330,function,ECBase::ECDynArray<?>::Clear(bool),"The same GOG body as ID 23642 (0x0086B9A0), which the linker folded there; EA keeps it apart. Its name follows 23642's (2026-11-24)",0x0086b9a0,0x004d03a0,0x0086b9a0
 103331,function,std::vector<?>::_Buy,,0x00701640,0x004ef380,0x00701640
-103332,function,std::vector<unsigned int>::resize,,0x00610060,0x004fe950,0x00610060
+103332,function,ECBase::ECDynArray<GUI::HighlightInfo*>::Resize,"DragonAgeGUISystem constructs the highlights array with Resize(0x20, 0). Its GOG call at 0x00614C0C shares 11530's address. EA 0x0050359C calls 0x004FE950, which jumps to vector::resize at 0x0060F610. VC8 emits the HighlightInfo* wrapper and a typed vector target.",0x00610060,0x004fe950,0x00610060
 103333,function,std::vector<unsigned int>::resize,,0x0063d330,0x00527f20,0x0063d330
 103334,function,ECBase::ECDynArray<?*>::DeleteAll,,0x006352c0,0x0055edf0,0x006352c0
 103335,function,std::vector<?>::operator=,,0x0048d870,0x0057ad70,0x0048d870
