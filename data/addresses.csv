@@ -2650,7 +2650,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 2649,function,General::SafePointerList<Renderer::ObjectNodeLightReference>::AddReference,,0x004629c0,0x0089cc50,0x004629c0
 2650,function,General::SafePointer<Renderer::ObjectNodeLightReference>::SafePointer(const General::SafePointer<Renderer::ObjectNodeLightReference>&),,0x004629e0,0x0089cc70,0x004629e0
 2651,function,General::SafePointer<Renderer::ObjectNodeLightReference>::operator=,,0x00462a10,0x0089cca0,0x00462a10
-2652,function,"std::iter_swap<General::SafePointer<Renderer::ObjectNodeLightReference> *,General::SafePointer<Renderer::ObjectNodeLightReference> *>",,0x00462a50,0x0089cce0,0x00462a50
+2652,function,std::swap<General::SafePointer<Renderer::ObjectNodeLightReference>>,"The seven direct calls in _Unguarded_partition and three in _Med3 bind to std::swap in the VC8 object. All three builds use the same 118-byte swap with one copy constructor, two assignments and Reset.",0x00462a50,0x0089cce0,0x00462a50
 2653,function,"std::_Push_heap<General::SafePointer<Renderer::ObjectNodeLightReference> *,int,General::SafePointer<Renderer::ObjectNodeLightReference>>",,0x00462ad0,0x0089cd60,0x00462ad0
 2654,function,"std::_Rotate<General::SafePointer<Renderer::ObjectNodeLightReference> *,int,General::SafePointer<Renderer::ObjectNodeLightReference>>",,0x00462ba0,0x0089ce30,0x00462ba0
 2655,function,General::SafePointer<Renderer::ObjectNodeLightReference>::SafePointer,,0x00462cc0,0x0089cf50,0x00462cc0
@@ -2663,7 +2663,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 2662,function,Catch_All@00462f49,,0x00462f49,0x0089d1c9,0x00462f49
 2663,function,"std::_Pop_heap<General::SafePointer<Renderer::ObjectNodeLightReference> *,General::SafePointer<Renderer::ObjectNodeLightReference>>",,0x00462f80,0x0089d200,0x00462f80
 2664,function,General::SafePointerList<Renderer::ObjectNodeLightReference>::~SafePointerList,,0x00463010,0x0089d290,0x00463010
-2665,function,"std::_Copy_opt<General::SafePointer<Renderer::ObjectNodeLightReference> *,General::SafePointer<Renderer::ObjectNodeLightReference> *>",,0x004630a0,0x0089d330,0x004630a0
+2665,function,"stdext::unchecked_copy<General::SafePointer<Renderer::ObjectNodeLightReference> *,General::SafePointer<Renderer::ObjectNodeLightReference> *>",The erase call at GOG 0x004633EB names stdext::unchecked_copy. Its 55 bytes also occur in the unreferenced std::_Copy_opt specialization. The linked object retains only unchecked_copy and all three builds call SafePointer::operator= here.,0x004630a0,0x0089d330,0x004630a0
 2666,function,"std::_Uninit_fill_n<General::SafePointer<Renderer::ObjectNodeLightReference> *,unsigned int,General::SafePointer<Renderer::ObjectNodeLightReference>>",,0x004630e0,0x0089d370,0x004630e0
 2667,function,Catch_All@0046314b,,0x0046314b,0x0089d3db,0x0046314b
 2668,function,std::_Median<General::SafePointer<Renderer::ObjectNodeLightReference> *>,,0x00463180,0x0089d410,0x00463180
@@ -2674,14 +2674,14 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 2673,function,Renderer::LightManagerDefault::~LightManagerDefault,,0x004632f0,0x0089d580,0x004632f0
 2674,function,General::SafePointerList<Renderer::ObjectNodeLightReference>::`scalar deleting destructor',,0x004633a0,0x0089d630,0x004633a0
 2675,function,std::vector<General::SafePointer<Renderer::ObjectNodeLightReference>>::erase,,0x004633c0,0x0089d650,0x004633c0
-2676,function,"std::_Copy_backward_opt<General::SafePointer<Renderer::ObjectNodeLightReference> *,General::SafePointer<Renderer::ObjectNodeLightReference> *>",,0x00463430,0x0089d6c0,0x00463430
+2676,function,"stdext::_Unchecked_move_backward<General::SafePointer<Renderer::ObjectNodeLightReference> *,General::SafePointer<Renderer::ObjectNodeLightReference> *>",The vector::_Insert_n call at GOG 0x00463AF8 names stdext::_Unchecked_move_backward. VC8 emits identical unreferenced _Copy_backward_opt and _Move_backward_opt bodies. Only _Unchecked_move_backward survives the link. The 62-byte backward loop and assignment match all three builds.,0x00463430,0x0089d6c0,0x00463430
 2677,function,std::_Unguarded_partition<General::SafePointer<Renderer::ObjectNodeLightReference> *>,,0x00463470,0x0089d700,0x00463470
 2678,function,std::_Insertion_sort<General::SafePointer<Renderer::ObjectNodeLightReference> *>,,0x004636b0,0x0089d940,0x004636b0
 2679,function,Renderer::ObjectNodeLightReference::`scalar deleting destructor',,0x00463790,0x0089da20,0x00463790
 2680,function,Renderer::LightManagerDefault::`scalar deleting destructor',,0x004637b0,0x0089da40,0x004637b0
 2681,function,std::vector<General::SafePointer<Renderer::ObjectNodeLightReference>>::_Ufill,,0x004637d0,0x0089da60,0x004637d0
 2682,function,std::_Sort_heap<General::SafePointer<Renderer::ObjectNodeLightReference> *>,,0x00463810,0x0089daa0,0x00463810
-2683,function,"std::uninitialized_copy<General::SafePointer<Renderer::ObjectNodeLightReference> *,General::SafePointer<Renderer::ObjectNodeLightReference> *>",,0x00463870,0x0089db00,0x00463870
+2683,function,std::vector<General::SafePointer<Renderer::ObjectNodeLightReference>>::_Umove<General::SafePointer<Renderer::ObjectNodeLightReference> *>,Both calls in vector::_Insert_n at GOG 0x00463A67 and 0x00463AEA name vector::_Umove. The 41-byte helper calls _Uninit_copy with the allocator in all three builds.,0x00463870,0x0089db00,0x00463870
 2684,function,std::vector<General::SafePointer<Renderer::ObjectNodeLightReference>>::_Insert_n,,0x004638a0,0x0089db30,0x004638a0
 2685,function,,,0x00463a23,0x0089dcb3,0x00463a23
 2686,function,,,0x00463aae,0x0089dd3e,0x00463aae
@@ -4323,7 +4323,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 4322,function,ECPrivate::Pool::FindFit,,0x004b9770,0x0084ce00,0x004b9770
 4323,function,ECPrivate::Pool::GetFooter,,0x004b97f0,0x0084ce80,0x004b97f0
 4324,function,ECPrivate::Pool::CreateSubPool,,0x004b9810,0x0084cea0,0x004b9810
-4325,function,ECPrivate::AlignedBlockSize,,0x004b9820,0x0084ceb0,0x004b9820
+4325,function,ECPrivate::Pool::AlignedBlockSize,"Pool::Reallocate calls this at 0x004BAC2C with the block and alignment shift. Returns the aligned payload address, ret 8.",0x004b9820,0x0084ceb0,0x004b9820
 4326,function,ECPrivate::Pool::Pool,,0x004b9850,0x0084cee0,0x004b9850
 4327,function,ECPrivate::Pool::GetFooterTag,,0x004b9880,0x0084cf30,0x004b9880
 4328,function,ECPrivate::Pool::GetBlockSize,,0x004b98a0,0x0084cf50,0x004b98a0
@@ -5874,7 +5874,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 5873,function,"std::_Tree<std::map<std::wstring,Multithreading::SynchSafePointer>>::_Min",,0x004f6f40,0x004880f0,0x004f6f40
 5874,function,Graphics::MaterialObjectManager::ReloadAll,,0x004f6f60,0x007edb60,0x004f6f60
 5875,function,Graphics::MaterialObjectManager::GetMemoryFootprint,,0x004f7020,0x007edc20,0x004f7020
-5876,function,WStringMap<Multithreading::SynchSafePointer<?>>::GetOrDefault,"__thiscall, ret 4: the map'""'""'s find (0x00456F80), then the found node'""'""'s value (+0x28) or the default at this+0x28, as WStringMap<?>::GetOrDefault (0x006003E0) for another T; MaterialObjectManager'""'""'s map at +4. It was named SafePointerNameMap::FindOrDefault (decomp-agent, read 2026-11-24)",0x004f7140,0x00489630,0x004f7140
+5876,function,WStringMap<Multithreading::SynchSafePointer<Graphics::MaterialObject> >::GetOrDefault,"Representative of 3 folded types. MaterialObjectManager::Find at 0x004F7288 uses the material map at +4. Texture and DebugOptions::Range share this body. Calls find 0x00456F80, value or default at +0x28, ret 4.",0x004f7140,0x00489630,0x004f7140
 5877,function,Multithreading::SynchSafePointer::SynchSafePointer,,0x004f71a0,0x004b3ff0,0x004f71a0
 5878,function,"std::pair<std::wstring const,Multithreading::SynchSafePointer>::pair",,0x004f71d0,0x0048a020,0x004f71d0
 5879,function,Graphics::MaterialObjectManager::Find,,0x004f7230,0x007ee2b0,0x004f7230
@@ -6379,7 +6379,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 6378,function,Graphics::MaterialTemp::Build,,0x0050b2e0,0x007f5a10,0x0050b2e0
 6379,function,Graphics::MaterialInternalParamTemp::CreateParam,,0x0050b360,0x007f5a90,0x0050b360
 6380,function,Graphics::MaterialInternalParamTemp::Build,,0x0050b4c0,0x007f5bf0,0x0050b4c0
-6381,function,"Map<unsigned int,?>::ValueOrDefault",,0x0050b4d0,0x007dfd90,0x0050b4d0
+6381,function,"Map<unsigned int,void *>::ValueOrDefault","Representative of 13 folded types. MaterialPassTemp::AddParam and AddInternalParam use the same parameter map at 0x0050BD93 and 0x0050BE73. Iterator value or default at this+0x10, ret 4.",0x0050b4d0,0x007dfd90,0x0050b4d0
 6382,function,Graphics::MaterialBuilderXML2::FindParamSet,,0x0050b510,0x007f5d30,0x0050b510
 6383,function,ECBase::ECDynArray<Graphics::MaterialBuilderTemp*>::Back,,0x0050b5a0,0x007f5dc0,0x0050b5a0
 6384,function,"std::map<?,?>::erase",,0x0050b600,0x00465e70,0x0050b600
@@ -11064,7 +11064,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 11063,function,ECBase::ECDynArray<CCModule::TagIndexEntry>::RemoveAt,,0x005ffef0,0x004edda0,0x005ffef0
 11064,function,std::set<?>::erase,,0x005fffb0,0x005a0c10,0x005fffb0
 11065,function,CCModule::RemoveNamedSlot,"Removes a tag from the module's tag index (CCModule::FindTagIndex, entries of 0x88 bytes at +0x198): from the tag's first entry walks to the entry whose object id (entry word 0x21) equals objectId, and erases it only if its tag still compares equal (_wcsncmp, 0x40 characters); returns 1 if erased. Counterpart of SetNamedSlot 0x00602650; ret 8 (tag, objectId).",0x00600270,0x004edf90,0x00600270
-11066,function,WStringMap<?>::GetOrDefault,"INFERRED name: find(key), then the found node'""'""'s value (+0x28) or this map'""'""'s default (this+0x28); ret 4; 17 callers. WStringMap<T> (the engine template; decomp-agent, dev/from-decomp-2026-11-24-wstringmap-note.md): a std::map<ECString, T> at +0, a key string at +0xC, the default value at +0x28 (read 2026-11-24)",0x006003e0,0x006ff260,0x006003e0
+11066,function,WStringMap<int>::GetOrDefault,"Representative of 11 folded types. CCModule::GetAreaRowByTag reads the signed row index at 0x00600C52 and 0x00600D89. Calls find 0x00512A10, value or default at +0x28, ret 4.",0x006003e0,0x006ff260,0x006003e0
 11067,function,"std::set<int>::erase(iterator,iterator)","CCModule, CCArea and CCObject destroy disabledEvents through this 201-byte range erase. The CCModule call is at 0x0060424B in GOG and Steam and 0x004F27DB in EA. VC8 emits the same body for two multiset types.",0x00600440,0x005a0f10,0x00600440
 11068,function,std::vector<CCModule::TagIndexEntry>::_Insert_n,,0x00600510,0x004ee110,0x00600510
 11069,function,,,0x006006d9,0x004ee2d9,0x006006d9
@@ -22143,7 +22143,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 22142,function,NxShapeDesc::`scalar deleting destructor',,0x0081a7a0,0x00498690,0x0081a7a0
 22143,function,Physics::PhysicsParticleActor::`scalar deleting destructor',,0x0081a7c0,0x00a5f460,0x0081a7c0
 22144,function,NxActorDesc_Template<?>::~NxActorDesc_Template,,0x0081a7e0,0x00499ec0,0x0081a7e0
-22145,function,Physics::PhysicsParticleActor::GetRandomPoint,,0x0081a850,0x00a5f480,0x0081a850
+22145,function,Physics::PhysicsParticleActor::GetRandomPointInside,"Inferred name from IPhysicsActor slot 27. Vftable 0x00B26C2C points here at +0x6C. The same slot on PhysicsActor is GetRandomPointInside. This implementation passes its aligned output and first shape to 0x0081A030 at 0x0081A868. GOG and Steam match all 36 VC8 bytes, as does EA 0x00A5F480. Formerly Physics::PhysicsParticleActor::GetRandomPoint.",0x0081a850,0x00a5f480,0x0081a850
 22146,function,Physics::PhysicsParticleActor::MakeBoxShapeDesc,,0x0081a880,0x00a5f4b0,0x0081a880
 22147,function,Physics::PhysicsParticleActor::MakeSphereShapeDesc,,0x0081aa80,0x00a5f6b0,0x0081aa80
 22148,function,Physics::PhysicsParticleActor::GetJointsWithActor,,0x0081ac40,0x00a5f870,0x0081ac40
@@ -22208,7 +22208,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 22207,function,Stub::SetDword_0x1C,,0x0081cdd0,0x007fd9d0,0x0081cdd0
 22208,function,NxCapsuleShapeDesc::setToDefault,,0x0081cde0,0x00497410,0x0081cde0
 22209,function,Physics::PhysicsActor::IsDynamic,,0x0081ce50,0x004a9920,0x0081ce50
-22210,function,Physics::GetRandomPointInShape,,0x0081ce60,0x004a9930,0x0081ce60
+22210,function,Physics::PhysicsActor::GetRandomPointInShape,"Every direct caller sets ECX to the PhysicsActor and passes the output and NxShape pointers on the stack. GOG and Steam call from 0x0081EA14, 0x005845B0, 0x005532C1 and 0x00553A91. The emitter callers then load 16 aligned bytes from EAX. EA 0x004A9930 has the same four callers and 814-byte body. The member name from folds.csv supersedes Physics::GetRandomPointInShape.",0x0081ce60,0x004a9930,0x0081ce60
 22211,function,Physics::GetRandomPointAndNormalInShape,,0x0081d190,0x004a9c60,0x0081d190
 22212,retired,,,,,
 22213,function,NxShapeDesc::~NxShapeDesc,,0x0081daa0,0x004986b0,0x0081daa0
@@ -100007,7 +100007,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 100006,data,,,0x00c1ef18,0x00c1c578,0x00c1ef18
 100007,data,,,0x00c1ef1c,0x00c1c57c,0x00c1ef1c
 100008,data,Math::Vector4f::NormalizedXYZ::s_guard,"Init guard word of NormalizedXYZ::s_unitX, tested at 0x004620c4 and set at 0x004620ce.",0x00c1ef20,0x00c1c580,0x00c1ef20
-100009,data,,,0x00c1ef24,0x00c22f24,0x00c1ef24
+100009,data,ECBase::ECDynArray<Renderer::LightSlot*>::s_default,"Out-of-range pointer returned by the slot arrays of Renderer::LightGroup. SlotAt (0x00462347), ChooseFor (0x0046408F, 0x004640DA, 0x0046419F), RemoveSlot, AdvanceFades, LightState::Fill and SetShaderControlBooleans account for all 15 references in each build.",0x00c1ef24,0x00c22f24,0x00c1ef24
 100010,data,ECBase::ECDynArray<GraphicsStructures::ILight*>::s_default,"A null pointer returned in place of an out-of-range element of the vector of light nodes an object lists through its slot 0xB4: LightManagerDefault::AddLights 0x00464E9A (three reads, then calls slots 0x14 and 0x10 of the element) and RemoveLights; 31 users in all, EC::Cutscene::Actor binds among them. Element type INFERRED INFERRED",0x00c1ef28,0x00c218d0,0x00c1ef28
 100011,data,ECBase::ECDynArray<General::SafePointer<Renderer::ObjectNodeLightReference>*>::s_default,"Out-of-range default element (a null pointer), returned by ECDynArray<SafePointer<ObjectNodeLightReference>*>::Back (0x00462840), its only reader (2026-12-02)",0x00c1ef2c,0x00c31804,0x00c1ef2c
 100012,data,ECBase::ECDynArray<General::SafePointer<Renderer::ObjectNodeLightReference>>::s_default,"The array's out-of-range default element (an 8-byte SafePointer): ECDynArray<SafePointer<ObjectNodeLightReference>>::At (0x00462317) returns it, and LightList's inlined lookups load it (0x00464AB7, 0x00464B8E, 0x00464BC3). Not ECDynArray<SafePointer<ObjectNodeLightReference>*>::s_default, which is 0x00C1EF2C",0x00c1ef30,0x00c31808,0x00c1ef30
@@ -100181,7 +100181,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 100180,data,ECBase::ECDynArray<Messages::Observer*>::s_default,Default element: the address NotifyObservers and ~Observable use when an index is out of range in the vector of Observer pointers at Observable+4; element type INFERRED from ~Observable passing the Observable to the element's Observer method at 0x4c4ec6,0x00c2be20,0x00c25454,0x00c2be20
 100181,data,g_worldDatabase,,0x00c2be24,0x00c25458,0x00c2be24
 100182,data,ECResMan::Manager::s_manager,,0x00c2be28,0x00c2545c,0x00c2be28
-100183,data,,,0x00c2be2c,0x00c25460,0x00c2be2c
+100183,data,ECBase::ECDynArray<ECResMan::ResMan::SourceListener>::s_default,"INFERRED callback type. NotifySourceListeners at 0x004C57A0 indexes the listener array at +0x12C and selects this null function pointer as its out-of-range fallback at 0x004C57F0. All five callers pass an event and a ResourceSource pointer. The two arguments are pushed before the indirect stdcall at 0x004C57FD.",0x00c2be2c,0x00c25460,0x00c2be2c
 100184,data,ECResMan::ResMan::SweepClosedSources::s_sweepSlice,"int rotating counter: ECResMan::ResMan::SweepClosedSources (0x004c6490) reads it, stores (value+1) mod 5 back at 0x004c64f0 and works on the slice it names; INFERRED from the 'div 5' at 0x004c64e9.",0x00c2be30,0x00c25464,0x00c2be30
 100185,data,ECBase::ECDynArray<const ECBase::ECString>::s_default,INFERRED const element type. ResMan::IndexSourceByType and UnindexSourceByType use this 0x1C-byte fallback for ResourceSource's extension array at +0x50 (first pointer +0x54). Initialized at 0x00ACEC50 and destroyed at 0x00AD57C0. The mutable ECString array uses 0x00C1D23C.,0x00c2be34,0x00c25468,0x00c2be34
 100186,data,g_FileReadBytes,,0x00c2be50,0x00c25488,0x00c2be50
