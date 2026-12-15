@@ -10560,7 +10560,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 10559,function,"SmartData::Attribute<unsigned int,ExplicitObjectIDMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::FindMember",,0x005d7010,0x004c2150,0x005d7010
 10560,function,"SmartData::Attribute<unsigned int,ExplicitObjectIDMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::HasMember",,0x005d7040,0x004c2180,0x005d7040
 10561,function,"SmartData::Attribute<unsigned int,ExplicitObjectIDMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::GetMemberName",,0x005d7060,0x004c21a0,0x005d7060
-10562,function,ECBase::ECList<ECFileAccess::DirectoryEntry>::front(Cursor*),"All 19 direct calls in each release use the DirectoryEntry cursor. The no-argument overload at 0x00645630 constructs a cursor at 0x005389F0 and calls this overload at 0x00645646. VC8 matches the 73-byte body in GOG, EA and Steam.",0x005d7080,0x00406480,0x005d7080
+10562,function,ECBase::ECList<ECFileAccess::DirectoryEntry>::GetFirst,"ECList<T>::GetFirst(Cursor*) for ECFileAccess::DirectoryEntry: the same template member as ECBase::ECList<?>::GetFirst (0x004DF670), whose VC8 instantiation for DirectoryEntry is the 73-byte body here in GOG, EA and Steam. All 19 direct calls in each release use the DirectoryEntry cursor. front() at 0x00645630 constructs a cursor at 0x005389F0 and calls this at 0x00645646, as ECList<unsigned int>::front() at 0x00697BF0 calls 0x004DF670.",0x005d7080,0x00406480,0x005d7080
 10563,function,"std::_Uninit_copy<std::pair<std::wstring,std::wstring>*,std::pair<std::wstring,std::wstring>*>",,0x005d70d0,0x004ec440,0x005d70d0
 10564,function,Catch_All@005d7149,,0x005d7149,0x004ec4b9,0x005d7149
 10565,function,CClientExoApp::ShutdownGame,,0x005d7180,0x004c23a0,0x005d7180
@@ -12670,7 +12670,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 12669,function,SaveGame::GetCampaignResource,,0x006453e0,0x0052d940,0x006453e0
 12670,function,SaveGame::HasPcV40Header,,0x006454d0,0x0052da30,0x006454d0
 12671,function,SaveGame::IsSupportedVersion,,0x00645510,0x0052da70,0x00645510
-12672,function,ECBase::ECList<ECFileAccess::DirectoryEntry>::front,"Exe-proven ECList<ECFileAccess::DirectoryEntry>::front(): constructs local Cursor (0x005389F0) and calls ECList<DirectoryEntry>::front(Cursor*) (0x005D7080); called by SaveGame::FindSave, SaveLoadProxy::FindNewestSaveOfKind, SaveLoadProxy::GatherSaves.",0x00645630,0x0052db90,0x00645630
+12672,function,ECBase::ECList<ECFileAccess::DirectoryEntry>::front,"Exe-proven ECList<ECFileAccess::DirectoryEntry>::front(): constructs local Cursor (0x005389F0) and calls ECList<DirectoryEntry>::GetFirst (0x005D7080); called by SaveGame::FindSave, SaveLoadProxy::FindNewestSaveOfKind, SaveLoadProxy::GatherSaves.",0x00645630,0x0052db90,0x00645630
 12673,function,SaveGame::Read,,0x00645650,0x0052dbb0,0x00645650
 12674,function,ECBase::ECList<ECFileAccess::DirectoryEntry>::Clear,MakeNewHeroFolderName at 0x00645A60 calls this ECList wrapper three times. FindNewestSaveOfKind and GatherSaves call it once each. The wrapper jumps to list::clear at 0x00406880. Two other list types share this entry. EA 0x00813A80 and Steam match.,0x00645a50,0x00813a80,0x00645a50
 12675,function,SaveGame::MakeNewHeroFolderName,,0x00645a60,0x0052dfb0,0x00645a60
