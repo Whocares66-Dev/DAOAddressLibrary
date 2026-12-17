@@ -74801,7 +74801,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 74800,data,,,0x00b59660,0x00b0d6cc,0x00b59660
 74801,data,,,0x00b5967c,0x00b0d6e8,0x00b5967c
 74802,data,,,0x00b59688,0x00b0d6f4,0x00b59688
-74803,data,CSSubActionHandler::TurnToward::s_doneAngleDegrees,float 1.0: TurnToward finishes (or sets the turn flag) when the remaining angle is below it; fcompp at 0x007A52CC and 0x007A52EE. INFERRED unit degrees (MovementController's facing threshold is 0.999999 degrees),0x00b596ac,0x00b0d718,0x00b596ac
+74803,data,kMovementTurnDoneDegrees,"Float 1.0 (degrees; the angle is wrapped to -180..180): CSSubActionHandler::TurnToward finishes, or sets the turn flag, when the remaining turn is at most it; fld at 0x007A52C6, 0x007A52E8, 0x007A53EB and 0x007A5430, its only reader. File scope, not a function-local static of TurnToward: it lies in MovementController's run of plain .rdata constants 0x00B5969C..0x00B596B8 (0x00B5969C..0x00B596A8 and 0x00B596B0..0x00B596B4 are referenced by no function, so only a non-COMDAT section keeps them; 0x00B596B8 is read by MovementController::SetDesiredFacing and TurnTowardMovement), far from CSSubActionHandler's own constants at 0x00B21168..0x00B211B4; a local static would be a COMDAT of CSSubActionHandler's unit.",0x00b596ac,0x00b0d718,0x00b596ac
 74804,data,,,0x00b596b8,0x00b0d724,0x00b596b8
 74805,data,MovementController::vftable,,0x00b596c0,0x00b0d72c,0x00b596c0
 74806,data,,,0x00b596c4,0x00b0d730,0x00b596c4
