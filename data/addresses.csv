@@ -4656,7 +4656,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 4655,function,std::list<?>::_Incsize,,0x004c67a0,0x004cc580,0x004c67a0
 4656,function,"stdext::hash_map<?,?>::~hash_map",,0x004c6840,0x007619e0,0x004c6840
 4657,function,ECResMan::ResMan::RegisterSourceMaker,,0x004c6880,0x00807c40,0x004c6880
-4658,function,std::list<ECBase::ECString>::push_back,The sole call in ResourceSource::ListNames at GOG 0x004E6BCE appends to NameList. The VC8 list<ECBase::ECString> body is 50 bytes and calls _Buynode at 0x004C5550 and _Incsize at 0x004C67A0. The same caller and targets occur in EA and Steam.,0x004c68e0,0x00807ca0,0x004c68e0
+4658,function,ECBase::ECList<ECBase::ECString>::push_back,"ECList<ECString>::push_back, the engine list's append. The bytes are proven; the name is by analogy with the list's front and erase. The sole call in ResourceSource::ListNames at GOG 0x004E6BCE appends to NameList. The VC8 list<ECBase::ECString> body is 50 bytes and calls _Buynode at 0x004C5550 and _Incsize at 0x004C67A0. The same caller and targets occur in EA and Steam.",0x004c68e0,0x00807ca0,0x004c68e0
 4659,function,ECResMan::ResMan::RescanDirectorySources,"Under the Mutex at +0x10c, walks the source list at +4 and rescans (DirectorySource::Rescan) each loose-file source whose name is in the given StringList, collecting into a list at +0x108 that it hands back; called by ReloadChangedResources and DADM::ApplyInstalledContent; what the returned list is used for is INFERRED.",0x004c6920,0x00807ce0,0x004c6920
 4660,function,,,0x004c6a50,0x00807e10,0x004c6a50
 4661,function,"stdext::_Hash<stdext::_Hmap_traits<ECBase::ECString,ECResMan::RimEntry>>::_Hash",,0x004c7000,0x008083c0,0x004c7000
@@ -4699,7 +4699,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 4698,function,ECFileAccess::FileAccess::FileAccess,,0x004c9170,0x0080a570,0x004c9170
 4699,function,ECFileAccess::FileAccess::WriteWString,"Writes count wide characters of a std::wstring (SSO-aware, count*2 bytes) to the file handle at +4 with WriteFile, and adds the elapsed Clock::Microseconds and the bytes to the file-access I/O counters.",0x004c9300,0x0080a700,0x004c9300
 4700,function,std::list<ECFileAccess::DirectoryEntry>::_Splice,The range splice called by DirectoryEntry list merge at 0x004C9536. VC8 emits the same list links and size adjustment.,0x004c9390,0x0080a790,0x004c9390
-4701,function,std::list<ECFileAccess::DirectoryEntry>::push_back,"FindFiles appends its DirectoryEntry at 0x004C99DB, allocating the copied node through 0x004C8EC0.",0x004c93e0,0x0080a7e0,0x004c93e0
+4701,function,ECBase::ECList<ECFileAccess::DirectoryEntry>::push_back,"ECList<DirectoryEntry>::push_back, the engine list's append. The bytes are proven; the name is by analogy with the list's front and erase. FindFiles appends its DirectoryEntry at 0x004C99DB, allocating the copied node through 0x004C8EC0.",0x004c93e0,0x0080a7e0,0x004c93e0
 4702,function,std::list<ECFileAccess::DirectoryEntry>::merge,"DirectoryEntry list sort calls this at 0x004C963F, 0x004C9679 and 0x004C96CD. Compares entries via 0x004C8E30 and splices the remaining range via 0x004C9390.",0x004c9420,0x0080a820,0x004c9420
 4703,function,std::list<ECFileAccess::DirectoryEntry>::sort,FindFiles sorts the populated DirectoryEntry list at 0x004C9A2D. Its three merge calls target 0x004C9420.,0x004c9550,0x0080a950,0x004c9550
 4704,function,ECFileAccess::FindFiles,,0x004c97c0,0x0080abc0,0x004c97c0
@@ -5275,7 +5275,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 5274,function,std::list<?>::_Incsize,,0x004dfb50,0x00817810,0x004dfb50
 5275,function,"std::map<?,?>::insert",,0x004dfbf0,0x006e0fb0,0x004dfbf0
 5276,function,std::list<ECBase::ECString>::_Splice,"The range splice for ECString lists, called by merge at 0x004E0037 and by ECResMan::NameList::Splice at 0x004E6A84.",0x004dfdb0,0x00813c60,0x004dfdb0
-5277,function,std::list<ECBase::ECString>::push_front,GdaStore::Load calls this at 0x004E0E00. Inserts before the first node. VC8 emits the 52 bytes for push_front.,0x004dfe00,0x00813cb0,0x004dfe00
+5277,function,ECBase::ECList<ECBase::ECString>::push_front,"ECList<ECString>::push_front, the engine list's prepend. The bytes are proven; the name is by analogy with the list's front and erase. GdaStore::Load calls this at 0x004E0E00. Inserts before the first node. VC8 emits the 52 bytes for push_front.",0x004dfe00,0x00813cb0,0x004dfe00
 5278,function,"std::map<?,?>::operator[]",,0x004dfe40,0x006e1170,0x004dfe40
 5279,function,std::list<ECBase::ECString>::merge,"GdaStore sorts its environment table names with 0x004E0820. The three merge calls at 0x004E090F, 0x004E0949 and 0x004E099D use this body.",0x004dfec0,0x00813cf0,0x004dfec0
 5280,function,,,0x004e0050,0x00813e80,0x004e0050
@@ -7962,7 +7962,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 7961,function,std::vector<?>::resize,,0x0054b1c0,0x004bd6d0,0x0054b1c0
 7962,function,std::vector<Animation::ClipContribution>::resize,"VC8 calls this specialization at GOG 0x0054CB05, 0x0054CB3A. Steam and EA use the same instantiation.",0x0054b2a0,0x004bd860,0x0054b2a0
 7963,function,ECBase::ECDynArray<ECBase::ECString>::FindOrAppend,"INFERRED name. Calls IndexOf (0x0051F550), returns the existing index on a hit and otherwise appends via 0x0040AB40 and returns the previous size. The extension array uses a separate FindOrAppend (0x004D0060) with a different push_back (0x004CF5E0).",0x0054b380,0x00506670,0x0054b380
-7964,function,std::list<?>::push_back,,0x0054b3e0,0x0075f790,0x0054b3e0
+7964,function,ECBase::ECList<?>::push_back,"The same append for the second 4-byte list family: EclipseGame::CreateScene, the FBEffectBuilderXML2 and SQProgramBuilderXML2 state stacks, ISceneInstance::AddObject, Object's node queues and AnimationManager::AddEvent call it on engine lists (33 functions). The bytes are proven; the member's name is by analogy with the list's front and erase.",0x0054b3e0,0x0075f790,0x0054b3e0
 7965,function,"stdext::_Hash<stdext::_Hmap_traits<unsigned int,ECBase::ECString>>::_Hash","Exe-proven VC8 stdext::_Hash::_Hash(traits, alloc): calls _Buynode 0x546900 and _Construct_n(9) 0x891690.",0x0054b420,0x00713570,0x0054b420
 7966,function,GraphicsStructures::Object::CollectNodes,,0x0054b4a0,0x0074bf80,0x0054b4a0
 7967,function,GraphicsStructures::Object::AppendEntryNames,,0x0054b600,0x0074c0e0,0x0054b600
@@ -14177,7 +14177,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 14176,function,CCObject::RunEventScript,,0x00698960,0x00589c90,0x00698960
 14177,function,CCObject::EventHandler,,0x00698a50,0x00589d80,0x00698a50
 14178,function,CCObject::SetEventEnabled,,0x00698c00,0x00589f30,0x00698c00
-14179,function,std::list<?>::push_back,,0x00698c30,0x006be1b0,0x00698c30
+14179,function,ECBase::ECList<?>::push_back,"The engine list's append for 4-byte elements: ECList<T>::push_back is defined below the class and forwards to std::list::push_back, expanded inside it (_Buynode, _Incsize, two links), so every caller calls it. ResMan::IndexSourceByType, Destroyer::AddAbilityInstance, ClientAIMaster::AddObject, ECList::Insert 0x00649DB0, CProjectileManager::AddProjectile, CooldownManager::FindOrCreate, MeleeRing::Claim, Input::AppendBinding and 19 more functions call it on engine lists; no library function calls it. The bytes are proven; the member's name is by analogy with the list's other lower-case forwarders (front, erase).",0x00698c30,0x006be1b0,0x00698c30
 14180,function,CCObject::AddAttachedObject,,0x00698c70,0x00589f60,0x00698c70
 14181,function,CCObject::SetActive,,0x00698cd0,0x00589fc0,0x00698cd0
 14182,function,CCObject::SetSceneControlled,,0x00698e50,0x0058a140,0x00698e50
@@ -17547,7 +17547,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 17546,function,CCObject::ForScript_RemoveCommandByIndex,,0x0073ca90,0x00648510,0x0073ca90
 17547,function,CCObject::SetPreviousCommand,"Releases the object previous command (CCObject+0x2C8, CommandPool::Release on the pool at [aiMaster+0x6C]+4) if there is one, then stores the argument there. Only caller Commands::EndShared (0x00746900), which first zeroes the current command ([queue+0], queue at +0x2DC) and then passes the command that just ended, so what is stored is the previous command that GETPREVIOUSCOMMAND returns.",0x0073cb20,0x006485a0,0x0073cb20
 17548,function,CCObject::RunCurrentCommand,,0x0073cb60,0x006485e0,0x0073cb60
-17549,function,std::list<?>::push_front,"Inserts the value (one dword argument) as the first element of a std::list: _Buynode(first, first->prev, value), the size increment, then relinked at the head (0x0073CCD0..0x0073CD01). Counterpart of push_back 0x0054B3E0, which inserts before the head node. Reached for the front insert of QueueCommand (0x0073CD10), LinkSubAction (0x0073CF20) and ClientAIMaster::AddEventLater.",0x0073ccd0,0x00648750,0x0073ccd0
+17549,function,ECBase::ECList<?>::push_front,"The engine list's prepend for 4-byte elements: CCObject::AddCommand 0x0073CD10, LinkSubAction 0x0073CF20 and ClientAIMaster::AddEventLater 0x00649FA0 call it on the command, sub-action and event lists. The bytes are proven; the member's name is by analogy with the list's front and erase. Inserts the value (one dword argument) as the first element of a std::list: _Buynode(first, first->prev, value), the size increment, then relinked at the head (0x0073CCD0..0x0073CD01). Counterpart of push_back 0x0054B3E0, which inserts before the head node. Reached for the front insert of QueueCommand (0x0073CD10), LinkSubAction (0x0073CF20) and ClientAIMaster::AddEventLater.",0x0073ccd0,0x00648750,0x0073ccd0
 17550,function,CCObject::AddCommand,"Queues a command on the object: a player command raises 0x5E; for a creature and command type 0x19, CheckModalAbilities is called (0x0073CEF3) Named from Engine.dll, the toolset's own link of the engine (2009-11-20): the function tools/exemap.py pairs with this one there logs ""CCObject::AddCommand Attempting to add a node that is NULL"". Was CCObject::QueueCommand.",0x0073cd10,0x00648790,0x0073cd10
 17551,function,CCObject::LinkSubAction,,0x0073cf20,0x006489a0,0x0073cf20
 17552,function,ChunkPool<SubAction>::Grow,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C36C0C ECDynArray<SubAction*>::s_default; 176 bytes; same call sequence as ChunkPool<160>::Grow, element-size / register differences only. Was SubActionPool::Grow (decomp-agent, 2026-12-03; masked bytes checked here)",0x0073cf50,0x006489d0,0x0073cf50
@@ -32940,7 +32940,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 32939,function,CNetLayerWindow::DeliverNextMessage,,0x00a42570,0x00845b90,0x00a42570
 32940,function,CNetLayerWindow::~CNetLayerWindow,,0x00a428f0,0x00845f10,0x00a428f0
 32941,function,std::list<?>::_Incsize,,0x00a42970,0x00845f90,0x00a42970
-32942,function,std::list<unsigned short>::push_back,,0x00a42a10,0x00846030,0x00a42a10
+32942,function,ECBase::ECList<unsigned short>::push_back,"ECList<unsigned short>::push_back, the engine list's append: CNetLayerWindow::QueueFramePrimary 0x00A42A50, QueueFrameSecondary 0x00A42AB0 and ReceiveFrame 0x00A42B10 call it on the window's frame lists. The bytes are proven; the name is by analogy with the list's front and erase.",0x00a42a10,0x00846030,0x00a42a10
 32943,function,CNetLayerWindow::QueueFramePrimary,,0x00a42a50,0x00846070,0x00a42a50
 32944,function,CNetLayerWindow::QueueFrameSecondary,,0x00a42ab0,0x008460d0,0x00a42ab0
 32945,function,CNetLayerWindow::ReceiveFrame,,0x00a42b10,0x00846130,0x00a42b10
