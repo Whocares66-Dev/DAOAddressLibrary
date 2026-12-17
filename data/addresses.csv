@@ -62890,12 +62890,12 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 62889,data,ECResMan::DeleteSourceTask::vftable,,0x00af0424,0x00b1b3dc,0x00af0424
 62890,data,,,0x00af0438,0x00ae504c,0x00af0438
 62891,data,,,0x00af043c,0x00b4e68c,0x00af043c
-62892,data,,,0x00af0440,0x00b1b3f0,0x00af0440
+62892,data,kFileAccessWrite,"dword 0x40000000 (GENERIC_WRITE): the access argument of ECFileAccess::FileAccess, passed on to CreateFileW, when ECLog, LockerManager::StartDownload 0x00493280, OnlineFeatures and SaveGame open a file for writing.",0x00af0440,0x00b1b3f0,0x00af0440
 62893,data,,,0x00af0444,0x00b1b3f4,0x00af0444
 62894,data,,,0x00af0448,0x00b1b3f8,0x00af0448
 62895,data,,,0x00af044c,0x00b1b3fc,0x00af044c
-62896,data,,,0x00af0450,0x00b1b400,0x00af0450
-62897,data,,,0x00af0454,0x00b1b404,0x00af0454
+62896,data,kFileCreateNew,dword 1 (CREATE_NEW): the disposition LockerManager::StartDownload 0x00493280 gives ECFileAccess::FileAccess when the download may not overwrite an existing file.,0x00af0450,0x00b1b400,0x00af0450
+62897,data,kFileCreateAlways,"dword 2 (CREATE_ALWAYS): the disposition ECFileAccess::FileAccess passes to CreateFileW when OnlineFeatures, SaveGame (the .das and .met files) and an overwriting LockerManager::StartDownload create a file.",0x00af0454,0x00b1b404,0x00af0454
 62898,data,,,0x00af0458,0x00b1b408,0x00af0458
 62899,data,,,0x00af045c,0x00b1b40c,0x00af045c
 62900,data,,,0x00af0460,0x00b1b410,0x00af0460
