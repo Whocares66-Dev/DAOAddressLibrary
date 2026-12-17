@@ -63079,7 +63079,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 63078,data,,,0x00af0f4c,0x00b54148,0x00af0f4c
 63079,data,Multithreading::TaskGroup::vftable,,0x00af0f70,0x00b54088,0x00af0f70
 63080,data,,,0x00af0f88,0x00b540a0,0x00af0f88
-63081,data,,,0x00af0f9c,0x00b1d314,0x00af0f9c
+63081,data,Gff4::s_noChildOffset,"Uint32 0xFFFFFFFF, the offset a GFF4 field holds when it has no child block: Gff4::File::AssignBlockOffsets (0x004DB046), Gff4::Block::SetChild (0x004DC638) and both Gff4::Block::RemoveChild (0x004DC2B8, 0x004DC732) write it with WriteUint32",0x00af0f9c,0x00b1d314,0x00af0f9c
 63082,data,,,0x00af0fa0,0x00b1bd04,0x00af0fa0
 63083,data,,,0x00af0fac,0x00b1bd10,0x00af0fac
 63084,data,,,0x00af0fb8,0x00afbbd0,0x00af0fb8
@@ -63106,8 +63106,8 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 63105,data,,,0x00af1100,0x00b1bd84,0x00af1100
 63106,data,,,0x00af1104,0x00b1bd88,0x00af1104
 63107,data,,,0x00af1108,0x00b1bd8c,0x00af1108
-63108,data,,,0x00af1110,0x00b1d1dc,0x00af1110
-63109,data,,,0x00af1111,0x00b1d1dd,0x00af1111
+63108,data,g_tlkGenderMale,"Bool 0, the male talk-table gender: CCCreature::SetGender (0x006A691D) and CCParty::SetLeader (0x006361CA) pass it to CTlkTable::SetGender unless the leader is GENDER_FEMALE; stored in CTlkTable +0x1C before GetString (DescribeObject 0x00652FF5); GETTLKTABLESTRING (0x00654BF0) falls back to it",0x00af1110,0x00b1d1dc,0x00af1110
+63109,data,g_tlkGenderFemale,"Bool 1, the female talk-table gender: CCCreature::SetGender (0x006A6907) and CCParty::SetLeader (0x006361C0) pass it to CTlkTable::SetGender when the leader's appearance gender is GENDER_FEMALE; GETTLKTABLESTRING (0x00654BFF) accepts it beside the male value",0x00af1111,0x00b1d1dd,0x00af1111
 63110,data,"Messages::Private::MemberFunctionMessageHandler<CTlkTable,RimLoadedMessage,&CTlkTable::HandleMessage>::vftable",,0x00af1118,0x00b1d1e4,0x00af1118
 63111,data,"Messages::Private::MemberFunctionMessageHandler<CTlkTable,RimUnloadedMessage,&CTlkTable::HandleMessage>::vftable",,0x00af1124,0x00b1d1f0,0x00af1124
 63112,data,,,0x00af112c,0x00b1d1f8,0x00af112c
@@ -64836,7 +64836,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 64835,data,,,0x00affcb0,0x00ae34c8,0x00affcb0
 64836,data,"SmartData::Attribute<SmartData::SmartObject*,SmartData::PointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::vftable_at_4",,0x00affccc,0x00ae34e4,0x00affccc
 64837,data,"SmartData::Attribute<SmartData::SmartObject*,SmartData::PointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::vftable",,0x00affce4,0x00ae34fc,0x00affce4
-64838,data,,,0x00affd3c,0x00b2333c,0x00affd3c
+64838,data,SmartData::IAttribute::GetTypeTag::s_tag,Int 0 whose address SmartData::IAttribute::GetTypeTag (0x005C6280) returns as the base attribute type tag,0x00affd3c,0x00b2333c,0x00affd3c
 64839,data,SmartData::TokenManager::vftable,,0x00affd44,0x00ae3558,0x00affd44
 64840,data,,,0x00affd48,0x00ae3564,0x00affd48
 64841,data,SmartData::TokenStringObserver::vftable,,0x00affd70,0x00ae3594,0x00affd70
@@ -65627,7 +65627,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 65626,data,"SmartData::Attribute<ECBase::ECDynArray<SmartData::Attribute<AbilityInstance*,SmartData::PointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>,SmartData::IndexedMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::vftable",,0x00b05704,0x00af6194,0x00b05704
 65627,data,"SmartData::ArrayMemberIteratorImpl<ECBase::ECDynArray<SmartData::Attribute<AbilityInstance*,SmartData::PointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>>::vftable",,0x00b05760,0x00af61f0,0x00b05760
 65628,data,CCParty::s_replanSeconds,Float 0.5 (seconds): CCParty::Update accumulates a timer at +0x228 and replans when it passes 0.5 (0x00630FAF); ForceReplan stores 0.5 in +0x224 (0x0062EB90) to make the next update replan; INFERRED,0x00b05774,0x00afdf78,0x00b05774
-65629,data,,,0x00b0577c,0x00af6208,0x00b0577c
+65629,data,Gff4::Block::SetLocalisedString::s_zero,"Uint32 0 that Gff4::Block::SetLocalisedString (0x00630446) writes to the field's second word after RemoveChild when the LocString is a string id, not literal text",0x00b0577c,0x00af6208,0x00b0577c
 65630,data,FocusCameraOnObject::vftable,,0x00b05784,0x00aea278,0x00b05784
 65631,data,HideAlertMessage::vftable,,0x00b057b4,0x00afdf8c,0x00b057b4
 65632,data,HideUberAlertMessage::vftable,,0x00b057d4,0x00afdfac,0x00b057d4
@@ -68945,7 +68945,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 68944,data,LoadVFXTask::vftable,,0x00b21124,0x00b06c64,0x00b21124
 68945,data,FinalizeVFXTask::vftable,,0x00b2113c,0x00b06c7c,0x00b2113c
 68946,data,,,0x00b21160,0x00b06ca0,0x00b21160
-68947,data,,,0x00b21168,0x00b06ca8,0x00b21168
+68947,data,CSSubActionHandler::s_epsilon,"Float 1e-6, the tolerance of the sub-action movers: Fly (0x007A2C98), ApproachGoalMoved (0x007A5176), TurnToward (0x007A5221), ChooseAwayGoal (0x007A54B9) and ComputeClipPlacement (0x007A5DA0) compare with it; another 1e-6 float sits at 0x00AFDD34",0x00b21168,0x00b06ca8,0x00b21168
 68948,data,CSubActionController::vftable,,0x00b21170,0x00b06cb0,0x00b21170
 68949,data,CSSubActionHandler::AimWait::s_aimToleranceDegrees,float 67.5 degrees: AimWait keeps waiting while AngleBetweenUnitDegrees (aim vs facing) is not above it; fcomp at 0x007A2594. INFERRED purpose,0x00b2117c,0x00b06cbc,0x00b2117c
 68950,data,,,0x00b21180,0x00b06cc0,0x00b21180
@@ -74605,7 +74605,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 74604,data,GTexture::vftable,,0x00b586b0,0x00b26384,0x00b586b0
 74605,data,GTextureImplNode::vftable,,0x00b586e0,0x00b263b4,0x00b586e0
 74606,data,Renderer::GTextureD3D9Impl::vftable,,0x00b58710,0x00b263e4,0x00b58710
-74607,data,,,0x00b58750,0x00b1d5e0,0x00b58750
+74607,data,kRoomSeenDarknessLevel,"Float 0.7, a room's darkness level once seen: CRoom::StartDarknessFade (0x005D2176) fades to it for seen state 2 (state 0 fades to 1.0); CCCreature::AIUpdate (0x006BD5B2) shows a creature only while its room's GetDarknessLevel is below it",0x00b58750,0x00b1d5e0,0x00b58750
 74608,data,IRoomLayout::vftable,,0x00b5875c,0x00b1d5ec,0x00b5875c
 74609,data,,,0x00b587dc,0x00b1d66c,0x00b587dc
 74610,data,,,0x00b587f0,0x00b1ce08,0x00b587f0
