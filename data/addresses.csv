@@ -62893,14 +62893,14 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 62892,data,kFileAccessWrite,"dword 0x40000000 (GENERIC_WRITE): the access argument of ECFileAccess::FileAccess, passed on to CreateFileW, when ECLog, LockerManager::StartDownload 0x00493280, OnlineFeatures and SaveGame open a file for writing.",0x00af0440,0x00b1b3f0,0x00af0440
 62893,data,,,0x00af0444,0x00b1b3f4,0x00af0444
 62894,data,,,0x00af0448,0x00b1b3f8,0x00af0448
-62895,data,,,0x00af044c,0x00b1b3fc,0x00af044c
+62895,data,kFileAccessListDirectory,"Uint32 1 (FILE_LIST_DIRECTORY): ECResMan::DirectorySource::Scan (0x004CFAC8) passes it as the access of ECFileAccess::FileAccess::FileAccess, which opens a directory handle with CreateFileW when access is FILE_LIST_DIRECTORY",0x00af044c,0x00b1b3fc,0x00af044c
 62896,data,kFileCreateNew,dword 1 (CREATE_NEW): the disposition LockerManager::StartDownload 0x00493280 gives ECFileAccess::FileAccess when the download may not overwrite an existing file.,0x00af0450,0x00b1b400,0x00af0450
 62897,data,kFileCreateAlways,"dword 2 (CREATE_ALWAYS): the disposition ECFileAccess::FileAccess passes to CreateFileW when OnlineFeatures, SaveGame (the .das and .met files) and an overwriting LockerManager::StartDownload create a file.",0x00af0454,0x00b1b404,0x00af0454
 62898,data,,,0x00af0458,0x00b1b408,0x00af0458
 62899,data,,,0x00af045c,0x00b1b40c,0x00af045c
-62900,data,,,0x00af0460,0x00b1b410,0x00af0460
-62901,data,,,0x00af0461,0x00b1b411,0x00af0461
-62902,data,,,0x00af0462,0x00b1b412,0x00af0462
+62900,data,kFileSeekBegin,"Byte 0 (FILE_BEGIN), the origin FileAccess::Seek hands to SetFilePointer: RIMSource::ReadBlock (0x004CE632), ErfSource::LoadDirectory (0x004D1706), JPGFileAccess and PNGFileAccess readers and writers, FMODFileSeekCallback (0x005BE3BB)",0x00af0460,0x00b1b410,0x00af0460
+62901,data,kFileSeekCurrent,"Byte 1 (FILE_CURRENT), the Seek origin PNGFileAccess::ReadDescriptionChunk (0x00A398F2) and FindTextChunk (0x00A39D46, 0x00A39D64) skip chunks with",0x00af0461,0x00b1b411,0x00af0461
+62902,data,kFileSeekEnd,"Byte 2 (FILE_END), the Seek origin of ECLog::OpenLogFile (0x004BF520), PNGFileAccess::WriteDescriptionAndEndChunks (0x00A396BD) and WriteTextChunk (0x00A3A0DB)",0x00af0462,0x00b1b412,0x00af0462
 62903,data,,"32-bit value 1. The three GOG references are ErfSource::Add at 0x004D17DA, Resources::FindFast at 0x004D5AA4 and CTlkTable::Create at 0x004E4736. FindFast passes it as the read queue priority to ResMan::FindResource. EA and Steam have the same three references.",0x00af0464,0x00b1b414,0x00af0464
 62904,data,,"32-bit value 2. All 14 references pass it to Resources::FindNoWait. ResMan::FindResource forwards this argument to Resource::StartLoad, then through DirectorySource::RequestRead to the queue priority stored at GOG 0x004E9C57. EA and Steam agree.",0x00af0468,0x00b1b418,0x00af0468
 62905,data,,"32-bit value 3. All 65 callers of Resources::Find supply it as the read priority. ModuleResourceManager also passes it to Resources::FindNoWait, independently of the wait flag. GOG, EA and Steam each have 66 references.",0x00af046c,0x00b1b41c,0x00af046c
