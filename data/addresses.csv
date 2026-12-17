@@ -942,11 +942,11 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 941,function,,,0x00420960,0x00420be0,0x00420960
 942,function,,,0x004209a0,0x00420c20,0x004209a0
 943,function,,,0x004209f0,0x00420c70,0x004209f0
-944,function,,,0x00420a30,0x00420cb0,0x00420a30
+944,function,Fesl::TheaterTransactionTransport::GetTransactionId,"Reads the field ""TID"" (0x00AE0C60), the transaction id; slot 2 of 0x00AE2770.",0x00420a30,0x00420cb0,0x00420a30
 945,function,,,0x00420a60,0x00420ce0,0x00420a60
 946,function,,,0x00420a70,0x00420d50,0x00420a70
 947,function,,,0x00420a80,0x00420cf0,0x00420a80
-948,function,,,0x00420a90,0x00420d00,0x00420a90
+948,function,Fesl::TheaterTransactionTransportV2::GetTransactionId,"Reads the field ""TID"", the transaction id; slot 2 of 0x00AE279C.",0x00420a90,0x00420d00,0x00420a90
 949,function,,,0x00420ac0,0x00420d30,0x00420ac0
 950,function,,,0x00420ae0,0x00420d60,0x00420ae0
 951,function,,,0x00420b00,0x00420d80,0x00420b00
@@ -1110,17 +1110,17 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 1109,function,,,0x00425020,0x00425240,0x00425020
 1110,function,,,0x00425060,0x00425280,0x00425060
 1111,function,Fesl::TransactorImpl::ProcessIncoming,"'TID %i --- returning debug error override' strings; caller TransactorImpl::Idle; int __fastcall(void*) (decomp-agent, its strings read in the function 2026-12-02)",0x004250d0,0x004252f0,0x004250d0
-1112,function,,,0x00425230,0x00425450,0x00425230
-1113,function,,,0x00425240,0x00425460,0x00425240
+1112,function,Fesl::FeslTransactionTransport::SetTransactionId,"Stores the transaction id in the packet; slot 1 of the FESL transport table 0x00AE36A8, called by TransactorImpl 0x004250D0 and 0x004305B0.",0x00425230,0x00425450,0x00425230
+1113,function,Fesl::FeslTransactionTransport::GetTransactionId,"Returns the low 24 bits of the packet flags, where slot 6 0x00425420 puts the transaction id; slot 2 of 0x00AE36A8.",0x00425240,0x00425460,0x00425240
 1114,function,,,0x00425250,0x00425470,0x00425250
-1115,function,,,0x00425280,0x004254a0,0x00425280
+1115,function,Fesl::FeslTransactionTransport::GetLocalizedMessage,"Copies the field ""localizedMessage"" (0x00AE0C70) of a reply; slot 4 of 0x00AE36A8. The base TransactionTransport answers false (folded at 0x004137D0).",0x00425280,0x004254a0,0x00425280
 1116,function,,,0x004252c0,0x004254e0,0x004252c0
 1117,function,,,0x00425420,0x00425640,0x00425420
 1118,function,,,0x00425450,0x00425670,0x00425450
-1119,function,,,0x00425460,0x00425680,0x00425460
+1119,function,Fesl::FeslTransactionTransport::GetDecodedSize,"Reads the field ""decodedSize"" (0x00AE0C64), the size TransactorImpl 0x00424CE0 expects of a fragmented payload; slot 9 of 0x00AE36A8. The base answers 0 (folded at 0x009BD510).",0x00425460,0x00425680,0x00425460
 1120,function,,,0x00425490,0x004256b0,0x00425490
-1121,function,,,0x004254c0,0x004256e0,0x004254c0
-1122,function,,,0x004254e0,0x00425700,0x004254e0
+1121,function,Fesl::TheaterTransactionTransport::SetTransactionId,"Writes the transaction id as the field ""TID"" (0x00AE0C60), the id the transactor logs as ""TID %i --- ...""; slot 1 of the theater transport table 0x00AE2770.",0x004254c0,0x004256e0,0x004254c0
+1122,function,Fesl::TheaterTransactionTransportV2::SetTransactionId,"Writes the transaction id as the field ""TID""; slot 1 of the second theater transport table 0x00AE279C.",0x004254e0,0x00425700,0x004254e0
 1123,function,,,0x00425500,0x00425720,0x00425500
 1124,function,,,0x00425560,0x00425790,0x00425560
 1125,function,,,0x00425570,0x004257b0,0x00425570
