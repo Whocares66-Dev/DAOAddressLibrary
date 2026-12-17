@@ -58760,7 +58760,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 58759,function,,,0x00ad4770,,0x00ad4770
 58760,function,,,0x00ad4790,,0x00ad4790
 58761,function,,,0x00ad47b0,0x00acecd0,0x00ad47b0
-58762,function,,,0x00ad47d0,0x00acecf0,0x00ad47d0
+58762,function,`dynamic initializer for 'g_udpProtocolKind'',Stores kNetProtocolUdp (0x00B58E00) into g_udpProtocolKind at 0x00C4BE88 at startup.,0x00ad47d0,0x00acecf0,0x00ad47d0
 58763,function,,,0x00ad47e0,0x00aced00,0x00ad47e0
 58764,function,,,0x00ad47f0,0x00aced10,0x00ad47f0
 58765,function,,,0x00ad4800,0x00aced20,0x00ad4800
@@ -74660,11 +74660,11 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 74659,data,kNetEndpointKindNone,"Byte 0, the kind of a free endpoint slot: CNetLayerInternal::GetEndpointAddressString (0x00A43F60) returns the empty string for it; the endpoint table is zeroed when it is made or grown.",0x00b58df0,0x00b1d9d8,0x00b58df0
 74660,data,kNetEndpointKindUdp,"Byte 1, the kind of a UDP endpoint: GetEndpointAddressString (0x00A43F60) formats the endpoint's address with inet_ntoa only for it; FindOrAddEndpoint (0x00A40C00) stores 1 for a UDP endpoint.",0x00b58df1,0x00b1d9d9,0x00b58df1
 74661,data,kNetInvalidEndpointId,"Int 0xFFFFFFFD, no endpoint: FindOrAddEndpoint's not-found value, which ReceiveDatagram (0x00A43900) tests before queueing a datagram; CNetLayer, its windows and the buffer pages reset endpoint ids to it.",0x00b58df4,0x00b1d9dc,0x00b58df4
-74662,data,CNetLayerBufferPage::ChangeRefCount::s_maxRefCount,"Int 0x400 the page's reference count is clamped to (0x00A42FE2). Network layer, probably unused in single player.",0x00b58dfc,0x00b1d9e4,0x00b58dfc
+74662,data,kNetMaxRefCount,"Int 0x400, the most a buffer page slot's reference count can hold: CNetLayerBufferPage::ChangeRefCount (0x00A42FE2) clamps the count to it. File scope, not a function-local static: it lies in CNetLayerInternal's run of plain .rdata constants between 0x00B58DF8 (referenced by no function, so kept only by a non-COMDAT section) and kNetProtocolUdp 0x00B58E00 (read by CNetLayer and CNetLayerInternal functions), while its reader is in another unit (the buffer pool, 0x00A42FB0).",0x00b58dfc,0x00b1d9e4,0x00b58dfc
 74663,data,kNetProtocolUdp,"Int 1, the UDP protocol kind CNetLayerInternal's OpenUdpSockets, CloseUdpSockets, ReceiveDatagram (recvfrom) and FillLocalAddressList act on; the start value of the global at 0x00C4BE88.",0x00b58e00,0x00b1d9e8,0x00b58e00
 74664,data,,,0x00b58e04,0x00b1d9ec,0x00b58e04
 74665,data,kNetMaxFrameSize,"Int 0x3C0 (960), the largest frame: the recvfrom length in ReceiveDatagram (0x00A4394B), the buffer pool's slot size, the limit CNetLayer fills each outgoing frame to.",0x00b58e08,0x00b1d9f0,0x00b58e08
-74666,data,CNetLayer::QueueOutgoingMessage::s_splitSize,"The integer 0x200 (512 bytes) is compared with the remaining message length in QueueOutgoingMessage (0x00a33625); at or above it the message goes on to be split or sent, below it a shorter path is taken; the meaning is INFERRED",0x00b58e0c,0x00b1d9f4,0x00b58e0c
+74666,data,kNetFrameFlushSize,"Int 0x200 (512 bytes): CNetLayer::QueueOutgoingMessage (0x00A33625) hands the frame it is filling to QueueFrame once the frame's length reaches it (or when told to send at once), and keeps filling it otherwise. File scope, not a function-local static: it lies in CNetLayerInternal's run of plain .rdata constants between kNetMaxFrameSize 0x00B58E08 and kNetFrameHeaderSize 0x00B58E10, both read by several functions, while its reader is in CNetLayer's unit.",0x00b58e0c,0x00b1d9f4,0x00b58e0c
 74667,data,kNetFrameHeaderSize,"Int 12, the size of a CNetLayerWindow frame header: SendFrame (0x00A41D00) allocates it for ack and nak frames, the receive side adds it to each part's payload length, StampFrameChecksum (0x00A346A0) needs a frame at least this long.",0x00b58e10,0x00b1d9f8,0x00b58e10
 74668,data,kNetFrameChecksumStart,"Int 3, where a frame's checksum starts, past the marker byte and the two checksum bytes: StampFrameChecksum (0x00A346A0) runs the CRC from it.",0x00b58e14,0x00b1d9fc,0x00b58e14
 74669,data,kNetFrameTypeData,"Int 0, the data frame type: CNetLayerWindow::SendFrame (0x00A41D00) takes its payload from the buffer pool and starts its slot's resend timer; the receive side (0x00A42B54) keeps data frames that fall in the window.",0x00b58e18,0x00b1da00,0x00b58e18
@@ -103129,7 +103129,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 103128,data,,,0x00c4be6c,0x00c25874,0x00c4be6c
 103129,data,,,0x00c4be80,0x00c25888,0x00c4be80
 103130,data,CNetLayer::GetHostAddressPortString::s_guard,init guard dword of 103127,0x00c4be84,0x00c2588c,0x00c4be84
-103131,data,,,0x00c4be88,0x00c25890,0x00c4be88
+103131,data,g_udpProtocolKind,Int global initialized by its own dynamic initializer 0x00AD47D0 from kNetProtocolUdp (0x00B58E00); the protocol kind CClientExoApp::ShutdownGame (0x005D7372) passes to CNetLayer::CloseUdpSockets and ReceiveUDPTask::Execute (0x00A41391) to ReceiveDatagram.,0x00c4be88,0x00c25890,0x00c4be88
 103132,data,,,0x00c4be8c,0x00c25894,0x00c4be8c
 103133,data,,,0x00c4be90,0x00c25898,0x00c4be90
 103134,data,,,0x00c4be94,0x00c2589c,0x00c4be94
