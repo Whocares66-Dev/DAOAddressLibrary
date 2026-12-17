@@ -17647,7 +17647,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 17646,function,ThreatTable::~ThreatTable,,0x00741ec0,0x0064dde0,0x00741ec0
 17647,function,Command::Command,,0x00741f10,0x0064de30,0x00741f10
 17648,function,Command::Command(const Command&),,0x00741f30,0x0064de50,0x00741f30
-17649,function,Command::CopyFrom,,0x00741fc0,0x0064dee0,0x00741fc0
+17649,function,Command::operator=,"Assigns another command: copies the sequence and type, replaces the data array with a copy of the source's when the source has one (deleting its own first), copies the three flags and returns this. ScriptVariableTable::ForScript_SetLocalCommand 0x00704020 assigns into the variable's existing command, and the client and server CopyGameDefinedStructure (0x006DBC50, 0x00674AF0) into a command fresh from the handler's pool; the copy constructor is 0x00741F30.",0x00741fc0,0x0064dee0,0x00741fc0
 17650,function,Command::FreeData,,0x00742060,0x0064df80,0x00742060
 17651,function,Command::SetSequence,,0x00742080,0x0064dfa0,0x00742080
 17652,function,Command::SetType,,0x00742090,0x0064dfb0,0x00742090
