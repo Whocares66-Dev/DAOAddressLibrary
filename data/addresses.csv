@@ -74758,21 +74758,21 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 74757,data,GraphicsStructures::CSpeedTreeWind::LoadWnd::s_defaultGustFrequency,"float 9.96, the default of LvlWindSptGustFrequency (gusts per minute) when the .wnd lacks it; LoadWnd divides it by the double 60 (0x00B03BF8) to make +0x20. fld at 0x00A578D8; dev/TREES.md section 5",0x00b593f4,0x00b114d8,0x00b593f4
 74758,data,,,0x00b593fa,0x00b0d3fe,0x00b593fa
 74759,data,,,0x00b593fb,0x00b0d3ff,0x00b593fb
-74760,data,,,0x00b593fc,0x00b0d400,0x00b593fc
-74761,data,,,0x00b593fd,0x00b0d401,0x00b593fd
+74760,data,kObjectTypeCreature,"Byte 6, the creature game-object type: CCCreature::CCCreature (0x006B9F02) and CCCreature_Clone (0x006BA8C2) pass it to CCObject::CCObject; CClientExoApp::GetCreatureById (0x005D58F1), GETITEMSININVENTORY (0x0067252C) and GameModeExplore::MarkAimedArea (0x00710C7F) compare CGameObject::objectType (+0x14) with it",0x00b593fc,0x00b0d400,0x00b593fc
+74761,data,kObjectTypeItem,"Byte 7, the item game-object type: CCItem::CCItem (0x00756A6F) and its copy constructor (0x00756DD0) pass it to CCObject::CCObject; CClientExoApp::GetItemById (0x005D58A1) compares objectType with it",0x00b593fd,0x00b0d401,0x00b593fd
 74762,data,,,0x00b593fe,0x00b0d402,0x00b593fe
 74763,data,,,0x00b593ff,0x00b0d403,0x00b593ff
 74764,data,,,0x00b59400,0x00b0d404,0x00b59400
 74765,data,,,0x00b59401,0x00b0d405,0x00b59401
-74766,data,,,0x00b59402,0x00b0d406,0x00b59402
-74767,data,,,0x00b59403,0x00b0d407,0x00b59403
+74766,data,kObjectTypeWaypoint,"Byte 0xD, the waypoint game-object type (CCWayPoint::CCWayPoint passes 0xD as an immediate): CCModule::GetWaypointIdByTag (0x005FF893) hands it to GetObjectIdByTag",0x00b59402,0x00b0d406,0x00b59402
+74767,data,kObjectTypeStore,"Byte 5, the store game-object type: Store::Store (0x007ED860) passes it to CCObject::CCObject; GETITEMSININVENTORY (0x00672925) compares objectType with it",0x00b59403,0x00b0d407,0x00b59403
 74768,data,,,0x00b59404,0x00b0d408,0x00b59404
-74769,data,,,0x00b59405,0x00b0d409,0x00b59405
+74769,data,kObjectTypeParty,"Byte 0x10, the party game-object type: CCParty::CCParty (0x0063A3F0) and CCParty_Clone (0x006398E0) pass it to CGameObject::CGameObject",0x00b59405,0x00b0d409,0x00b59405
 74770,data,,,0x00b59406,0x00b0d40a,0x00b59406
-74771,data,,,0x00b59407,0x00b0d40b,0x00b59407
+74771,data,kObjectTypeVisualEffect,"Byte 0x12, the visual-effect game-object type (CCVisualEffect::CCVisualEffect passes 0x12 as an immediate): CCObject::OnOrientationChanged (0x006955D9) compares objectType with it to choose how the animation faces",0x00b59407,0x00b0d40b,0x00b59407
 74772,data,,,0x00b59408,0x00b0d40c,0x00b59408
 74773,data,,,0x00b59409,0x00b0d40d,0x00b59409
-74774,data,,,0x00b5940c,0x00b0d410,0x00b5940c
+74774,data,kInvalidObjectId,"Int32 -1, the null object id ending the object-type table: CCObject::CCObject's area id (0x006998C7), CCAreaOfEffectObject's creator, last-entered and last-left ids (0x007E6043) and attached-to test (0x007E64DF, 0x007E57DA), the result GETITEMINEQUIPSLOT (0x00669CEF), CREATEITEMONOBJECT (0x00673769) and ScriptVariableTable::ForScript_GetLocalObject (0x00702FB7) return when nothing is found",0x00b5940c,0x00b0d410,0x00b5940c
 74775,data,,,0x00b59410,0x00b0d414,0x00b59410
 74776,data,,,0x00b59428,0x00b0d42c,0x00b59428
 74777,data,,,0x00b5943c,0x00b0d440,0x00b5943c
