@@ -1146,8 +1146,8 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 1145,function,,,0x00425f80,0x00426200,0x00425f80
 1146,function,,,0x00425f90,0x00426210,0x00425f90
 1147,function,Fesl::AchievementService::GetAchievementDefinitions,"Clears the packet and makes it the ""achi"" request ""GetAchievementDefinitions"" with names and chunkSize.",0x00426020,0x004262a0,0x00426020
-1148,function,,,0x00426080,0x00426300,0x00426080
-1149,function,,,0x004260e0,0x00426360,0x004260e0
+1148,function,Fesl::AchievementService::GetAchievementDefinitionsByGroup,"Builds the GetAchievementDefinitionsByGroup request: sets ""TXN"" to g_achiCmdGetAchievementDefinitionsByGroup's name; AchievementManagerImpl 0x00441B90 sends it.",0x00426080,0x00426300,0x00426080
+1149,function,Fesl::AchievementService::GetAchievementGroupDefinitions,"Builds the GetAchievementGroupDefinitions request: sets ""TXN"" to g_achiCmdGetAchievementGroupDefinitions's name; AchievementManagerImpl::GetAchievementGroupDefinitions 0x00441FE0 sends it.",0x004260e0,0x00426360,0x004260e0
 1150,function,,,0x00426140,0x004263c0,0x00426140
 1151,function,,,0x004261b0,0x004265b0,0x004261b0
 1152,function,,,0x00426370,0x00426770,0x00426370
@@ -1176,10 +1176,10 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 1175,function,,,0x00427080,0x00427310,0x00427080
 1176,function,Fesl::SystemService::HandlePing,"Inferred name. SystemService registers the Ping command callback 0x00427480 at 0x0042EB35. The thunk forwards its packet on the stack and its context in ECX to this method, which builds a Ping reply and sends it through the transactor. EA and Steam agree.",0x00427090,0x00427320,0x00427090
 1177,function,Fesl::SystemService::HandleGoodbye,"Inferred name. SystemService registers the Goodbye command callback 0x00427490 at 0x0042EB49. The thunk forwards its packet on the stack and its context in ECX to this method, which reads reason and reports the Goodbye error. EA and Steam agree.",0x00427130,0x004273c0,0x00427130
-1178,function,,,0x004271b0,0x00427440,0x004271b0
-1179,function,,,0x004272a0,0x00427530,0x004272a0
+1178,function,Fesl::SystemService::Hello,"Builds the Hello request: sets ""TXN"" to g_fsysCmdHello's name with the ""clientString"", ""sku"" and ""locale"" fields.",0x004271b0,0x00427440,0x004271b0
+1179,function,Fesl::SystemService::Goodbye,"Builds the Goodbye request: sets ""TXN"" to g_fsysCmdGoodbye's name with the reason code and message.",0x004272a0,0x00427530,0x004272a0
 1180,function,Fesl::SystemService::GetPingSites,"Clears the packet and makes it the ""fsys"" request ""GetPingSites"" (the command table 0x00422740 names it).",0x00427300,0x00427590,0x00427300
-1181,function,,,0x00427330,0x004275c0,0x00427330
+1181,function,Fesl::SystemService::Ping,"Builds the Ping request: sets ""TXN"" to g_fsysCmdPing's name.",0x00427330,0x004275c0,0x00427330
 1182,function,Fesl::SystemService::Suicide,"Clears the packet and makes it the ""fsys"" request ""Suicide"" (the command table 0x00422740 names it).",0x00427360,0x004275f0,0x00427360
 1183,function,,,0x00427390,0x00427620,0x00427390
 1184,function,,,0x00427400,0x00427690,0x00427400
@@ -1330,15 +1330,15 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 1329,function,,,0x0042b980,0x0042bc20,0x0042b980
 1330,function,,,0x0042ba50,0x0042bcf0,0x0042ba50
 1331,function,,,0x0042bac0,0x0042bd60,0x0042bac0
-1332,function,,,0x0042bb70,0x0042be10,0x0042bb70
-1333,function,,,0x0042bbf0,0x0042be90,0x0042bbf0
-1334,function,,,0x0042bc70,0x0042bf10,0x0042bc70
-1335,function,,,0x0042bd30,0x0042bfd0,0x0042bd30
-1336,function,,,0x0042bdf0,0x0042c090,0x0042bdf0
-1337,function,,,0x0042be40,0x0042c0e0,0x0042be40
-1338,function,,,0x0042be90,0x0042c130,0x0042be90
-1339,function,,,0x0042bf20,0x0042c1c0,0x0042bf20
-1340,function,,,0x0042bfb0,0x0042c250,0x0042bfb0
+1332,function,Fesl::AchievementService::GetOwnerAchievements,"Builds the GetOwnerAchievements request: sets ""TXN"" to g_achiCmdGetOwnerAchievements's name with the owners; AchievementManagerImpl::RequestOwnedGrants 0x0043C840 sends it.",0x0042bb70,0x0042be10,0x0042bb70
+1333,function,Fesl::AchievementService::GetOwnerAchievementsByGroup,"Builds the GetOwnerAchievementsByGroup request: sets ""TXN"" to g_achiCmdGetOwnerAchievementsByGroup's name with the owners and group names.",0x0042bbf0,0x0042be90,0x0042bbf0
+1334,function,Fesl::AchievementService::GetAchievementHistories,"Builds the GetAchievementHistories request: sets ""TXN"" to g_achiCmdGetAchievementHistories's name with the owner, names and date range; AchievementGrant 0x00439640 sends it.",0x0042bc70,0x0042bf10,0x0042bc70
+1335,function,Fesl::AchievementService::GetAchievementHistoriesByGroup,"Builds the GetAchievementHistoriesByGroup request: sets ""TXN"" to g_achiCmdGetAchievementHistoriesByGroup's name; AchievementAward 0x00439350 and AchievementGroup 0x004397C0 send it.",0x0042bd30,0x0042bfd0,0x0042bd30
+1336,function,Fesl::AchievementService::SetAchievements,"Builds the SetAchievements request: sets ""TXN"" to g_achiCmdSetAchievements's name with the owner and achievement names.",0x0042bdf0,0x0042c090,0x0042bdf0
+1337,function,Fesl::AchievementService::UnsetAchievements,"Builds the UnsetAchievements request: sets ""TXN"" to g_achiCmdUnsetAchievements's name with the owner and achievement names.",0x0042be40,0x0042c0e0,0x0042be40
+1338,function,Fesl::AchievementService::SynchAchievements,"Builds the SynchAchievements request: sets ""TXN"" to g_achiCmdSynchAchievements's name; AchievementManagerImpl 0x004420E0 sends it with the offline group names.",0x0042be90,0x0042c130,0x0042be90
+1339,function,Fesl::AchievementService::EvalAchievements,"Builds the EvalAchievements request: sets ""TXN"" to g_achiCmdEvalAchievements's name; AchievementManagerImpl::EvalAchievements 0x004377D0 sends it.",0x0042bf20,0x0042c1c0,0x0042bf20
+1340,function,Fesl::AchievementService::EvalAchievementsByGroup,"Builds the EvalAchievementsByGroup request: sets ""TXN"" to g_achiCmdEvalAchievementsByGroup's name; AchievementManagerImpl::EvalAchievementsByGroup 0x00437870 sends it.",0x0042bfb0,0x0042c250,0x0042bfb0
 1341,function,,,0x0042c040,0x0042c2e0,0x0042c040
 1342,function,Fesl::SystemService::HandleHelloResponse,"Handles the fsys Hello transaction's response: reached only through the cdecl callback thunk 0x0042C2B0, which 0x0042E9D0 (slot 1 of the vftable at 0x00AE3A08) passes to SendRaw with its own this. On success it sets the hub's default/override host and domain partition and the connection's timeout; when the flag at +0x11 is set and +0x10 is not, it notifies state 4 through the transactor and sets +0x10, as 0x004274A0 does; otherwise it reports ""Hello txn is in error."" (0x0042C290). The class name is DAODecomp's (no RTTI names it) (decomp-agent batch 10, checked 2026-12-08).",0x0042c050,0x0042c2f0,0x0042c050
 1343,function,,,0x0042c2b0,0x0042c550,0x0042c2b0
