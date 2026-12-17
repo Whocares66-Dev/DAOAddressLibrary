@@ -1039,7 +1039,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 1038,function,Fesl::ConnectionStateSource::`scalar deleting destructor',"class ConnectionStateSource: the notifier's abstract interface (vftable 0x00AE1C00) (DAODecomp's Fesl class work, 2026-12-02; the function sits in or writes that vftable in the exe)",0x00423600,0x004377b0,0x00423600
 1039,function,,,0x00423620,0x00423810,0x00423620
 1040,function,Fesl::TelemetryManagerImpl::`scalar deleting destructor',INFERRED from DAODecomp's Fesl class work: class TelemetryManagerImpl: the 0x1C-byte object created by the TelemetryManager registration (0x00429B90 -> 0x00428A90) (2026-12-02),0x004236a0,0x00423890,0x004236a0
-1041,function,,,0x004236f0,0x004238e0,0x004236f0
+1041,function,Fesl::TelemetryManagerImpl::HandleGetTelemetryTokenResponse,"Reply handler of the GetTelemetryToken request (TXN ""GetTelemetryToken""): TelemetryManagerImpl 0x0042D3B0 (AccountService::GetTelemetryToken) sends it with this member as the callback.",0x004236f0,0x004238e0,0x004236f0
 1042,retired,,,,,
 1043,function,,,0x00423840,0x00423a30,0x00423840
 1044,function,,,0x004238b0,0x00423aa0,0x004238b0
@@ -1604,13 +1604,13 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 1603,function,,,0x00433f20,0x004341b0,0x00433f20
 1604,function,,,0x00433f90,0x00434220,0x00433f90
 1605,function,Fesl::ConnectionState5::OnActivate,INFERRED from DAODecomp's Fesl class work: class ConnectionState5: the connection state registered under key 5 by 0x00432E20 (2026-12-02),0x004340e0,0x00434370,0x004340e0
-1606,function,,,0x004341f0,0x00434480,0x004341f0
-1607,function,,,0x00434480,0x00434710,0x00434480
-1608,function,,,0x00434530,0x004347c0,0x00434530
+1606,function,Fesl::ConnectionState7::HandleNuLoginResponse,"Reply handler of the NuLogin request (TXN ""NuLogin""): ConnectionState7::NuLogin 0x00435360 (AccountService::NuLogin) sends it with this member as the callback.",0x004341f0,0x00434480,0x004341f0
+1607,function,Fesl::ConnectionState8::HandleNuEntitleGameResponse,"Reply handler of the NuEntitleGame request (TXN ""NuEntitleGame""): ConnectionState8 slot 15 0x00435480 (AccountService::NuEntitleGame) sends it with this member as the callback.",0x00434480,0x00434710,0x00434480
+1608,function,Fesl::ConnectionState10::HandleNuGetTosResponse,"Reply handler of the NuGetTos request (TXN ""NuGetTos""): ConnectionState10::NuGetTos 0x00435560 (AccountService::NuGetTos) sends it with this member as the callback.",0x00434530,0x004347c0,0x00434530
 1609,function,,,0x004346a0,0x00434930,0x004346a0
-1610,function,,,0x00434880,0x00434b10,0x00434880
-1611,function,,,0x00434950,0x00434be0,0x00434950
-1612,function,,,0x00434a70,0x00434d00,0x00434a70
+1610,function,Fesl::ConnectionState12::HandleNuAddPersonaResponse,"Reply handler of the NuAddPersona request (TXN ""NuAddPersona""): ConnectionState12::NuAddPersona 0x00435730 (AccountService::NuAddPersona) sends it with this member as the callback.",0x00434880,0x00434b10,0x00434880
+1611,function,Fesl::ConnectionState12::HandleNuLoginPersonaResponse,"Reply handler of the NuLoginPersona request (TXN ""NuLoginPersona""): ConnectionState12::NuLoginPersona 0x00435840 (AccountService::NuLoginPersona) sends it with this member as the callback.",0x00434950,0x00434be0,0x00434950
+1612,function,Fesl::ConnectionState12::HandleNuDisablePersonaResponse,"Reply handler of the NuDisablePersona request (TXN ""NuDisablePersona""): ConnectionState12 0x004358F0 (AccountService::NuDisablePersona) sends it with this member as the callback.",0x00434a70,0x00434d00,0x00434a70
 1613,function,Fesl::ConnectionState14::OnStateChange,INFERRED from DAODecomp's Fesl class work: class ConnectionState14: the connection state registered under key 14 by 0x00432E20 (2026-12-02),0x00434af0,0x00434d80,0x00434af0
 1614,function,,,0x00434b90,0x00434e20,0x00434b90
 1615,function,Fesl::DefaultConnectionManager::`scalar deleting destructor',"class DefaultConnectionManager: the concrete connection manager 0x00435AA0 creates (vftable 0x00AE53F0, 0xA8 bytes); slot 33 registers the states (DAODecomp's Fesl class work, 2026-12-02; the function sits in or writes that vftable in the exe)",0x00434d60,0x00434ff0,0x00434d60
@@ -1629,7 +1629,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 1628,retired,,,,,
 1629,function,Fesl::ConnectionState10::NuGetTos,"Builds the acct NuGetTos request for the country code (AccountService slot 0x1C) and sends it with the reply handler 0x00434530, which reads the version and tos fields.",0x00435560,0x00435870,0x00435560
 1630,function,,,0x00435610,0x00435920,0x00435610
-1631,function,,,0x00435620,0x00435930,0x00435620
+1631,function,Fesl::ConnectionState11::HandleNuAddAccountResponse,"Reply handler of the NuAddAccount request (TXN ""NuAddAccount""): ConnectionState11::NuAddAccount 0x00436020 (AccountService::NuAddAccount) sends it with this member as the callback.",0x00435620,0x00435930,0x00435620
 1632,function,Fesl::ConnectionState12::NuAddPersona,"Keeps a copy of the name request, builds the acct NuAddPersona request with its name (AccountService slot 0x54) and sends it with the reply handler 0x00434880.",0x00435730,0x00435a40,0x00435730
 1633,function,Fesl::ConnectionState12::NuLoginPersona,"Unless one is pending, keeps the persona name, builds the acct NuLoginPersona request with it (AccountService slot 0x4C) and sends it with the reply handler 0x00434950.",0x00435840,0x00435b50,0x00435840
 1634,function,,,0x004358f0,0x00435c00,0x004358f0
@@ -1640,7 +1640,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 1639,function,,,0x00435c60,0x00436000,0x00435c60
 1640,function,Fesl::ConnectionState7::OnActivate,INFERRED from DAODecomp's Fesl class work: class ConnectionState7: the connection state registered under key 7 by 0x00432E20 (2026-12-02),0x00435de0,0x00436180,0x00435de0
 1641,function,,,0x00435ea0,0x00436240,0x00435ea0
-1642,function,,,0x00435ec0,0x00436260,0x00435ec0
+1642,function,Fesl::ConnectionState9::HandleGetCountryListResponse,"Reply handler of the GetCountryList request (TXN ""GetCountryList""): ConnectionState9::GetCountryList 0x004362D0 (AccountService::GetCountryList) sends it with this member as the callback.",0x00435ec0,0x00436260,0x00435ec0
 1643,function,,,0x00435fe0,0x00436380,0x00435fe0
 1644,function,Fesl::ConnectionState11::NuAddAccount,"Unless one is pending, copies the account into the session, builds the acct NuAddAccount request (AccountService slot 0x50: nuid, password, opt-ins, parental e-mail, date of birth, country, language, tos version) and sends it with the reply handler 0x00435620.",0x00436020,0x004363c0,0x00436020
 1645,function,,,0x00436140,0x004364e0,0x00436140
@@ -1653,8 +1653,8 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 1652,function,,,0x00436370,0x00436780,0x00436370
 1653,function,Fesl::ConnectionState11::OnActivate,INFERRED from DAODecomp's Fesl class work: class ConnectionState11: the connection state registered under key 11 by 0x00432E20 (2026-12-02),0x00436380,0x00436790,0x00436380
 1654,function,,,0x00436400,0x00436810,0x00436400
-1655,function,,,0x00436410,0x00436820,0x00436410
-1656,function,,,0x004365f0,0x00436a00,0x004365f0
+1655,function,Fesl::ConnectionState12::HandleNuGetPersonasResponse,"Reply handler of the NuGetPersonas request (TXN ""NuGetPersonas""): ConnectionState12::OnActivate 0x00436840 (AccountService slot 25 0x0042A380, which calls NuGetPersonas) sends it with this member as the callback.",0x00436410,0x00436820,0x00436410
+1656,function,Fesl::ConnectionState13::HandleNuSuggestPersonasResponse,"Reply handler of the NuSuggestPersonas request (TXN ""NuSuggestPersonas""): ConnectionState13::OnActivate 0x00436920 (AccountService::NuSuggestPersonas) sends it with this member as the callback.",0x004365f0,0x00436a00,0x004365f0
 1657,retired,,,,,
 1658,function,Fesl::ConnectionState9::OnActivate,INFERRED from DAODecomp's Fesl class work: class ConnectionState9: the connection state registered under key 9 by 0x00432E20 (2026-12-02),0x00436800,0x00436c10,0x00436800
 1659,function,Fesl::ConnectionState12::OnActivate,INFERRED from DAODecomp's Fesl class work: class ConnectionState12: the connection state registered under key 12 by 0x00432E20 (2026-12-02),0x00436840,0x00436c50,0x00436840
@@ -1969,7 +1969,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 1968,function,,,0x00443790,0x00443a50,0x00443790
 1969,function,,,0x004437c0,0x00443a80,0x004437c0
 1970,function,,,0x004437e0,0x00443aa0,0x004437e0
-1971,function,,,0x004438b0,0x00443b70,0x004438b0
+1971,function,Fesl::UserManagerImpl::HandleNuLookupUserInfoResponse,"Reply handler of the NuLookupUserInfo request (TXN ""NuLookupUserInfo""): UserManagerImpl 0x00443B80 for the lookups 0x00443C70, 0x00443D00 and 0x00443E60 (AccountService::NuLookupUserInfo and NuLookupUserInfoByNamespace) sends it with this member as the callback.",0x004438b0,0x00443b70,0x004438b0
 1972,function,,,0x00443a90,0x00443d50,0x00443a90
 1973,function,,,0x00443ac0,0x00443d80,0x00443ac0
 1974,function,,,0x00443b00,0x00443dc0,0x00443b00
