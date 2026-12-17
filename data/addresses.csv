@@ -69005,7 +69005,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 69004,data,,,0x00b21774,0x00b07c0c,0x00b21774
 69005,data,,,0x00b2178c,0x00b07c24,0x00b2178c
 69006,data,,,0x00b217c4,0x00b07c5c,0x00b217c4
-69007,data,GUI::GUIPaperdoll::GUIPaperdoll::s_initialCameraPitch,"float -10.0 degrees, the paperdoll camera's pitch stored at this+0x164 by the constructor; dev/CHARGEN.md; fld at 0x007bffef. The row's next float is 4.0, not read here",0x00b217e8,0x00b07c80,0x00b217e8
+69007,data,GUI::GUIPaperdoll::s_initialCameraPitch,"float -10.0 degrees, the paperdoll camera's pitch stored at this+0x164 by the constructor; dev/CHARGEN.md; fld at 0x007bffef. The row's next float is 4.0, not read here. Float -10: the initial camera pitch the GUI::GUIPaperdoll constructor stores. A class constant, not a static local to the constructor: it lies in the unit's plain .rdata block between kPaperdollMaxCameraPitch (0x00B217E4) and kPaperdollCameraBlendSeconds (0x00B217EC), where VC8 puts no function-local static (each is a COMDAT of its own, after the unit's plain data).",0x00b217e8,0x00b07c80,0x00b217e8
 69008,data,,,0x00b217f0,0x00b07c88,0x00b217f0
 69009,data,EquipmentChangedMessage::vftable,,0x00b217f8,0x00b07c90,0x00b217f8
 69010,data,SetCameraPresetMessage::vftable,,0x00b21818,0x00b07cb0,0x00b21818
@@ -99961,8 +99961,8 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 99960,data,g_lowEndHardwareMode,"Byte: the low-end hardware switch; SetLowEndHardwareMode 0x004591CD writes it from its argument (and, when set, calls SetGraphicsDetailLevel(0)), SetGraphicsDetailLevel 0x00458EBD reads it and takes detail 0 while it is set.",0x00c1eb51,0x00c31639,0x00c1eb51
 99961,data,,,0x00c1eb68,0x00c31768,0x00c1eb68
 99962,data,,,0x00c1eb70,0x00c31770,0x00c1eb70
-99963,data,Renderer::Renderer::Renderer::s_physicsMaterialName,,0x00c1eb74,0x00c31774,0x00c1eb74
-99964,data,Renderer::Renderer::Renderer::s_physicsSemanticName,,0x00c1eb90,0x00c31790,0x00c1eb90
+99963,data,Renderer::Renderer::s_physicsMaterialName,"File scope, not a function-local static: it has its own startup initializer 0x00ACE6A0 in the CRT initializer table; a function-local static is built inside its function under a guard flag.",0x00c1eb74,0x00c31774,0x00c1eb74
+99964,data,Renderer::Renderer::s_physicsSemanticName,"File scope, not a function-local static: it has its own startup initializer 0x00ACE6C0 in the CRT initializer table; a function-local static is built inside its function under a guard flag.",0x00c1eb90,0x00c31790,0x00c1eb90
 99965,data,Renderer::VectorAtOrEmpty<Renderer::ShaderParameter>::s_default,"A 0x40-byte default element built at startup by 0x00ACE6E0: an ECString at +0 (ECString(const wchar_t*) 0x004C2480), +0x1C..+0x30 zeroed and -1 at +0x3C, atexit destructor 0x00AD54B0; Renderer::SaveQueuedScreenshots (0x0045A500) returns it for an out-of-range index. It was std::vector<std::wstring>::s_default2, but a wstring is 0x1C bytes; decomp-agent matches SaveQueuedScreenshots byte-identical with it as VectorAtOrEmpty<ShaderParameter>'s default (2026-11-28, read in the exe 2026-12-02).",0x00c1ebb0,0x00c317b0,0x00c1ebb0
 99966,data,,,0x00c1ebcc,0x00c317cc,0x00c1ebcc
 99967,data,,,0x00c1ebd0,0x00c317d0,0x00c1ebd0
@@ -100330,7 +100330,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 100329,data,Graphics::MaterialSemantic::s_idsByName,Inferred WStringMap<unsigned int> with a fallback value of -1. The initializer and cleanup call IDs 5871 and 2604. MaterialSemantic::NameToId passes the address of s_nextNameId to ID 2589 at 0x004F6E1F in GOG and Steam and 0x007F090F in EA. The two Insert instantiations share a body in EA.,0x00c30890,0x00c24a58,0x00c30890
 100330,data,Graphics::MaterialObjectManager::Get::s_instance,The MaterialObjectManager singleton (0x54 bytes) made on the first call of Get 0x004F77C0; destroyed by 0x00AD59C0 through ~MaterialObjectManager 0x004F7730; GetMemoryFootprint adds 0x54 for it (0x004F7032).,0x00c308c0,0x00c245c0,0x00c308c0
 100331,data,Graphics::MaterialObjectManager::Get::s_guard,guard of the singleton,0x00c30914,0x00c24614,0x00c30914
-100332,data,Graphics::MaterialObjectManager::GetDefaultMaterialName::s_defaultMaterialName,,0x00c30918,0x00c24618,0x00c30918
+100332,data,s_defaultMaterialName,"File scope, not a function-local static: it has its own startup initializer 0x00ACF000 in the CRT initializer table; a function-local static is built inside its function under a guard flag.",0x00c30918,0x00c24618,0x00c30918
 100333,data,,,0x00c3092c,0x00c2462c,0x00c3092c
 100334,data,Graphics::MaterialManager::Get::s_instance,The MaterialManager singleton (0x34 bytes) made on the first call of MaterialManager::Get; destroyed by 0x00AD59F0 through ~MaterialManager 0x004F7DB0; GetMemoryFootprint adds 0x34 (0x004F7CE6).,0x00c30934,0x00c23c9c,0x00c30934
 100335,data,Graphics::MaterialManager::Get::s_guard,guard of the singleton,0x00c30968,0x00c23cd0,0x00c30968
@@ -100685,9 +100685,9 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 100684,data,g_morExtension,"ECString "".mor"", built at startup by the CRT initializer 0x00ACF9E0 and destroyed by 0x00AD5F30, so a file-scope object (beside "".mmh"" at the next one): GraphicsStructures::LoadMorph 0x0057A2EC appends it to a morph name that lacks it (0x0057A312).",0x00c31d8c,0x00c23070,0x00c31d8c
 100685,data,g_mmhExtension,"ECString L"".mmh"" (0x1C bytes; dynamic initialiser 0x00ACFA00, atexit 0x00AD5F40), the model-hierarchy extension: ReadObjectBlueprint 0x00595E90 and ReadPHYRoot 0x0058BB90 compare strings against it through 0x004C0F10, and CreateCrustObjectDirect, LoadObjectBlueprint and CreateObjectDirect build file names with it.",0x00c31da8,0x00c2308c,0x00c31da8
 100686,data,,,0x00c31dbc,0x00c230a0,0x00c31dbc
-100687,data,GraphicsStructures::GraphicsStructuresManager::LoadMesh::s_mshExtension,,0x00c31dc4,0x00c230a8,0x00c31dc4
+100687,data,s_mshExtension,"File scope, not a function-local static: it has its own startup initializer 0x00ACFA20 in the CRT initializer table; a function-local static is built inside its function under a guard flag.",0x00c31dc4,0x00c230a8,0x00c31dc4
 100688,data,g_xmlExtension,"ECString L"".xml"" (0x1C bytes; dynamic initialiser 0x00ACFA40, atexit 0x00AD5F60) appended to a resource name by LoadMesh 0x00579A70, LoadMorph 0x0057A260 and LoadObjectBlueprint 0x0057A6F0 to find the XML form of the file.",0x00c31de0,0x00c230c4,0x00c31de0
-100689,data,GraphicsStructures::GraphicsStructuresManager::LoadObjectBlueprint::s_phyExtension,,0x00c31dfc,0x00c230e0,0x00c31dfc
+100689,data,s_phyExtension,"File scope, not a function-local static: it has its own startup initializer 0x00ACFA60 in the CRT initializer table; a function-local static is built inside its function under a guard flag.",0x00c31dfc,0x00c230e0,0x00c31dfc
 100690,data,g_triangulateInfinity,"Float +infinity copied from the constant at 0x00C14FC8 by dynamic initialiser 0x00ACF9D0; TriangulatePolygon 0x005775C0 loads it as the starting minimum when it searches a polygon for its next ear (0x00577605, 0x0057777E, 0x005777E7).",0x00c31e18,0x00c230fc,0x00c31e18
 100691,data,ECBase::ECDynArray<Renderer::LightState *>::s_default,"Null pointer (4 bytes, no initialiser) returned for an index past the end of the LightStatePool's array of LightState pointers (member +0x10); read and written by Renderer::LightStatePool::Release 0x00574DD0, Acquire 0x00578080, ReleaseAll 0x00574EF0, Grow 0x00577FC0 and Vec4_AtOrDefault 0x00573280. INFERRED element type.",0x00c31e1c,0x00c23100,0x00c31e1c
 100692,data,GraphicsStructures::GraphicsStructuresManager::CreateCrustObject::s_task,"GraphicsStructures::ConstructCrustObjectTask (vftable 0x00AF9FC4, real size 0x70, built by 0x00572AD0 on first call under guard 0x00C31E94 bit 1; atexit 0x00AD5FB0). Off the main thread CreateCrustObject 0x005733C0 fills it with the request (0x005724A0), queues it on Multithreading::ThreadManager (0x004BBE00, QueueTask 0x004BE610) and waits for s_doneEvent; on the main thread it calls the manager directly.",0x00c31e20,0x00c23108,0x00c31e20
@@ -100737,16 +100737,16 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 100736,data,GraphicsStructures::ParticleRandomSeedRibbon,,0x00c32234,0x00c238e8,0x00c32234
 100737,data,GraphicsStructures::ClothWindRandomSeed,,0x00c32238,0x00c23528,0x00c32238
 100738,data,GraphicsStructures::StreamDataXMLBuilder::s_fullPrecisionPositions,,0x00c3223c,0x00c2352c,0x00c3223c
-100739,data,GraphicsStructures::StreamDataXMLBuilder::SetFullPrecisionFromMeshName::s_nameTagUhm,,0x00c32240,0x00c23530,0x00c32240
-100740,data,GraphicsStructures::StreamDataXMLBuilder::SetFullPrecisionFromMeshName::s_nameTagUem,,0x00c3225c,0x00c2354c,0x00c3225c
-100741,data,GraphicsStructures::StreamDataXMLBuilder::SetFullPrecisionFromMeshName::s_nameTagUlm,,0x00c32278,0x00c23568,0x00c32278
-100742,data,GraphicsStructures::StreamDataXMLBuilder::SetFullPrecisionFromMeshName::s_nameTagUhmBas,,0x00c32294,0x00c23584,0x00c32294
-100743,data,GraphicsStructures::StreamDataXMLBuilder::SetFullPrecisionFromMeshName::s_nameTagUemBas,,0x00c322b0,0x00c235a0,0x00c322b0
-100744,data,GraphicsStructures::StreamDataXMLBuilder::SetFullPrecisionFromMeshName::s_nameTagUlmBas,,0x00c322cc,0x00c235bc,0x00c322cc
-100745,data,GraphicsStructures::StreamDataXMLBuilder::SetFullPrecisionFromMeshName::s_nameTagHar,,0x00c322e8,0x00c235d8,0x00c322e8
-100746,data,GraphicsStructures::StreamDataXMLBuilder::SetFullPrecisionFromMeshName::s_nameTagUh,,0x00c32304,0x00c235f4,0x00c32304
-100747,data,GraphicsStructures::StreamDataXMLBuilder::SetFullPrecisionFromMeshName::s_nameTagUl,,0x00c32320,0x00c23610,0x00c32320
-100748,data,GraphicsStructures::StreamDataXMLBuilder::SetFullPrecisionFromMeshName::s_nameTagUe,,0x00c3233c,0x00c2362c,0x00c3233c
+100739,data,s_nameTagUhm,"File scope, not a function-local static: it has its own startup initializer 0x00ACFD40 in the CRT initializer table; a function-local static is built inside its function under a guard flag.",0x00c32240,0x00c23530,0x00c32240
+100740,data,s_nameTagUem,"File scope, not a function-local static: it has its own startup initializer 0x00ACFD60 in the CRT initializer table; a function-local static is built inside its function under a guard flag.",0x00c3225c,0x00c2354c,0x00c3225c
+100741,data,s_nameTagUlm,"File scope, not a function-local static: it has its own startup initializer 0x00ACFD80 in the CRT initializer table; a function-local static is built inside its function under a guard flag.",0x00c32278,0x00c23568,0x00c32278
+100742,data,s_nameTagUhmBas,"File scope, not a function-local static: it has its own startup initializer 0x00ACFDA0 in the CRT initializer table; a function-local static is built inside its function under a guard flag.",0x00c32294,0x00c23584,0x00c32294
+100743,data,s_nameTagUemBas,"File scope, not a function-local static: it has its own startup initializer 0x00ACFDC0 in the CRT initializer table; a function-local static is built inside its function under a guard flag.",0x00c322b0,0x00c235a0,0x00c322b0
+100744,data,s_nameTagUlmBas,"File scope, not a function-local static: it has its own startup initializer 0x00ACFDE0 in the CRT initializer table; a function-local static is built inside its function under a guard flag.",0x00c322cc,0x00c235bc,0x00c322cc
+100745,data,s_nameTagHar,"File scope, not a function-local static: it has its own startup initializer 0x00ACFE00 in the CRT initializer table; a function-local static is built inside its function under a guard flag.",0x00c322e8,0x00c235d8,0x00c322e8
+100746,data,s_nameTagUh,"File scope, not a function-local static: it has its own startup initializer 0x00ACFE20 in the CRT initializer table; a function-local static is built inside its function under a guard flag.",0x00c32304,0x00c235f4,0x00c32304
+100747,data,s_nameTagUl,"File scope, not a function-local static: it has its own startup initializer 0x00ACFE40 in the CRT initializer table; a function-local static is built inside its function under a guard flag.",0x00c32320,0x00c23610,0x00c32320
+100748,data,s_nameTagUe,"File scope, not a function-local static: it has its own startup initializer 0x00ACFE60 in the CRT initializer table; a function-local static is built inside its function under a guard flag.",0x00c3233c,0x00c2362c,0x00c3233c
 100749,data,,,0x00c32358,0x00c23404,0x00c32358
 100750,data,g_morphBuilderMorExtension,,0x00c3235c,0x00c23408,0x00c3235c
 100751,data,g_morphNameAttribute,,0x00c32378,0x00c23424,0x00c32378
@@ -101068,7 +101068,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 101067,data,,,0x00c33b00,0x00c1c5c8,0x00c33b00
 101068,data,Console::AddRecipe::s_guard,"Guard of the static: bit 0 tested at 0x00616c9f, set at 0x00616cac; the funclet 0x00a96710 clears it.",0x00c33b04,0x00c1c5cc,0x00c33b04
 101069,data,LodManager::s_defaultEntry,"LodManager entry {int id = -1, float 0.0} (Stub::Reset_Id_0x00_Float_0x04 0x00616F90 made it in dynamic initialiser 0x00AD0720), returned by LodManager::ClassifyDistancesTimed 0x00618F80 for an index past the end of the manager's entry array before it calls BandOfDistance 0x00618B60. INFERRED name.",0x00c33b08,0x00c21ab4,0x00c33b08
-101070,data,LodManager::BandDistance::s_sizeDivisor,,0x00c33b10,0x00c21ac0,0x00c33b10
+101070,data,s_sizeDivisor,"File scope, not a function-local static: it has its own startup initializer 0x00AD06E0 in the CRT initializer table (sqrt of a double constant, 0x00B03C18); a function-local static is built inside its function under a guard flag.",0x00c33b10,0x00c21ac0,0x00c33b10
 101071,data,g_lodManager,,0x00c33b20,0x00c21ad0,0x00c33b20
 101072,data,g_lodManager.bandPassTimer,,0x00c33b44,0x00c21af4,0x00c33b44
 101073,data,g_lodManager.skipDistanceScale,,0x00c33b49,0x00c21af9,0x00c33b49
@@ -102386,7 +102386,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 102385,data,"SmartData::IndexedMemberLookup<ECBase::ECDynArray<SmartData::Attribute<float,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>>::GetMemberName::s_name","std::wstring (0x1c) function static: the decimal string of the index, built by ScriptBackend::ForScript_IntToString 0x004c2b10 at 0x007b676f and returned by SmartData::IndexedMemberLookup<ECBase::ECDynArray<SmartData::Attribute<float,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>>::GetMemberName (ID 20171) as the member's name; constructed on first call by std::wstring::wstring at 0x007b6743 (under the guard dword of the row beside), destroyed at exit by the atexit stub 0x00ad86c0.",0x00c38bc4,0x00c214e0,0x00c38bc4
 102386,data,"SmartData::IndexedMemberLookup<ECBase::ECDynArray<SmartData::Attribute<float,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>>::GetMemberName::s_guard","4-byte (a dword whose bit 0 is the flag) MSVC guard for the function static s_name (ID 102385) of SmartData::IndexedMemberLookup<ECBase::ECDynArray<SmartData::Attribute<float,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>>::GetMemberName: tested at 0x007b6735, set at 0x007b673d on the first call, cleared by the exception funclet 0x00ab81e0 if the constructor throws.",0x00c38be0,0x00c214fc,0x00c38be0
 102387,data,GUI::GUIPaperdoll::UpdateCharGenScreenshot::s_screenshotIndex,"""Function-static counter (no guard, BSS), post-incremented and appended to the name L""""CharGenScreenshot"""" (0xb21f10) for each screenshot.""",0x00c38be4,0x00c21500,0x00c38be4
-102388,data,CCSoundObject::CreateEventInstance::s_globalAmbiencePrefix,,0x00c38be8,0x00c2162c,0x00c38be8
+102388,data,s_globalAmbiencePrefix,"File scope, not a function-local static: it has its own startup initializer 0x00AD2F00 in the CRT initializer table; a function-local static is built inside its function under a guard flag.",0x00c38be8,0x00c2162c,0x00c38be8
 102389,data,CCCombatData::s_weaponSetNone,,0x00c38c04,0x00c21648,0x00c38c04
 102390,data,,,0x00c38c08,0x00c2164c,0x00c38c08
 102391,data,,,0x00c38c24,0x00c21668,0x00c38c24
@@ -102698,7 +102698,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 102697,data,ECBase::ECDynArray<D3DDriver::ShaderMember>::s_default,The 0x1C-byte default descriptor. PackData at GOG/Steam 0x00871690 or EA 0x004775A0 selects it at +0xA2 for an invalid index into ShaderParameter::members. ID 58675 clears its seven dwords at startup. These are its only two absolute references in all three executables.,0x00c3a0e0,0x00c19178,0x00c3a0e0
 102698,data,CD3DEnumeration::Get::s_instance,"The one CD3DEnumeration (0x6C bytes, built by 0x0086D630 on first call under guard 0x00C3A16C; atexit 0x00AD8C10 calls ~CD3DEnumeration 0x0086DEF0), returned by CD3DEnumeration::Get 0x0086DF60.",0x00c3a100,0x00c19198,0x00c3a100
 102699,data,CD3DEnumeration::Get::s_guard,guard word of Get's static instance,0x00c3a16c,0x00c19204,0x00c3a16c
-102700,data,D3DDriver::D3DGraphicsCapabilitiesDriver::Initialize::s_adapterDescription,,0x00c3a170,0x00c19208,0x00c3a170
+102700,data,s_adapterDescription,"File scope, not a function-local static: it has its own startup initializer 0x00AD3BF0 in the CRT initializer table; a function-local static is built inside its function under a guard flag.",0x00c3a170,0x00c19208,0x00c3a170
 102701,data,,,0x00c3a174,0x00c1920c,0x00c3a174
 102702,data,,,0x00c3a188,0x00c19220,0x00c3a188
 102703,data,ECBase::ECDynArray<D3DDriver::D3DStateChange>::s_default,What ECDynArray<D3DDriver::D3DStateChange>::Back (0x0086E750) returns for an empty array (read 2026-11-24),0x00c3a18c,0x00c19224,0x00c3a18c
@@ -103186,7 +103186,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 103185,data,AnimBase::ApplyMaterialOverrides::s_chestNodeNames,"array of three std::wstring (0x54 bytes, 0x1C each; the second and third elements are rows 103186 and 103187, outside this chunk): L'ArmorM1', L'RobeM1', L'ClothesM1' (0x00B10794, 0x00B10784, narrow 0x00B10778), built by initialiser 0x00AD49C0 (atexit array destructor via 0x00AD93F0); ApplyMaterialOverrides (0x00A5DF39) tries each as a node name on the model when the override target is '<chest>' (0x00B0F3F0).",0x00c4c248,0x00c22470,0x00c4c248
 103186,data,,,0x00c4c264,0x00c2248c,0x00c4c264
 103187,data,,,0x00c4c280,0x00c224a8,0x00c4c280
-103188,data,AnimBase::AddModelByName::s_m1Suffix,"std::wstring L'M1' (0x1C bytes, the span of 0x14 stops at its size field) built by the startup initialiser 0x00AD4B20, atexit 0x00AD9430; AddModelByName (0x00A5D0D1) tests names against it with ECString::Left, cutting the 'M1' (armour mesh set 1) suffix.",0x00c4c29c,0x00c224c4,0x00c4c29c
+103188,data,s_m1Suffix,"std::wstring L'M1' (0x1C bytes, the span of 0x14 stops at its size field) built by the startup initialiser 0x00AD4B20, atexit 0x00AD9430; AddModelByName (0x00A5D0D1) tests names against it with ECString::Left, cutting the 'M1' (armour mesh set 1) suffix. File scope, not a function-local static: it has its own startup initializer 0x00AD4B20 in the CRT initializer table; a function-local static is built inside its function under a guard flag.",0x00c4c29c,0x00c224c4,0x00c4c29c
 103189,data,,,0x00c4c2b0,0x00c224d8,0x00c4c2b0
 103190,data,,,0x00c4c2b8,0x00c224e0,0x00c4c2b8
 103191,data,,,0x00c4c2d4,0x00c224fc,0x00c4c2d4
@@ -103194,7 +103194,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 103193,data,,,0x00c4c30c,0x00c22534,0x00c4c30c
 103194,data,,,0x00c4c328,0x00c22550,0x00c4c328
 103195,data,,,0x00c4c344,0x00c2256c,0x00c4c344
-103196,data,AnimBase::AddModelByName::s_m1SuffixLength,"int 2, the size field of s_m1Suffix copied at startup (0x00AD4B40 from 0x00C4C2B0); AddModelByName uses it as the suffix length (0x00A5D0BE, 0x00A5D16B).",0x00c4c360,0x00c22588,0x00c4c360
+103196,data,s_m1SuffixLength,"int 2, the size field of s_m1Suffix copied at startup (0x00AD4B40 from 0x00C4C2B0); AddModelByName uses it as the suffix length (0x00A5D0BE, 0x00A5D16B). File scope, not a function-local static: it has its own startup initializer 0x00AD4B40 in the CRT initializer table (it copies the length of s_m1Suffix, 0x00C4C29C + 0x14); a function-local static is built inside its function under a guard flag.",0x00c4c360,0x00c22588,0x00c4c360
 103197,data,MovementPath::RandomWaitMs::s_seed,"32-bit seed of the MSVC rand LCG read and written only by MovementPath::RandomWaitMs (0x00A62AE0..0x00A62AF6) to draw the 200 + rand % 200 ms wait of a blocked walker (the bounds are 0x00C1CEC4 and 0x00C1CEC8, DG2).",0x00c4c364,0x00c2258c,0x00c4c364
 103198,data,,,0x00c4c368,0x00c22590,0x00c4c368
 103199,data,,,0x00c4c384,0x00c225ac,0x00c4c384
