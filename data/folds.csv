@@ -45,7 +45,7 @@ id,name,evidence
 3612,Graphics::MaterialTextureDeclaration::~MaterialTextureDeclaration,decomp-agent's matched callers call it so (2026-11-22)
 3612,OnlineRec48::~OnlineRec48,decomp-agent's matched callers call it so (2026-11-22)
 3650,std::vector<?>::_Ufill,decomp-agent's matched callers call it so (2026-11-22)
-3926,std::deque<Multithreading::Task *>::front,The task queue calls this member at GOG 0x004BC15C and 0x004BC1F0. Both direct relocations select the task-pointer specialization. Its VC8 body matches the packet queue version. EA and Steam agree.
+3926,Multithreading::TaskDeque::front,"TaskDeque::front(), defined out of line, forwards to the deque's front, expanded inside it: TaskPriorityMap::Front jumps to it at GOG 0x004BC15C from inside its loop (weight 2, where VC8 expands a stock deque front) and TaskDeque::PopFront calls it at 0x004BC1F0, both on TaskDeque values. Its 71 bytes are the packet queue's deque front's. EA and Steam agree."
 4437,std::wstring::~wstring,decomp-agent's matched callers call it so (2026-11-22)
 4497,ECBase::ECString::ECString(),"an empty string's initialization; ECString adds no data to the pool string (0x1C bytes), and its own Left, Right, CheckedSubstring and operator+ build their results with it (decomp-agent, 2026-11-20, -22, -23)"
 4535,ECBase::ECString::ECString(const ECBase::ECString&),"ECString adds no data to the pool string (0x1C bytes), so its copy constructor is this code: SmartData::Attribute<ECBase::ECString>'s constructor (0x004032BE) copies its ECString value with it (decomp-agent, 2026-11-23)"
