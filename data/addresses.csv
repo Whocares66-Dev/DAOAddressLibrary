@@ -32122,10 +32122,10 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 32121,function,DirtySDK::LockerApiFileTransfer::Abort,"INFERRED from shape (medium): slot -1 closes all; callers LockerApiAbort; void (int slot) (decomp-agent, 2026-12-02)",0x00a1e150,0x009f47c0,0x00a1e150
 32122,function,,,0x00a1e1d0,0x009f4840,0x00a1e1d0
 32123,function,DirtySDK::LockerApiFileTransfer::Destroy,"INFERRED from shape (high): Abort(-1) then FESL::Free; void (...) (decomp-agent, 2026-12-02)",0x00a1e240,0x009f48b0,0x00a1e240
-32124,function,AMDMultiGPU::IsWindowsVistaOrLater,"INFERRED from shape (medium): GetVersionExA, os version check; caller GetGPUCount; bool () (decomp-agent, 2026-12-02)",0x00a1e260,0x009f48d0,0x00a1e260
-32125,function,,,0x00a1e2d0,0x009f4940,0x00a1e2d0
-32126,function,AMDMultiGPU::QueryGPUCountViaEscape,"string DISPLAY, CreateDCA, ExtEscape; caller GetGPUCount; int () (decomp-agent, its strings read in the function 2026-12-02)",0x00a1e3d0,0x009f4a40,0x00a1e3d0
-32127,function,AMDMultiGPU::EnumerateAdapters,"strings user32.dll, EnumDisplayDevicesA and error messages; int (...) (decomp-agent, its strings read in the function 2026-12-02)",0x00a1e480,0x009f4af0,0x00a1e480
+32124,function,AMDMultiGPU::IsWindowsVistaOrLater,GetVersionExA and dwMajorVersion >= 6; GetGPUCount 0x00A1E6D0 queries through D3DKMTEscape (0x00A1E480) when it is true and through ExtEscape (0x00A1E3D0) otherwise.,0x00a1e260,0x009f48d0,0x00a1e260
+32125,function,GetPrimaryAdapterHandle,"Walks EnumDisplayDevicesA to the DISPLAY_DEVICE_PRIMARY_DEVICE entry, CreateDCA on its name and D3DKMTOpenAdapterFromHdc, returning the adapter handle and video-present source; 0x00A1E480 prints ""ERROR: Could Not Get Primary Adapter Handle"" when it fails. File-local, the output pointer passed in ebx.",0x00a1e2d0,0x009f4940,0x00a1e2d0
+32126,function,AMDMultiGPU::QueryGPUCountViaEscape,"CreateDCA(""DISPLAY"") and ExtEscape 0x7306 with the GPU-count query (command 0x400134), storing the count the driver returns; GetGPUCount 0x00A1E6D0 uses it before Windows Vista.",0x00a1e3d0,0x009f4a40,0x00a1e3d0
+32127,function,AMDMultiGPU::EnumerateAdapters,"Loads user32 (EnumDisplayDevicesA) and gdi32 (D3DKMTEscape, D3DKMTOpenAdapterFromHdc), opens the primary adapter (0x00A1E2D0) and sends the GPU-count query through D3DKMTEscape, printing an ERROR line for each missing piece; GetGPUCount 0x00A1E6D0 uses it on Windows Vista and later. It opens only the primary adapter.",0x00a1e480,0x009f4af0,0x00a1e480
 32128,function,AMDMultiGPU::GetGPUCount,,0x00a1e6d0,0x009f4d40,0x00a1e6d0
 32129,function,NvAPI_NoImplementationStub,,0x00a1e704,0x009f4d74,0x00a1e704
 32130,function,NvAPI_Initialize,,0x00a1e70a,0x009f4d7a,0x00a1e70a
