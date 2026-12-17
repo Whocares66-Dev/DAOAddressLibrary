@@ -58435,7 +58435,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 58434,function,`dynamic initializer for 'g_mouseKeyTexts'',,0x00ad0de0,,0x00ad0de0
 58435,function,`dynamic initializer for 'g_axisTexts'',,0x00ad0e10,,0x00ad0e10
 58436,function,`dynamic initializer for 'g_triggerTexts'',,0x00ad0e40,,0x00ad0e40
-58437,function,,,0x00ad0e70,0x00aca780,0x00ad0e70
+58437,function,`dynamic initializer for 'CCArea::s_noEntry'',Builds CCArea::s_noEntry at 0x00C34CB8 (AreaEntry::AreaEntry 0x0067A0B0) and registers its destructor 0x00AD6E60 with atexit.,0x00ad0e70,0x00aca780,0x00ad0e70
 58438,function,`dynamic initializer for 'ECBase::ECDynArray<AreaEntry>::s_default'',"The initializer at 0x00AD0E90 calls AreaEntry::AreaEntry on 0x00C34D60, then passes 0x00AD6E80 to atexit. Its startup slot at 0x00ADBC4C precedes PooledVfx at 0x00ADBC64. EA has the same order at 0x00AD5410 and 0x00AD5428.",0x00ad0e90,0x00aca7c0,0x00ad0e90
 58439,function,`dynamic initializer for 'ECBase::ECDynArray<PooledVfx>::s_default'',,0x00ad0eb0,0x00aca7e0,0x00ad0eb0
 58440,function,`dynamic initializer for 'g_keyboardKeyTexts'',,0x00ad0ed0,0x00aca800,0x00ad0ed0
@@ -59244,7 +59244,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 59243,function,`dynamic atexit destructor for 'g_mouseKeyTexts'',,0x00ad6e30,,0x00ad6e30
 59244,function,`dynamic atexit destructor for 'g_axisTexts'',,0x00ad6e40,,0x00ad6e40
 59245,function,`dynamic atexit destructor for 'g_triggerTexts'',,0x00ad6e50,,0x00ad6e50
-59246,function,,,0x00ad6e60,0x00ad1320,0x00ad6e60
+59246,function,`dynamic atexit destructor for 'CCArea::s_noEntry'',Destroys CCArea::s_noEntry at 0x00C34CB8 at exit; registered by 0x00AD0E70.,0x00ad6e60,0x00ad1320,0x00ad6e60
 59247,function,,,0x00ad6e70,0x00ad1330,0x00ad6e70
 59248,function,`dynamic atexit destructor for 'ECBase::ECDynArray<AreaEntry>::s_default'',Registered by 0x00AD0E90 in GOG and Steam and by 0x00ACA7C0 in EA. Loads the same default AreaEntry (ID 101338) and jumps to AreaEntry::~AreaEntry at 0x0067A110 or 0x00566200.,0x00ad6e80,0x00ad1340,0x00ad6e80
 59249,function,`dynamic atexit destructor for 'g_keyboardKeyTexts'',,0x00ad6e90,,0x00ad6e90
@@ -101320,7 +101320,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 101319,data,g_mouseKeyTexts,,0x00c34c10,,0x00c34c10
 101320,data,g_axisTexts,,0x00c34c48,,0x00c34c48
 101321,data,g_triggerTexts,,0x00c34c80,,0x00c34c80
-101322,data,CCArea::FindNearestNamedEntry::s_noEntry,"Static 0x50-byte AreaEntry built by the dynamic initializer at 0x00AD0E70 (AreaEntry::AreaEntry, destroyed by 0x00AD6E60) and returned by FindNearestNamedEntry (0x0067CF85) when there is none; INFERRED role.",0x00c34cb8,0x00c1e108,0x00c34cb8
+101322,data,CCArea::s_noEntry,"Static 0x50-byte AreaEntry (CCArea's StageEntry) that CCArea::FindNearestNamedEntry returns (mov eax at 0x0067CF85) when no stage has the name; its only reader. A static of the class, not of the function: it has its own startup initializer 0x00AD0E70 (AreaEntry::AreaEntry, then atexit of 0x00AD6E60), where a function-local static would be built inside FindNearestNamedEntry under a guard flag, and the function tests none.",0x00c34cb8,0x00c1e108,0x00c34cb8
 101323,data,OnMinimapScaleChangedMessage::GetType::s_guard,"Bit 0 guard of GetType's one-time write of OnMinimapScaleChangedMessage::s_classInfo.parent; the same bit is tested by InitType, RegisterHandler_OnMinimapScaleChangedMessage, which inline the same link.",0x00c34d08,0x00c1e158,0x00c34d08
 101324,data,CCArea::StaticClassInfo::s_guard,guard bit 0 of the one-time init,0x00c34d0c,0x00c1e15c,0x00c34d0c
 101325,data,OnMinimapScaleChangedMessage::GetName::s_name,"The function-static string (0x1c bytes, an ECString) GetName builds once from its literal and returns by address; an atexit destructor frees it",0x00c34d10,0x00c1e160,0x00c34d10
