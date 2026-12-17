@@ -355,7 +355,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 354,function,Catch_All@004111c4,,0x004111c4,0x004118e4,0x004111c4
 355,retired,,,,,
 356,function,"Map<int,LocString>::Map","The four key text tables in InputWord use this constructor with a LocString argument at GOG 0x00AD4010 through 0x00AD40A0. The constructor assigns the default value at +0x10. InputMapper::BuildKeyNames calls Map<int,LocString>::Insert on the same tables.",0x00411280,0x004119a0,0x00411280
-357,function,"Map<int,LocString>::~Map","The exit callbacks at GOG 0x00AD8E30 through 0x00AD8E60 tail-call this destructor on the four key text tables. It destroys the default value at +0x10 and then the tree.",0x00411340,0x00411a60,0x00411340
+357,function,"Map<int,LocString>::~Map",The exit callbacks at GOG 0x00AD8E30 through 0x00AD8E60 tail-call this destructor on the four key text tables. It destroys the default value at +0x10 and then the tree.,0x00411340,0x00411a60,0x00411340
 358,function,,,0x004113d0,0x00411af0,0x004113d0
 359,function,,,0x00411470,0x00411b90,0x00411470
 360,function,,,0x00411510,0x00411c30,0x00411510
@@ -2476,7 +2476,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 2475,function,"std::_Median<Graphics::IRenderable **,Renderer::TransformDistanceLess>",,0x0045bbb0,0x008a2310,0x0045bbb0
 2476,function,"std::_Make_heap<Graphics::IRenderableNode **,Renderer::NodePositionDistanceLess>",,0x0045bcc0,0x008a2420,0x0045bcc0
 2477,function,"std::_Adjust_heap<Graphics::IRenderable **,int,Graphics::IRenderable *,Renderer::TransformDistanceLess>",,0x0045bd20,0x008a2480,0x0045bd20
-2478,function,Renderer::EclipseUmbraCommander::DrawVisible,"EclipseUmbraScene loads its commander at +0x14. DrawVisibleOnDirectDriver preserves that pointer and tail jumps here at 0x0045BEF9. DrawVisible reads the node array at commander +0x20.",0x0045bdb0,0x008a2510,0x0045bdb0
+2478,function,Renderer::EclipseUmbraCommander::DrawVisible,EclipseUmbraScene loads its commander at +0x14. DrawVisibleOnDirectDriver preserves that pointer and tail jumps here at 0x0045BEF9. DrawVisible reads the node array at commander +0x20.,0x0045bdb0,0x008a2510,0x0045bdb0
 2479,function,Renderer::EclipseUmbraCommander::DrawVisibleOnDirectDriver,"EclipseUmbraScene passes its commander from +0x14 at 0x004670B0. The call at 0x004670B3 reaches this method, which tail jumps to DrawVisible with the same ECX.",0x0045bee0,0x008a2640,0x0045bee0
 2480,function,"std::_Unguarded_partition<Graphics::IRenderable **,Renderer::TransformDistanceLess>",,0x0045bf00,0x008a2660,0x0045bf00
 2481,function,"std::_Make_heap<Graphics::IRenderable **,Renderer::TransformDistanceLess>",,0x0045c0d0,0x008a2830,0x0045c0d0
@@ -2752,7 +2752,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 2751,function,ECBase::ECDynArray<?>::At,"ecx the array: the element's address, or 0x00C1EF60 when the index is past the end; ret 4; 4-byte pointer elements. Its default is not ECDynArray<void*>'s (0x00C2C10C), so the element type is open. It was named PtrVector_AtOrDefault (decomp-agent, read 2026-11-24)",0x00466f10,0x00505820,0x00466f10
 2752,function,Renderer::EclipseUmbraScene::ApplyCutoffToNode,,0x00466f40,0x008a04a0,0x00466f40
 2753,function,Renderer::EclipseUmbraScene::ClearObjectsVisibleFlag,,0x00467000,0x008a0560,0x00467000
-2754,function,Renderer::EclipseUmbraScene::ResolveVisibilityAndDraw,"ISceneInstance::DrawScene passes the resolved camera at 0x00537E61. This method calls EclipseUmbraCommander::DrawVisibleOnDirectDriver through the commander at +0x14.",0x00467050,0x008a05b0,0x00467050
+2754,function,Renderer::EclipseUmbraScene::ResolveVisibilityAndDraw,ISceneInstance::DrawScene passes the resolved camera at 0x00537E61. This method calls EclipseUmbraCommander::DrawVisibleOnDirectDriver through the commander at +0x14.,0x00467050,0x008a05b0,0x00467050
 2755,function,Renderer::EclipseUmbraScene::SetCutoff,,0x004670c0,0x008a0620,0x004670c0
 2756,function,Renderer::EclipseUmbraScene::SetMeshObjectsUmbraProperty0,,0x004671f0,0x008a0750,0x004671f0
 2757,function,Renderer::EclipseUmbraScene::~EclipseUmbraScene,,0x004672d0,0x008a0830,0x004672d0
@@ -2870,7 +2870,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 2869,function,,,0x0046c211,0x00485a01,0x0046c211
 2870,function,"std::vector<Math::Float4>::resize(unsigned int,Math::Float4)","Math::Float4 (INFERRED type name, decomp-agent's math work, 2026-11-23): a trivial 16-byte element, not Math::Vector4f. resize(n) (0x0046C420) passes it by value as 16 uninitialised bytes (sub esp,0x10, no stores), which a 16-aligned Vector4f cannot be (read 2026-11-23)",0x0046c2f0,0x00485db0,0x0046c2f0
 2871,function,ECBase::ECDynArray<Math::Float4>::ECDynArray(unsigned int),"ECDynArray'""'""'s own count constructor: an empty array, then resize(n, a default element) (0x0046C2F0); VC8'""'""'s vector(n) never calls resize. Math::Float4 (INFERRED type name, decomp-agent's math work, 2026-11-23): a trivial 16-byte element, not Math::Vector4f. resize(n) (0x0046C420) passes it by value as 16 uninitialised bytes (sub esp,0x10, no stores), which a 16-aligned Vector4f cannot be (read 2026-11-23)",0x0046c3b0,0x005066d0,0x0046c3b0
-2872,function,std::vector<Math::Float4>::resize(unsigned int),,0x0046c420,0x0073c490,0x0046c420
+2872,function,ECBase::ECDynArray<Math::Float4>::Resize,"ECDynArray<Math::Float4>::Resize(n): 22 bytes that build a default element and pass it with the count to the two-argument resize (0x0046C2F0), ret 4; the engine member forwards to vector::resize(n). Renderer::LightStateOwner::LightStateOwner at 0x0046C4AC, Graphics::MaterialObjectInstance::SetVector4ArrayParameter at 0x004F4871, Graphics::ProvideRemoteMaterialParams at 0x004F9070, Graphics::MaterialObject::ApplyParamDefaults at 0x00502AEE and 5 more functions call it on ECDynArray<Float4> / ECDynArray<VectorUA4f> arrays.",0x0046c420,0x0073c490,0x0046c420
 2873,function,Renderer::LightStateOwner::LightStateOwner,"Calls LightState::LightState at 0x0046C469 then clears three words at +0x210, +0x214 and +0x218 and a byte at +0x21C. Called by cloth (0x00564F6B), terrain and pool construction (0x005794C1). Inferred owner name, paired with ID 2850.",0x0046c440,0x008aaa90,0x0046c440
 2874,function,Graphics::ISceneSubManager::ISceneSubManager,,0x0046c4f0,0x008aa520,0x0046c4f0
 2875,function,Graphics::ISceneSubManager::~ISceneSubManager,,0x0046c510,0x008aa540,0x0046c510
@@ -3437,7 +3437,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 3436,function,ECBase::ECDynArray<unsigned char>::ECDynArray(unsigned int),"ECDynArray'""'""'s own count constructor: zeroes +4, +8, +0xC, then resize(count) (0x00484030); ret 4. VC8'""'""'s vector(n) never calls resize (decomp-agent, read 2026-11-24)",0x00485630,0x00479350,0x00485630
 3437,function,ECBase::ECDynArray<OnlineRec84>::ECDynArray(unsigned int),,0x00485690,0x0085d3a0,0x00485690
 3438,function,ECBase::ECDynArray<OnlineFeatures::Achievement>::ECDynArray(unsigned int),,0x004856f0,0x0085d400,0x004856f0
-3439,function,std::vector<OnlineFeatures::Achievement>::resize(unsigned int),,0x00485770,0x0085d480,0x00485770
+3439,function,ECBase::ECDynArray<OnlineFeatures::Achievement>::Resize,"ECDynArray<OnlineFeatures::Achievement>::Resize(n): 44 bytes that build a default element and pass it with the count to the two-argument resize (0x00484280), ret 4; the engine member forwards to vector::resize(n). OnlineFeatures::InitializeOfflineAchievements at 0x00486DD9 calls it on the achievement records.",0x00485770,0x0085d480,0x00485770
 3440,function,"stdext::hash_map<?,?>::insert",,0x004857a0,0x004feb00,0x004857a0
 3441,function,,,0x00485c80,0x0085d4b0,0x00485c80
 3442,function,std::list<IniSectionEntry>::list(const std::list<IniSectionEntry> &),"The ECList<IniSectionEntry> copy constructor calls this base copy at GOG 0x00488BFE. It initializes the head and calls the range insert at 0x00485DAC. The 119-byte body and catch match in GOG, EA and Steam.",0x00485d50,0x004d0250,0x00485d50
@@ -4981,7 +4981,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 4980,function,Math::VectorUA4f::VectorUA4f,,0x004d4dd0,0x00816d00,0x004d4dd0
 4981,function,Math::VectorUA4f::Set,,0x004d4df0,0x00816d20,0x004d4df0
 4982,function,Math::VectorUA4f::DivideByW,"INFERRED class: both callers (Vector3::FromVector4Homogeneous 0x004D45B8, Physics::ToNxVec3FromVector4 0x00837AB4) build the object with VectorUA4f(const VectorUA4f&) 0x00933D70 in frames not 16-aligned, so not Math::Vector4f (decomp-agent, read 2026-11-23)",0x004d4e10,0x00816d40,0x004d4e10
-4983,function,Math::VectorUA4f::Zero,"Inferred from all five direct callers. ObjectNode at 0x0055F0E7 pushes the result into the VectorUA4f array at 0x0055F0F1. Morph (0x00570DCC and 0x005711D9) and ApplyPose (0x0084F5AE) copy it for the same element type and TintBlock (0x007482B7) assigns it to its colours. The guarded static at 0x00C2C014 is four-byte aligned and constructed by 0x004D4DD0 with no destructor.",0x004d4e50,0x00816d80,0x004d4e50
+4983,function,Math::VectorUA4f::Zero,Inferred from all five direct callers. ObjectNode at 0x0055F0E7 pushes the result into the VectorUA4f array at 0x0055F0F1. Morph (0x00570DCC and 0x005711D9) and ApplyPose (0x0084F5AE) copy it for the same element type and TintBlock (0x007482B7) assigns it to its colours. The guarded static at 0x00C2C014 is four-byte aligned and constructed by 0x004D4DD0 with no destructor.,0x004d4e50,0x00816d80,0x004d4e50
 4984,function,Math::VectorUA4f::SetFromVector3W,"INFERRED class: CGameEffect::GetVisualParams calls it on a local of a frame not 16-aligned (0x0079F571), which a Math::Vector4f cannot be; its other three callers have 16-aligned frames, so the code may be folded with Vector4f'""'""'s (decomp-agent, read 2026-11-23)",0x004d4e90,0x00816dc0,0x004d4e90
 4985,function,Vector3::Equals,,0x004d4eb0,0x00818280,0x004d4eb0
 4986,function,Vector3::NotEquals,,0x004d4ef0,0x00816e20,0x004d4ef0
@@ -5060,7 +5060,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 5059,function,BinkVideo::DrawFrame,,0x004d6c50,0x00a67c40,0x004d6c50
 5060,function,Multithreading::SynchSafePointerListBase::RemoveHolder,,0x004d7220,0x007e4be0,0x004d7220
 5061,function,Multithreading::SynchSafePointer<?>::~SynchSafePointer,Folded shader holder destructor. BinkVideo destroys the two pixel shader temporaries at 0x004D7720 and 0x004D7761 and the vertex shader temporary at 0x004D77A2 after assignment. The Scaleform record destructor at 0x00A216B0 jumps here. Removes the holder through the vbptr at +0x30 and clears the pointer.,0x004d7310,0x007e4dc0,0x004d7310
-5062,function,std::vector<D3DDriver::D3DStateChange>::resize,,0x004d7340,0x008b0c30,0x004d7340
+5062,function,ECBase::ECDynArray<Renderer::VertexStreamEntry>::Resize,"ECDynArray<Renderer::VertexStreamEntry>::Resize(n): 31 bytes that build a default element and pass it with the count to the two-argument resize (0x0086E7B0), ret 4; the engine member forwards to vector::resize(n). BinkVideo::CreateDrawResources at 0x004D75AD and Renderer::GDynamicVertexStream::Initialize at 0x00A27171 call it on the vertex stream lists (ECDynArray<VertexStreamEntry>).",0x004d7340,0x008b0c30,0x004d7340
 5063,function,Multithreading::SynchSafePointerListBase::AddHolder,,0x004d7360,0x007e5300,0x004d7360
 5064,function,Multithreading::SynchSafePointer<?>::SynchSafePointer,Constructs a strong safe pointer (weak byte 0) from an object pointer and registers it in the target's list at its virtual base +0x30.,0x004d7420,0x007e63a0,0x004d7420
 5065,function,Multithreading::SynchSafePointer<?>::operator=,"Assigns a raw object pointer: unregisters from the old target, stores the new one as strong and registers it; a self-assignment is a no-op.",0x004d7450,0x007e63d0,0x004d7450
@@ -6772,7 +6772,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 6771,function,std::vector<?>::_Assign_n,,0x00519860,0x007c1e30,0x00519860
 6772,function,ECBase::ECDynArray<unsigned int>::Clear,Representative of folded four-byte element arrays. GuiMovie::DeliverTokens at 0x00519D97 clears pendingTokenIds at +0xA4. Also reached by int and void* instances.,0x005198d0,0x007f0dc0,0x005198d0
 6773,function,ECBase::ECDynArray<GFxValue>::ECDynArray(unsigned int),,0x005199b0,0x007c1ea0,0x005199b0
-6774,function,std::vector<GFxValue>::resize,,0x00519a20,0x007c1f10,0x00519a20
+6774,function,ECBase::ECDynArray<GFxValue>::Resize,"ECDynArray<GFxValue>::Resize(n): 24 bytes that build a default element and pass it with the count to the two-argument resize (0x005196B0), ret 4; the engine member forwards to vector::resize(n). GuiMovie::ProcessAddTokenObserverBatch at 0x0051A948 calls it on tokenObserverAddBatch.",0x00519a20,0x007c1f10,0x00519a20
 6775,function,ECBase::ECDynArray<?>::ECDynArray(unsigned int),,0x00519a40,0x00493a20,0x00519a40
 6776,function,GuiMovie::QueueTokenValue,,0x00519aa0,0x007c1f30,0x00519aa0
 6777,function,GuiMovie::DeliverTokens,,0x00519b00,0x007c1f90,0x00519b00
@@ -6847,7 +6847,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 6846,function,GuiExternal::GetNumber,,0x0051cfd0,0x007c5e50,0x0051cfd0
 6847,function,GuiExternal::AbilityExists,,0x0051d130,0x007c5fb0,0x0051d130
 6848,function,"std::basic_string<char,std::char_traits<char>,ECMemory::StringAllocator<char>>::find","SetValueUnicode calls this at 0x0051F76E on the same ECBase::PoolCharString it passes to substr at 0x0051F780 and 0x0051F79C. VC8 find(const char *, unsigned int, unsigned int) const matches all 191 bytes, including the calls to memchr and char_traits<char>::compare, in GOG, Steam and EA.",0x0051d200,0x007c6080,0x0051d200
-6849,function,std::vector<ECBase::ECString>::empty,"ListMemberNames at 0x00520431, Console::Update at 0x0084398A and SimpleXMLBuilder::EndElement at 0x00852293 call the ECString vector specialization. Its 51 bytes compute the length with stride 0x1C and return a bool in AL. A vector of pool strings shares the body.",0x0051d2c0,0x007fbe60,0x0051d2c0
+6849,function,ECBase::ECDynArray<ECBase::ECString>::IsEmpty,"ECDynArray<ECBase::ECString>::IsEmpty(): 51 bytes, a null start answers true, else the element count compared with 0 (sete). Graphics::MaterialStateBuilderXML2::EndElement at 0x0050E652, GuiFSCommand::ListMemberNames at 0x00520431, Console::Console::Update at 0x0084398A and XMLParser2::SimpleXMLBuilder::EndElement at 0x00852293 call it on ECDynArray<ECString> arrays; MaterialStateBuilderXML2::EndElement calls it on its ECDynArray<PoolString> stack. ListMemberNames at 0x00520431, Console::Update at 0x0084398A and SimpleXMLBuilder::EndElement at 0x00852293 call the ECString vector specialization. Its 51 bytes compute the length with stride 0x1C and return a bool in AL. A vector of pool strings shares the body.",0x0051d2c0,0x007fbe60,0x0051d2c0
 6850,function,GuiFSCommand::PlaySound,,0x0051d300,0x007c6190,0x0051d300
 6851,function,GuiFSCommand::GetValue,,0x0051d3b0,0x007c6240,0x0051d3b0
 6852,function,GuiFSCommand::FormatFloat,,0x0051d4b0,0x007c6340,0x0051d4b0
@@ -7342,7 +7342,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 7341,function,GraphicsStructures::SpeedTreeForest::BuildBillboards,,0x00534230,0x0073ba40,0x00534230
 7342,function,Multithreading::SynchSafePointer<?>::SynchSafePointer,,0x00534a70,0x007ded00,0x00534a70
 7343,function,ECBase::ECDynArray<float>::ECDynArray(unsigned int),,0x00534aa0,0x004fe9f0,0x00534aa0
-7344,function,std::vector<float>::resize,,0x00534b10,0x004feae0,0x00534b10
+7344,function,ECBase::ECDynArray<float>::Resize,"ECDynArray<float>::Resize(n): 19 bytes that build a default element and pass it with the count to the two-argument resize (0x00533920), ret 4; the engine member forwards to vector::resize(n). GraphicsStructures::SpeedTreeLibrary::SpeedTreeLibrary at 0x00536758, GraphicsStructures::SpeedTreeLibrary::LoadWinds at 0x00536B6F, GUI::DragonAgeGUISystem::UpdateSharedMapCreatures at 0x00610EEE, CVirtualMachineStack::WriteArrayElement at 0x00A2ED30 and 1 more functions call it on ECDynArray<float> arrays.",0x00534b10,0x004feae0,0x00534b10
 7345,function,ECBase::ECDynArray<GraphicsStructures::SpeedTreeForest::ModelGroup*>::DeleteAll,,0x00534b30,0x0073c360,0x00534b30
 7346,function,Graphics::IRenderableNode::`scalar deleting destructor',,0x00534c60,0x0073c4b0,0x00534c60
 7347,function,GraphicsStructures::SpeedTreeForest::ModelGroup::ModelGroup,,0x00534c80,0x0073c4d0,0x00534c80
@@ -7491,7 +7491,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 7490,function,Graphics::GraphicsDriver::SetShaderParameterMatrix,,0x0053a8f0,0x007414c0,0x0053a8f0
 7491,function,Graphics::GraphicsDriver::SetShaderParameterBool,,0x0053a910,0x007414e0,0x0053a910
 7492,function,Graphics::GraphicsDriver::SetShaderParameterData,,0x0053a930,0x00741500,0x0053a930
-7493,function,Graphics::GraphicsDriver::LockTexture,"Implements slot 91 of GraphicsDriver and D3DGraphicsDriver. It calls Texture2D::GetDynamicData on the requested rectangle. The same slot on ThreadedGraphicsDriver is LockTexture (ID 32232) and adds a mutex lock before making that call. GTextureD3D9Impl::Update calls slot 91 before copying pixels and then calls UploadTextureLevel.",0x0053a950,0x00741520,0x0053a950
+7493,function,Graphics::GraphicsDriver::LockTexture,Implements slot 91 of GraphicsDriver and D3DGraphicsDriver. It calls Texture2D::GetDynamicData on the requested rectangle. The same slot on ThreadedGraphicsDriver is LockTexture (ID 32232) and adds a mutex lock before making that call. GTextureD3D9Impl::Update calls slot 91 before copying pixels and then calls UploadTextureLevel.,0x0053a950,0x00741520,0x0053a950
 7494,function,Graphics::GraphicsDriver::CreateFontGlyphBatch,,0x0053a970,0x00741540,0x0053a970
 7495,function,Graphics::GraphicsDriver::LockBuffer,,0x0053aa00,0x007415d0,0x0053aa00
 7496,function,Graphics::GraphicsDriver::UnlockBuffer,,0x0053aa50,0x00741620,0x0053aa50
@@ -7524,7 +7524,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 7523,function,,,0x0053b549,0x00742849,0x0053b549
 7524,function,"std::vector<std::vector<?>>::resize(unsigned int,std::vector<?>)",,0x0053b5c0,0x007428c0,0x0053b5c0
 7525,function,ECBase::ECDynArray<ECBase::ECDynArray<unsigned int>>::ECDynArray(unsigned int),"Zeroes vector pointers (+4/+8/+0xC), if count > 0 constructs ECBase::ECDynArray<unsigned int>(0) (0x519A40) and calls resize (0x53B5C0).",0x0053b6b0,0x007429b0,0x0053b6b0
-7526,function,std::vector<std::vector<?>>::resize(unsigned int),,0x0053b720,0x00742a20,0x0053b720
+7526,function,ECBase::ECDynArray<ECBase::ECDynArray<unsigned int>>::Resize,"ECDynArray<ECBase::ECDynArray<unsigned int>>::Resize(n): 37 bytes that build a default element and pass it with the count to the two-argument resize (0x0053B5C0), ret 4; the engine member forwards to vector::resize(n). GraphicsStructures::GroupVertexElementsByStream at 0x0053B81F and GraphicsStructures::ObjectNodeEmitterBlueprint::FinishLoading at 0x00561F78 call it on ECDynArray<ECDynArray<unsigned int>> arrays.",0x0053b720,0x00742a20,0x0053b720
 7527,function,GraphicsStructures::GroupVertexElementsByStream,,0x0053b750,0x00742a50,0x0053b750
 7528,function,Physics::DebugLineBatch::FillVertexElements,,0x0053ba00,0x007438e0,0x0053ba00
 7529,function,Physics::DebugLineBatch::Clear,,0x0053ba50,0x00743930,0x0053ba50
@@ -7806,7 +7806,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 7805,function,GraphicsStructures::Object::CollectResourceFootprint,,0x00543e30,0x00745620,0x00543e30
 7806,function,GraphicsStructures::Object::CacheSoundMaterial,,0x00543e70,0x00745660,0x00543e70
 7807,function,GraphicsStructures::Object::ResetRemoteMaterial,,0x00543eb0,0x007456a0,0x00543eb0
-7808,function,std::vector<?>::empty,,0x00543f80,0x00745770,0x00543f80
+7808,function,ECBase::ECDynArray<MeshLightmapRecord>::IsEmpty,"ECDynArray<MeshLightmapRecord>::IsEmpty(): 49 bytes, a null start answers true, else the element count compared with 0 (sete). GraphicsStructures::Object::ApplyLightmapRecords at 0x00548871 and GraphicsStructures::ApplyLightmapsOrTextureVariant at 0x0057338B call it on the lightmap record arrays.",0x00543f80,0x00745770,0x00543f80
 7809,function,GraphicsStructures::ExportValue::AccumulateOverrideVector3,,0x00543fc0,0x007457b0,0x00543fc0
 7810,function,GraphicsStructures::ExportValue::ApplyAdditiveVector3,,0x00544090,0x00745880,0x00544090
 7811,function,GraphicsStructures::ExportValue::BlendTreeVector3,,0x00544140,0x00745930,0x00544140
@@ -7974,14 +7974,14 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 7973,function,GraphicsStructures::Object::CollectUserParamNames,,0x0054c170,0x0074cc50,0x0054c170
 7974,function,,,0x0054c260,0x0074cd40,0x0054c260
 7975,function,ECBase::ECDynArray<Elem8>::ECDynArray(unsigned int),,0x0054c810,0x0074d3a0,0x0054c810
-7976,function,std::vector<?>::resize,,0x0054c880,0x0074d410,0x0054c880
+7976,function,ECBase::ECDynArray<Animation::TrackCursor>::Resize,"ECDynArray<Animation::TrackCursor>::Resize(n): 27 bytes that build a default element and pass it with the count to the two-argument resize (0x0054B030), ret 4; the engine member forwards to vector::resize(n). GraphicsStructures::Object::ClearAnimationArrays at 0x0054CC4B, GraphicsStructures::Object::AcquireTrackRow at 0x0054D429 and GraphicsStructures::Object::TakeOverFrom at 0x0054E3D5 call it on clipKeyCursors.",0x0054c880,0x0074d410,0x0054c880
 7977,function,ECBase::ECDynArray<GraphicsStructures::ExportValue>::ECDynArray,,0x0054c8a0,0x0074d430,0x0054c8a0
-7978,function,std::vector<?>::resize,,0x0054c920,0x0074d4b0,0x0054c920
+7978,function,ECBase::ECDynArray<GraphicsStructures::ExportValue>::Resize,"ECDynArray<GraphicsStructures::ExportValue>::Resize(n): 51 bytes that build a default element and pass it with the count to the two-argument resize (0x0054B0E0), ret 4; the engine member forwards to vector::resize(n). GraphicsStructures::Object::ClearAnimationArrays at 0x0054CC65, GraphicsStructures::ObjectBlueprint::InstantiateAsCrust at 0x00568170 and GraphicsStructures::ObjectBlueprint::Instantiate at 0x0056887C call it on exportValues.",0x0054c920,0x0074d4b0,0x0054c920
 7979,function,ECBase::ECDynArray<GraphicsStructures::Object::ExportCopy>::ECDynArray(unsigned int),,0x0054c960,0x0074d4f0,0x0054c960
 7980,function,ECBase::ECDynArray<Animation::BlendNode>::ECDynArray,,0x0054c9e0,0x0074d570,0x0054c9e0
-7981,function,std::vector<?>::resize,,0x0054ca70,0x004bdd50,0x0054ca70
+7981,function,ECBase::ECDynArray<Animation::BlendNode>::Resize,"ECDynArray<Animation::BlendNode>::Resize(n): 59 bytes that build a default element and pass it with the count to the two-argument resize (0x0054B1C0), ret 4; the engine member forwards to vector::resize(n). GraphicsStructures::Object::BuildClipLists at 0x0054D4D0 and Animation::ModelAnimationTree::CollectActiveClips at 0x00814D26 call it on ECDynArray<BlendNode> arrays.",0x0054ca70,0x004bdd50,0x0054ca70
 7982,function,ECBase::ECDynArray<Animation::ClipContribution>::ECDynArray(unsigned int),,0x0054cab0,0x0074d600,0x0054cab0
-7983,function,std::vector<?>::resize,,0x0054cb20,0x004bdd90,0x0054cb20
+7983,function,ECBase::ECDynArray<Animation::ClipContribution>::Resize,"ECDynArray<Animation::ClipContribution>::Resize(n): 34 bytes that build a default element and pass it with the count to the two-argument resize (0x0054B2A0), ret 4; the engine member forwards to vector::resize(n). GraphicsStructures::Object::BuildClipLists at 0x0054D4DF and Animation::ModelAnimationTree::CollectActiveClips at 0x00814B2E call it on ECDynArray<ClipContribution> arrays.",0x0054cb20,0x004bdd90,0x0054cb20
 7984,function,ECBase::ECDynArray<GraphicsStructures::EmitterAttachmentShape>::Clear,Object::UnbindEmittersFromPhysics calls at 0x0054E15A on ObjectNodeEmitter::shapes at +0x4C4. These are the 12-byte EmitterAttachmentShape records whose fallback is 0x00BF7B68.,0x0054cb50,0x0074d670,0x0054cb50
 7985,function,GraphicsStructures::Object::ClearAnimationArrays,,0x0054cc40,0x0074d760,0x0054cc40
 7986,function,GraphicsStructures::Object::FindMaterialInstancesByName,,0x0054cca0,0x0074d7c0,0x0054cca0
@@ -8501,7 +8501,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 8500,function,std::vector<?>::insert,,0x00564d10,0x0048e7d0,0x00564d10
 8501,function,std::vector<?>::push_back,,0x00564da0,0x0048e940,0x00564da0
 8502,function,ECBase::ECDynArray<?>::ECDynArray(unsigned int),,0x00564e30,0x00752070,0x00564e30
-8503,function,std::vector<?>::resize(unsigned int),,0x00564e90,0x007520d0,0x00564e90
+8503,function,ECBase::ECDynArray<GraphicsStructures::ObjectNodeCloth::VertexRange>::Resize,"ECDynArray<GraphicsStructures::ObjectNodeCloth::VertexRange>::Resize(n): 19 bytes that build a default element and pass it with the count to the two-argument resize (0x004F3670), ret 4; the engine member forwards to vector::resize(n). GraphicsStructures::ObjectNodeCloth::CreateMeshData at 0x005653FF calls it on uvRanges.",0x00564e90,0x007520d0,0x00564e90
 8504,function,GraphicsStructures::ObjectNodeCloth::ObjectNodeCloth,,0x00564eb0,0x007520f0,0x00564eb0
 8505,function,GraphicsStructures::ObjectNodeCloth::CreateDrawBatch,,0x005650e0,0x00752320,0x005650e0
 8506,retired,,,,,
@@ -8746,7 +8746,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 8745,function,GraphicsStructures::ObjectNodeBlueprint::~ObjectNodeBlueprint,,0x00571ca0,0x007794d0,0x00571ca0
 8746,function,ECBase::ECDynArray<GraphicsStructures::Object::ExportCopy>::Reserve,AddExportBinding passes the array at Object+0x1E4 and count + 4 at 0x00571E75 in GOG and Steam and 0x007796A5 in EA. This wrapper jumps to ID 8743 only if the request exceeds (last - first) / 12.,0x00571da0,0x007795d0,0x00571da0
 8747,function,GraphicsStructures::ObjectNodeBlueprint::`scalar deleting destructor',,0x00571dd0,0x00779600,0x00571dd0
-8748,function,std::vector<GraphicsStructures::Object::ExportCopy>::resize(unsigned int),"AddExportBinding passes count + 1 at 0x00571E80 in GOG and Steam and 0x007796B0 in EA. The wrapper zeroes the byte at +0 and pointers at +4 and +8 of an ExportCopy, then calls the shared two-argument resize (ID 22414).",0x00571df0,0x00779620,0x00571df0
+8748,function,ECBase::ECDynArray<GraphicsStructures::Object::ExportCopy>::Resize,"ECDynArray<GraphicsStructures::Object::ExportCopy>::Resize(n): 48 bytes that build a default element and pass it with the count to the two-argument resize (0x00826110), ret 4; the engine member forwards to vector::resize(n). GraphicsStructures::ObjectNodeBlueprint::AddExportBinding at 0x00571E80 calls it on the export copies. AddExportBinding passes count + 1 at 0x00571E80 in GOG and Steam and 0x007796B0 in EA. The wrapper zeroes the byte at +0 and pointers at +4 and +8 of an ExportCopy, then calls the shared two-argument resize (ID 22414).",0x00571df0,0x00779620,0x00571df0
 8749,function,GraphicsStructures::ObjectNodeBlueprint::AddExportBinding,"BindExportValues reloads the saved blueprint into ECX before all three calls at 0x005720E0, 0x00572135 and 0x005721C6 in GOG and Steam and 0x00779910, 0x00779965 and 0x007799F6 in EA. The four stack arguments are the Object, source, destination and byte count. The record is appended to Object+0x1E4.",0x00571e20,0x00779650,0x00571e20
 8750,function,GraphicsStructures::ObjectNodeBlueprint::ObjectNodeBlueprint,,0x00571ed0,0x00779700,0x00571ed0
 8751,function,GraphicsStructures::ObjectNodeBlueprint::BindExportValues,,0x00571f90,0x007797c0,0x00571f90
@@ -9305,11 +9305,11 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 9304,function,std::vector<?>::push_back,,0x0058e0d0,0x00789080,0x0058e0d0
 9305,function,std::vector<GraphicsStructures::ClothAttachment>::push_back,,0x0058e170,0x00789120,0x0058e170
 9306,function,ECBase::ECDynArray<GraphicsStructures::TriangleIndices16>::ECDynArray(unsigned int),,0x0058e220,0x007891d0,0x0058e220
-9307,function,std::vector<GraphicsStructures::TriangleIndices16>::resize,,0x0058e290,0x00789240,0x0058e290
+9307,function,ECBase::ECDynArray<GraphicsStructures::TriangleIndices16>::Resize,"ECDynArray<GraphicsStructures::TriangleIndices16>::Resize(n): 26 bytes that build a default element and pass it with the count to the two-argument resize (0x0058DD00), ret 4; the engine member forwards to vector::resize(n). GraphicsStructures::ModelHierarchyReader::ReadSpawnVolumeMeshData at 0x0058F967 calls it on the mesh triangles.",0x0058e290,0x00789240,0x0058e290
 9308,function,ECBase::ECDynArray<unsigned int>::Assign,"Inferred overload name. At GOG 0x005951D4 and EA 0x00790184 the sole caller passes the mesh boneIndices array as this, then a pointer to its source elements and their count on the stack. A null pointer leaves the array unchanged. Otherwise the member calls the vector range assignment helper.",0x0058e2b0,0x00789260,0x0058e2b0
 9309,function,ECBase::ECDynArray<GraphicsStructures::ClothAttachment>::ECDynArray(unsigned int),,0x0058e2d0,0x00789280,0x0058e2d0
-9310,function,std::vector<?>::resize,,0x0058e340,0x007892f0,0x0058e340
-9311,function,std::vector<GraphicsStructures::ModelExport>::resize,,0x0058e370,0x00789320,0x0058e370
+9310,function,ECBase::ECDynArray<GraphicsStructures::AgeMapKey>::Resize,"ECDynArray<GraphicsStructures::AgeMapKey>::Resize(n): 35 bytes that build a default element and pass it with the count to the two-argument resize (0x005418D0), ret 4; the engine member forwards to vector::resize(n). GraphicsStructures::ModelHierarchyReader::ReadNodeAgeMaps at 0x0058EBEC calls it on the age map keys.",0x0058e340,0x007892f0,0x0058e340
+9311,function,ECBase::ECDynArray<GraphicsStructures::ModelExport>::Resize,"ECDynArray<GraphicsStructures::ModelExport>::Resize(n): 35 bytes that build a default element and pass it with the count to the two-argument resize (0x00567AB0), ret 4; the engine member forwards to vector::resize(n). GraphicsStructures::ModelHierarchyReader::ReadExport at 0x0058F72E calls it on the exports.",0x0058e370,0x00789320,0x0058e370
 9312,function,GraphicsStructures::SpawnVolumeMesh::SpawnVolumeMesh,,0x0058e3a0,0x00789350,0x0058e3a0
 9313,function,GraphicsStructures::SpawnVolumeMesh::`scalar deleting destructor',,0x0058e420,0x007893d0,0x0058e420
 9314,function,GraphicsStructures::ClothDescription::ClothDescription,,0x0058e460,0x00789410,0x0058e460
@@ -9415,7 +9415,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 9414,function,WStringMap<Gff4::FlatRef>::WStringMap,,0x0059d3b0,0x00797d90,0x0059d3b0
 9415,function,Gff4::FlatFile::AppendUIntArray,,0x0059d440,0x00797e20,0x0059d440
 9416,function,Gff4::FlatFile::AppendUShortArray,,0x0059d4a0,0x00797e80,0x0059d4a0
-9417,function,Gff4::FlatFile::AppendVector3Array,"Inferred name. StoreSpawnVolumeData passes the 16-byte XYZ elements of Array<Vector3f> at 0x0059D8A9. This method uses 16-byte size and alignment and registers type 0x8000000A. SwapPrimitiveArray handles type 10 as Vector3 and type 12 as Vector4.",0x0059d500,0x00797ee0,0x0059d500
+9417,function,Gff4::FlatFile::AppendVector3Array,Inferred name. StoreSpawnVolumeData passes the 16-byte XYZ elements of Array<Vector3f> at 0x0059D8A9. This method uses 16-byte size and alignment and registers type 0x8000000A. SwapPrimitiveArray handles type 10 as Vector3 and type 12 as Vector4.,0x0059d500,0x00797ee0,0x0059d500
 9418,function,GraphicsStructures::XMLToGff4Converter::StoreSpawnVolumeData,,0x0059d560,0x00797f40,0x0059d560
 9419,function,GraphicsStructures::XMLToGff4Converter::ReadPHYMeshShape,"__thiscall (ecx read: mov edi, ecx; ret 8); called only with this = the XMLToGff4Converter by GraphicsStructures::ReadXMLShape. It was named GraphicsStructures::ReadPHYMeshShape (DAODecomp VM agents via decomp-agent; ecx use, callers and handler-table stores read again here, 2026-11-25)",0x0059d8f0,0x007982d0,0x0059d8f0
 9420,function,GraphicsStructures::XMLToGff4Converter::StorePHYMeshShapeCookedData,"__thiscall (ecx read: mov edi, ecx; ret 8); called only with this = the XMLToGff4Converter by GraphicsStructures::ReadXMLShape. It was named GraphicsStructures::StorePHYMeshShapeCookedData (DAODecomp VM agents via decomp-agent; ecx use, callers and handler-table stores read again here, 2026-11-25)",0x0059dbb0,0x00798590,0x0059dbb0
@@ -9507,7 +9507,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 9506,function,GraphicsStructures::PHYToXMLBuilder::SetSphericalSwingSpring,,0x005ae850,0x007ae3d0,0x005ae850
 9507,function,GraphicsStructures::PHYToXMLBuilder::SetSphericalFlags,,0x005ae8b0,0x007ae430,0x005ae8b0
 9508,function,GraphicsStructures::PHYToXMLBuilder::`scalar deleting destructor',,0x005ae940,0x007ae4c0,0x005ae940
-9509,function,std::vector<?>::resize,,0x005ae960,0x0074bf70,0x005ae960
+9509,function,ECBase::ECDynArray<?>::Resize,"ECDynArray<?>::Resize(n): 15 bytes that build a default element and pass it with the count to the two-argument resize (0x004A66D0), ret 4; the engine member forwards to vector::resize(n). GuiMovie::ProcessRemoveTokenObserverBatch at 0x0051AC88, GuiFSCommand::ListMemberNames at 0x00520468, GraphicsStructures::Object::BindCrustEmittersToPhysics at 0x0054B85F, GraphicsStructures::Object::ClearAnimationArrays at 0x0054CC58 and 24 more functions call it on ECDynArray arrays of 4-byte elements.",0x005ae960,0x0074bf70,0x005ae960
 9510,function,GraphicsStructures::PHYToXMLBuilder::PushNode,,0x005ae970,0x007ae4e0,0x005ae970
 9511,function,GraphicsStructures::PHYToXMLBuilder::PopNode,,0x005ae990,0x007ae500,0x005ae990
 9512,function,GraphicsStructures::PHYToXMLBuilder::PHYToXMLBuilder,,0x005aea10,0x007ae580,0x005aea10
@@ -9748,7 +9748,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 9747,function,XML_Document_Node::AppendText,,0x005b4f70,0x007b47a0,0x005b4f70
 9748,function,"std::_Uninit_copy<std::pair<ECBase::ECString,ECBase::ECString>*,std::pair<ECBase::ECString,ECBase::ECString>*,std::allocator<std::pair<ECBase::ECString,ECBase::ECString>>>",VC8 copies each source pair with two calls to ID 4535. EA shares this body with the SaveGame::AddInNames specialization at ID 10563.,0x005b5060,0x004ec440,0x005b5060
 9749,function,,,0x005b50d9,0x004ec4b9,0x005b50d9
-9750,function,"stdext::_Unchecked_move_backward<std::pair<ECBase::ECString,ECBase::ECString>*,std::pair<ECBase::ECString,ECBase::ECString>*>","VC8 emits this 43-byte body for the XML ECString pairs and for SaveGame::AddInNames. The insertion routines at IDs 9760 and 10591 both call it. Its only call is to ID 9746 in all three releases.",0x005b5110,0x004ed4b0,0x005b5110
+9750,function,"stdext::_Unchecked_move_backward<std::pair<ECBase::ECString,ECBase::ECString>*,std::pair<ECBase::ECString,ECBase::ECString>*>",VC8 emits this 43-byte body for the XML ECString pairs and for SaveGame::AddInNames. The insertion routines at IDs 9760 and 10591 both call it. Its only call is to ID 9746 in all three releases.,0x005b5110,0x004ed4b0,0x005b5110
 9751,function,"std::_Uninit_fill_n<std::pair<ECBase::ECString,ECBase::ECString>*,unsigned int,std::pair<ECBase::ECString,ECBase::ECString>,std::allocator<std::pair<ECBase::ECString,ECBase::ECString>>>",VC8 repeats one source pair with two calls to ID 4535 per destination. EA shares this body with the SaveGame::AddInNames specialization at ID 10571.,0x005b5140,0x004ec4f0,0x005b5140
 9752,function,,,0x005b51be,0x004ec56e,0x005b51be
 9753,function,"std::_Destroy_range<std::pair<ECBase::ECString,ECBase::ECString>,std::allocator<std::pair<ECBase::ECString,ECBase::ECString>>>",The allocator destroys a range of 56-byte pairs. EA shares this body with the SaveGame::AddInNames specialization at ID 10570.,0x005b5200,0x004ed410,0x005b5200
@@ -10857,7 +10857,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 10856,function,CClientOptions::Clone,,0x005e7c70,0x004d4d00,0x005e7c70
 10857,function,CClientOptions::RegisterMessageHandlers,,0x005e7ce0,0x004d4d70,0x005e7ce0
 10858,function,ECBase::ECDynArray<std::vector<std::wstring>>::ECDynArray(unsigned int),,0x005e7d10,0x004d4da0,0x005e7d10
-10859,function,std::vector<std::vector<std::wstring>>::resize,,0x005e7d80,0x004d4e10,0x005e7d80
+10859,function,ECBase::ECDynArray<ECBase::ECDynArray<ECBase::ECString>>::Resize,"ECDynArray<ECBase::ECDynArray<ECBase::ECString>>::Resize(n): 37 bytes that build a default element and pass it with the count to the two-argument resize (0x005E7B00), ret 4; the engine member forwards to vector::resize(n). CClientOptions::CClientOptions at 0x005E860C calls it on groupOptionNames.",0x005e7d80,0x004d4e10,0x005e7d80
 10860,function,CClientOptions::RegisterClass,,0x005e7db0,0x004d4e40,0x005e7db0
 10861,function,CClientOptions::CClientOptions,,0x005e7dd0,0x004d4e60,0x005e7dd0
 10862,function,CClientOptions::CreateGlobals,,0x005ec7a0,0x004d9840,0x005ec7a0
@@ -11655,7 +11655,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 11654,function,Console::AddRecipe,,0x00616c70,0x00505880,0x00616c70
 11655,function,ECBase::ECDynArray<std::wstring>::RemoveAt,,0x00616d90,0x00505d50,0x00616d90
 11656,function,Core::ListQueue<ECBase::ECString>::PopFront,"CSAreaList::ReadAreas passes its ECResMan::NameList at 0x006FC28E. Its base is Core::ListQueue<ECBase::ECString>. PopFront copies and removes the first string, returning its fallback for an empty queue. The hidden return buffer accounts for ret 4.",0x00616e50,0x00505e10,0x00616e50
-11657,function,std::vector<std::wstring>::resize,,0x00616f20,0x00506740,0x00616f20
+11657,function,ECBase::ECDynArray<ECBase::ECString>::Resize,"ECDynArray<ECBase::ECString>::Resize(n): 35 bytes that build a default element and pass it with the count to the two-argument resize (0x0040A320), ret 4; the engine member forwards to vector::resize(n). CAppearance::HeadModels at 0x0074B06A, GUI::GUIPaperdoll::RefreshPaperCreature at 0x007B87C3, GUI::GUIPaperdoll::ResetMorphEditor at 0x008080C4, RIMTree::ReadFromStruct at 0x00A59A7B and 1 more functions call it on ECDynArray<ECString> arrays.",0x00616f20,0x00506740,0x00616f20
 11658,function,ILodRecycler::~ILodRecycler,,0x00616f50,0x006d61f0,0x00616f50
 11659,function,ILodRecycler::`scalar deleting destructor',,0x00616f60,0x006d6200,0x00616f60
 11660,function,Stub::Reset_0xC_0x14,,0x00616f80,0x006d6220,0x00616f80
@@ -12530,7 +12530,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 12529,function,ChunkPool<OffscreenIndicatorFloaty>::~ChunkPool,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C2C10C:ECBase::ECDynArray<void*>::s_default; 176 bytes; masked bytes = ChunkPool<CameraRigBehaviour>::~ChunkPool. Was GUI::FloatyPool<OffscreenIndicatorFloaty>::~FloatyPool (decomp-agent, 2026-12-03; masked bytes checked here)",0x0063d160,0x00527d50,0x0063d160
 12530,function,ChunkPool<DebugWorldSpaceTextFloaty>::~ChunkPool,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C2C10C:ECBase::ECDynArray<void*>::s_default; 176 bytes; masked bytes = ChunkPool<CameraRigBehaviour>::~ChunkPool. Was GUI::FloatyPool<DebugWorldSpaceTextFloaty>::~FloatyPool (decomp-agent, 2026-12-03; masked bytes checked here)",0x0063d210,0x00527e00,0x0063d210
 12531,function,"std::map<unsigned int,Floaty *>::erase",,0x0063d2c0,0x00527eb0,0x0063d2c0
-12532,function,std::vector<unsigned int>::resize,,0x0063d330,0x0074bf70,0x0063d330
+12532,function,ECBase::ECDynArray<unsigned int>::Resize,"ECDynArray<unsigned int>::Resize(n): 15 bytes that build a default element and pass it with the count to the two-argument resize (0x005D26E0), ret 4; the engine member forwards to vector::resize(n). MessageRegistry::Register at 0x004D924F, ChunkPool<ScriptVariableNames::Entry>::Grow at 0x004E80BC, ChunkPool<ECResMan::ReadRequestTask>::Grow at 0x004EA0E0, GraphicsStructures::CreateTriangleMeshPrimitive at 0x005596BE and 37 more functions call it on ECDynArray arrays of unsigned int and of pointers (ChunkPool records and others).",0x0063d330,0x0074bf70,0x0063d330
 12533,function,ChunkPool<StatsFloaty>::Grow,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C34654:ECBase::ECDynArray<StatsFloaty*>::s_default; 176 bytes; same call sequence as ChunkPool<160>::Grow, element-size / register differences only. Was GUI::FloatyPool<StatsFloaty>::Grow (decomp-agent, 2026-12-03; masked bytes checked here)",0x0063d340,0x00527f30,0x0063d340
 12534,function,ChunkPool<StatsFloaty>::Acquire,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C34654:ECBase::ECDynArray<StatsFloaty*>::s_default; 240 bytes; masked bytes = ChunkPool<CameraRigBehaviour>::Acquire. Was GUI::FloatyPool<StatsFloaty>::Acquire (decomp-agent, 2026-12-03; masked bytes checked here)",0x0063d3f0,0x00527fe0,0x0063d3f0
 12535,function,ChunkPool<MessageFloaty>::Grow,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C34658:ECBase::ECDynArray<MessageFloaty*>::s_default; 176 bytes; same call sequence as ChunkPool<160>::Grow, element-size / register differences only. Was GUI::FloatyPool<MessageFloaty>::Grow (decomp-agent, 2026-12-03; masked bytes checked here)",0x0063d4e0,0x005280d0,0x0063d4e0
@@ -12680,7 +12680,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 12679,function,SaveGame::LoadFromSlot,,0x006461b0,0x0052e700,0x006461b0
 12680,function,SaveGame::Write,,0x00646280,0x0052e7d0,0x00646280
 12681,function,SaveGame::RecordStorySoFarLevelUp,,0x00646740,0x0052ec90,0x00646740
-12682,function,std::vector<SaveGame::AddInNames>::resize(unsigned int),LoadAddInNames calls this overload at 0x006474D3 and 0x00647642. It constructs the default AddInNames value at 0x005B6E30 and passes that value to resize at 0x005D8A20. EA 0x0052F7A0 and Steam match.,0x00647250,0x0052f7a0,0x00647250
+12682,function,ECBase::ECDynArray<SaveGame::AddInNames>::Resize,"ECDynArray<SaveGame::AddInNames>::Resize(n): 35 bytes that build a default element and pass it with the count to the two-argument resize (0x005D8A20), ret 4; the engine member forwards to vector::resize(n). SaveGame::LoadAddInNames at 0x006474D3 calls it on the add-in name array. LoadAddInNames calls this overload at 0x006474D3 and 0x00647642. It constructs the default AddInNames value at 0x005B6E30 and passes that value to resize at 0x005D8A20. EA 0x0052F7A0 and Steam match.",0x00647250,0x0052f7a0,0x00647250
 12683,function,SaveGame::LoadAddInNames,,0x00647280,0x0052f7d0,0x00647280
 12684,function,SaveGame::BuildMetaTemplate,,0x00647710,0x0052fc60,0x00647710
 12685,function,SaveGame::BuildGameStateTemplate,,0x006478b0,0x0052fe00,0x006478b0
@@ -12701,7 +12701,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 12700,function,World::ClassifyHit,,0x00648b70,0x005311b0,0x00648b70
 12701,function,World::CollectRayHits,,0x00648bd0,0x00531210,0x00648bd0
 12702,function,World::OverlapSphere,,0x00648c00,0x00531240,0x00648c00
-12703,function,std::vector<Math::CollisionOutputParameter>::empty,,0x00648c30,0x00811da0,0x00648c30
+12703,function,ECBase::ECDynArray<Math::CollisionOutputParameter>::IsEmpty,"ECDynArray<Math::CollisionOutputParameter>::IsEmpty(): 37 bytes, a null start answers true, else the element count compared with 0 (sete). ECResMan::ErfSource::LoadDirectory at 0x004D16BF, Graphics::MaterialObjectInstance::HasTextureParameters at 0x004F29A1 and World::RaycastObjectIds at 0x0064902D call it on engine arrays (hits, the ERF resources, the declared textures).",0x00648c30,0x00811da0,0x00648c30
 12704,function,World::RaycastClosest,,0x00648c60,0x005312b0,0x00648c60
 12705,function,World::IsRayClear,,0x00648da0,0x005313f0,0x00648da0
 12706,function,std::vector<Math::CollisionOutputParameter>::reserve,"VC8 matches 263 bytes plus a 22-byte catch block for a vector of 0x40-byte collision hits. The only direct caller is the ECDynArray reserve wrapper (ID 12708), which jumps here at GOG and Steam 0x00648FAF and EA 0x005317FF.",0x00648e70,0x005315e0,0x00648e70
@@ -13105,7 +13105,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 13104,function,CVirtualMachineCommands::STORESETMARKUP,,0x0065aad0,0x005468a0,0x0065aad0
 13105,function,CVirtualMachineCommands::STOREGETMARKUP_STOREGETMARKDOWN,"Registered for both COMMAND_STOREGETMARKUP (452, handler pushed at 0x006778D9) and COMMAND_STOREGETMARKDOWN (313, handler pushed at 0x00677905) in InitializeCommands 0x00675210, but it pushes Store+0x478 (maxBuyPrice, the field STOREGETMAXBUYPRICE 0x0065A9F0 reads), not markUp (+0x454) or markDown (+0x464); 100 when there is no store (STOREGETMAXBUYPRICE gives -1). The setters STORESETMARKUP 0x0065AAD0 and STORESETMARKDOWN 0x0065ABC0 do write +0x454 and +0x464 (slot +0x54 of the attribute).",0x0065ab50,0x00546830,0x0065ab50
 13106,function,CVirtualMachineCommands::STORESETMARKDOWN,,0x0065abc0,0x00546920,0x0065abc0
-13107,function,CVirtualMachineCmdImplementer::OPENITEMUPGRADEGUI,"Shared owner inferred from two VM tables. Client slot 0x91 at 0x006DBB07 and game slot 0x27C at 0x00677931 both use 0x0065AC40. Their dispatchers supply the command implementer as this and pass two ints. The handler ignores this. Folding of separate handlers remains possible.",0x0065ac40,0x005469a0,0x0065ac40
+13107,function,CVirtualMachineCmdImplementer::OPENITEMUPGRADEGUI,Shared owner inferred from two VM tables. Client slot 0x91 at 0x006DBB07 and game slot 0x27C at 0x00677931 both use 0x0065AC40. Their dispatchers supply the command implementer as this and pass two ints. The handler ignores this. Folding of separate handlers remains possible.,0x0065ac40,0x005469a0,0x0065ac40
 13108,function,CVirtualMachineCommands::LOCATION,,0x0065ace0,0x00546a40,0x0065ace0
 13109,function,CVirtualMachineCommands::ISLOCATIONVALID,,0x0065ae20,0x00546b80,0x0065ae20
 13110,function,CVirtualMachineCommands::ISLOCATIONSAFE,,0x0065af40,0x00546ca0,0x0065af40
@@ -13712,7 +13712,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 13711,function,"std::_Sort_heap<IKDNode**,CompareByY>",,0x0067fe70,0x0056bf90,0x0067fe70
 13712,function,CCArea::ObjectPassesSearchFilter,,0x0067fec0,0x0056bfe0,0x0067fec0
 13713,function,"ECBase::ECHashMap<ECBase::ECString,?>::Find",,0x00680000,0x0056c120,0x00680000
-13714,function,std::vector<CCArea::StageEntry>::~vector,,0x00680070,0x0056c2d0,0x00680070
+13714,function,ECBase::ECDynArray<CCArea::StageEntry>::~ECDynArray,"ECDynArray<CCArea::StageEntry>::~ECDynArray: 63 bytes, the vector's _Tidy expanded (destroy the range, free the block, zero the three pointers). CCArea::~CCArea at 0x0068ABD3 calls it on CCArea::stages.",0x00680070,0x0056c2d0,0x00680070
 13715,function,"std::vector<std::pair<std::wstring,std::wstring>>::clear",,0x006800b0,0x0056c190,0x006800b0
 13716,function,CCArea::IsEventTypeEnabled,,0x006800f0,0x0056c1d0,0x006800f0
 13717,function,std::vector<?>::reserve,,0x00680150,0x0056c230,0x00680150
@@ -14182,7 +14182,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 14181,function,CCObject::SetActive,,0x00698cd0,0x00589fc0,0x00698cd0
 14182,function,CCObject::SetSceneControlled,,0x00698e50,0x0058a140,0x00698e50
 14183,function,CCObject::LoadFromStruct,,0x00698ed0,0x0058a1c0,0x00698ed0
-14184,function,ECBase::ECDynArray<AnimationEvent*>::DeleteAll,"CCObject::DispatchAnimationEvents and VfxManager::DispatchAnimationEvents each pass an ECDynArray<AnimationEvent*> and call this with false. GOG and Steam call at 0x0069A6BB and 0x0079EBF5. EA calls at 0x0058B9CB and 0x00670155.",0x00699560,0x0058a850,0x00699560
+14184,function,ECBase::ECDynArray<AnimationEvent*>::DeleteAll,CCObject::DispatchAnimationEvents and VfxManager::DispatchAnimationEvents each pass an ECDynArray<AnimationEvent*> and call this with false. GOG and Steam call at 0x0069A6BB and 0x0079EBF5. EA calls at 0x0058B9CB and 0x00670155.,0x00699560,0x0058a850,0x00699560
 14185,function,CCObject::CCObject,"+0x140..+0x14C is the identity quaternion (0,0,0,1) (0x006997E3..0x006997F7)",0x00699670,0x0058a960,0x00699670
 14186,function,CCObject::SetFacingAngle,,0x00699eb0,0x0058b1a0,0x00699eb0
 14187,function,CCObject::CallAttributeVfunction15,,0x00699f20,0x0058b210,0x00699f20
@@ -14247,7 +14247,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 14246,function,CScriptEvent::WriteToResGFF,,0x0069bc60,0x0058cf00,0x0069bc60
 14247,function,CScriptEvent::ReadFromResGFF,,0x0069bcd0,0x0058cf70,0x0069bcd0
 14248,function,ECBase::ECDynArray<CScriptEvent::ResourceName>::GetOrDefault,GetResource calls this at 0x0069C140. The 28-byte resource entries use the same default 0x00C35388 as the two save methods.,0x0069bd60,0x0058d000,0x0069bd60
-14249,function,CScriptEvent::GetAttachedEffect,"Name inferred. The getter reads the pointer at event +0x4C via ECDynArray<void*>::At. GETCURRENTEFFECT at 0x00660551 and SETISCURRENTEFFECTVALID at 0x0066062B use index 0 for events 0x21 and 0x22. RaiseApplyEffect and RaiseRemoveEffect store a CGameEffect * via SetEffect at 0x007A0061 and 0x007A08AD.",0x0069bdb0,0x0058d050,0x0069bdb0
+14249,function,CScriptEvent::GetAttachedEffect,Name inferred. The getter reads the pointer at event +0x4C via ECDynArray<void*>::At. GETCURRENTEFFECT at 0x00660551 and SETISCURRENTEFFECTVALID at 0x0066062B use index 0 for events 0x21 and 0x22. RaiseApplyEffect and RaiseRemoveEffect store a CGameEffect * via SetEffect at 0x007A0061 and 0x007A08AD.,0x0069bdb0,0x0058d050,0x0069bdb0
 14250,function,Gff4::BlockRef::GetListElementString,,0x0069bde0,0x0058d080,0x0069bde0
 14251,function,Gff4::BlockRef::SetListElementString,,0x0069be50,0x0058d0f0,0x0069be50
 14252,function,"std::fill<std::wstring*,std::wstring>",,0x0069bea0,0x00405da0,0x0069bea0
@@ -14272,7 +14272,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 14271,function,ECBase::ECDynArray<CScriptEvent::ResourceName>::ECDynArray,"The CScriptEvent copy constructor at 0x0069CB10 calls this at 0x0069CBA1 to copy its resourceNames field at +0x48, then copies attachedPointers at +0x4C via 0x00610000.",0x0069cab0,0x0058dcc0,0x0069cab0
 14272,function,CScriptEvent::CScriptEvent(const CScriptEvent&),,0x0069cb10,0x0058dd20,0x0069cb10
 14273,function,ECBase::ECDynArray<CScriptEvent::ResourceName>::ECDynArray(unsigned int),Constructs the array of resource names in CScriptEvent::ReadFromSave at 0x0069CEB2. The resulting 108 bytes include a call to 0x0069C960.,0x0069cc00,0x0058de10,0x0069cc00
-14274,function,std::vector<CScriptEvent::ResourceName>::resize,The count-only overload at 0x0069CEC5 in CScriptEvent::ReadFromSave constructs a ResourceName and forwards to 0x0069C960.,0x0069cc70,0x0058de80,0x0069cc70
+14274,function,ECBase::ECDynArray<CScriptEvent::ResourceName>::Resize,"ECDynArray<CScriptEvent::ResourceName>::Resize(n): 35 bytes that build a default element and pass it with the count to the two-argument resize (0x0069C960), ret 4; the engine member forwards to vector::resize(n). CScriptEvent::ReadFromSave at 0x0069CEC5 and CScriptEvent::ForScript_SetEventResource at 0x0069D020 call it on resourceNames. The count-only overload at 0x0069CEC5 in CScriptEvent::ReadFromSave constructs a ResourceName and forwards to 0x0069C960.",0x0069cc70,0x0058de80,0x0069cc70
 14275,function,CScriptEvent::DefineSaveStruct,,0x0069cca0,0x0058deb0,0x0069cca0
 14276,function,CScriptEvent::ReadFromSave,,0x0069cdc0,0x0058dfd0,0x0069cdc0
 14277,function,CScriptEvent::ForScript_SetEventResource,,0x0069cf90,0x0058e1a0,0x0069cf90
@@ -15828,7 +15828,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 15827,function,CSAreaList::PrepareSaveStructs,,0x006fb3a0,0x005ed090,0x006fb3a0
 15828,function,CSAreaList::CollectPRCScripts,,0x006fba00,0x005ed6f0,0x006fba00
 15829,function,ECBase::ECDynArray<CSAreaList::Entry>::ECDynArray(unsigned int),"ECDynArray'""'""'s own count constructor: zeroes +4, +8, +0xC, then for a count above 0 a default element (a ResRef, 0x00A29E50) and resize (0x006FB160); ret 4 (decomp-agent, read 2026-11-24)",0x006fbd80,0x005eda70,0x006fbd80
-15830,function,std::vector<CSAreaList::Entry>::resize,,0x006fbe10,0x005edb00,0x006fbe10
+15830,function,ECBase::ECDynArray<CSAreaList::Entry>::Resize,"ECDynArray<CSAreaList::Entry>::Resize(n): 62 bytes that build a default element and pass it with the count to the two-argument resize (0x006FB160), ret 4; the engine member forwards to vector::resize(n). CSAreaList::~CSAreaList at 0x006FBFB1 and CSAreaList::ReadAreas at 0x006FC076 call it on CSAreaList::entries.",0x006fbe10,0x005edb00,0x006fbe10
 15831,function,CSAreaList::CSAreaList,,0x006fbe50,0x005edb40,0x006fbe50
 15832,function,CSAreaList::~CSAreaList,,0x006fbee0,0x005edbd0,0x006fbee0
 15833,function,CSAreaList::ReadAreas,,0x006fbff0,0x005edce0,0x006fbff0
@@ -19503,7 +19503,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 19502,function,,,0x00798a47,0x0066a147,0x00798a47
 19503,function,std::vector<EquipmentSet>::resize,,0x00798ad0,0x0066a1d0,0x00798ad0
 19504,function,ECBase::ECDynArray<EquipmentSet>::ECDynArray(unsigned int),,0x00798bc0,0x0066a2c0,0x00798bc0
-19505,function,std::vector<EquipmentSet>::resize,,0x00798c30,0x0066a330,0x00798c30
+19505,function,ECBase::ECDynArray<EquipmentSet>::Resize,"ECDynArray<EquipmentSet>::Resize(n): 35 bytes that build a default element and pass it with the count to the two-argument resize (0x00798AD0), ret 4; the engine member forwards to vector::resize(n). Equipment::Equipment at 0x00798D44 calls it on weaponSets.",0x00798c30,0x0066a330,0x00798c30
 19506,function,Equipment::Equipment,,0x00798c60,0x0066a360,0x00798c60
 19507,function,CCTrigger::Update,,0x00798db0,0x0066a4b0,0x00798db0
 19508,function,CCTrigger::GetNearestPointOnOutline,,0x00798de0,0x0066a4e0,0x00798de0
@@ -20019,7 +20019,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 20018,function,std::vector<std::vector<?>>::vector(const std::vector<std::vector<?>>&),"Copy of a vector of ECDynArray<PartyTacticEntry*> (PartyTactics custom preset slots at +0xA4): zeroes +4,+8,+0xC then calls std::vector<std::vector<?>>::operator= (0x007B0D70) with the other vector; ret 4 (0x007B0F63). Only caller is PartyTactics::PartyTactics_copy (0x007B0F70). Name left in the neighbours style (clear 0x007B0C80, operator= 0x007B0D70).",0x007b0f10,0x0068ec20,0x007b0f10
 20019,function,PartyTactics::PartyTactics(const PartyTactics&),,0x007b0f70,0x0068ec80,0x007b0f70
 20020,function,PartyTactics::Clone,,0x007b1080,0x0068ed90,0x007b1080
-20021,function,std::vector<std::vector<?>>::resize,,0x007b10f0,0x0068ee00,0x007b10f0
+20021,function,ECBase::ECDynArray<ECBase::ECDynArray<PartyTacticEntry*>>::Resize,"ECDynArray<ECBase::ECDynArray<PartyTacticEntry*>>::Resize(n): 37 bytes that build a default element and pass it with the count to the two-argument resize (0x004D8EF0), ret 4; the engine member forwards to vector::resize(n). PartyTactics::PartyTactics at 0x007B1625 calls it on customPresets.",0x007b10f0,0x0068ee00,0x007b10f0
 20022,function,PartyTactics::PartyTactics,,0x007b1120,0x0068ee30,0x007b1120
 20023,function,GUI::GUIPaperdoll::Command::~Command,,0x007b1650,0x0068f360,0x007b1650
 20024,function,GUI::GUIPaperdoll::Command::`scalar deleting destructor',,0x007b1660,0x006eaee0,0x007b1660
@@ -20143,7 +20143,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 20142,function,std::vector<GUI::HeadPreset::Texture>::erase,,0x007b5400,0x006934d0,0x007b5400
 20143,function,"std::uninitialized_copy<GUI::HeadPreset::MaterialValue*,GUI::HeadPreset::MaterialValue*>",,0x007b5460,0x00693530,0x007b5460
 20144,function,"std::uninitialized_copy<SmartData::Attribute<float,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>*,SmartData::Attribute<float,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>*>",,0x007b5490,0x00692aa0,0x007b5490
-20145,function,std::vector<GUI::HeadPreset::MaterialVector>::_Tidy,,0x007b54c0,0x00694760,0x007b54c0
+20145,function,ECBase::ECDynArray<GUI::HeadPreset::MaterialVector>::~ECDynArray,"ECDynArray<GUI::HeadPreset::MaterialVector>::~ECDynArray: 63 bytes, the vector's _Tidy expanded (destroy the range, free the block, zero the three pointers). GUI::HeadPreset::~HeadPreset at 0x007BC0C0 calls it on HeadPreset::materials.",0x007b54c0,0x00694760,0x007b54c0
 20146,function,std::vector<?>::_Buy,,0x007b5500,0x004c3b40,0x007b5500
 20147,function,std::vector<?>::_Buy,,0x007b5550,0x006936a0,0x007b5550
 20148,function,std::vector<?>::_Buy,,0x007b55a0,0x006936f0,0x007b55a0
@@ -20165,8 +20165,8 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 20164,function,,,0x007b63a8,0x006944f8,0x007b63a8
 20165,function,"std::vector<SmartData::Attribute<float,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>::operator=",,0x007b6430,0x00694580,0x007b6430
 20166,function,"std::vector<SmartData::Attribute<float,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>::insert",,0x007b6580,0x006946d0,0x007b6580
-20167,function,std::vector<GUI::HeadPreset::MaterialValue>::_Tidy,,0x007b6610,0x00693610,0x007b6610
-20168,function,std::vector<GUI::HeadPreset::Texture>::_Tidy,,0x007b6650,0x006947a0,0x007b6650
+20167,function,ECBase::ECDynArray<GUI::HeadPreset::MaterialValue>::~ECDynArray,"ECDynArray<GUI::HeadPreset::MaterialValue>::~ECDynArray: 63 bytes, the vector's _Tidy expanded (destroy the range, free the block, zero the three pointers). GUI::HeadPreset::~HeadPreset at 0x007BC0CD calls it on HeadPreset::values.",0x007b6610,0x00693610,0x007b6610
+20168,function,ECBase::ECDynArray<GUI::HeadPreset::Texture>::~ECDynArray,"ECDynArray<GUI::HeadPreset::Texture>::~ECDynArray: 63 bytes, the vector's _Tidy expanded (destroy the range, free the block, zero the three pointers). GUI::HeadPreset::~HeadPreset at 0x007BC0B3 calls it on HeadPreset::textures.",0x007b6650,0x006947a0,0x007b6650
 20169,function,"SmartData::Attribute<ECBase::ECDynArray<SmartData::Attribute<float,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>,SmartData::IndexedMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::~Attribute",,0x007b6690,0x006947e0,0x007b6690
 20170,function,"SmartData::Attribute<ECBase::ECDynArray<SmartData::Attribute<float,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>,SmartData::IndexedMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::`scalar deleting destructor'",,0x007b6700,0x00694850,0x007b6700
 20171,function,"SmartData::IndexedMemberLookup<ECBase::ECDynArray<SmartData::Attribute<float,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>>::GetMemberName",,0x007b6710,0x00694860,0x007b6710
@@ -20218,7 +20218,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 20217,function,GUI::WriteHeroStatsXml,,0x007b8ed0,0x00696fd0,0x007b8ed0
 20218,function,GUI::GUIPaperdoll::ReadCharFile,,0x007ba7f0,0x006988f0,0x007ba7f0
 20219,function,"SmartData::Attribute<ECBase::ECDynArray<SmartData::Attribute<float,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>>,SmartData::IndexedMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::SetFromText",,0x007bae00,0x00698f40,0x007bae00
-20220,function,Gff4::FlatFile::WriteIntList,"Inferred name. WriteCharFile at 0x007BF60F passes the signed ability ID array. Registers four-byte elements as 0x80000005 (Int32). AppendUIntArray at 0x0059D440 uses 0x80000004 (UInt32).",0x007bae90,0x00698fd0,0x007bae90
+20220,function,Gff4::FlatFile::WriteIntList,Inferred name. WriteCharFile at 0x007BF60F passes the signed ability ID array. Registers four-byte elements as 0x80000005 (Int32). AppendUIntArray at 0x0059D440 uses 0x80000004 (UInt32).,0x007bae90,0x00698fd0,0x007bae90
 20221,function,std::vector<GUI::HeadPreset::ModelWeight>::_Destroy,,0x007baef0,0x00699090,0x007baef0
 20222,function,std::vector<GUI::HeadPreset::ModelWeight>::_Tidy,,0x007baf20,0x006990c0,0x007baf20
 20223,function,GUI::GUIPaperdoll::RegisterHandler_EquipmentChangedMessage,,0x007baf70,0x00699140,0x007baf70
@@ -20853,7 +20853,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 20852,function,"std::pair<ECBase::ECString const,EC::Cutscene::Actor::FollowerAniHackEntry>::~pair",VC8 call at 0x007E0946 in ID 21030.,0x007d5280,0x006bc5c0,0x007d5280
 20853,function,"std::_Tree<std::_Tmap_traits<ECBase::ECString,EC::Cutscene::Actor::ActionFrameBufferEffect::ParameterValue> >::erase",VC8 call at 0x007D9AD2 in ID 20930.,0x007d52e0,0x006bc620,0x007d52e0
 20854,function,"std::_Tree<std::_Tmap_traits<ECBase::ECString,EC::Cutscene::Actor::ActionFrameBufferEffect::ParameterValue> >::_Insert","VC8 calls at 0x007D6733, 0x007D6796, 0x007D6C1F, 0x007D6C71, 0x007D6CC5, 0x007D6D23, 0x007D6D38, 0x007D6DAF, 0x007D6DC4 in IDs 20871, 20878.",0x007d53b0,0x006bc6f0,0x007d53b0
-20855,function,std::vector<EC::Cutscene::Actor::ClipRecord>::~vector,,0x007d55b0,0x006bbe80,0x007d55b0
+20855,function,ECBase::ECDynArray<EC::Cutscene::Actor::ClipRecord>::~ECDynArray,"ECDynArray<EC::Cutscene::Actor::ClipRecord>::~ECDynArray: 63 bytes, the vector's _Tidy expanded (destroy the range, free the block, zero the three pointers). EC::Cutscene::Actor::~Actor at 0x007E077A calls it on the actor's clip records.",0x007d55b0,0x006bbe80,0x007d55b0
 20856,function,ECBase::ECDynArray<EC::Cutscene::Actor::ClipRecord>::RemoveAt,"Bounds-checks the index against the vector of 0x44-byte records (size by the imul 0x78787879 divide), then erases that one element (0x007D4B80); Actor::RemoveAnimationsNotCovering calls it at 0x007D6126 on Actor+0x528 (clipRecords). Name INFERRED.",0x007d55f0,0x006bc8f0,0x007d55f0
 20857,function,std::vector<EC::Cutscene::Actor::ClipRecord>::reserve,VC8 call at 0x007D6809 in ID 20872.,0x007d56b0,0x006bc9b0,0x007d56b0
 20858,function,,,0x007d57da,0x006bcada,0x007d57da
@@ -21352,7 +21352,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 21351,function,AnimWeightRequests::Apply,,0x007f4a50,0x006e0830,0x007f4a50
 21352,function,AnimWeightRequests::~AnimWeightRequests,,0x007f4c40,0x006e0a30,0x007f4c40
 21353,function,ECBase::ECDynArray<AnimWeightRequests::Request>::ECDynArray(unsigned int),,0x007f4c50,0x006e0a40,0x007f4c50
-21354,function,std::vector<AnimWeightRequests::Request>::resize,,0x007f4cc0,0x006e0ab0,0x007f4cc0
+21354,function,ECBase::ECDynArray<AnimWeightRequests::Request>::Resize,"ECDynArray<AnimWeightRequests::Request>::Resize(n): 32 bytes that build a default element and pass it with the count to the two-argument resize (0x004E7D30), ret 4; the engine member forwards to vector::resize(n). AnimWeightRequests::SetRequest at 0x007F4D35 calls it on requests.",0x007f4cc0,0x006e0ab0,0x007f4cc0
 21355,function,AnimWeightRequests::AnimWeightRequests,,0x007f4ce0,0x006e0ad0,0x007f4ce0
 21356,function,AnimWeightRequests::SetRequest,,0x007f4d10,0x006e0af0,0x007f4d10
 21357,function,SlotItemIteratorImpl::SlotItemIteratorImpl,,0x007f4da0,0x006e0b80,0x007f4da0
@@ -21699,7 +21699,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 21698,function,std::vector<GUI::GUIPaperdoll::SliderEntry>::push_back,,0x00800a80,0x006ed620,0x00800a80
 21699,function,GUI::CharGenMorphConfig::HandleElement,,0x00800b20,0x006ed6c0,0x00800b20
 21700,function,ECBase::ECDynArray<ECBase::ECString>::`default constructor closure',GOG pushes zero and calls 0x0040D670. The array construction calls at 0x00802D19 and 0x00802D35 use this closure for six 0x10-byte elements and destructor 0x004072E0. The VC8 closure matches all 8 bytes.,0x00802220,0x006eedc0,0x00802220
-21701,function,"std::vector<std::pair<ECBase::ECString,unsigned int>>::resize(unsigned int)",,0x00802230,0x006eedd0,0x00802230
+21701,function,"ECBase::ECDynArray<std::pair<ECBase::ECString,unsigned int>>::Resize","ECDynArray<std::pair<ECBase::ECString,unsigned int>>::Resize(n): 46 bytes that build a default element and pass it with the count to the two-argument resize (0x007B6DD0), ret 4; the engine member forwards to vector::resize(n). GUI::GUIPaperdoll::BuildTattooList at 0x008043C2 calls it on GUIPaperdoll::tattoos (passed by address).",0x00802230,0x006eedd0,0x00802230
 21702,function,GUI::CharGenMorphConfig::StartElementCallback,,0x00802260,0x006eee00,0x00802260
 21703,function,GUI::CharGenMorphConfig::Load,,0x00802290,0x006eee30,0x00802290
 21704,function,GUI::GUIPaperdoll::SetMorphTexture,,0x00802870,0x006ef410,0x00802870
@@ -21880,7 +21880,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 21879,function,"std::map<ECBase::ECString,Multithreading::SynchSafePointer<Animation::AnimationTree>>::operator[]","AnimationManager::RegisterTree calls it on this+0x34 (0x00810CB9) and assigns the tree through SynchSafePointer's operator= 0x004F4710: the manager's map of trees by name. 0x00458D60 is the same code for the other SynchSafePointer family, shared by Renderer, Material, Texture and ModelAnimation maps. It was named Animation::AnimationManager::NameMap::operator[] (decomp-agent, read 2026-11-24)",0x00810a60,0x004b56e0,0x00810a60
 21880,function,Animation::AnimationManager::RegisterAnimation,,0x00810b50,0x004b57d0,0x00810b50
 21881,function,Animation::AnimationManager::RegisterTree,,0x00810c40,0x004b58c0,0x00810c40
-21882,function,Animation::AnimSceneManagerDefault::OnObjectEvent,"Slot 8 of the three derived scene managers. GOG and Steam place the body immediately before AnimSceneManagerDefault::BeginUpdate. EA places it before EmitterManager::WaitForUpdate. The base slot is pure in all three editions.",0x00810d30,0x008b3fc0,0x00810d30
+21882,function,Animation::AnimSceneManagerDefault::OnObjectEvent,Slot 8 of the three derived scene managers. GOG and Steam place the body immediately before AnimSceneManagerDefault::BeginUpdate. EA places it before EmitterManager::WaitForUpdate. The base slot is pure in all three editions.,0x00810d30,0x008b3fc0,0x00810d30
 21883,function,Animation::AnimSceneManagerDefault::BeginUpdate,"Starts the scene's animation task group (+0xC) on the thread manager: TaskGroup::Begin (0x00810D66), then clears the group's +0x18/+0x19 when it holds tasks Named from Engine.dll, the toolset's own link of the engine (2009-11-20): the function tools/exemap.py pairs with this one there logs ""AnimSceneManagerDefault::Update called from the wrong thread"". Was Animation::AnimSceneManagerDefault::BeginUpdate.",0x00810d60,0x00a66910,0x00810d60
 21884,function,Animation::AnimSceneManagerDefault::WaitForUpdate,"Named from Engine.dll, the toolset's own link of the engine (2009-11-20): the function tools/exemap.py pairs with this one there logs ""AnimSceneManagerDefault::WaitForUpdate called from the wrong thread"". Was Animation::AnimSceneManagerDefault::WaitUpdate.",0x00810da0,0x00a66950,0x00810da0
 21885,function,Animation::AnimSceneManagerDefault::AddObject,"Adds an object's id to the scene's animation group unless flag 0x40 of its slot +0xA4 is set (0x00810DD4); with OnObjectRemoved the only gate on which objects animate Named from Engine.dll, the toolset's own link of the engine (2009-11-20): the function tools/exemap.py pairs with this one there logs ""AnimSceneManagerDefault::AddObject called from the wrong thread"". Was Animation::AnimSceneManagerDefault::OnObjectAdded.",0x00810db0,0x00a66960,0x00810db0
@@ -22346,7 +22346,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 22345,function,ChunkPool<Physics::PhysicsNxActorVariableSet_Unknown16>::Release,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C39A68:ECBase::ECDynArray<Physics::PhysicsNxActorVariableSet_Unknown16*>::s_default; 288 bytes; same call sequence as ChunkPool<160>::Release, element-size / register differences only. Was Physics::VariableSetPool<Physics::PhysicsNxActorVariableSet_Unknown16>::Release (decomp-agent, 2026-12-03; masked bytes checked here)",0x008237c0,0x0049aee0,0x008237c0
 22346,function,ChunkPool<Physics::PhysicsNxClothVariableSet<float>>::Release,"One instance of the pool template ChunkPool<T> (chunks +0, records +0x10, count +0x20, mutex +0x24; 0x44 bytes): T: 0x00C39A6C:ECBase::ECDynArray<Physics::PhysicsNxClothVariableSet<float>*>::s_default; 288 bytes; same call sequence as ChunkPool<160>::Release, element-size / register differences only. Was Physics::VariableSetPool<Physics::PhysicsNxClothVariableSet<float>>::Release (decomp-agent, 2026-12-03; masked bytes checked here)",0x008238e0,0x0049b000,0x008238e0
 22347,function,ECBase::ECDynArray<NxGroupsMask>::Back,"The 89-byte VC8 body returns s_default at 0x00C39A7C on an empty array. The typed Back calls at GOG 0x0082CA36, 0x0082CA54, 0x0082CA9F and 0x0082CAFF and the EA body at 0x0049B120 agree. Formerly std::vector<NxGroupsMask>::back.",0x00823a00,0x0049b120,0x00823a00
-22348,function,ECBase::ECDynArray<Physics::FilterOps>::Back,"The 105-byte VC8 body returns s_default at 0x00C39A9C on an empty array. The typed Back calls at GOG 0x00824940 and the EA body at 0x0049B180 agree. Formerly std::vector<?>::back.",0x00823a60,0x0049b180,0x00823a60
+22348,function,ECBase::ECDynArray<Physics::FilterOps>::Back,The 105-byte VC8 body returns s_default at 0x00C39A9C on an empty array. The typed Back calls at GOG 0x00824940 and the EA body at 0x0049B180 agree. Formerly std::vector<?>::back.,0x00823a60,0x0049b180,0x00823a60
 22349,function,std::vector<NxMat34>::erase,,0x00823ad0,0x0049b280,0x00823ad0
 22350,function,std::vector<Physics::ActorUserRecord>::_Destroy,"All three calls come from std::vector<Physics::ActorUserRecord>::_Insert_n at 0x00825418, 0x0082544F, 0x008254DB. ECX carries the vector. The loop calls 0x005BDCF0 for each 16-byte record.",0x00823b30,0x0049b320,0x00823b30
 22351,function,std::vector<Physics::ShapeUserRecord>::_Destroy,"All three calls come from std::vector<Physics::ShapeUserRecord>::_Insert_n at 0x008256E6, 0x0082571F, 0x008257CF. ECX carries the vector. The loop calls 0x005BDCF0 for each 12-byte record.",0x00823b60,0x0049b350,0x00823b60
@@ -23704,7 +23704,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 23703,function,ECBase::ECDynArray<D3DDriver::D3DStateChange>::Back,"ECDynArray'""'""'s Back: the last element (checked iterators, 16-byte elements), or its s_default 0x00C3A18C when the array is empty or has no storage; plain ret (decomp-agent, read 2026-11-24)",0x0086e750,0x00474650,0x0086e750
 23704,function,std::vector<D3DDriver::D3DStateChange>::resize,,0x0086e7b0,0x004528b0,0x0086e7b0
 23705,function,ECBase::ECDynArray<D3DDriver::D3DStateChange>::ECDynArray(unsigned int),,0x0086e860,0x00455640,0x0086e860
-23706,function,std::vector<D3DDriver::D3DStateChange>::resize,,0x0086e8e0,0x004747f0,0x0086e8e0
+23706,function,ECBase::ECDynArray<D3DDriver::D3DStateChange>::Resize,"ECDynArray<D3DDriver::D3DStateChange>::Resize(n): 51 bytes that build a default element and pass it with the count to the two-argument resize (0x0086E7B0), ret 4; the engine member forwards to vector::resize(n). D3DDriver::D3DStateCache::SetVertexShader at 0x0086EA46, D3DDriver::D3DStateCache::SetPixelShader at 0x0086EAD9, D3DDriver::D3DStateCache::SetRenderState at 0x0086EB72, D3DDriver::D3DStateCache::SetTexture at 0x0086EC02 and 7 more functions call it on D3DStateCache::stateChanges.",0x0086e8e0,0x004747f0,0x0086e8e0
 23707,function,D3DDriver::D3DStateCache::D3DStateCache,,0x0086e920,0x00474830,0x0086e920
 23708,function,D3DDriver::D3DStateCache::SetVertexShader,,0x0086e9e0,0x004748f0,0x0086e9e0
 23709,function,D3DDriver::D3DStateCache::SetPixelShader,,0x0086ea70,0x00474980,0x0086ea70
@@ -23838,7 +23838,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 23837,function,"std::_Destroy_range<D3DDriver::ShaderParameter,std::allocator<D3DDriver::ShaderParameter>>",,0x00872710,0x00479190,0x00872710
 23838,function,ECBase::ECDynArray<unsigned char>::operator=,Exe-proven 19-byte ECDynArray::operator= wrapper: calls std::vector<unsigned char>::operator= (0x006807E0) and returns this; called by D3DDriver::ShaderParameter::ShaderParameter(const ShaderParameter&) (0x00872DD0).,0x00872760,0x00479290,0x00872760
 23839,function,ECBase::ECDynArray<D3DDriver::ShaderMember>::operator=,Exe-proven 19-byte ECDynArray::operator= wrapper: calls std::vector<D3DDriver::ShaderMember>::operator= (0x00872380) and returns this; called by D3DDriver::ShaderParameter::ShaderParameter(const ShaderParameter&) (0x00872DD0).,0x00872780,0x004792b0,0x00872780
-23840,function,std::vector<D3DDriver::ShaderMember>::resize,,0x008727a0,0x004792d0,0x008727a0
+23840,function,ECBase::ECDynArray<D3DDriver::ShaderMember>::Resize,"ECDynArray<D3DDriver::ShaderMember>::Resize(n): 73 bytes that build a default element and pass it with the count to the two-argument resize (0x00872550), ret 4; the engine member forwards to vector::resize(n). ECBase::ECDynArray<D3DDriver::ShaderMember>::ECDynArray(unsigned int) at 0x008728B2 calls it on the array (its count constructor).",0x008727a0,0x004792d0,0x008727a0
 23841,function,std::vector<D3DDriver::ShaderConstant>::_Ucopy,,0x008727f0,0x00479320,0x008727f0
 23842,function,D3DDriver::D3DPixelShader::GetMemoryFootprint,,0x00872820,0x0047b020,0x00872820
 23843,function,ECBase::ECDynArray<D3DDriver::ShaderMember>::ECDynArray(unsigned int),,0x00872870,0x004793b0,0x00872870
@@ -23987,7 +23987,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 23986,function,std::_Allocate<D3DDriver::D3DUmbraRenderer::DebugLine>,,0x00877690,0x00744370,0x00877690
 23987,function,"std::_Copy_opt<D3DDriver::D3DUmbraRenderer::DebugLine*,D3DDriver::D3DUmbraRenderer::DebugLine*,std::_Nonscalar_ptr_iterator_tag>",,0x008776f0,0x0047ea30,0x008776f0
 23988,function,"std::_Copy_backward_opt<D3DDriver::D3DUmbraRenderer::DebugLine*,D3DDriver::D3DUmbraRenderer::DebugLine*,std::_Nonscalar_ptr_iterator_tag>",,0x00877760,0x0047eaa0,0x00877760
-23989,function,std::vector<?>::empty,,0x008777d0,0x0047eb10,0x008777d0
+23989,function,ECBase::ECDynArray<D3DDriver::D3DUmbraRenderer::DebugLine>::IsEmpty,"ECDynArray<D3DDriver::D3DUmbraRenderer::DebugLine>::IsEmpty(): 49 bytes, a null start answers true, else the element count compared with 0 (sete). D3DDriver::D3DUmbraRenderer::FlushLines at 0x008784EF calls it on debugLines.",0x008777d0,0x0047eb10,0x008777d0
 23990,function,"std::_Copy_opt<D3DDriver::D3DUmbraRenderer::DebugLine*,D3DDriver::D3DUmbraRenderer::DebugLine*,std::random_access_iterator_tag>",,0x00877810,0x0047eb50,0x00877810
 23991,function,"std::_Fill<D3DDriver::D3DUmbraRenderer::DebugLine*,D3DDriver::D3DUmbraRenderer::DebugLine>",,0x00877870,0x0047ebb0,0x00877870
 23992,function,"std::_Copy_backward_opt<D3DDriver::D3DUmbraRenderer::DebugLine*,D3DDriver::D3DUmbraRenderer::DebugLine*,std::random_access_iterator_tag>",,0x008778d0,0x0047ec10,0x008778d0
@@ -24067,7 +24067,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 24066,function,"std::_Sort<D3DDriver::ShaderConstant*,int,std::less<D3DDriver::ShaderConstant>>","ReadConstants calls the sort at 0x0087B3F1 in GOG and Steam and 0x00482631 in EA. The two other callers are recursive. ReadConstants is used by the pixel and vertex shader loaders at 0x00873F3A and 0x0087494C. The comparator checks equal kinds at +0x1C before comparing register indices at +0x20. DAODecomp infers ShaderConstantByRegister. The ten helpers also match with std::less but ReadConstants changes, so the original comparator name is uncertain.",0x0087b090,0x004822d0,0x0087b090
 24067,function,std::vector<D3DDriver::ShaderConstant>::push_back,,0x0087b1e0,0x00482420,0x0087b1e0
 24068,function,D3DDriver::ShaderConstantTable::ReadConstants,"From an ID3DXConstantTable: for every constant skips samplers (RegisterSet 3), makes a 0x2C-byte ShaderConstant (name, register-set value from the table at 0x00B2ECFC, RegisterIndex, RegisterCount, a column-major byte from Class == D3DXPC_MATRIX_COLUMNS) and push_backs it, then sorts the vector (0x0087B090). Callers: the vertex and pixel shader loaders (0x00873E40, 0x00874870).",0x0087b280,0x004824c0,0x0087b280
-24069,function,std::vector<D3DDriver::ShaderParameter>::resize,,0x0087b420,0x00482660,0x0087b420
+24069,function,ECBase::ECDynArray<D3DDriver::ShaderParameter>::Resize,"ECDynArray<D3DDriver::ShaderParameter>::Resize(n): 35 bytes that build a default element and pass it with the count to the two-argument resize (0x00873810), ret 4; the engine member forwards to vector::resize(n). D3DDriver::ShaderConstantTable::ReadParameters at 0x0087B483 calls it on the constant table's parameters.",0x0087b420,0x00482660,0x0087b420
 24070,function,D3DDriver::ShaderConstantTable::ReadParameters,"From an ID3DXConstantTable: for every constant fills a 0x4C-byte ShaderParameter: name, kind from RegisterSet (BOOL 3, INT4 2, FLOAT4 1, SAMPLER 4), sampler index or register index and count, a shape flag from Class and rows*columns, the default value bytes into a vector at +0x2C, and the members (ReadMembers 0x0087AE70); returns false if the table cannot be read. Callers: the shader loaders.",0x0087b450,0x00482690,0x0087b450
 24071,function,InputMapper::Entry::Entry,,0x0087b630,0x00451a50,0x0087b630
 24072,function,std::vector<InputMapper::Entry>::size,,0x0087b6b0,0x004c9b80,0x0087b6b0
@@ -30174,7 +30174,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 30173,function,,,0x009b3c90,0x0098a310,0x009b3c90
 30174,function,,,0x009b3cd0,0x0098a350,0x009b3cd0
 30175,function,GFxKeyboardState::SetKeyDown,"Sets the key's bit in the key set, then notifies the key listeners (0x009B3B70). The movie root stores its keyboard state pointer at +0x9D0 (GFxMovieRoot::HandleEvent 0x00950599..0x009505B1).",0x009b3d10,0x0098a390,0x009b3d10
-30176,function,GFxKeyboardState::SetKeyUp,"Clears the key's bit in the key set. The movie root stores its keyboard state pointer at +0x9D0 (GFxMovieRoot::HandleEvent 0x009505F5..0x0095060D).",0x009b3d60,0x0098a3e0,0x009b3d60
+30176,function,GFxKeyboardState::SetKeyUp,Clears the key's bit in the key set. The movie root stores its keyboard state pointer at +0x9D0 (GFxMovieRoot::HandleEvent 0x009505F5..0x0095060D).,0x009b3d60,0x0098a3e0,0x009b3d60
 30177,function,,,0x009b3db0,0x0098a430,0x009b3db0
 30178,function,,,0x009b3de0,0x0098a460,0x009b3de0
 30179,function,,,0x009b3ee0,0x0098a560,0x009b3ee0
@@ -30366,7 +30366,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 30365,function,GASLoadVarsProto::load,"Native of ActionScript's load: the name/function table at 0x00B525F0, which GASLoadVarsProto's constructor installs, pairs it with ""load"" (2026-11-20).",0x009bc350,0x00992e00,0x009bc350
 30366,function,,,0x009bc410,0x00992ec0,0x009bc410
 30367,function,,,0x009bc470,0x00992f20,0x009bc470
-30368,function,GASLoadVarsProto::ToString::MemberVisitor::MemberVisitor,"GASLoadVarsProto::ToString calls this local visitor constructor at GOG and Steam 0x009BCACF or EA 0x0099357F. It stores vtable ID 73847 with Visit in slot 1. The similar ISceneSubManager constructor has a different vtable.",0x009bc4e0,0x00992f90,0x009bc4e0
+30368,function,GASLoadVarsProto::ToString::MemberVisitor::MemberVisitor,GASLoadVarsProto::ToString calls this local visitor constructor at GOG and Steam 0x009BCACF or EA 0x0099357F. It stores vtable ID 73847 with Visit in slot 1. The similar ISceneSubManager constructor has a different vtable.,0x009bc4e0,0x00992f90,0x009bc4e0
 30369,function,GASLoadVarsProto::ToString::MemberVisitor::Visit,"INFERRED from shape (high): current name; builds name=value string; void (...) (decomp-agent, 2026-12-02)",0x009bc500,0x00992fb0,0x009bc500
 30370,function,,,0x009bc620,0x009930d0,0x009bc620
 30371,function,GASLoadVarsLoaderCtorFunction::GASLoadVarsLoaderCtorFunction,,0x009bc8c0,0x00993370,0x009bc8c0
@@ -31149,7 +31149,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 31148,retired,,,,,
 31149,function,GEdgeAA::ProcessEdges,,0x009f3a00,0x009c9fb0,0x009f3a00
 31150,function,jpeg_CreateDecompress,,0x009f4800,0x009cadb0,0x009f4800
-31151,function,jpeg_destroy_decompress,"Eight GOG Scaleform input calls including 0x0090AE08 in the input destructor pass the decompressor to this entry point. VC8 SP1 links these calls through jpeg_destroy_decompress from jdapimin.obj. The encoder cleanup shares this address (see folds.csv).",0x009f4900,0x009caeb0,0x009f4900
+31151,function,jpeg_destroy_decompress,Eight GOG Scaleform input calls including 0x0090AE08 in the input destructor pass the decompressor to this entry point. VC8 SP1 links these calls through jpeg_destroy_decompress from jdapimin.obj. The encoder cleanup shares this address (see folds.csv).,0x009f4900,0x009caeb0,0x009f4900
 31152,function,default_decompress_parms,,0x009f4910,0x009caec0,0x009f4910
 31153,function,jpeg_consume_input,,0x009f4ae0,0x009cb090,0x009f4ae0
 31154,retired,,,,,
@@ -31998,7 +31998,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 31997,function,OC3Ent::Face::FxHashTable::Contains,Inferred from FxCompiledFaceGraph::VisitNode at GOG 0x00A1B597. The caller passes one name string and tests AL at 0x00A1B59C. The callee returns a Boolean with ret 4 and increments the hit counter at +0xC on success.,0x00a1a9c0,0x009f0f30,0x00a1a9c0
 31998,function,,,0x00a1aa50,0x009f0fc0,0x00a1aa50
 31999,function,,,0x00a1aab0,0x009f1020,0x00a1aab0
-32000,function,OC3Ent::Face::FxArray<OC3Ent::Face::FxArchive::ClassVersion>::DestroyRange,"Inferred representative of folded 16-byte element instances. Calls FxFree at 0x00A1AB2C and advances by 16 at 0x00A1AB3C. Called by ClassVersion push-back at 0x00A0EFB7 (copies a word at +12) and hash-entry growth at 0x00A15E95. The FxString loop at 0x00A133A0 advances by 12.",0x00a1ab10,0x009e51c0,0x00a1ab10
+32000,function,OC3Ent::Face::FxArray<OC3Ent::Face::FxArchive::ClassVersion>::DestroyRange,Inferred representative of folded 16-byte element instances. Calls FxFree at 0x00A1AB2C and advances by 16 at 0x00A1AB3C. Called by ClassVersion push-back at 0x00A0EFB7 (copies a word at +12) and hash-entry growth at 0x00A15E95. The FxString loop at 0x00A133A0 advances by 12.,0x00a1ab10,0x009e51c0,0x00a1ab10
 32001,function,OC3Ent::Face::FxCompiledFaceGraph::FindNodeIndex,"Looks up name.GetCString() (0x00A09010) in FxCompiledFaceGraph::hash at this+0xC via FxHashTable::Find (0x00A1A920), returning index or -1; callers FxActorInstance::Tick/PlayAnimAt and 0x00A18F60 (verified against DAOrigins.exe, 2026-12-03)",0x00a1ab50,0x009f1080,0x00a1ab50
 32002,function,OC3Ent::Face::FxArray<FxArray<uint>>::DestroyRange,"INFERRED from shape (medium): FxFree of nested buffers; 4-callers; void (...) (decomp-agent, 2026-12-02)",0x00a1ab80,0x009f10b0,0x00a1ab80
 32003,function,,,0x00a1abd0,0x009f1100,0x00a1abd0
@@ -32422,7 +32422,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 32421,function,Gff4::SwapPrimitiveArray,,0x00a2a430,0x0081d0d0,0x00a2a430
 32422,retired,,,,,
 32423,function,Gff4::Field::SwapEndian,,0x00a2a5b0,0x0081d250,0x00a2a5b0
-32424,function,Gff4::FlatFile::GetBlockRef,"Inferred name. Returns the file and byte offset in a two-word result at 0x00A2A5E4 and 0x00A2A5EA. ReadXMLModelNodes and ReadXMLPhysicsNodes use this for the child list at 0x005A699F and 0x005A75ED. VC8 matches all 16 bytes.",0x00a2a5e0,0x0081d310,0x00a2a5e0
+32424,function,Gff4::FlatFile::GetBlockRef,Inferred name. Returns the file and byte offset in a two-word result at 0x00A2A5E4 and 0x00A2A5EA. ReadXMLModelNodes and ReadXMLPhysicsNodes use this for the child list at 0x005A699F and 0x005A75ED. VC8 matches all 16 bytes.,0x00a2a5e0,0x0081d310,0x00a2a5e0
 32425,function,Gff4::FlatRef::GetFieldRef,,0x00a2a5f0,0x0081d4a0,0x00a2a5f0
 32426,function,Gff4::FlatFile::FieldAlignmentGreater,,0x00a2a630,0x0081d4e0,0x00a2a630
 32427,function,"std::_Insertion_sort<Gff4::Field *,Gff4::FlatFile::FieldAlignmentGreater>",,0x00a2a670,0x0081d9a0,0x00a2a670
@@ -33132,7 +33132,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 33131,function,Pathfinding::MapAbstraction::RegionOfCell,,0x00a4ba20,0x007d4920,0x00a4ba20
 33132,function,Pathfinding::Pathfinder::ShouldCollapseTail,,0x00a4ba70,0x007d4970,0x00a4ba70
 33133,function,Pathfinding::IsObtuseTurn,,0x00a4baa0,0x007d49a0,0x00a4baa0
-33134,function,Pathfinding::Pathfinder::IsObtuseTurn,"INFERRED owner from Pathfinder::CutCorner. The caller saves this from ECX at GOG 0x00A4C941 and restores it to ECX at 0x00A4CC3F before calling 0x00A4BB00 with three Vector3 pointers. Steam matches GOG. EA restores ECX at 0x007D5B3F before calling 0x007D4A00.",0x00a4bb00,0x007d4a00,0x00a4bb00
+33134,function,Pathfinding::Pathfinder::IsObtuseTurn,INFERRED owner from Pathfinder::CutCorner. The caller saves this from ECX at GOG 0x00A4C941 and restores it to ECX at 0x00A4CC3F before calling 0x00A4BB00 with three Vector3 pointers. Steam matches GOG. EA restores ECX at 0x007D5B3F before calling 0x007D4A00.,0x00a4bb00,0x007d4a00,0x00a4bb00
 33135,function,Pathfinding::Pathfinder::CanWalkStraight,,0x00a4bb80,0x007d4a80,0x00a4bb80
 33136,function,Pathfinding::Pathfinder::Distance2D,,0x00a4bf00,0x007d4e00,0x00a4bf00
 33137,function,Pathfinding::Pathfinder::IsFartherThan2D,"INFERRED class: __thiscall with this unused, ret 0xC (two points, a float). It reads only its stack arguments, but all seven callers load ecx just before the call: Pathfinder::Collapse its own this (edi, from ecx at 0x00A4C2AF) at 0x00A4C35B, and Pathfinder::CutCorner its this (edx) at six sites from 0x00A4CA1B (decomp-agent, read 2026-11-24)",0x00a4c020,0x007d4f20,0x00a4c020
@@ -58673,7 +58673,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 58672,function,,,0x00ad3b70,,0x00ad3b70
 58673,function,,,0x00ad3b80,,0x00ad3b80
 58674,function,,,0x00ad3b90,0x00ac94f0,0x00ad3b90
-58675,function,`dynamic initializer for 'ECBase::ECDynArray<D3DDriver::ShaderMember>::s_default'',"Clears the 28-byte element at ID 102697. In all editions this runs after the display mode default and before the graphics adapter description. The element follows the driver's D3DResetable pointer default in GOG/Steam and the driver's VertexStreamEntry default in EA.",0x00ad3bb0,0x00ac9510,0x00ad3bb0
+58675,function,`dynamic initializer for 'ECBase::ECDynArray<D3DDriver::ShaderMember>::s_default'',Clears the 28-byte element at ID 102697. In all editions this runs after the display mode default and before the graphics adapter description. The element follows the driver's D3DResetable pointer default in GOG/Steam and the driver's VertexStreamEntry default in EA.,0x00ad3bb0,0x00ac9510,0x00ad3bb0
 58676,function,,,0x00ad3bf0,0x00ac9570,0x00ad3bf0
 58677,function,,,0x00ad3c10,0x00ac9590,0x00ad3c10
 58678,function,`dynamic initializer for 'D3DDriver::g_scratchTextureCache'',Initializes the scratch texture map at 0x00C3A1A0 and installs its atexit destructor at 0x00AD8C30.,0x00ad3c40,0x00ac95c0,0x00ad3c40
@@ -59246,7 +59246,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 59245,function,,,0x00ad6e50,,0x00ad6e50
 59246,function,,,0x00ad6e60,0x00ad1320,0x00ad6e60
 59247,function,,,0x00ad6e70,0x00ad1330,0x00ad6e70
-59248,function,`dynamic atexit destructor for 'ECBase::ECDynArray<AreaEntry>::s_default'',"Registered by 0x00AD0E90 in GOG and Steam and by 0x00ACA7C0 in EA. Loads the same default AreaEntry (ID 101338) and jumps to AreaEntry::~AreaEntry at 0x0067A110 or 0x00566200.",0x00ad6e80,0x00ad1340,0x00ad6e80
+59248,function,`dynamic atexit destructor for 'ECBase::ECDynArray<AreaEntry>::s_default'',Registered by 0x00AD0E90 in GOG and Steam and by 0x00ACA7C0 in EA. Loads the same default AreaEntry (ID 101338) and jumps to AreaEntry::~AreaEntry at 0x0067A110 or 0x00566200.,0x00ad6e80,0x00ad1340,0x00ad6e80
 59249,function,,,0x00ad6e90,,0x00ad6e90
 59250,function,,,0x00ad6ea0,,0x00ad6ea0
 59251,function,,,0x00ad6eb0,,0x00ad6eb0
@@ -100181,7 +100181,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 100180,data,ECBase::ECDynArray<Messages::Observer*>::s_default,Default element: the address NotifyObservers and ~Observable use when an index is out of range in the vector of Observer pointers at Observable+4; element type INFERRED from ~Observable passing the Observable to the element's Observer method at 0x4c4ec6,0x00c2be20,0x00c25454,0x00c2be20
 100181,data,g_worldDatabase,,0x00c2be24,0x00c25458,0x00c2be24
 100182,data,ECResMan::Manager::s_manager,,0x00c2be28,0x00c2545c,0x00c2be28
-100183,data,ECBase::ECDynArray<ECResMan::ResMan::SourceListener>::s_default,"INFERRED callback type. NotifySourceListeners at 0x004C57A0 indexes the listener array at +0x12C and selects this null function pointer as its out-of-range fallback at 0x004C57F0. All five callers pass an event and a ResourceSource pointer. The two arguments are pushed before the indirect stdcall at 0x004C57FD.",0x00c2be2c,0x00c25460,0x00c2be2c
+100183,data,ECBase::ECDynArray<ECResMan::ResMan::SourceListener>::s_default,INFERRED callback type. NotifySourceListeners at 0x004C57A0 indexes the listener array at +0x12C and selects this null function pointer as its out-of-range fallback at 0x004C57F0. All five callers pass an event and a ResourceSource pointer. The two arguments are pushed before the indirect stdcall at 0x004C57FD.,0x00c2be2c,0x00c25460,0x00c2be2c
 100184,data,ECResMan::ResMan::SweepClosedSources::s_sweepSlice,"int rotating counter: ECResMan::ResMan::SweepClosedSources (0x004c6490) reads it, stores (value+1) mod 5 back at 0x004c64f0 and works on the slice it names; INFERRED from the 'div 5' at 0x004c64e9.",0x00c2be30,0x00c25464,0x00c2be30
 100185,data,ECBase::ECDynArray<const ECBase::ECString>::s_default,INFERRED const element type. ResMan::IndexSourceByType and UnindexSourceByType use this 0x1C-byte fallback for ResourceSource's extension array at +0x50 (first pointer +0x54). Initialized at 0x00ACEC50 and destroyed at 0x00AD57C0. The mutable ECString array uses 0x00C1D23C.,0x00c2be34,0x00c25468,0x00c2be34
 100186,data,g_FileReadBytes,,0x00c2be50,0x00c25488,0x00c2be50
@@ -100789,7 +100789,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 100788,data,EclipsePrivate::g_reverbChannelGroups._Myfirst,VC8 vector start at +4 of ID 100787. The initializer sets ecx to 0x00C32550 at 0x00ACFF82. GetReverbDebugText loads the start at 0x005C1809 and indexes by four at 0x005C1823.,0x00c32554,0x00c22d44,0x00c32554
 100789,data,EclipsePrivate::g_reverbChannelGroups._Mylast,"VC8 vector end at +8 of ID 100787. GetReverbDebugText loads this pointer at 0x005C1817 and subtracts the start at 0x005C181C, then divides by four at 0x005C181E.",0x00c32558,0x00c22d48,0x00c32558
 100790,data,,,0x00c32560,,0x00c32560
-100791,data,ECBase::ECDynArray<EclipsePrivate::ReverbChannelGroup*>::s_default,"Fallback for the four-byte elements of g_reverbChannelGroups (0x00C32550). FindReverbChannelGroupIndex compares index against (last-first)/4 and selects the slot at 0x005C1926 or this default at 0x005C192B. Update does the same at 0x005C19E2 and 0x005C19FE. All seven GOG references select the default for an out-of-range subscript.",0x00c32564,0x00c22d54,0x00c32564
+100791,data,ECBase::ECDynArray<EclipsePrivate::ReverbChannelGroup*>::s_default,Fallback for the four-byte elements of g_reverbChannelGroups (0x00C32550). FindReverbChannelGroupIndex compares index against (last-first)/4 and selects the slot at 0x005C1926 or this default at 0x005C192B. Update does the same at 0x005C19E2 and 0x005C19FE. All seven GOG references select the default for an out-of-range subscript.,0x00c32564,0x00c22d54,0x00c32564
 100792,data,SmartData::NamedMemberLookup::s_memberNames,"Global ECBase::ECHashMap<unsigned int,ECBase::ECString> (hash map from a member-name id to its name, 0x48 bytes: list sentinel +4, list head +8, count +0xC, bucket vector +0x14, mask +0x20, the default key +0x28, the default ECString at +0x2C): built by the dynamic initialiser 0x00ad0010 (constructor 0x00506bd0), atexit stub 0x00ad62c0; filled by Attribute<ECHashMap<uint,IAttribute*>,NamedMemberLookup>::SetMemberName (0x004133a0, Insert 0x00412e20), read by NamedMemberLookup::GetMemberName (0x00407350), which answers g_emptyString when the map is empty or the id is absent.",0x00c32568,0x00c18f28,0x00c32568
 100793,data,,,0x00c3256c,0x00c18f2c,0x00c3256c
 100794,data,,,0x00c32570,0x00c18f30,0x00c32570
@@ -102679,7 +102679,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 102678,data,FacialAnimation::FacialAnimationManager::Get::s_instance,"the FacialAnimationManager singleton (0xCC bytes up to its guard at 0x00C39FFC), constructed by 0x0084D7E0 on first Get, atexit 0x00AD8BE0.",0x00c39f30,0x00c1a310,0x00c39f30
 102679,data,FacialAnimation::FacialAnimationManager::Get::s_guard,init guard dword of 102678,0x00c39ffc,0x00c1a3dc,0x00c39ffc
 102680,data,XMLParser3000::ExpatParser::s_active,byte true while an ExpatParser exists; the static handlers do nothing when 0; 1 byte,0x00c3a000,0x00c466f0,0x00c3a000
-102681,data,ECBase::ECDynArray<XMLParser3000::XMLNodeBuilder*>::s_default,"INFERRED element type. Shared null pointer returned by ECDynArray::Back at 0x00851820 and used in XMLParser3000::ExpatParser::EndElement and StartElement.",0x00c3a004,0x00c466f4,0x00c3a004
+102681,data,ECBase::ECDynArray<XMLParser3000::XMLNodeBuilder*>::s_default,INFERRED element type. Shared null pointer returned by ECDynArray::Back at 0x00851820 and used in XMLParser3000::ExpatParser::EndElement and StartElement.,0x00c3a004,0x00c466f4,0x00c3a004
 102682,data,ECBase::ECDynArray<D3DFORMAT>::s_default,"Zero D3DFORMAT (4 bytes) returned for an index past the end of the depth-stencil format lists in D3DGraphicsDriverManager (ModeSatisfiesRequest 0x008667D0, FitCreationParametersToMode 0x00866E00 which tests format - 0x46 < 14) and CD3DEnumeration (EnumerateDeviceCombos, BuildDepthStencilFormatList, BuildDSMSConflictList). INFERRED element type.",0x00c3a008,0x00c19090,0x00c3a008
 102683,data,ECBase::ECDynArray<D3DMULTISAMPLE_TYPE>::s_default,"Zero D3DMULTISAMPLE_TYPE (4 bytes) returned for an index past the end of the multisample-type lists of D3DGraphicsDriverManager (ScoreModeAgainstRequest 0x00866410, ModeSatisfiesRequest, FitCreationParametersToMode which copies it to 0x00C1EB4C) and CD3DEnumeration (BuildMultiSampleTypeList, BuildDSMSConflictList). INFERRED element type.",0x00c3a00c,0x00c19094,0x00c3a00c
 102684,data,ECBase::ECDynArray<D3DAdapterInfo*>::s_default,default null D3DAdapterInfo* of CD3DEnumeration's adapter list,0x00c3a010,0x00c19098,0x00c3a010
@@ -102695,7 +102695,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 102694,data,,,0x00c3a0d4,0x00c1915c,0x00c3a0d4
 102695,data,,,0x00c3a0d8,0x00c19160,0x00c3a0d8
 102696,data,ECBase::ECDynArray<D3DDriver::D3DResetable*>::s_default,default null D3DResetable* of the driver's lost-device list,0x00c3a0dc,0x00c19164,0x00c3a0dc
-102697,data,ECBase::ECDynArray<D3DDriver::ShaderMember>::s_default,"The 0x1C-byte default descriptor. PackData at GOG/Steam 0x00871690 or EA 0x004775A0 selects it at +0xA2 for an invalid index into ShaderParameter::members. ID 58675 clears its seven dwords at startup. These are its only two absolute references in all three executables.",0x00c3a0e0,0x00c19178,0x00c3a0e0
+102697,data,ECBase::ECDynArray<D3DDriver::ShaderMember>::s_default,The 0x1C-byte default descriptor. PackData at GOG/Steam 0x00871690 or EA 0x004775A0 selects it at +0xA2 for an invalid index into ShaderParameter::members. ID 58675 clears its seven dwords at startup. These are its only two absolute references in all three executables.,0x00c3a0e0,0x00c19178,0x00c3a0e0
 102698,data,CD3DEnumeration::Get::s_instance,"The one CD3DEnumeration (0x6C bytes, built by 0x0086D630 on first call under guard 0x00C3A16C; atexit 0x00AD8C10 calls ~CD3DEnumeration 0x0086DEF0), returned by CD3DEnumeration::Get 0x0086DF60.",0x00c3a100,0x00c19198,0x00c3a100
 102699,data,CD3DEnumeration::Get::s_guard,guard word of Get's static instance,0x00c3a16c,0x00c19204,0x00c3a16c
 102700,data,D3DDriver::D3DGraphicsCapabilitiesDriver::Initialize::s_adapterDescription,,0x00c3a170,0x00c19208,0x00c3a170
@@ -103258,7 +103258,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 103257,data,MovementAnimController::s_walkAnimIds,"A file-scope list of eight animation ids (from 0x00B59A98), built at startup by its dynamic initializer 0x00AD5150 with no guard and freed by the atexit destructor 0x00AD9630; MovementAnimController::OnAnimEvent (0x00A6C14E) tests an id against it. It was named as OnAnimEvent's function-local static (decomp-agent, read in the exe 2026-12-02).",0x00c4c8ac,0x00c22b14,0x00c4c8ac
 103258,data,MovementAnimController::s_leafNamesNonCombat,,0x00c4c8bc,0x00c22b24,0x00c4c8bc
 103259,data,MovementAnimController::s_leafNamesCombat,,0x00c4c8cc,0x00c22b34,0x00c4c8cc
-103260,data,ECBase::ECDynArray<AnimModelLod::Entry*>::s_default,"Four-byte fallback for the array of Entry pointers at +0. AnimModelLod::Poll 0x00A6CB70 selects this address when the entry index is out of range. The single-model constructor 0x00A6DA00 stores its newly allocated Entry pointer through the checked element reference. Both accesses match ECBase::ECDynArray<AnimModelLod::Entry*>::operator[].",0x00c4c8dc,0x00c22b44,0x00c4c8dc
+103260,data,ECBase::ECDynArray<AnimModelLod::Entry*>::s_default,Four-byte fallback for the array of Entry pointers at +0. AnimModelLod::Poll 0x00A6CB70 selects this address when the entry index is out of range. The single-model constructor 0x00A6DA00 stores its newly allocated Entry pointer through the checked element reference. Both accesses match ECBase::ECDynArray<AnimModelLod::Entry*>::operator[].,0x00c4c8dc,0x00c22b44,0x00c4c8dc
 103261,data,AnimModelLod::Entry::RequestResources::s_mmhExtension,"function-static wstring \"".mmh\""; 0x1c bytes",0x00c4c8e0,0x00c22b48,0x00c4c8e0
 103262,data,AnimModelLod::Entry::RequestResources::s_mshExtension,"function-static wstring \""msh\""; 0x1c bytes",0x00c4c8fc,0x00c22b64,0x00c4c8fc
 103263,data,AnimModelLod::Entry::RequestResources::s_maoExtension,"function-static wstring \""mao\""; 0x1c bytes",0x00c4c918,0x00c22b80,0x00c4c918
@@ -103331,7 +103331,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 103330,function,ECBase::ECDynArray<?>::Clear(bool),"The same GOG body as ID 23642 (0x0086B9A0), which the linker folded there; EA keeps it apart. Its name follows 23642's (2026-11-24)",0x0086b9a0,0x004d03a0,0x0086b9a0
 103331,function,std::vector<?>::_Buy,,0x00701640,0x004ef380,0x00701640
 103332,function,ECBase::ECDynArray<GUI::HighlightInfo*>::Resize,"DragonAgeGUISystem constructs the highlights array with Resize(0x20, 0). Its GOG call at 0x00614C0C shares 11530's address. EA 0x0050359C calls 0x004FE950, which jumps to vector::resize at 0x0060F610. VC8 emits the HighlightInfo* wrapper and a typed vector target.",0x00610060,0x004fe950,0x00610060
-103333,function,std::vector<unsigned int>::resize,,0x0063d330,0x00527f20,0x0063d330
+103333,function,ECBase::ECDynArray<unsigned int>::Resize,"ECDynArray<unsigned int>::Resize(n): 15 bytes that build a default element and pass it with the count to the two-argument resize (0x005D26E0), ret 4; the engine member forwards to vector::resize(n). MessageRegistry::Register at 0x004D924F, ChunkPool<ScriptVariableNames::Entry>::Grow at 0x004E80BC, ChunkPool<ECResMan::ReadRequestTask>::Grow at 0x004EA0E0, GraphicsStructures::CreateTriangleMeshPrimitive at 0x005596BE and 37 more functions call it on ECDynArray arrays of unsigned int and of pointers (ChunkPool records and others).",0x0063d330,0x00527f20,0x0063d330
 103334,function,ECBase::ECDynArray<?*>::DeleteAll,,0x006352c0,0x0055edf0,0x006352c0
 103335,function,std::vector<?>::operator=,,0x0048d870,0x0057ad70,0x0048d870
 103336,function,ECBase::ECDynArray<?>::operator=,,0x0072bc30,0x0057aea0,0x0072bc30
