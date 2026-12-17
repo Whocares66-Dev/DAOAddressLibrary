@@ -4524,7 +4524,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 4523,function,"std::basic_string<wchar_t,std::char_traits<wchar_t>,ECMemory::StringAllocator<wchar_t>>::append",,0x004c1930,0x007c3970,0x004c1930
 4524,function,"std::basic_string<wchar_t,std::char_traits<wchar_t>,ECMemory::StringAllocator<wchar_t>>::replace",,0x004c1a30,0x008032f0,0x004c1a30
 4525,function,"std::basic_string<char,std::char_traits<char>,ECMemory::StringAllocator<char>>::append",,0x004c1e20,0x004778d0,0x004c1e20
-4526,function,,,0x004c1ed0,0x008036e0,0x004c1ed0
+4526,function,ECBase::ECString::Reserve,,0x004c1ed0,0x008036e0,0x004c1ed0
 4527,function,"std::basic_string<wchar_t,std::char_traits<wchar_t>,ECMemory::StringAllocator<wchar_t>>::assign",,0x004c1f20,0x00477fc0,0x004c1f20
 4528,function,"std::basic_string<wchar_t,std::char_traits<wchar_t>,ECMemory::StringAllocator<wchar_t>>::assign",,0x004c2000,0x00478300,0x004c2000
 4529,function,"std::basic_string<char,std::char_traits<char>,ECMemory::StringAllocator<char>>::assign",,0x004c2030,0x00477f90,0x004c2030
@@ -4575,7 +4575,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 4574,function,ECBase::ECString::ToNarrow,"INFERRED name: nothing in the exe names it. __thiscall, ret 4, returns a pool char string (std::basic_string<char,std::char_traits<char>,ECMemory::StringAllocator<char>>) by value through the hidden pointer. It constructs the result empty and resizes it to this string's length: erase 0x00401210, or append(n, 0) 0x004C1E20, which grows it through the pool _Copy 0x004C0C40 (AllocateInPool). Then it stores each wide character's low byte, with no code page (0x004C3B8D), and returns the result. 170 callers; WinMain and PhysicsParticleActor::MakeBoxShapeDesc free it with std::string::~string (0x004013F0), which frees through operator delete as the pool string does (read 2026-11-23)",0x004c3ae0,0x00805010,0x004c3ae0
 4575,function,ECBase::ECString::ToIdentifier,"INFERRED name: __thiscall, returns an ECString by value (ret 4, EH frame, /GS buffer): copies this string'""'""'s characters for which iswalnum (0x008E1B6A) is non-zero, and '""'""'_'""'""', into a stack buffer of at most 0x3E characters (0x004C3C96), then assigns it (0x004C2AD0) (decomp-agent, read 2026-11-24)",0x004c3bc0,0x008050f0,0x004c3bc0
 4576,function,ECBase::ECString::RemoveInvalidCharacters,,0x004c3cf0,0x00805220,0x004c3cf0
-4577,function,"std::basic_string<wchar_t,std::char_traits<wchar_t>,ECMemory::StringAllocator<wchar_t>>::resize",,0x004c3f90,0x008054c0,0x004c3f90
+4577,function,ECBase::ECString::Resize,,0x004c3f90,0x008054c0,0x004c3f90
 4578,function,,,0x004c3fc0,0x008054f0,0x004c3fc0
 4579,function,std::wstring::replace,,0x004c4090,0x008055c0,0x004c4090
 4580,function,ECBase::ECString::ECString(const char*),"__thiscall, ret 4: an empty string, a null or empty argument left so; otherwise the narrow text into a pool char string (assign 0x004C1750) widened into this through 0x004C4090. std::basic_string<wchar_t> has no constructor from const char*: ECString's own",0x004c4140,0x00805670,0x004c4140
@@ -14166,7 +14166,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 14165,function,CCObject::SaveToStruct,"Field 5 (when the struct has it, HasField 0x00697F38) is the model's AnimBase::GetOrientation if there is a model (+0x70 slot 0x60), else FromYawPitchRoll(ToAngle(+0x130), Elevation(+0x130), 0); +0x140 is not saved",0x00697ee0,0x00589210,0x00697ee0
 14166,function,CCObject::UnregisterEventListener,,0x006983a0,0x005896d0,0x006983a0
 14167,function,CCObject::RemoveAttachedObject,,0x006983d0,0x00589700,0x006983d0
-14168,function,std::list<unsigned int>::pop_front,,0x00698400,0x00589730,0x00698400
+14168,function,ECBase::ECList<unsigned int>::pop_front,,0x00698400,0x00589730,0x00698400
 14169,function,ChunkPool<Command>::ReleaseQueue,The caller at 0x0069A1EA passes the handler pool and a command queue. Calls PopFront at 0x00698432 and ChunkPool<Command>::Release at 0x00698442 until empty. The template reproduces all 50 bytes.,0x00698420,0x00589750,0x00698420
 14170,function,Core::ListQueue<unsigned int>::PopFront,"Pops and returns the front id, or 0xFFFFFFFF when empty: size 0x007B51E0, front 0x00697BF0, pop 0x00698400, all on ecx. Its callers pass CCObject's projectile queue (GetProjectileQueue 0x006984F0, a ListQueue built by 0x004C5C60): RaiseProjectileLaunched 0x006985A8 and CSCommandHandler::ReleaseLookAtAndProjectiles 0x00745D97.",0x00698460,0x00589790,0x00698460
 14171,function,CCObject::IsEventEnabled,,0x00698490,0x005897c0,0x00698490
@@ -58120,9 +58120,9 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 58119,function,,,0x00ace440,0x00ac8cd0,0x00ace440
 58120,function,,,0x00ace450,0x00ac8ce0,0x00ace450
 58121,function,,,0x00ace460,0x00ac8cf0,0x00ace460
-58122,function,`dynamic initializer for 'g_plasmaGlobalCrit'',,0x00ace470,0x00ac8d00,0x00ace470
-58123,function,,,0x00ace4a0,0x00ac8d30,0x00ace4a0
-58124,function,,,0x00ace4b0,0x00ac8d40,0x00ace4b0
+58122,function,`dynamic initializer for 'g_globalCriticalSection'',,0x00ace470,0x00ac8d00,0x00ace470
+58123,function,`dynamic initializer for 'g_feslTransactionTransport'',,0x00ace4a0,0x00ac8d30,0x00ace4a0
+58124,function,`dynamic initializer for 'g_theaterTransactionTransport'',,0x00ace4b0,0x00ac8d40,0x00ace4b0
 58125,function,,,0x00ace4c0,0x00ac8d50,0x00ace4c0
 58126,function,,,0x00ace4d0,0x00acf230,0x00ace4d0
 58127,function,`dynamic initializer for 'Renderer::s_boundTargets'',Initializes Renderer::s_boundTargets and registers exit 0x00AD5400.,0x00ace510,0x00acf270,0x00ace510
@@ -58832,10 +58832,10 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 58831,function,,,0x00ad5310,0x00acfba0,0x00ad5310
 58832,function,,,0x00ad5330,0x00acfbc0,0x00ad5330
 58833,function,,,0x00ad5350,0x00acfbe0,0x00ad5350
-58834,function,,,0x00ad5360,0x00acfbf0,0x00ad5360
-58835,function,,,0x00ad5370,0x00acfc00,0x00ad5370
+58834,function,`dynamic atexit destructor for 'g_feslTransactionTransport'',,0x00ad5360,0x00acfbf0,0x00ad5360
+58835,function,`dynamic atexit destructor for 'g_theaterTransactionTransport'',,0x00ad5370,0x00acfc00,0x00ad5370
 58836,function,,,0x00ad5380,0x00acfc10,0x00ad5380
-58837,function,`dynamic atexit destructor for 'g_plasmaGlobalCrit'',,0x00ad5390,0x00acfc20,0x00ad5390
+58837,function,`dynamic atexit destructor for 'g_globalCriticalSection'',,0x00ad5390,0x00acfc20,0x00ad5390
 58838,function,Stub::NoOp,,0x00ad53c0,0x00ad3000,0x00ad53c0
 58839,function,`dynamic atexit destructor for 'Renderer::s_smartObject'',SmartData::SmartObject::~SmartObject (0x005C5B30) on Renderer::s_smartObject 0x00C1E8D8 at exit.,0x00ad53d0,0x00ad3970,0x00ad53d0
 58840,function,`dynamic atexit destructor for 'g_renderTargetMutex'',Registered by 0x00ACE600 to destroy g_renderTargetMutex.,0x00ad53e0,0x00ad3980,0x00ad53e0
