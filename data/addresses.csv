@@ -24430,7 +24430,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 24429,function,CEzLcdPage::~CEzLcdPage,,0x008982c0,0x00a3b670,0x008982c0
 24430,function,CEzLcdPage::GetObjectW,,0x00898360,0x00a3b710,0x00898360
 24431,function,,,0x008983b0,0x00a3b760,0x008983b0
-24432,function,,,0x008983d0,0x00a3b780,0x008983d0
+24432,function,CEzLcdPage::SetText,"SetText(id, text, reset): sets the text of a static (CLCDText) or scrolling (CLCDStreamingText) text object and restarts the scrolling when reset is set; the two-argument CEzLcdPage::SetText 0x00898550 calls it with reset 0.",0x008983d0,0x00a3b780,0x008983d0
 24433,function,,,0x00898460,0x00a3b810,0x00898460
 24434,function,,,0x00898490,0x00a3b840,0x00898490
 24435,function,CEzLcdPage::SetVisible,,0x00898520,0x00a3b8d0,0x00898520
@@ -26637,14 +26637,14 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 26636,function,__crtsetenv,,0x00908b4c,0x008df2ec,0x00908b4c
 26637,function,_strdup,,0x00908d98,0x008df538,0x00908d98
 26638,function,,,0x00908de8,0x008df588,0x00908de8
-26639,function,,,0x00908e4d,0x008df5ed,0x00908e4d
+26639,function,ATL::_AtlGetThreadACPReal,"Returns CP_THREAD_ACP; _AtlGetThreadACPThunk 0x00908E51 stores it in the conversion code-page pointer on Windows NT 5 or later, _AtlGetThreadACPFake 0x00908DE8 otherwise.",0x00908e4d,0x008df5ed,0x00908e4d
 26640,function,ATL::_AtlGetThreadACPThunk,,0x00908e51,0x008df5f1,0x00908e51
-26641,function,,,0x00908eb5,0x00a68d31,0x00908eb5
-26642,function,,,0x00908ed7,0x00a68d53,0x00908ed7
-26643,function,,,0x00908f6f,0x00a68deb,0x00908f6f
+26641,function,UnloadLcdServerBinary,FreeLibrary of the loaded LCD server module and clears it and the interface table; lgLcdDeInit 0x00908F9E and a failed LoadLcdServerBinary 0x00908ED7 call it.,0x00908eb5,0x00a68d31,0x00908eb5
+26642,function,LoadLcdServerBinary,"Reads the default value of HKLM ""SOFTWARE\Classes\CLSID\{FE750200-B72E-11d9-829B-0050DA1A72D3}\ServerBinary"", LoadLibraryA of that path, GetProcAddress ""GetInterface"" and GetInterface(3) into the interface table; lgLcdInit 0x00908F6F calls it.",0x00908ed7,0x00a68d53,0x00908ed7
+26643,function,lgLcdInit,"Returns 0x4DF when already initialized; otherwise loads the LCD server (0x00908ED7), sets the initialized flag and calls the interface's first slot (the second is lgLcdDeInit's), else 0x6BA. CLCDOutput::Initialize calls it for the first reference.",0x00908f6f,0x00a68deb,0x00908f6f
 26644,function,,,0x00908fc5,0x00a68e41,0x00908fc5
 26645,function,lgLcdDisconnect,,0x00908fde,0x00a68e5a,0x00908fde
-26646,function,,,0x00908ff7,0x00a68e73,0x00908ff7
+26646,function,lgLcdSetDeviceFamiliesToUse,"Forwards (connection, device families, reserved) to the LCD interface slot at +0x60, 0x426 when not initialized; CLCDOutput::SetDeviceFamily and IsDeviceFamilySupported 0x008988A0 pass the connection and the family.",0x00908ff7,0x00a68e73,0x00908ff7
 26647,function,,,0x00909010,0x00a68e8c,0x00909010
 26648,function,,,0x00909029,0x00a68ea5,0x00909029
 26649,function,lgLcdClose,,0x00909042,0x00a68ebe,0x00909042
@@ -33843,8 +33843,8 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 33842,function,LeanController::`scalar deleting destructor',,0x00a6dec0,0x0071e3d0,0x00a6dec0
 33843,function,LeanController::Update,,0x00a6dee0,0x0071e3f0,0x00a6dee0
 33844,function,LeanController::Reset,,0x00a6e200,0x0071e710,0x00a6e200
-33845,function,,,0x00a6e230,0x00a66b80,0x00a6e230
-33846,function,,,0x00a6e250,0x00a66ba0,0x00a6e250
+33845,function,zcalloc,zlib allocator hook: operator new of items * size * 2. deflateInit2_ 0x0083C930 and inflateInit2_ 0x0083CBE0 store it as the stream's zalloc (with opaque 0) when the caller left it empty.,0x00a6e230,0x00a66b80,0x00a6e230
+33846,function,zcfree,zlib free hook: ECMemory::Free of the pointer. deflateInit2_ 0x0083C930 and inflateInit2_ 0x0083CBE0 store it as the stream's zfree when the caller left it empty.,0x00a6e250,0x00a66ba0,0x00a6e250
 33847,function,_setjmp3,,0x00a6e25c,0x00a6881c,0x00a6e25c
 33848,function,longjmp,,0x00a6e2d8,0x00a68898,0x00a6e2d8
 33849,function,,,0x00a6e326,0x00a688e6,0x00a6e326
