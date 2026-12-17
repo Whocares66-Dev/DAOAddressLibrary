@@ -22839,7 +22839,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 22838,function,Console::Console::ClearInput,,0x00840b30,0x00491420,0x00840b30
 22839,function,Console::Console::EchoInput,,0x00840b50,0x00491440,0x00840b50
 22840,function,Console::Console::GetLineScreenPosition,,0x00840c20,0x00491510,0x00840c20
-22841,function,Console::Console::SetField_0x7C,,0x00840d20,0x00491610,0x00840d20
+22841,function,Console::Console::SetRenderContext,Stores the render context at +0x7C that the console draws its text with; Renderer::InitUmbra 0x0045B4D0 passes it the view state.,0x00840d20,0x00491610,0x00840d20
 22842,function,Console::Console::SetFont,,0x00840d30,0x00491620,0x00840d30
 22843,function,Console::Console::GetLineHeight,,0x00840d40,0x00491630,0x00840d40
 22844,function,Console::Console::SetViewportHeight,,0x00840d60,0x00491650,0x00840d60
@@ -24403,7 +24403,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 24402,function,CEzLcd::SetVisible,,0x008974a0,0x00a3a880,0x008974a0
 24403,function,CEzLcd::ButtonIsPressed,,0x008974c0,0x00a3a8a0,0x008974c0
 24404,function,CEzLcd::SetAsLCDForegroundApp,,0x008974d0,0x00a3a8b0,0x008974d0
-24405,function,,,0x008974f0,0x00a3a8d0,0x008974f0
+24405,function,CEzLcd::SelectDeviceFamily,"Passes the family to the LCD output's SetDeviceFamily (CLCDOutput, which calls lgLcdSetDeviceFamiliesToUse), updates the output and returns 0 when it opened, else E_FAIL; CEzLcd::SetDeviceFamilyToUse 0x00897530 tries each family through it and CKeyboardLCD calls it with family 1.",0x008974f0,0x00a3a8d0,0x008974f0
 24406,function,CEzLcd::SetDeviceFamilyToUse,"Stores the wanted device family at +0x338, opens it through SelectDeviceFamily 0x008974F0 (which passes it to lgLcdSetDeviceFamiliesToUse) when the output supports it, else falls back to the first supported of families 8, 4, 1, 2 and 0x80000000; CEzLcd::Update 0x00897960 calls it again with the stored family every 2 s.",0x00897530,0x00a3a910,0x00897530
 24407,function,CEzLcd::IsConnected,,0x00897600,0x00a3a9e0,0x00897600
 24408,function,CEzLcd::OnLCDButtonDown,"Sets the button's entry of buttonState at +0x308 for the button bit 1, 2, 4 or 8; slot 0 of CEzLcd's table 0x00B3184C, which CEzLcdPage::OnLCDButtonDown 0x00898140 calls with the same button after setting its own state.",0x00897610,0x00a3a9f0,0x00897610
