@@ -31446,16 +31446,16 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 31445,function,jpeg_fdct_ifast,,0x00a07a70,0x009de020,0x00a07a70
 31446,function,jpeg_fdct_float,,0x00a08140,0x009de6f0,0x00a08140
 31447,function,OC3Ent::Face::FxMemoryAllocationPolicy::FxMemoryAllocationPolicy,,0x00a08470,0x009dea20,0x00a08470
-31448,function,,,0x00a084a0,0x009dea50,0x00a084a0
-31449,function,,,0x00a084b0,0x009dea80,0x00a084b0
-31450,function,,,0x00a084c0,0x0084f5a0,0x00a084c0
-31451,function,,,0x00a084d0,0x0084f5b0,0x00a084d0
+31448,function,OC3Ent::Face::AllocateWithCRT,"malloc(size): the allocate callback FxSetMemoryAllocationPolicy 0x00A08650 installs for allocation type 1 (0x00A0869D), beside the malloc and free callbacks folded with Fesl's at 0x0041CDD0 and 0x0041CDE0.",0x00a084a0,0x009dea50,0x00a084a0
+31449,function,OC3Ent::Face::AllocateWithNew,operator new(size): the allocate callback FxSetMemoryAllocationPolicy 0x00A08650 installs for allocation type 0 (0x00A086BD).,0x00a084b0,0x009dea80,0x00a084b0
+31450,function,Online::AllocateFeslMemory,"operator new(size) taking and ignoring two more arguments. In GOG one function for two callers: OnlineFeatures::Initialize passes it to Fesl as the allocator (0x0048AE50), and FxSetMemoryAllocationPolicy 0x00A08650 installs it as FaceFX's debug allocate callback (0x00A086C7). EA keeps the online copy apart at its own address.",0x00a084c0,0x0084f5a0,0x00a084c0
+31451,function,Online::FreeFeslMemory,"operator delete(p) taking and ignoring a second argument. In GOG one function for two callers: OnlineFeatures::Initialize passes it to Fesl as the deallocator (0x0048AE4B), and FxSetMemoryAllocationPolicy 0x00A08650 installs it as FaceFX's free callback (0x00A086D1). EA keeps the online copy apart at its own address.",0x00a084d0,0x0084f5b0,0x00a084d0
 31452,function,,,0x00a084e0,0x009dea90,0x00a084e0
 31453,function,,,0x00a084f0,0x009deaa0,0x00a084f0
 31454,function,,,0x00a08540,0x009deaf0,0x00a08540
-31455,function,,,0x00a08590,0x009deb40,0x00a08590
+31455,function,OC3Ent::Face::FxClearMemoryPools,The last call of FxSDKShutdown 0x00A09F50 (a tail jump): clears each of the sixteen small-object pools when the allocation policy uses them.,0x00a08590,0x009deb40,0x00a08590
 31456,function,OC3Ent::Face::FxFree,,0x00a085c0,0x009deb70,0x00a085c0
-31457,function,OC3Ent::Face::FxSetMemoryAllocationPolicy,"INFERRED from shape (medium): copies policy struct to globals 00c3fc50.., malloc/operator_new defaults; called by FxSDKStartup; void (const FxMemoryAllocationPolicy&) (decomp-agent, 2026-12-02)",0x00a08650,0x009dec00,0x00a08650
+31457,function,OC3Ent::Face::FxSetMemoryAllocationPolicy,"The first call of FxSDKStartup 0x00A09D70: copies the policy into the global allocation policy, installs operator new/delete (type 0) or malloc/free (type 1) as the allocators, and builds the sixteen small-object pools when the policy asks for them.",0x00a08650,0x009dec00,0x00a08650
 31458,function,OC3Ent::Face::FxAlloc,,0x00a08ac0,0x009df070,0x00a08ac0
 31459,function,,,0x00a08ba0,0x009df1e0,0x00a08ba0
 31460,function,,,0x00a08bc0,0x009df200,0x00a08bc0
@@ -31464,7 +31464,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 31463,function,,,0x00a08c30,0x009df270,0x00a08c30
 31464,function,OC3Ent::Face::FxArrayBase<char>::FxArrayBase,"INFERRED from shape (medium): FxAlloc + memcpy of length+1; void (FxStringData*, const FxString&) (decomp-agent, 2026-12-02)",0x00a08c90,0x009df2d0,0x00a08c90
 31465,function,OC3Ent::Face::FxString::operator=,"INFERRED from shape (medium): copies via 00A08C90, frees old with FxFree; FxString& (const FxString&) (decomp-agent, 2026-12-02)",0x00a08cf0,0x009df330,0x00a08cf0
-31466,function,,,0x00a08d30,0x009df370,0x00a08d30
+31466,function,"OC3Ent::Face::operator==(const OC3Ent::Face::FxString&,const OC3Ent::Face::FxString&)","Equality of two FxStrings: equal lengths, then the characters compared. The counterpart of operator==(const FxString&, const char*) 0x00A08DE0; FxArray<FxArchive::NameEntry>::FindText 0x00A0E9D0 calls it (0x00A0E9EC).",0x00a08d30,0x009df370,0x00a08d30
 31467,function,"OC3Ent::Face::operator==(const OC3Ent::Face::FxString&,const char*)","Free __cdecl equality check: returns false if cstr is null or strlen(cstr) != s.length, ensures s.data is allocated/NUL-terminated, and returns memcmp(s.data, cstr, len) == 0; called by FxName::operator== (0x00A08FE0) (verified against DAOrigins.exe, 2026-12-03)",0x00a08de0,0x009df420,0x00a08de0
 31468,function,OC3Ent::Face::FxString::Serialize,"__thiscall FxArchive&(FxArchive&) (ret 4); checks archive version < 1700, serializes length via 0x00A0E350 and char data via FxArchiveStore; called by FxArray<FxString>::Serialize and operator<<(FxArchive&, FxName&).",0x00a08e60,0x009df4c0,0x00a08e60
 31469,function,OC3Ent::Face::FxName::operator==(const char*),"Returns bool: defaults entry to NullName.entry if null and returns operator==((*entry)->string, text) via 0x00A08DE0; called by FxCompiledFaceGraph at 0x00A19AC0 (verified against DAOrigins.exe, 2026-12-03)",0x00a08fe0,0x009df640,0x00a08fe0
@@ -31483,21 +31483,21 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 31482,function,,,0x00a09900,0x009e0090,0x00a09900
 31483,function,,,0x00a099c0,0x009e0150,0x00a099c0
 31484,function,OC3Ent::Face::FxName::~FxName,,0x00a09a90,0x009e0220,0x00a09a90
-31485,function,OC3Ent::Face::FxNameTable::Startup,"INFERRED from shape (medium): allocates table object, adds predefined names; caller FxSDKStartup; void () (decomp-agent, 2026-12-02)",0x00a09b50,0x009e02e0,0x00a09b50
-31486,function,OC3Ent::Face::FxNameTable::Shutdown,"INFERRED from shape (medium): frees names; caller FxSDKShutdown; void () (decomp-agent, 2026-12-02)",0x00a09bb0,0x009e0340,0x00a09bb0
+31485,function,OC3Ent::Face::FxName::Startup,"Called by FxSDKStartup 0x00A09D70 (0x00A09D82): allocates the name table list and gives FxName::NullName """", FxAnimGroup::Default ""Default"" and FxActor's default name ""NewActor"".",0x00a09b50,0x009e02e0,0x00a09b50
+31486,function,OC3Ent::Face::FxName::Shutdown,"Called by FxSDKShutdown 0x00A09F50 (0x00A09F5F): frees every interned name string and the name table list, and clears FxName::NullName, FxAnimGroup::Default and FxActor's default name.",0x00a09bb0,0x009e0340,0x00a09bb0
 31487,function,,,0x00a09d00,0x009e0490,0x00a09d00
 31488,function,OC3Ent::Face::FxSDKStartup,,0x00a09d70,0x009e0500,0x00a09d70
 31489,function,OC3Ent::Face::FxSDKShutdown,,0x00a09f50,0x009e06e0,0x00a09f50
-31490,function,OC3Ent::Face::FxSDK::GetSDKVersion,"INFERRED from shape (high): returns 0x6ae (1710) / FaceFX SDK version constant; caller 00A0F8E0 (license info); int () (decomp-agent, 2026-12-02)",0x00a09f70,0x009e0700,0x00a09f70
-31491,function,OC3Ent::Face::FxSDK::GetLicenseeVersion,"INFERRED from shape (medium): returns 1000 constant; same caller; int () (decomp-agent, 2026-12-02)",0x00a09f80,0x009e0710,0x00a09f80
-31492,function,OC3Ent::Face::FxSDK::GetLicenseeName,"returns string Bioware Edmonton; FxString () (decomp-agent, its strings read in the function 2026-12-02)",0x00a09f90,0x009e0720,0x00a09f90
-31493,function,OC3Ent::Face::FxSDK::GetLicenseeProjectName,"returns string Bioware Edmonton Project; FxString () (decomp-agent, its strings read in the function 2026-12-02)",0x00a09fc0,0x009e0750,0x00a09fc0
+31490,function,OC3Ent::Face::FxSDKGetVersion,"Returns 1710, the FaceFX SDK version: FxArchive::Open 0x00A0F8E0 writes it as the archive version when saving and refuses to load an archive whose version is greater.",0x00a09f70,0x009e0700,0x00a09f70
+31491,function,OC3Ent::Face::FxSDKGetLicenseeVersion,Returns 1000; FxArchive::Open 0x00A0F8E0 stores it in the archive's licensee version when saving.,0x00a09f80,0x009e0710,0x00a09f80
+31492,function,OC3Ent::Face::FxSDKGetLicenseeName,"Returns the FxString ""Bioware Edmonton""; FxArchive::Open 0x00A0F8E0 stores it in the archive's licensee name when saving.",0x00a09f90,0x009e0720,0x00a09f90
+31493,function,OC3Ent::Face::FxSDKGetLicenseeProjectName,"Returns the FxString ""Bioware Edmonton Project""; FxArchive::Open 0x00A0F8E0 stores it in the archive's licensee project name when saving.",0x00a09fc0,0x009e0750,0x00a09fc0
 31494,function,OC3Ent::Face::FxLoadFromMemory,,0x00a09ff0,0x009e1d40,0x00a09ff0
 31495,function,,,0x00a0a0c0,0x009e0780,0x00a0a0c0
 31496,function,OC3Ent::Face::FxAnimGroupNode::~FxAnimGroupNode,Inferred from FxList<FxAnimGroup>::Insert. Its state 0 cleanup at 0x00AC8123 destroys the temporary node at [ebp-0x28] around CopyConstruct at 0x00A0A550. Jumps to FxAnimGroup::~FxAnimGroup at 0x00A0CC20 for the member at offset zero.,0x00a0a110,0x009e07d0,0x00a0a110
 31497,function,,,0x00a0a120,0x009e07e0,0x00a0a120
 31498,function,,,0x00a0a1a0,0x009e0860,0x00a0a1a0
-31499,function,,,0x00a0a210,0x009e08d0,0x00a0a210
+31499,function,OC3Ent::Face::FxActor::Startup,"Called by FxSDKStartup 0x00A09D70 (its last call, a tail jump at 0x00A09F46): allocates the static actor list FxActor::actorList when it is not there. FxActor::Shutdown 0x00A0B4D0 frees it.",0x00a0a210,0x009e08d0,0x00a0a210
 31500,function,,,0x00a0a240,0x009e0900,0x00a0a240
 31501,function,,,0x00a0a2a0,0x009e0960,0x00a0a2a0
 31502,function,,,0x00a0a320,0x009e0a30,0x00a0a320
@@ -31508,7 +31508,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 31507,function,,,0x00a0a600,0x009e0cc0,0x00a0a600
 31508,function,OC3Ent::Face::FxActor::FindActor,,0x00a0a6b0,0x009e0d70,0x00a0a6b0
 31509,function,OC3Ent::Face::FxActor::AddActor,,0x00a0a760,0x009e0e20,0x00a0a760
-31510,function,,,0x00a0a7a0,0x009e0e60,0x00a0a7a0
+31510,function,OC3Ent::Face::FxActor::RemoveAllActors,"Removes every actor from the static actor list, destroying and freeing each when FxActor::deleteRemovedActors is set, as FxActor::RemoveActor 0x00A0AAF0 does for one; called by FxActor::Shutdown 0x00A0B4D0.",0x00a0a7a0,0x009e0e60,0x00a0a7a0
 31511,function,OC3Ent::Face::FxList<OC3Ent::Face::FxActorInstance *>::~FxList,"Inferred representative of folded pointer-list destructors. FxActor construction and destruction unwind state 7 at 0x00AC81DC and 0x00AC826C both use this+0x6080, the instance list. At 0x00A0B0C5 FxActor detaches each instance through SetActor(0). The list destructor calls RemoveAll at 0x00A0A873.",0x00a0a870,0x009e0f30,0x00a0a870
 31512,function,,,0x00a0a8a0,0x009e0f60,0x00a0a8a0
 31513,function,,,0x00a0a8d0,0x009e0f90,0x00a0a8d0
@@ -31521,23 +31521,23 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 31520,function,OC3Ent::Face::FxActor::FxActor,,0x00a0af20,0x009e15e0,0x00a0af20
 31521,function,,,0x00a0b010,0x009e16d0,0x00a0b010
 31522,function,OC3Ent::Face::FxActor::UnmountAnimSet,,0x00a0b1d0,0x009e1890,0x00a0b1d0
-31523,function,OC3Ent::Face::FxActor::CreateObject,"INFERRED from shape (high): FxAlloc + FxActor ctor with SEH frame (FX_IMPLEMENT_CLASS factory); FxObject* () (decomp-agent, 2026-12-02)",0x00a0b3a0,0x009e1a60,0x00a0b3a0
-31524,function,OC3Ent::Face::FxActor::ConstructClassDesc,"string FxActor, FxAlloc class desc; callers FxSDKStartup and vfuncs; FxClassDesc* () (decomp-agent, its strings read in the function 2026-12-02)",0x00a0b410,0x009e1ad0,0x00a0b410
+31523,function,OC3Ent::Face::FxActor::CreateObject,"Returns new FxActor: the object factory FxActor::ConstructClassDesc 0x00A0B410 registers with the class ""FxActor"".",0x00a0b3a0,0x009e1a60,0x00a0b3a0
+31524,function,OC3Ent::Face::FxActor::ConstructClassDesc,"Allocates the FxClass ""FxActor"" (version 3, base FxNamedObject, size 0x60A4, factory FxActor::CreateObject 0x00A0B3A0); FxSDKStartup 0x00A09D70 and the class's own accessors call it once.",0x00a0b410,0x009e1ad0,0x00a0b410
 31525,function,,,0x00a0b4a0,0x009e1b60,0x00a0b4a0
-31526,function,,,0x00a0b4d0,0x009e1b90,0x00a0b4d0
+31526,function,OC3Ent::Face::FxActor::Shutdown,The first call of FxSDKShutdown 0x00A09F50: removes all actors (FxActor::RemoveAllActors 0x00A0A7A0) and frees the static actor list.,0x00a0b4d0,0x009e1b90,0x00a0b4d0
 31527,function,,,0x00a0b520,0x009e1be0,0x00a0b520
 31528,function,,,0x00a0b540,0x009e1c00,0x00a0b540
 31529,function,OC3Ent::Face::FxAnimSet::FxAnimSet,,0x00a0b560,0x009e1c20,0x00a0b560
 31530,function,OC3Ent::Face::FxAnimSet::~FxAnimSet,,0x00a0b5d0,0x009e1c90,0x00a0b5d0
 31531,function,OC3Ent::Face::FxAnimSet::Serialize,RTTI OC3Ent::Face::FxAnimSet (OC3Ent::Face::FxObject vftable slot 3),0x00a0b640,0x009e1d00,0x00a0b640
-31532,function,OC3Ent::Face::FxAnimSet::CreateObject,"INFERRED from shape (high): FxAlloc + FxAnimSet ctor (current wrong name CThreadLocal::CreateObject); FxObject* () (decomp-agent, 2026-12-02)",0x00a0b680,0x009e1e10,0x00a0b680
-31533,function,OC3Ent::Face::FxAnimSet::ConstructClassDesc,"string FxAnimSet; same pattern; FxClassDesc* () (decomp-agent, its strings read in the function 2026-12-02)",0x00a0b6f0,0x009e1e80,0x00a0b6f0
+31532,function,OC3Ent::Face::FxAnimSet::CreateObject,"Returns new FxAnimSet: the object factory FxAnimSet::ConstructClassDesc 0x00A0B6F0 registers with the class ""FxAnimSet"".",0x00a0b680,0x009e1e10,0x00a0b680
+31533,function,OC3Ent::Face::FxAnimSet::ConstructClassDesc,"Allocates the FxClass ""FxAnimSet"" (base FxNamedObject, size 0x20, factory FxAnimSet::CreateObject 0x00A0B680); FxSDKStartup 0x00A09D70 and the class's accessors call it once.",0x00a0b6f0,0x009e1e80,0x00a0b6f0
 31534,function,OC3Ent::Face::FxAnimSet::`scalar deleting destructor',,0x00a0b780,0x009e1f10,0x00a0b780
 31535,function,,,0x00a0b7a0,0x009e1f30,0x00a0b7a0
 31536,function,,,0x00a0b7c0,0x009e1f50,0x00a0b7c0
 31537,function,,,0x00a0b7e0,0x009e1f70,0x00a0b7e0
 31538,function,,,0x00a0b820,0x009e1fb0,0x00a0b820
-31539,function,OC3Ent::Face::FxActorInstance::ConstructClassDesc,"string FxActorInstance; FxClassDesc* () (decomp-agent, its strings read in the function 2026-12-02)",0x00a0b8a0,0x009e2030,0x00a0b8a0
+31539,function,OC3Ent::Face::FxActorInstance::ConstructClassDesc,"Allocates the FxClass ""FxActorInstance"" (base FxNamedObject, no factory); FxSDKStartup 0x00A09D70 and the class's accessors call it once.",0x00a0b8a0,0x009e2030,0x00a0b8a0
 31540,function,,,0x00a0b930,0x009e20c0,0x00a0b930
 31541,function,OC3Ent::Face::FxActorInstance::StopAnim,,0x00a0b990,0x009e2120,0x00a0b990
 31542,function,,,0x00a0b9e0,0x009e2170,0x00a0b9e0
@@ -31568,11 +31568,11 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 31567,function,,,0x00a0ccf0,0x009e3470,0x00a0ccf0
 31568,function,,,0x00a0cd40,0x009e34c0,0x00a0cd40
 31569,function,,,0x00a0ce00,0x009e3580,0x00a0ce00
-31570,function,OC3Ent::Face::FxAnimGroup::CreateObject,"INFERRED from shape (high): FxAlloc + FxAnimGroup ctor; FxObject* () (decomp-agent, 2026-12-02)",0x00a0cfa0,0x009e3720,0x00a0cfa0
+31570,function,OC3Ent::Face::FxAnimGroup::CreateObject,"Returns new FxAnimGroup: the object factory FxAnimGroup::ConstructClassDesc 0x00A0D1A0 registers with the class ""FxAnimGroup"".",0x00a0cfa0,0x009e3720,0x00a0cfa0
 31571,function,,,0x00a0d010,0x009e3790,0x00a0d010
 31572,function,OC3Ent::Face::FxAnim::FxAnim,,0x00a0d020,0x009e37a0,0x00a0d020
 31573,function,OC3Ent::Face::FxAnim::~FxAnim,,0x00a0d0f0,0x009e3870,0x00a0d0f0
-31574,function,OC3Ent::Face::FxAnimGroup::ConstructClassDesc,"string FxAnimGroup; FxClassDesc* () (decomp-agent, its strings read in the function 2026-12-02)",0x00a0d1a0,0x009e3920,0x00a0d1a0
+31574,function,OC3Ent::Face::FxAnimGroup::ConstructClassDesc,"Allocates the FxClass ""FxAnimGroup"" (base FxNamedObject, factory FxAnimGroup::CreateObject 0x00A0CFA0); FxSDKStartup 0x00A09D70 and the class's accessors call it once.",0x00a0d1a0,0x009e3920,0x00a0d1a0
 31575,function,,,0x00a0d230,0x009e39b0,0x00a0d230
 31576,function,,,0x00a0d250,0x009e39d0,0x00a0d250
 31577,function,OC3Ent::Face::FxAnim::FxAnim,,0x00a0d270,0x009e39f0,0x00a0d270
@@ -31581,8 +31581,8 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 31580,function,,,0x00a0d6c0,0x009e3e40,0x00a0d6c0
 31581,function,,,0x00a0d770,0x009e3ef0,0x00a0d770
 31582,function,,,0x00a0d7c0,0x009e3f40,0x00a0d7c0
-31583,function,OC3Ent::Face::FxAnim::CreateObject,"INFERRED from shape (high): FxAlloc + FxAnim ctor; FxObject* () (decomp-agent, 2026-12-02)",0x00a0d810,0x009e3f90,0x00a0d810
-31584,function,OC3Ent::Face::FxAnim::ConstructClassDesc,"string FxAnim; FxClassDesc* () (decomp-agent, its strings read in the function 2026-12-02)",0x00a0d880,0x009e4000,0x00a0d880
+31583,function,OC3Ent::Face::FxAnim::CreateObject,"Returns new FxAnim: the object factory FxAnim::ConstructClassDesc 0x00A0D880 registers with the class ""FxAnim"".",0x00a0d810,0x009e3f90,0x00a0d810
+31584,function,OC3Ent::Face::FxAnim::ConstructClassDesc,"Allocates the FxClass ""FxAnim"" (version 6, base FxNamedObject, factory FxAnim::CreateObject 0x00A0D810); FxSDKStartup 0x00A09D70 and the class's accessors call it once.",0x00a0d880,0x009e4000,0x00a0d880
 31585,function,OC3Ent::Face::FxAnimGroup::FxAnimGroup,,0x00a0d910,0x009e4090,0x00a0d910
 31586,function,,,0x00a0d980,0x009e4100,0x00a0d980
 31587,function,,,0x00a0d9b0,0x009e4130,0x00a0d9b0
@@ -31592,11 +31592,11 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 31591,function,,,0x00a0db80,0x009e4300,0x00a0db80
 31592,function,,,0x00a0db90,0x009e4310,0x00a0db90
 31593,function,,,0x00a0dba0,0x009e4320,0x00a0dba0
-31594,function,,,0x00a0dbc0,0x009e4340,0x00a0dbc0
+31594,function,OC3Ent::Face::FxClass::FindClassDesc,"Finds the registered FxClass with the given name (a linear search of the class registry), or null. The FxClass constructor 0x00A0DC40 calls it, the archive's class-version cache 0x00A0F490 and the face graph node pointer serializer 0x00A11620 to construct objects by class name.",0x00a0dbc0,0x009e4340,0x00a0dbc0
 31595,function,,,0x00a0dc30,0x009e43b0,0x00a0dc30
 31596,function,,,0x00a0dc40,0x009e43c0,0x00a0dc40
-31597,function,,,0x00a0dd00,0x009e4480,0x00a0dd00
-31598,function,,,0x00a0dd80,0x009e4500,0x00a0dd80
+31597,function,OC3Ent::Face::FxClass::Startup,"Called by FxSDKStartup 0x00A09D70 (0x00A09D7D): allocates the class registry, the FxArray of every FxClass, and reserves 64 entries.",0x00a0dd00,0x009e4480,0x00a0dd00
+31598,function,OC3Ent::Face::FxClass::Shutdown,"Called by FxSDKShutdown 0x00A09F50 (0x00A09F64): destroys and frees every FxClass in the registry, then the registry itself.",0x00a0dd80,0x009e4500,0x00a0dd80
 31599,function,,,0x00a0de30,0x009e45b0,0x00a0de30
 31600,function,OC3Ent::Face::FxArchive::SetProgressCallback,"INFERRED from shape (medium): only in load/memory modes 0 or 1 stores +0x2c/+0x30; caller FxLoadFromMemory; void (callback, void*) (decomp-agent, 2026-12-02)",0x00a0de80,0x009e4600,0x00a0de80
 31601,function,,,0x00a0dea0,0x009e4620,0x00a0dea0
@@ -31617,10 +31617,10 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 31616,function,OC3Ent::Face::FxArchive::NameEntry::NameEntry,"Inferred from FxArchive::AddName. After a failed lookup in the directory at +0x18, GOG 0x00A0F058 constructs a temporary entry. It copies the string at +0 via 0x00A08C90 and initializes FxName at +0xC via 0x00A08BA0.",0x00a0e530,0x009e4c40,0x00a0e530
 31617,function,,,0x00a0e590,0x009e4ca0,0x00a0e590
 31618,function,,,0x00a0e640,0x009e4d50,0x00a0e640
-31619,function,,,0x00a0e6c0,0x009e4dd0,0x00a0e6c0
+31619,function,OC3Ent::Face::ConstructAtArchiveNameEntry,Placement-new of an FxArchive name entry while the archive's name array grows.,0x00a0e6c0,0x009e4dd0,0x00a0e6c0
 31620,function,,,0x00a0e710,0x009e4e20,0x00a0e710
 31621,function,,,0x00a0e770,0x009e4e80,0x00a0e770
-31622,function,,,0x00a0e830,0x009e4f40,0x00a0e830
+31622,function,OC3Ent::Face::FxArchive::Startup,Called by FxSDKStartup 0x00A09D70 (0x00A09F41): allocates the registry of open archives.,0x00a0e830,0x009e4f40,0x00a0e830
 31623,function,,,0x00a0e8a0,0x009e4fb0,0x00a0e8a0
 31624,function,,,0x00a0e920,0x009e5030,0x00a0e920
 31625,function,,,0x00a0e970,0x009e5080,0x00a0e970
@@ -31647,12 +31647,12 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 31646,function,,,0x00a0fd00,0x009e6450,0x00a0fd00
 31647,function,,,0x00a0fda0,0x009e64f0,0x00a0fda0
 31648,function,,,0x00a0fdb0,0x009e6500,0x00a0fdb0
-31649,function,,,0x00a0fe40,0x009e6590,0x00a0fe40
+31649,function,OC3Ent::Face::FxArchive::Shutdown,Called by FxSDKShutdown 0x00A09F50 (0x00A09F55): closes and frees every registered archive (0x00A0FDB0) and frees the registry.,0x00a0fe40,0x009e6590,0x00a0fe40
 31650,function,OC3Ent::Face::FxRefString::FxRefString,,0x00a0fea0,0x009e65f0,0x00a0fea0
 31651,function,OC3Ent::Face::FxRefString::FxRefString,,0x00a0fef0,0x009e6640,0x00a0fef0
 31652,function,OC3Ent::Face::FxRefString::~FxRefString,,0x00a0ff50,0x009e66a0,0x00a0ff50
-31653,function,OC3Ent::Face::FxRefString::CreateObject,"INFERRED from shape (high): FxAlloc + FxRefString ctor; FxObject* () (decomp-agent, 2026-12-02)",0x00a0ffc0,0x009e6710,0x00a0ffc0
-31654,function,OC3Ent::Face::FxRefString::ConstructClassDesc,"string FxRefString; FxClassDesc* () (decomp-agent, its strings read in the function 2026-12-02)",0x00a10030,0x009e6780,0x00a10030
+31653,function,OC3Ent::Face::FxRefString::CreateObject,"Returns new FxRefString: the object factory FxRefString::ConstructClassDesc 0x00A10030 registers with the class ""FxRefString"".",0x00a0ffc0,0x009e6710,0x00a0ffc0
+31654,function,OC3Ent::Face::FxRefString::ConstructClassDesc,"Allocates the FxClass ""FxRefString"" (base FxRefObject, factory FxRefString::CreateObject 0x00A0FFC0); FxSDKStartup 0x00A09D70 calls it.",0x00a10030,0x009e6780,0x00a10030
 31655,function,OC3Ent::Face::FxRefString::`scalar deleting destructor',,0x00a100c0,0x009e6810,0x00a100c0
 31656,function,,,0x00a100e0,0x009e6830,0x00a100e0
 31657,function,,,0x00a10100,0x009e6850,0x00a10100
@@ -31718,7 +31718,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 31717,function,,,0x00a11560,0x009e7ce0,0x00a11560
 31718,function,,,0x00a115e0,0x009e7d60,0x00a115e0
 31719,function,,,0x00a11600,0x009e7d80,0x00a11600
-31720,function,,,0x00a11620,0x009e7da0,0x00a11620
+31720,function,"OC3Ent::Face::operator<<(OC3Ent::Face::FxArchive&,OC3Ent::Face::FxFaceGraphNode*&)","Serializes a face graph node pointer: on load reads the object index, finds the class by name (0x00A0DBC0, at 0x00A116CF and 0x00A11758), constructs and serializes a new node; on save writes the index and, the first time, the class name and version. Used by the face graph's node array and the link's node pointers.",0x00a11620,0x009e7da0,0x00a11620
 31721,function,OC3Ent::Face::FxLinkFnParameters::Serialize,"string FxLinkFnParameters; caller FxFaceGraphNodeLink::Serialize; void (FxArchive&, FxLinkFnParameters&) (decomp-agent, its strings read in the function 2026-12-02)",0x00a118e0,0x009e8060,0x00a118e0
 31722,function,OC3Ent::Face::FxLinkFn::FxLinkFn,,0x00a11950,0x009e80d0,0x00a11950
 31723,function,OC3Ent::Face::FxLinkFn::`scalar deleting destructor',,0x00a119b0,0x009e8130,0x00a119b0
@@ -31744,13 +31744,13 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 31743,function,OC3Ent::Face::FxCorrectiveLinkFn::`scalar deleting destructor',,0x00a122a0,0x009e8a20,0x00a122a0
 31744,function,,,0x00a122c0,0x009e8a40,0x00a122c0
 31745,function,OC3Ent::Face::FxClampedLinearLinkFn::`scalar deleting destructor',,0x00a12430,0x009e8bb0,0x00a12430
-31746,function,OC3Ent::Face::FxLinkFn::RegisterBuiltins,"registers link fn names custom, perlin noise, FxClampedLinearLinkFn etc; caller FxSDKStartup; void () (decomp-agent, its strings read in the function 2026-12-02)",0x00a12450,0x009e8bd0,0x00a12450
-31747,function,,,0x00a12960,0x009e90e0,0x00a12960
+31746,function,OC3Ent::Face::FxLinkFn::Startup,"Called by FxSDKStartup 0x00A09D70 (0x00A09F3C): allocates the link function registry (12 entries) and registers the built-in link functions, among them FxNullLinkFn ""custom"" and ""perlin noise"".",0x00a12450,0x009e8bd0,0x00a12450
+31747,function,OC3Ent::Face::FxLinkFn::Shutdown,Called by FxSDKShutdown 0x00A09F50 (0x00A09F5A): deletes every registered link function and frees the registry.,0x00a12960,0x009e90e0,0x00a12960
 31748,function,OC3Ent::Face::FxObject::FxObject,,0x00a12a00,0x009e9180,0x00a12a00
 31749,function,,,0x00a12a10,0x009e9190,0x00a12a10
 31750,function,OC3Ent::Face::FxObject::Serialize,RTTI OC3Ent::Face::FxObject (OC3Ent::Face::FxObject vftable slot 3),0x00a12a20,0x009e91a0,0x00a12a20
 31751,function,Stub::CopyDword,,0x00a12a40,0x004576c0,0x00a12a40
-31752,function,OC3Ent::Face::FxObject::CreateObject,"INFERRED from shape (medium): FxAlloc(4) set vftable to FxObject; FxObject* () (decomp-agent, 2026-12-02)",0x00a12a50,0x009e91d0,0x00a12a50
+31752,function,OC3Ent::Face::FxObject::CreateObject,"Returns new FxObject: the object factory FxObject::ConstructClassDesc 0x00A12A70 registers with the class ""FxObject"".",0x00a12a50,0x009e91d0,0x00a12a50
 31753,function,OC3Ent::Face::FxObject::ConstructClassDesc,"string FxObject; FxClassDesc* () (decomp-agent, its strings read in the function 2026-12-02)",0x00a12a70,0x009e91f0,0x00a12a70
 31754,function,OC3Ent::Face::FxObject::`scalar deleting destructor',,0x00a12af0,0x009e9270,0x00a12af0
 31755,function,,,0x00a12b20,0x009e92a0,0x00a12b20
@@ -31762,7 +31762,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 31761,function,,,0x00a12cf0,0x009e9470,0x00a12cf0
 31762,function,,,0x00a12d10,0x009e9490,0x00a12d10
 31763,function,OC3Ent::Face::FxNamedObject::Serialize,RTTI OC3Ent::Face::FxNamedObject (OC3Ent::Face::FxObject vftable slot 3),0x00a12d20,0x009e94a0,0x00a12d20
-31764,function,OC3Ent::Face::FxNamedObject::CreateObject,"INFERRED from shape (high): FxAlloc + FxNamedObject ctor; FxObject* () (decomp-agent, 2026-12-02)",0x00a12d50,0x009e94d0,0x00a12d50
+31764,function,OC3Ent::Face::FxNamedObject::CreateObject,"Returns new FxNamedObject: the object factory FxNamedObject::ConstructClassDesc 0x00A12DC0 registers with the class ""FxNamedObject"".",0x00a12d50,0x009e94d0,0x00a12d50
 31765,function,OC3Ent::Face::FxNamedObject::ConstructClassDesc,"string FxNamedObject; FxClassDesc* () (decomp-agent, its strings read in the function 2026-12-02)",0x00a12dc0,0x009e9540,0x00a12dc0
 31766,function,OC3Ent::Face::FxNamedObject::`scalar deleting destructor',,0x00a12e50,0x009e95d0,0x00a12e50
 31767,function,,,0x00a12e70,0x009e95f0,0x00a12e70
@@ -31774,7 +31774,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 31773,function,OC3Ent::Face::FxFaceGraphNodeLink::Serialize,RTTI OC3Ent::Face::FxFaceGraphNodeLink (OC3Ent::Face::FxObject vftable slot 3),0x00a13080,0x009e9800,0x00a13080
 31774,function,,,0x00a13100,0x009e9880,0x00a13100
 31775,function,OC3Ent::Face::FxFaceGraphNodeLink::`scalar deleting destructor',,0x00a13190,0x009e9910,0x00a13190
-31776,function,OC3Ent::Face::FxFaceGraphNodeLink::CreateObject,"INFERRED from shape (high): FxAlloc + FxFaceGraphNodeLink ctor (current wrong name CControlSiteFactoryMgr::CreateObject); FxObject* () (decomp-agent, 2026-12-02)",0x00a131b0,0x009e9930,0x00a131b0
+31776,function,OC3Ent::Face::FxFaceGraphNodeLink::CreateObject,"Returns new FxFaceGraphNodeLink: the object factory FxFaceGraphNodeLink::ConstructClassDesc 0x00A13220 registers with the class ""FxFaceGraphNodeLink"".",0x00a131b0,0x009e9930,0x00a131b0
 31777,function,OC3Ent::Face::FxFaceGraphNodeLink::ConstructClassDesc,"string FxFaceGraphNodeLink; FxClassDesc* () (decomp-agent, its strings read in the function 2026-12-02)",0x00a13220,0x009e99a0,0x00a13220
 31778,function,,,0x00a132b0,0x009e9a30,0x00a132b0
 31779,function,,,0x00a132d0,0x009e9a50,0x00a132d0
@@ -31794,7 +31794,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 31793,function,OC3Ent::Face::FxFaceGraphNodeUserProperty::`scalar deleting destructor',,0x00a13bb0,0x009ea330,0x00a13bb0
 31794,function,,,0x00a13bd0,0x009ea350,0x00a13bd0
 31795,function,OC3Ent::Face::FxFaceGraphNodeUserProperty::Serialize,RTTI OC3Ent::Face::FxFaceGraphNodeUserProperty (OC3Ent::Face::FxObject vftable slot 3),0x00a13c10,0x009ea390,0x00a13c10
-31796,function,OC3Ent::Face::FxFaceGraphNodeUserProperty::CreateObject,"INFERRED from shape (high): FxAlloc + ctor; FxObject* () (decomp-agent, 2026-12-02)",0x00a13c70,0x009ea3f0,0x00a13c70
+31796,function,OC3Ent::Face::FxFaceGraphNodeUserProperty::CreateObject,"Returns new FxFaceGraphNodeUserProperty: the object factory FxFaceGraphNodeUserProperty::ConstructClassDesc 0x00A13CE0 registers with the class ""FxFaceGraphNodeUserProperty"".",0x00a13c70,0x009ea3f0,0x00a13c70
 31797,function,OC3Ent::Face::FxFaceGraphNodeUserProperty::ConstructClassDesc,"string FxFaceGraphNodeUserProperty; FxClassDesc* () (decomp-agent, its strings read in the function 2026-12-02)",0x00a13ce0,0x009ea460,0x00a13ce0
 31798,function,,,0x00a13d70,0x009ea4f0,0x00a13d70
 31799,function,,,0x00a13d90,0x009ea510,0x00a13d90
@@ -31827,7 +31827,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 31826,function,,,0x00a14910,0x009eb020,0x00a14910
 31827,function,,,0x00a14970,0x009eb080,0x00a14970
 31828,function,OC3Ent::Face::FxBone::Serialize,RTTI OC3Ent::Face::FxBone (OC3Ent::Face::FxObject vftable slot 3),0x00a14980,0x009eb090,0x00a14980
-31829,function,,,0x00a149d0,0x009eb0e0,0x00a149d0
+31829,function,OC3Ent::Face::FxBone::CreateObject,"Returns new FxBone: the object factory FxBone::ConstructClassDesc 0x00A14A50 registers with the class ""FxBone"" (the FxClass's construct function, called by FxClass::ConstructObject 0x00A0DB90).",0x00a149d0,0x009eb0e0,0x00a149d0
 31830,function,OC3Ent::Face::FxBone::ConstructClassDesc,"string FxBone; same pattern; FxClassDesc* () (decomp-agent, its strings read in the function 2026-12-02)",0x00a14a50,0x009eb160,0x00a14a50
 31831,function,OC3Ent::Face::FxBone::`scalar deleting destructor',,0x00a14ae0,0x009eb1f0,0x00a14ae0
 31832,function,,,0x00a14b10,0x009eb220,0x00a14b10
@@ -31843,8 +31843,8 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 31842,function,,,0x00a14fc0,0x009eb6d0,0x00a14fc0
 31843,function,,,0x00a14fe0,0x009eb6f0,0x00a14fe0
 31844,function,OC3Ent::Face::FxBonePoseNode::Serialize,RTTI OC3Ent::Face::FxBonePoseNode (OC3Ent::Face::FxObject vftable slot 3),0x00a15050,0x009eb760,0x00a15050
-31845,function,OC3Ent::Face::FxBonePoseNode::CreateObject,"INFERRED from shape (high): FxAlloc + FxBonePoseNode ctor; FxObject* () (decomp-agent, 2026-12-02)",0x00a15080,0x009eb790,0x00a15080
-31846,function,OC3Ent::Face::FxBonePoseNode::ConstructClassDesc,"string FxBonePoseNode; FxClassDesc* () (decomp-agent, its strings read in the function 2026-12-02)",0x00a150f0,0x009eb800,0x00a150f0
+31845,function,OC3Ent::Face::FxBonePoseNode::CreateObject,"Returns new FxBonePoseNode: the object factory FxBonePoseNode::ConstructClassDesc 0x00A150F0 registers with the class ""FxBonePoseNode""; the compiled graph's node type table names it too.",0x00a15080,0x009eb790,0x00a15080
+31846,function,OC3Ent::Face::FxBonePoseNode::ConstructClassDesc,"Allocates the FxClass ""FxBonePoseNode"" (base FxFaceGraphNode, factory FxBonePoseNode::CreateObject 0x00A15080); FxSDKStartup 0x00A09D70, FxMasterBoneList and the class's accessors call it once.",0x00a150f0,0x009eb800,0x00a150f0
 31847,function,,,0x00a15180,0x009eb890,0x00a15180
 31848,function,,,0x00a151a0,0x009eb8b0,0x00a151a0
 31849,function,,,0x00a151c0,0x009eb8d0,0x00a151c0
@@ -31883,7 +31883,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 31882,function,,,0x00a16150,0x009ec610,0x00a16150
 31883,function,,,0x00a161b0,0x009ec670,0x00a161b0
 31884,function,,,0x00a16270,0x009ec730,0x00a16270
-31885,function,OC3Ent::Face::FxFaceGraph::CreateObject,"INFERRED from shape (high): FxAlloc + FxFaceGraph ctor; FxObject* () (decomp-agent, 2026-12-02)",0x00a162a0,0x009ec760,0x00a162a0
+31885,function,OC3Ent::Face::FxFaceGraph::CreateObject,"Returns new FxFaceGraph: the object factory FxFaceGraph::ConstructClassDesc 0x00A16310 registers with the class ""FxFaceGraph"".",0x00a162a0,0x009ec760,0x00a162a0
 31886,function,OC3Ent::Face::FxFaceGraph::ConstructClassDesc,"string FxFaceGraph; FxClassDesc* () (decomp-agent, its strings read in the function 2026-12-02)",0x00a16310,0x009ec7d0,0x00a16310
 31887,function,OC3Ent::Face::FxFaceGraph::Clear,"INFERRED from shape (medium): frees each node (FxFree) and node table; callers ~FxFaceGraph, Serialize; void () (decomp-agent, 2026-12-02)",0x00a163a0,0x009ec860,0x00a163a0
 31888,function,OC3Ent::Face::FxFaceGraph::Serialize,RTTI OC3Ent::Face::FxFaceGraph vftable slot 3 (FxObject::Serialize); literal 'FxFaceGraph',0x00a16450,0x009ec910,0x00a16450
@@ -31892,7 +31892,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 31891,function,OC3Ent::Face::FxFaceGraph::~FxFaceGraph,,0x00a16710,0x009ecbd0,0x00a16710
 31892,function,OC3Ent::Face::FxFaceGraph::`scalar deleting destructor',,0x00a167e0,0x009ecca0,0x00a167e0
 31893,function,,,0x00a16800,0x009eccc0,0x00a16800
-31894,function,,,0x00a16840,0x009ecd00,0x00a16840
+31894,function,OC3Ent::Face::ConstructAtFxAnimCurveKey,Placement-new of an FxAnimCurve key: the construct callback the key array's Serialize passes while loading.,0x00a16840,0x009ecd00,0x00a16840
 31895,function,,,0x00a16890,0x009ecd50,0x00a16890
 31896,function,,,0x00a16bf0,0x009ed0b0,0x00a16bf0
 31897,function,,,0x00a16c50,0x009ed110,0x00a16c50
@@ -31904,7 +31904,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 31903,function,OC3Ent::Face::FxAnimCurve::FxAnimCurve,,0x00a170d0,0x009ed590,0x00a170d0
 31904,function,OC3Ent::Face::FxAnimCurve::`scalar deleting destructor',,0x00a17140,0x009ed600,0x00a17140
 31905,function,OC3Ent::Face::FxAnimCurve::Serialize,RTTI OC3Ent::Face::FxAnimCurve (OC3Ent::Face::FxObject vftable slot 3),0x00a17160,0x009ed620,0x00a17160
-31906,function,OC3Ent::Face::FxAnimCurve::CreateObject,"INFERRED from shape (high): FxAlloc + FxAnimCurve ctor; FxObject* () (decomp-agent, 2026-12-02)",0x00a171c0,0x009ed680,0x00a171c0
+31906,function,OC3Ent::Face::FxAnimCurve::CreateObject,"Returns new FxAnimCurve: the object factory FxAnimCurve::ConstructClassDesc 0x00A17230 registers with the class ""FxAnimCurve"".",0x00a171c0,0x009ed680,0x00a171c0
 31907,function,OC3Ent::Face::FxAnimCurve::ConstructClassDesc,"string FxAnimCurve; FxClassDesc* () (decomp-agent, its strings read in the function 2026-12-02)",0x00a17230,0x009ed6f0,0x00a17230
 31908,function,,,0x00a172c0,0x009ed780,0x00a172c0
 31909,function,,,0x00a172e0,0x009ed7a0,0x00a172e0
@@ -31941,7 +31941,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 31940,function,OC3Ent::Face::FxMorphTargetNode::`scalar deleting destructor',,0x00a17dd0,0x009ee2f0,0x00a17dd0
 31941,function,,,0x00a17e00,0x009ee320,0x00a17e00
 31942,function,,,0x00a17ef0,0x009ee410,0x00a17ef0
-31943,function,OC3Ent::Face::FxMorphTargetNode::CreateObject,"INFERRED from shape (high): FxAlloc + FxMorphTargetNode ctor; FxObject* () (decomp-agent, 2026-12-02)",0x00a17f60,0x009ee480,0x00a17f60
+31943,function,OC3Ent::Face::FxMorphTargetNode::CreateObject,"Returns new FxMorphTargetNode: the object factory FxMorphTargetNode::ConstructClassDesc 0x00A17FD0 registers with the class ""FxMorphTargetNode""; the compiled graph's node type table names it too.",0x00a17f60,0x009ee480,0x00a17f60
 31944,function,OC3Ent::Face::FxMorphTargetNode::ConstructClassDesc,"string FxMorphTargetNode; FxClassDesc* () (decomp-agent, its strings read in the function 2026-12-02)",0x00a17fd0,0x009ee4f0,0x00a17fd0
 31945,function,,,0x00a18060,0x009ee580,0x00a18060
 31946,function,,,0x00a18080,0x009ee5a0,0x00a18080
@@ -31950,7 +31950,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 31949,function,OC3Ent::Face::FxEmotionsWeightNode::`scalar deleting destructor',,0x00a180d0,0x009ee5e0,0x00a180d0
 31950,function,OC3Ent::Face::FxEmotionsWeightNode::FxEmotionsWeightNode,,0x00a18100,0x009ee610,0x00a18100
 31951,function,,,0x00a18320,0x009ee830,0x00a18320
-31952,function,OC3Ent::Face::FxEmotionsWeightNode::CreateObject,"INFERRED from shape (high): FxAlloc + ctor; FxObject* () (decomp-agent, 2026-12-02)",0x00a18390,0x009ee8a0,0x00a18390
+31952,function,OC3Ent::Face::FxEmotionsWeightNode::CreateObject,"Returns new FxEmotionsWeightNode: the object factory FxEmotionsWeightNode::ConstructClassDesc 0x00A18400 registers with the class ""FxEmotionsWeightNode""; the compiled graph's node type table names it too.",0x00a18390,0x009ee8a0,0x00a18390
 31953,function,OC3Ent::Face::FxEmotionsWeightNode::ConstructClassDesc,"string FxEmotionsWeightNode; FxClassDesc* () (decomp-agent, its strings read in the function 2026-12-02)",0x00a18400,0x009ee910,0x00a18400
 31954,function,,,0x00a18490,0x009ee9a0,0x00a18490
 31955,function,,,0x00a184b0,0x009ee9c0,0x00a184b0
@@ -31962,7 +31962,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 31961,function,,,0x00a18690,0x009eeba0,0x00a18690
 31962,function,,,0x00a186b0,0x009eebc0,0x00a186b0
 31963,function,,,0x00a186d0,0x009eebe0,0x00a186d0
-31964,function,,,0x00a186e0,0x009eebf0,0x00a186e0
+31964,function,OC3Ent::Face::ConstructAtFxMasterBonePose,Placement-new of an FxMasterBonePose: the construct callback of the master bone list's pose array Serialize.,0x00a186e0,0x009eebf0,0x00a186e0
 31965,function,,,0x00a18740,0x009eec50,0x00a18740
 31966,function,,,0x00a187a0,0x009eecb0,0x00a187a0
 31967,function,,,0x00a187f0,0x009eed00,0x00a187f0
@@ -31977,7 +31977,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 31976,function,,,0x00a192e0,0x009ef7f0,0x00a192e0
 31977,function,,,0x00a19360,0x009ef870,0x00a19360
 31978,function,,,0x00a193a0,0x009ef8b0,0x00a193a0
-31979,function,,,0x00a193f0,0x009ef900,0x00a193f0
+31979,function,OC3Ent::Face::ConstructAtFxMasterBoneListEntry,Placement-new of an FxMasterBoneListEntry: the construct callback of the master bone list's entry array Serialize.,0x00a193f0,0x009ef900,0x00a193f0
 31980,function,,,0x00a19440,0x009ef950,0x00a19440
 31981,function,OC3Ent::Face::FxArray<OC3Ent::Face::FxMasterBoneListEntry>::~FxArray,"Inferred from temporary array cleanup in Reserve, PushBack and Serialize at 0x00AC9943, 0x00AC9983 and 0x00AC99C3. Destroys entries at 0x00A194BF and frees the array at 0x00A194CE.",0x00a194b0,0x009ef9c0,0x00a194b0
 31982,function,,,0x00a194f0,0x009efa00,0x00a194f0
@@ -31992,12 +31992,12 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 31991,function,OC3Ent::Face::FxCompiledFaceGraph::Update,"Called by FxActorInstance::Tick (three times) and FxActorInstance::PlayAnimAt; byte-identical as a member of FaceFX's FxCompiledFaceGraph, not FxFaceGraph (DAODecomp, 2026-12-02).",0x00a19b60,0x009f0070,0x00a19b60
 31992,function,,,0x00a1a6e0,0x009f0bf0,0x00a1a6e0
 31993,function,,,0x00a1a7d0,0x009f0d50,0x00a1a7d0
-31994,function,,,0x00a1a880,0x009f0e30,0x00a1a880
+31994,function,"OC3Ent::Face::operator<<(OC3Ent::Face::FxArchive&,OC3Ent::Face::FxCompiledFaceGraphLink&)","Serializes one compiled link (node index, link function type, parameters) and returns the archive; the element serializer of the compiled graph's link array.",0x00a1a880,0x009f0e30,0x00a1a880
 31995,function,OC3Ent::Face::FxCompiledFaceGraphLink::~FxCompiledFaceGraphLink,Inferred from the temporary link passed to PushBack at 0x00A1B43E. State 4 of the node constructor unwinds through 0x00AC9BBC and frees the parameter array at +8 using four bytes per float.,0x00a1a8f0,0x009f0ea0,0x00a1a8f0
 31996,function,OC3Ent::Face::FxHashTable::Find,"INFERRED from shape (medium): djb2 hash (0x1505) over string; caller FxFaceGraph tables; int (const char*, int*) (decomp-agent, 2026-12-02)",0x00a1a920,0x009ebef0,0x00a1a920
 31997,function,OC3Ent::Face::FxHashTable::Contains,Inferred from FxCompiledFaceGraph::VisitNode at GOG 0x00A1B597. The caller passes one name string and tests AL at 0x00A1B59C. The callee returns a Boolean with ret 4 and increments the hit counter at +0xC on success.,0x00a1a9c0,0x009f0f30,0x00a1a9c0
-31998,function,,,0x00a1aa50,0x009f0fc0,0x00a1aa50
-31999,function,,,0x00a1aab0,0x009f1020,0x00a1aab0
+31998,function,OC3Ent::Face::CopyConstructCompiledFaceGraphLink,Placement copy-construction of an FxCompiledFaceGraphLink in the link array's PushBack.,0x00a1aa50,0x009f0fc0,0x00a1aa50
+31999,function,OC3Ent::Face::ConstructAtFxCompiledFaceGraphLink,Placement-new of an FxCompiledFaceGraphLink while the compiled graph's link array loads.,0x00a1aab0,0x009f1020,0x00a1aab0
 32000,function,OC3Ent::Face::FxArray<OC3Ent::Face::FxArchive::ClassVersion>::DestroyRange,Inferred representative of folded 16-byte element instances. Calls FxFree at 0x00A1AB2C and advances by 16 at 0x00A1AB3C. Called by ClassVersion push-back at 0x00A0EFB7 (copies a word at +12) and hash-entry growth at 0x00A15E95. The FxString loop at 0x00A133A0 advances by 12.,0x00a1ab10,0x009e51c0,0x00a1ab10
 32001,function,OC3Ent::Face::FxCompiledFaceGraph::FindNodeIndex,"Looks up name.GetCString() (0x00A09010) in FxCompiledFaceGraph::hash at this+0xC via FxHashTable::Find (0x00A1A920), returning index or -1; callers FxActorInstance::Tick/PlayAnimAt and 0x00A18F60 (verified against DAOrigins.exe, 2026-12-03)",0x00a1ab50,0x009f1080,0x00a1ab50
 32002,function,OC3Ent::Face::FxArray<FxArray<uint>>::DestroyRange,"INFERRED from shape (medium): FxFree of nested buffers; 4-callers; void (...) (decomp-agent, 2026-12-02)",0x00a1ab80,0x009f10b0,0x00a1ab80
@@ -32013,10 +32013,10 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 32012,function,OC3Ent::Face::FxHashTable::Clear,"INFERRED from shape (medium): loops 0x800 buckets freeing; callers Clear; void () (decomp-agent, 2026-12-02)",0x00a1b690,0x009f1d00,0x00a1b690
 32013,function,,,0x00a1b720,0x009f1d90,0x00a1b720
 32014,function,,,0x00a1b7e0,0x009f1e50,0x00a1b7e0
-32015,function,,,0x00a1b870,0x009f1ee0,0x00a1b870
+32015,function,"OC3Ent::Face::operator<<(OC3Ent::Face::FxArchive&,OC3Ent::Face::FxCompiledFaceGraphNode&)","Serializes one compiled node (type, name, ranges, operation, links, user properties) and returns the archive; the element serializer of the compiled graph's node array.",0x00a1b870,0x009f1ee0,0x00a1b870
 32016,function,,,0x00a1b900,0x009f1f70,0x00a1b900
-32017,function,,,0x00a1b970,0x009f1fe0,0x00a1b970
-32018,function,,,0x00a1b9c0,0x009f2030,0x00a1b9c0
+32017,function,OC3Ent::Face::CopyConstructCompiledFaceGraphNode,Placement copy-construction of an FxCompiledFaceGraphNode in the node array's PushBack.,0x00a1b970,0x009f1fe0,0x00a1b970
+32018,function,OC3Ent::Face::ConstructAtFxCompiledFaceGraphNode,Placement-new of an FxCompiledFaceGraphNode: the construct callback of the compiled graph's node array Serialize.,0x00a1b9c0,0x009f2030,0x00a1b9c0
 32019,function,,,0x00a1ba10,0x009f2080,0x00a1ba10
 32020,function,,,0x00a1ba70,0x009f20e0,0x00a1ba70
 32021,function,,,0x00a1bb60,0x009f21d0,0x00a1bb60
