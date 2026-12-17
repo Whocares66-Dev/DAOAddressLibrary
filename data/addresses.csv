@@ -62870,7 +62870,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 62869,data,,,0x00af02ac,0x00b1b284,0x00af02ac
 62870,data,,,0x00af02b8,0x00b1b290,0x00af02b8
 62871,data,,,0x00af02bc,0x00b1b294,0x00af02bc
-62872,data,,,0x00af02c0,0x00b1b298,0x00af02c0
+62872,data,g_consoleToggleKey,"The wide character 0x60 (backquote) that opens the console: Console::Console::OnCharacter 0x0084448B opens it instead of running a key binding, PlatformWin32::OnWindowMessage 0x00414CBF pushes the ""Console"" input mode on that WM_CHAR, and GameModeController::HandleMessage_OpenConsoleMessage 0x00640228 feeds it to OnCharacter. Follows the console's ""["" and ""]"" delimiters in ECString.obj's .rdata.",0x00af02c0,0x00b1b298,0x00af02c0
 62873,data,,,0x00af02c4,0x00aedb64,0x00af02c4
 62874,data,,,0x00af02cc,0x00b1b29c,0x00af02cc
 62875,data,,,0x00af02d4,0x00aea010,0x00af02d4
@@ -62891,13 +62891,13 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 62890,data,,,0x00af0438,0x00ae504c,0x00af0438
 62891,data,,,0x00af043c,0x00b4e68c,0x00af043c
 62892,data,kFileAccessWrite,"dword 0x40000000 (GENERIC_WRITE): the access argument of ECFileAccess::FileAccess, passed on to CreateFileW, when ECLog, LockerManager::StartDownload 0x00493280, OnlineFeatures and SaveGame open a file for writing.",0x00af0440,0x00b1b3f0,0x00af0440
-62893,data,,,0x00af0444,0x00b1b3f4,0x00af0444
-62894,data,,,0x00af0448,0x00b1b3f8,0x00af0448
+62893,data,kFileAccessRead,"Dword GENERIC_READ (0x80000000), the access the FileAccess constructor hands to CreateFileW; read from memory by some twenty callers that open files for reading (EclipseGame::ProcessCommandIni 0x00405AB7, CClientExoApp::LoadModule 0x005D97CB, TextureManager::LoadTextureFile 0x008469DC).",0x00af0444,0x00b1b3f4,0x00af0444
+62894,data,kFileAccessReadWrite,"Dword GENERIC_READ | GENERIC_WRITE, the access the image writers pass to the JPG and PNG file constructors (D3DSwapChain::SaveToFile 0x00879C19, D3DRenderTarget::SaveToFile 0x00877135, LockerManager::FinishUpload 0x00495DD3, GUICommunityFeatures::ReadScreenshotInfoAt 0x00626588).",0x00af0448,0x00b1b3f8,0x00af0448
 62895,data,kFileAccessListDirectory,"Uint32 1 (FILE_LIST_DIRECTORY): ECResMan::DirectorySource::Scan (0x004CFAC8) passes it as the access of ECFileAccess::FileAccess::FileAccess, which opens a directory handle with CreateFileW when access is FILE_LIST_DIRECTORY",0x00af044c,0x00b1b3fc,0x00af044c
 62896,data,kFileCreateNew,dword 1 (CREATE_NEW): the disposition LockerManager::StartDownload 0x00493280 gives ECFileAccess::FileAccess when the download may not overwrite an existing file.,0x00af0450,0x00b1b400,0x00af0450
 62897,data,kFileCreateAlways,"dword 2 (CREATE_ALWAYS): the disposition ECFileAccess::FileAccess passes to CreateFileW when OnlineFeatures, SaveGame (the .das and .met files) and an overwriting LockerManager::StartDownload create a file.",0x00af0454,0x00b1b404,0x00af0454
-62898,data,,,0x00af0458,0x00b1b408,0x00af0458
-62899,data,,,0x00af045c,0x00b1b40c,0x00af045c
+62898,data,kFileOpenExisting,"Dword OPEN_EXISTING (3), the creation disposition the FileAccess constructor hands to CreateFileW; read by some thirty-five callers (EclipseGame::LoadAddInsXml 0x00402D68, SaveGame::Read 0x0064568C, D3DSwapChain::SaveToFile 0x00879C14).",0x00af0458,0x00b1b408,0x00af0458
+62899,data,kFileOpenAlways,"Dword OPEN_ALWAYS (4), the creation disposition ECLog::OpenLogFile 0x004BF4E8 passes to the FileAccess constructor for the log file.",0x00af045c,0x00b1b40c,0x00af045c
 62900,data,kFileSeekBegin,"Byte 0 (FILE_BEGIN), the origin FileAccess::Seek hands to SetFilePointer: RIMSource::ReadBlock (0x004CE632), ErfSource::LoadDirectory (0x004D1706), JPGFileAccess and PNGFileAccess readers and writers, FMODFileSeekCallback (0x005BE3BB)",0x00af0460,0x00b1b410,0x00af0460
 62901,data,kFileSeekCurrent,"Byte 1 (FILE_CURRENT), the Seek origin PNGFileAccess::ReadDescriptionChunk (0x00A398F2) and FindTextChunk (0x00A39D46, 0x00A39D64) skip chunks with",0x00af0461,0x00b1b411,0x00af0461
 62902,data,kFileSeekEnd,"Byte 2 (FILE_END), the Seek origin of ECLog::OpenLogFile (0x004BF520), PNGFileAccess::WriteDescriptionAndEndChunks (0x00A396BD) and WriteTextChunk (0x00A3A0DB)",0x00af0462,0x00b1b412,0x00af0462
@@ -64199,7 +64199,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 64198,data,GraphicsStructures::ObjectNodeCrust::vftable,,0x00afa5b4,0x00b1247c,0x00afa5b4
 64199,data,,,0x00afa63c,0x00b158a8,0x00afa63c
 64200,data,g_particleGravity,"double -9.8, metres per second squared (INFERRED unit): gravity acceleration. SpriteParticle::Update (fmul qword at 0x0057C13B) and MeshParticle::Update (0x005AC80B) multiply it by the emitter's GravityMultiplier (+0x28) in the step's position term; dev/EFFECTS.md has p.z += -9.8*Gravity*0.5*(T^2-(T-h)^2)",0x00afa648,0x00b158b8,0x00afa648
-64201,data,,,0x00afa650,0x00b158c0,0x00afa650
+64201,data,kSpriteParticleMinTargetDistanceSq,Float 1e-12 read only by GraphicsStructures::SpriteParticle::Update 0x0057C18B: when the squared distance to the target is below it the particle keeps its velocity direction instead of normalising the offset.,0x00afa650,0x00b158c0,0x00afa650
 64202,data,GraphicsStructures::ObjectNodeMeshBlueprint::vftable,,0x00afa65c,0x00b15574,0x00afa65c
 64203,data,,,0x00afa70c,0x00b0c7d0,0x00afa70c
 64204,data,,,0x00afa728,0x00b0c7b0,0x00afa728
@@ -64638,7 +64638,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 64637,data,,,0x00afdce4,0x00b15520,0x00afdce4
 64638,data,,,0x00afdd04,0x00b15540,0x00afdd04
 64639,data,,,0x00afdd10,0x00b1554c,0x00afdd10
-64640,data,,,0x00afdd34,0x00b16da0,0x00afdd34
+64640,data,kMeshParticleEpsilon,"Float 1e-6 read only by GraphicsStructures::MeshParticle::Update: the particle follows its emitter's motion only when the step is longer (0x005AC607), and a target nearer than it leaves the particle on its velocity direction (0x005AC86E).",0x00afdd34,0x00b16da0,0x00afdd34
 64641,data,,,0x00afdd40,0x00b159a8,0x00afdd40
 64642,data,,,0x00afdd50,0x00b159b8,0x00afdd50
 64643,data,,,0x00afdd80,0x00b159f8,0x00afdd80
@@ -74756,21 +74756,21 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 74755,data,GraphicsStructures::CSpeedTreeWind::vftable,,0x00b593b4,0x00b11494,0x00b593b4
 74756,data,GraphicsStructures::CSpeedTreeWind::WindInstance::vftable,,0x00b593c8,0x00b114a8,0x00b593c8
 74757,data,GraphicsStructures::CSpeedTreeWind::LoadWnd::s_defaultGustFrequency,"float 9.96, the default of LvlWindSptGustFrequency (gusts per minute) when the .wnd lacks it; LoadWnd divides it by the double 60 (0x00B03BF8) to make +0x20. fld at 0x00A578D8; dev/TREES.md section 5",0x00b593f4,0x00b114d8,0x00b593f4
-74758,data,,,0x00b593fa,0x00b0d3fe,0x00b593fa
-74759,data,,,0x00b593fb,0x00b0d3ff,0x00b593fb
+74758,data,kObjectTypeModule,"Byte 3, the module's object type: CClientExoApp::GetModuleById 0x005D5941 compares the object's type with it and CCModule::CCModule 0x00604453 passes it to CGameObject. CGameObject::IsOfTypeMask 0x00A581F0 maps type t to the script flag 1 << (t - 1), here OBJECT_TYPE_MODULE (4).",0x00b593fa,0x00b0d3fe,0x00b593fa
+74759,data,kObjectTypeArea,"Byte 4, the area's object type: CClientExoApp::GetAreaById 0x005D5991 compares with it; 1 << 3 is the script's OBJECT_TYPE_AREA (8).",0x00b593fb,0x00b0d3ff,0x00b593fb
 74760,data,kObjectTypeCreature,"Byte 6, the creature game-object type: CCCreature::CCCreature (0x006B9F02) and CCCreature_Clone (0x006BA8C2) pass it to CCObject::CCObject; CClientExoApp::GetCreatureById (0x005D58F1), GETITEMSININVENTORY (0x0067252C) and GameModeExplore::MarkAimedArea (0x00710C7F) compare CGameObject::objectType (+0x14) with it",0x00b593fc,0x00b0d400,0x00b593fc
 74761,data,kObjectTypeItem,"Byte 7, the item game-object type: CCItem::CCItem (0x00756A6F) and its copy constructor (0x00756DD0) pass it to CCObject::CCObject; CClientExoApp::GetItemById (0x005D58A1) compares objectType with it",0x00b593fd,0x00b0d401,0x00b593fd
-74762,data,,,0x00b593fe,0x00b0d402,0x00b593fe
-74763,data,,,0x00b593ff,0x00b0d403,0x00b593ff
-74764,data,,,0x00b59400,0x00b0d404,0x00b59400
-74765,data,,,0x00b59401,0x00b0d405,0x00b59401
+74762,data,kObjectTypeTrigger,"Byte 8, the trigger's object type: CClientExoApp::GetTriggerById 0x005D5AD1 compares with it and CCTrigger::CCTrigger 0x0079B0DC passes it; 1 << 7 is OBJECT_TYPE_TRIGGER (128).",0x00b593fe,0x00b0d402,0x00b593fe
+74763,data,kObjectTypeProjectile,"Byte 9, the projectile's object type: CClientExoApp::GetProjectileById 0x005D5B21 compares with it; 1 << 8 is OBJECT_TYPE_PROJECTILE (256).",0x00b593ff,0x00b0d403,0x00b593ff
+74764,data,kObjectTypePlaceable,"Byte 10, the placeable's object type: CClientExoApp::GetPlaceableById 0x005D5B71 and both GETITEMSININVENTORY commands compare with it, CCPlaceable::CCPlaceable 0x00750D0E passes it; 1 << 9 is OBJECT_TYPE_PLACEABLE (512).",0x00b59400,0x00b0d404,0x00b59400
+74765,data,kObjectTypeAreaOfEffectObject,"Byte 12, the area-of-effect object's type: CClientExoApp::GetAreaOfEffectObjectById 0x005D5BC1 compares with it; 1 << 11 is OBJECT_TYPE_AREAOFEFFECTOBJECT (2048).",0x00b59401,0x00b0d405,0x00b59401
 74766,data,kObjectTypeWaypoint,"Byte 0xD, the waypoint game-object type (CCWayPoint::CCWayPoint passes 0xD as an immediate): CCModule::GetWaypointIdByTag (0x005FF893) hands it to GetObjectIdByTag",0x00b59402,0x00b0d406,0x00b59402
 74767,data,kObjectTypeStore,"Byte 5, the store game-object type: Store::Store (0x007ED860) passes it to CCObject::CCObject; GETITEMSININVENTORY (0x00672925) compares objectType with it",0x00b59403,0x00b0d407,0x00b59403
-74768,data,,,0x00b59404,0x00b0d408,0x00b59404
+74768,data,kObjectTypeSound,"Byte 15, the sound object's type: CClientExoApp::GetSoundObjectById 0x005D59E1 compares with it and CCSoundObject::CCSoundObject 0x007C1F3C passes it; 1 << 14 is OBJECT_TYPE_SOUND (16384).",0x00b59404,0x00b0d408,0x00b59404
 74769,data,kObjectTypeParty,"Byte 0x10, the party game-object type: CCParty::CCParty (0x0063A3F0) and CCParty_Clone (0x006398E0) pass it to CGameObject::CGameObject",0x00b59405,0x00b0d409,0x00b59405
-74770,data,,,0x00b59406,0x00b0d40a,0x00b59406
+74770,data,kObjectTypeMapPatch,Byte 17: CClientExoApp::GetMapLocationById 0x005D5A81 compares the object's type with it; 1 << 16 is the script's OBJECT_TYPE_MAPPATCH (65536).,0x00b59406,0x00b0d40a,0x00b59406
 74771,data,kObjectTypeVisualEffect,"Byte 0x12, the visual-effect game-object type (CCVisualEffect::CCVisualEffect passes 0x12 as an immediate): CCObject::OnOrientationChanged (0x006955D9) compares objectType with it to choose how the animation faces",0x00b59407,0x00b0d40b,0x00b59407
-74772,data,,,0x00b59408,0x00b0d40c,0x00b59408
+74772,data,kObjectTypeMap,Byte 19: CClientExoApp::GetMapObjectById 0x005D5A31 compares the object's type with it; 1 << 18 is the script's OBJECT_TYPE_MAP (262144).,0x00b59408,0x00b0d40c,0x00b59408
 74773,data,,,0x00b59409,0x00b0d40d,0x00b59409
 74774,data,kInvalidObjectId,"Int32 -1, the null object id ending the object-type table: CCObject::CCObject's area id (0x006998C7), CCAreaOfEffectObject's creator, last-entered and last-left ids (0x007E6043) and attached-to test (0x007E64DF, 0x007E57DA), the result GETITEMINEQUIPSLOT (0x00669CEF), CREATEITEMONOBJECT (0x00673769) and ScriptVariableTable::ForScript_GetLocalObject (0x00702FB7) return when nothing is found",0x00b5940c,0x00b0d410,0x00b5940c
 74775,data,,,0x00b59410,0x00b0d414,0x00b59410
