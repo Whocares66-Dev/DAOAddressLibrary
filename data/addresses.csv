@@ -6767,7 +6767,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 6766,function,,,0x00519519,0x007c1a49,0x00519519
 6767,function,"std::map<?,?>::insert",,0x005195f0,0x007e0b80,0x005195f0
 6768,function,std::vector<?>::resize,,0x005196b0,0x007c1d80,0x005196b0
-6769,function,,,0x00519760,0x0048c7b0,0x00519760
+6769,function,"ECBase::ECHashMap<ECBase::ECString,?>::~ECHashMap","The string-keyed engine hash map's destructor for trivially destructible values: the default key string at +0x28 (0x004C0DB0), then the bucket vector at +0x14 and the node list. ModelPlacement::~ModelPlacement 0x005CD610 calls it on its user parameter map (ECHashMap<ECString,VectorUA4f>) at 0x005CD653; ScaleformAtlas, Morph, MaterialParameterNames, GuiMovie, CCCreatureStats and the facial animation manager destroy their string-keyed maps with the same body.",0x00519760,0x0048c7b0,0x00519760
 6770,function,"std::map<unsigned int,Floaty*>::erase",,0x005197f0,0x007a9100,0x005197f0
 6771,function,std::vector<?>::_Assign_n,,0x00519860,0x007c1e30,0x00519860
 6772,function,ECBase::ECDynArray<unsigned int>::Clear,Representative of folded four-byte element arrays. GuiMovie::DeliverTokens at 0x00519D97 clears pendingTokenIds at +0xA4. Also reached by int and void* instances.,0x005198d0,0x007f0dc0,0x005198d0
@@ -8004,7 +8004,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 8003,function,GraphicsStructures::Object::BindEmittersToPhysics,,0x0054dd80,0x0074e8a0,0x0054dd80
 8004,function,GraphicsStructures::Object::UnbindEmittersFromPhysics,,0x0054e0c0,0x0074ebe0,0x0054e0c0
 8005,function,GraphicsStructures::Object::TakeOverFrom,,0x0054e180,0x0074eca0,0x0054e180
-8006,function,EC::ModelPlacementOverrides::ModelPlacementOverrides,,0x0054e770,0x00714910,0x0054e770
+8006,function,"ECBase::ECHashMap<ECBase::ECString,Math::VectorUA4f>::ECHashMap","The engine hash map's constructor from its default value (ret 0x10, a 16-byte VectorUA4f by value): the table, the default key value-initialized (0x004C0D90) and the default value copied (0x00933D70). ModelPlacement::ModelPlacement 0x005CE8A0 builds its user parameter map at +0x5C with it (0x005CE910); the map is the UserParamMap that Object::SetUserParametersOnNodes 0x005462F0 hands to each renderable node.",0x0054e770,0x00714910,0x0054e770
 8007,function,Animation::ModelAnimationTree::Entry::Entry,,0x0054e7e0,0x004b4020,0x0054e7e0
 8008,function,GraphicsStructures::Object::AttachToPhysicsScene,,0x0054e880,0x0074f2e0,0x0054e880
 8009,function,GraphicsStructures::Object::AddCrustNode,,0x0054ea50,0x0074f4b0,0x0054ea50
@@ -10330,7 +10330,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 10329,function,Catch_All@005cd8a9,,0x005cd8a9,0x00713749,0x005cd8a9
 10330,function,EC::ChunkTile::CollectModels,,0x005cd920,0x007138a0,0x005cd920
 10331,function,EC::CExteriorChunk::ReadRmlHeader,,0x005cd970,0x007138f0,0x005cd970
-10332,function,"stdext::_Hash<stdext::_Hmap_traits<ECBase::ECString,Math::VectorUA4f,ECBase::ECHashParams<ECBase::ECString>>>::_Hash(const stdext::_Hash&)",ModelPlacementOverrides copy constructor (ID 10357) copies its first member here. Calls ID 7858 for a 0x34-byte list head and ID 10328 to copy the ECString-to-VectorUA4f parameters.,0x005cdc80,0x00713cb0,0x005cdc80
+10332,function,"stdext::_Hash<stdext::_Hmap_traits<ECBase::ECString,Math::VectorUA4f,ECBase::ECHashParams<ECBase::ECString>>>::_Hash(const stdext::_Hash&)","ECHashMap<ECString,VectorUA4f>'s copy constructor (ID 10357) copies its table here. Calls ID 7858 for a 0x34-byte list head and ID 10328 to copy the ECString-to-VectorUA4f parameters.",0x005cdc80,0x00713cb0,0x005cdc80
 10333,function,"stdext::_Hash<stdext::_Hmap_traits<RoomModelUse,int,RoomModelUseCompare>>::insert",ID 10352 calls this insert after lower_bound. It uses LowerCaseCrc32 (ID 10310) on the model name and ID 10317 to allocate a node. RoomModelUse and RoomModelUseCompare are inferred.,0x005cdcf0,0x00713d20,0x005cdcf0
 10334,function,EC::ModelPlacementArray::~ModelPlacementArray,,0x005ce1b0,0x00714250,0x005ce1b0
 10335,function,EC::CExteriorChunk::~CExteriorChunk,,0x005ce1e0,0x00714310,0x005ce1e0
@@ -10355,7 +10355,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 10354,function,EC::ChunkTile::ChunkTile,,0x005ce950,0x00714b10,0x005ce950
 10355,function,EC::CExteriorChunk::`scalar deleting destructor',,0x005cea60,0x00714c20,0x005cea60
 10356,function,EC::CExteriorChunk::LoadRml,,0x005cea80,0x00714c40,0x005cea80
-10357,function,EC::ModelPlacementOverrides::ModelPlacementOverrides(const EC::ModelPlacementOverrides&),,0x005ced70,0x00714f30,0x005ced70
+10357,function,"ECBase::ECHashMap<ECBase::ECString,Math::VectorUA4f>::ECHashMap(const ECBase::ECHashMap<ECBase::ECString,Math::VectorUA4f>&)","The engine hash map's copy constructor: only the table is copied (0x005CDC80) and the default key is default-constructed (0x004C0D90), as ECHashMap's other copies do. ModelPlacement's copy constructor 0x005CEE60 copies its user parameter map at +0x5C with it (0x005CEEE7).",0x005ced70,0x00714f30,0x005ced70
 10358,function,EC::ModelPlacement::operator=,,0x005cedd0,0x00714f90,0x005cedd0
 10359,function,EC::ModelPlacement::ModelPlacement(const EC::ModelPlacement&),,0x005cee60,0x00715020,0x005cee60
 10360,function,EC::ModelPlacementArray::SetCapacity,,0x005cef40,0x00715100,0x005cef40
