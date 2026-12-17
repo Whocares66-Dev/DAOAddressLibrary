@@ -63943,7 +63943,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 63942,data,GraphicsStructures::ObjectNodeEmitterGroup::vftable_at_8,,0x00af7de0,0x00b16ce0,0x00af7de0
 63943,data,GraphicsStructures::ObjectNodeEmitterGroup::vftable_at_4,,0x00af7df4,0x00b16cf4,0x00af7df4
 63944,data,GraphicsStructures::ObjectNodeEmitterGroup::vftable,,0x00af7e14,0x00b16d14,0x00af7e14
-63945,data,GraphicsStructures::ObjectNodeEmitterBlueprint::CreatePhysicsEmitter::s_splatGridDimension,"int32 5: passed (0x00561129) to the SplatObject constructor, which hands it to SplatObjectVertexPool as the second dimension of a grid (vertices = first x second, indices = 6*(first-1)*(second-1), at 0x005627F2-0x00562810). Count of vertices; role as a grid side INFERRED.",0x00af7ea0,0x00b12290,0x00af7ea0
+63945,data,kSplatGridDimension,"int32 5 kept in .rdata and loaded from memory: ObjectNodeEmitterBlueprint::CreatePhysicsEmitter passes it (0x00561129) to the SplatObject constructor, which hands it to SplatObjectVertexPool as the second dimension of a grid (vertices = first x second, indices = 6*(first-1)*(second-1), at 0x005627F2-0x00562810). Role as a grid side INFERRED.",0x00af7ea0,0x00b12290,0x00af7ea0
 63946,data,,,0x00af7eb0,0x00ae59d0,0x00af7eb0
 63947,data,g_randomScale15,,0x00af7eb8,0x00ae59d8,0x00af7eb8
 63948,data,GraphicsStructures::EmitterUpdateTask::vftable,,0x00af7ec4,0x00b122a0,0x00af7ec4
@@ -100311,7 +100311,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 100310,data,,,0x00c30350,0x00c23d34,0x00c30350
 100311,data,,,0x00c3036c,0x00c23d50,0x00c3036c
 100312,data,Graphics::MaterialObjectInstance::s_lightmapTextureParamName,"Class/file-static ECBase::ECString (0x1C bytes) L""mml_tLightmap"" (0x00AF2810), constructed at CRT startup by 0x00ACEF20 and destroyed by atexit 0x00AD5920 (sibling of s_fallbackMaterialObjectName 0x00C303C0); ApplyLightmapTexture has no local-static guard.",0x00c30388,0x00c23d6c,0x00c30388
-100313,data,Graphics::MaterialObjectInstance::SetLightmapOffsetAndScale::s_lightmapOffsetAndScaleParamName,,0x00c303a4,0x00c23d88,0x00c303a4
+100313,data,Graphics::MaterialObjectInstance::s_lightmapOffsetAndScaleParamName,"ECString ""mml_vLightmapOffsetAndScale"", a material parameter name built at startup by 0x00ACEF40 (destroyed by 0x00AD5930) beside s_lightmapTextureParamName (""mml_tLightmap""); MaterialObjectInstance::SetLightmapOffsetAndScale 0x004F4760 passes it to SetParameter (0x004F4768).",0x00c303a4,0x00c23d88,0x00c303a4
 100314,data,Graphics::MaterialObjectInstance::s_fallbackMaterialObjectName,"A std::wstring (0x1C bytes) 'Default_Miss02' (wide string 0x00AF28C0, built by 0x00ACEF60): RenderPasses 0x004F4B6C and Render 0x004F59B9 ask the MaterialObjectManager (0x004F77C0) for the object of that name. Role INFERRED (a fallback when the instance has none) INFERRED",0x00c303c0,0x00c23da4,0x00c303c0
 100315,data,,,0x00c303dc,0x00c23dc0,0x00c303dc
 100316,data,ECBase::ECDynArray<Graphics::MaterialParameterBlock*>::s_default,T shown by calls on the element named MaterialParameterBlock::Reset and ::Allocate. The other reading's MaterialPassBlock is not a class in the table.,0x00c303e4,0x00c23dc8,0x00c303e4
@@ -100682,7 +100682,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 100681,data,ECBase::ECDynArray<GUI::HeadPreset::ModelWeight>::s_default,"ModelWeight default (12 bytes: a null SynchSafePointer, 8 bytes, made by 0x00534A70 in dynamic initialiser 0x00ACF950 (atexit 0x00AD5F20), then a 0.0 weight float at +8) returned by ECDynArray<ModelWeight>::At 0x007B2780 and the inlined index tests in Morph::AddTargets 0x005701A0, ObjectNodeBlueprint::ApplyMorph 0x00572290, ObjectNodeMeshBlueprint::ApplyMorph 0x0057D940 and GUIPaperdoll FindMorphTarget 0x007FF570 / GetMorphTargetWeight 0x007FF610 / SetMorphTargetWeight 0x00807D10.",0x00c31d78,0x00c215f8,0x00c31d78
 100682,data,g_vfxModelLoadInProgress,byte set while AnimBaseVFX::LoadModel runs on the thread of [0xc2b590]; LoadObjectBlueprint on that thread returns early (0x0057aa8c) if set,0x00c31d84,0x00c23068,0x00c31d84
 100683,data,GraphicsStructures::GraphicsStructuresManager::s_instance,"Pointer to the one GraphicsStructuresManager: Create 0x0057B250 stores it, Get 0x00572500 returns it, Destroy 0x00572510 calls its deleting destructor (slot 0) and nulls it.",0x00c31d88,0x00c2306c,0x00c31d88
-100684,data,GraphicsStructures::LoadMorph::s_morExtension,,0x00c31d8c,0x00c23070,0x00c31d8c
+100684,data,g_morExtension,"ECString "".mor"", built at startup by the CRT initializer 0x00ACF9E0 and destroyed by 0x00AD5F30, so a file-scope object (beside "".mmh"" at the next one): GraphicsStructures::LoadMorph 0x0057A2EC appends it to a morph name that lacks it (0x0057A312).",0x00c31d8c,0x00c23070,0x00c31d8c
 100685,data,g_mmhExtension,"ECString L"".mmh"" (0x1C bytes; dynamic initialiser 0x00ACFA00, atexit 0x00AD5F40), the model-hierarchy extension: ReadObjectBlueprint 0x00595E90 and ReadPHYRoot 0x0058BB90 compare strings against it through 0x004C0F10, and CreateCrustObjectDirect, LoadObjectBlueprint and CreateObjectDirect build file names with it.",0x00c31da8,0x00c2308c,0x00c31da8
 100686,data,,,0x00c31dbc,0x00c230a0,0x00c31dbc
 100687,data,GraphicsStructures::GraphicsStructuresManager::LoadMesh::s_mshExtension,,0x00c31dc4,0x00c230a8,0x00c31dc4
