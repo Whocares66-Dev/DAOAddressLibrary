@@ -68124,7 +68124,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 68123,data,,,0x00b19018,0x00b01a00,0x00b19018
 68124,data,"SmartData::Attribute<CCCreature*,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::vftable_at_4",,0x00b19034,0x00b01a1c,0x00b19034
 68125,data,"SmartData::Attribute<CCCreature*,SmartData::NoMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::vftable",,0x00b1904c,0x00b01a34,0x00b1904c
-68126,data,,,0x00b190a4,0x00ad7ca8,0x00b190a4
+68126,data,,"4 zero bytes in .rdata: the float 0.0 constant (fcomp in Math::Vector4f::NormalizeW 0x004D4668, CSSubActionHandler, CameraControllerExplore and many more), where the linker folds identical read-only data. The generic SmartData attribute type tag getter (Detail::AttributeTag<A>::Get, every copy folded into 0x0072A510: mov eax, 0x00B190A4) returns the address of its own static const int 0, folded here; that folding is why the getters of all attribute types fold too. Console::ClearInput (0x00840B30) and ExpandNestedCommands also push this address.",0x00b190a4,0x00ad7ca8,0x00b190a4
 68127,data,"Messages::Private::MemberFunctionMessageHandler<GUI::GUIDebugOptions,TestMessage,&GUI::GUIDebugOptions::HandleMessage>::vftable",,0x00b190ac,0x00b01a90,0x00b190ac
 68128,data,,,0x00b190b4,0x00b01a98,0x00b190b4
 68129,data,,,0x00b190cc,0x00b01ab0,0x00b190cc
