@@ -1624,14 +1624,14 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 1623,function,,,0x00435190,0x004354a0,0x00435190
 1624,function,,,0x00435240,0x00435550,0x00435240
 1625,function,,,0x00435250,0x00435560,0x00435250
-1626,function,,,0x00435360,0x00435670,0x00435360
+1626,function,Fesl::ConnectionState7::NuLogin,"Unless a login is pending, builds the acct NuLogin request (AccountService slot 0x48: by the encrypted info, else by nuid and password), sends it with the reply handler 0x004341F0 and keeps its transaction id and the credentials.",0x00435360,0x00435670,0x00435360
 1627,function,,,0x00435480,0x00435790,0x00435480
 1628,retired,,,,,
-1629,function,,,0x00435560,0x00435870,0x00435560
+1629,function,Fesl::ConnectionState10::NuGetTos,"Builds the acct NuGetTos request for the country code (AccountService slot 0x1C) and sends it with the reply handler 0x00434530, which reads the version and tos fields.",0x00435560,0x00435870,0x00435560
 1630,function,,,0x00435610,0x00435920,0x00435610
 1631,function,,,0x00435620,0x00435930,0x00435620
-1632,function,,,0x00435730,0x00435a40,0x00435730
-1633,function,,,0x00435840,0x00435b50,0x00435840
+1632,function,Fesl::ConnectionState12::NuAddPersona,"Keeps a copy of the name request, builds the acct NuAddPersona request with its name (AccountService slot 0x54) and sends it with the reply handler 0x00434880.",0x00435730,0x00435a40,0x00435730
+1633,function,Fesl::ConnectionState12::NuLoginPersona,"Unless one is pending, keeps the persona name, builds the acct NuLoginPersona request with it (AccountService slot 0x4C) and sends it with the reply handler 0x00434950.",0x00435840,0x00435b50,0x00435840
 1634,function,,,0x004358f0,0x00435c00,0x004358f0
 1635,function,Fesl::CountryStore::Reserve,,0x00435990,0x00435ca0,0x00435990
 1636,function,Fesl::CountryStore::Append,,0x004359f0,0x00435d00,0x004359f0
@@ -1642,14 +1642,14 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 1641,function,,,0x00435ea0,0x00436240,0x00435ea0
 1642,function,,,0x00435ec0,0x00436260,0x00435ec0
 1643,function,,,0x00435fe0,0x00436380,0x00435fe0
-1644,function,,,0x00436020,0x004363c0,0x00436020
+1644,function,Fesl::ConnectionState11::NuAddAccount,"Unless one is pending, copies the account into the session, builds the acct NuAddAccount request (AccountService slot 0x50: nuid, password, opt-ins, parental e-mail, date of birth, country, language, tos version) and sends it with the reply handler 0x00435620.",0x00436020,0x004363c0,0x00436020
 1645,function,,,0x00436140,0x004364e0,0x00436140
 1646,function,,,0x00436150,0x004364f0,0x00436150
 1647,function,Fesl::TextStore::Reserve,,0x00436160,0x00436500,0x00436160
 1648,function,Fesl::TextStore::Append,,0x004361c0,0x00436560,0x004361c0
 1649,function,Fesl::ConnectionManagerImpl::AddConnectionListener,"class ConnectionManagerImpl: implementation of ConnectionManager (vftable 0x00AE52F0: AddConnectionListener, GetConnectionState, GetServerTime ...); log ""ConnMgr: Error enumerating Personas"" (DAODecomp's Fesl class work, 2026-12-02; the function sits in or writes that vftable in the exe)",0x00436290,0x004366a0,0x00436290
 1650,function,,,0x004362b0,0x004366c0,0x004362b0
-1651,function,,,0x004362d0,0x004366e0,0x004362d0
+1651,function,Fesl::ConnectionState9::GetCountryList,"Builds the acct GetCountryList request (AccountService slot 0x5C) and sends it with the reply handler 0x00435EC0, which fills the session's country table.",0x004362d0,0x004366e0,0x004362d0
 1652,function,,,0x00436370,0x00436780,0x00436370
 1653,function,Fesl::ConnectionState11::OnActivate,INFERRED from DAODecomp's Fesl class work: class ConnectionState11: the connection state registered under key 11 by 0x00432E20 (2026-12-02),0x00436380,0x00436790,0x00436380
 1654,function,,,0x00436400,0x00436810,0x00436400
