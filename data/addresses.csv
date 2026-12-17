@@ -853,12 +853,12 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 852,function,,,0x0041e530,0x0041e7c0,0x0041e530
 853,function,,,0x0041e560,0x0041e7f0,0x0041e560
 854,function,,,0x0041e5b0,0x0041e840,0x0041e5b0
-855,function,,,0x0041e610,0x0041e8a0,0x0041e610
+855,function,Fesl::TelemetryManagerImpl::SubmitFloatEvent,"Formats the float with ""%f"" and calls SubmitEvent 0x0041E560, as SubmitIntEvent 0x0041E5B0 does with ""%d""; ReportSystemInfo 0x00423840 sends the free disk space (HDWR/HDSP) through it.",0x0041e610,0x0041e8a0,0x0041e610
 856,function,,,0x0041e670,0x0041e900,0x0041e670
 857,function,,,0x0041e6a0,0x0041e930,0x0041e6a0
-858,function,,,0x0041e700,0x0041e990,0x0041e700
-859,function,,,0x0041e7b0,0x0041ea40,0x0041e7b0
-860,function,,,0x0041e7e0,0x0041ea70,0x0041e7e0
+858,function,GetOperatingSystemName,"Reads GetVersionExA and returns ""xp_home"", ""xp_pro"", ""xp_media"", ""vista"" or ""unknown""; TelemetryManagerImpl::ReportSystemInfo 0x00423840 sends it as the HDWR/OPSY event.",0x0041e700,0x0041e990,0x0041e700
+859,function,SubmitTelemetryEvent,"Takes the hub's telemetry manager (manager 7 of 0x00C1D9E4) and calls TelemetryManagerImpl::SubmitEvent 0x0041E560 with the type, key and text, else returns -1; the achievement code reports ACHI/EVNG, EVNR, EVNP, EVND through it.",0x0041e7b0,0x0041ea40,0x0041e7b0
+860,function,SubmitTelemetryIntEvent,"Takes the hub's telemetry manager (manager 7 of 0x00C1D9E4) and calls TelemetryManagerImpl::SubmitIntEvent 0x0041E5B0, else returns -1; the connection states report ACCT/ERRR with the error code through it.",0x0041e7e0,0x0041ea70,0x0041e7e0
 861,function,Fesl::CriticalSection::Enter,"class CriticalSection: Enter/TryEnter/Leave slots over the global FESL lock (vftable 0x00AE1C90) (DAODecomp's Fesl class work, 2026-12-02; the function sits in or writes that vftable in the exe)",0x0041e810,0x0041eaa0,0x0041e810
 862,function,Fesl::CriticalSection::TryEnter,"class CriticalSection: Enter/TryEnter/Leave slots over the global FESL lock (vftable 0x00AE1C90) (DAODecomp's Fesl class work, 2026-12-02; the function sits in or writes that vftable in the exe)",0x0041e820,0x0041eab0,0x0041e820
 863,function,Fesl::CriticalSection::Leave,"class CriticalSection: Enter/TryEnter/Leave slots over the global FESL lock (vftable 0x00AE1C90) (DAODecomp's Fesl class work, 2026-12-02; the function sits in or writes that vftable in the exe)",0x0041e840,0x0041ead0,0x0041e840
