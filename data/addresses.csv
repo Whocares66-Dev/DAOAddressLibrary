@@ -12323,7 +12323,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 12322,function,CCParty::IndexOfActiveMember,,0x00631850,0x0060d3c0,0x00631850
 12323,function,CCParty::IsNonPartyFollower,,0x00631870,0x0060d3e0,0x00631870
 12324,function,"ECBase::ECHashMap<unsigned int,FollowerInfo>::Contains",,0x00631890,0x0059fec0,0x00631890
-12325,function,std::set<unsigned int>::clear,,0x006318e0,0x0059f5f0,0x006318e0
+12325,function,DefaultSet<unsigned long>::Clear,"DefaultSet<unsigned long>::Clear(): 43 bytes, the multiset's clear (erase of the whole tree through 0x005FE9A0). CCParty::UpdateSurvival at 0x006320C8, CCCreature::FindPerceptionNewcomers at 0x006B8619 and ForScript_ClearPerceptionList at 0x006B8D29 call it on DefaultSet<unsigned long> members (the survival set and the perceived ids). The bytes are proven; the member's name is by analogy with ECList::Clear and ECDynArray::Clear.",0x006318e0,0x0059f5f0,0x006318e0
 12326,function,"SmartData::Attribute<ECBase::ECDynArray<unsigned int>,ObjectIDArrayMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::~Attribute",,0x00631910,0x0060d400,0x00631910
 12327,function,"SmartData::Attribute<ECBase::ECDynArray<unsigned int>,ObjectIDArrayMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::`scalar deleting destructor'",,0x00631980,0x0060d470,0x00631980
 12328,function,ObjectIDArrayMemberLookup::GetMemberName,,0x00631990,0x0060d480,0x00631990
