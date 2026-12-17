@@ -66974,7 +66974,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 66973,data,,,0x00b0f23c,0x00af683c,0x00b0f23c
 66974,data,,,0x00b0f254,0x00af6854,0x00b0f254
 66975,data,g_lineOfSightEyeHeight,"Float 1.8 (metres): added to the z of the observer in CHECKLINEOFSIGHTPOSITION (0x00655D34), CHECKLINEOFSIGHTOBJECT (0x00668ECD) and the client copy (0x006D900D), the eye height of the line-of-sight ray",0x00b0f264,0x00af6864,0x00b0f264
-66976,data,,,0x00b0f268,0x00af6868,0x00b0f268
+66976,data,kCreatureReachDistance,"Float 1.0 (metres) in CCCreature's .rdata block (after g_lineOfSightEyeHeight 0x00B0F264): CCPlaceable::InMeleeReach (fld at 0x0074D109) counts a creature within it of the placeable as in reach; CSCommandHandler::StartConversationStart (fld at 0x0074537A) adds it to the creature's appearance radius for the approach distance, at least 3.0. Its only two readers.",0x00b0f268,0x00af6868,0x00b0f268
 66977,data,CCCreature::s_wieldBodyOverlayWeight,float 0.05: weight handed to SetBodyOverlayWeightSlot0 in ApplyWieldModelTrees (0x006B79C2) and BuildModel (0x006BE211). Weight 0..1,0x00b0f26c,0x00af686c,0x00b0f26c
 66978,data,CCCreature::UpdateController::s_gravity,Float -9.81 (metres per second squared): the vertical term UpdateController hands to the physics controller move call (0x006B6A3B),0x00b0f274,0x00af6874,0x00b0f274
 66979,data,CCCreature::UpdateController::s_minMoveDistance,"Float 0.001 (metres): the min-distance argument of the controller move calls in UpdateController (0x006B6A79, 0x006B6AE0); INFERRED from the PhysX controller move signature",0x00b0f278,0x00af6878,0x00b0f278
