@@ -67735,7 +67735,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 67734,data,,,0x00b160f8,0x00afcc78,0x00b160f8
 67735,data,,,0x00b16114,0x00afcc94,0x00b16114
 67736,data,,,0x00b16130,0x00afccb0,0x00b16130
-67737,data,GameModeExplore::Update::s_cursorUpdateSeconds,"Float 0.0666667 (1/15 s): Update stores it as the timer at +0x6E4 and runs UpdateCursor (0x0070F270) and 0x0070D6E0, so the explore cursor pick runs fifteen times a second (0x0071305C)",0x00b16148,0x00afccc8,0x00b16148
+67737,data,kExploreCursorUpdateSeconds,"Float 0.0666667 (1/15 s): Update stores it as the timer at +0x6E4 and runs UpdateCursor (0x0070F270) and 0x0070D6E0, so the explore cursor pick runs fifteen times a second (0x0071305C). A constant at file scope, not a function-local static: it is the first item of GameModeExplore's .rdata, in front of the unit's plain constants kExploreColorFadeHoldSeconds (0x00B1614C) and kExplorePostCutsceneFilterSeconds (0x00B16154, read by Enter and Update); a function-local static would be a COMDAT after the unit's plain data.",0x00b16148,0x00afccc8,0x00b16148
 67738,data,,,0x00b16154,0x00afccd4,0x00b16154
 67739,data,SelectPartyMemberIndexMessage::vftable,,0x00b16160,0x00aeae48,0x00b16160
 67740,data,PerformPrimaryActionOnTargetUnderCursorMessage::vftable,,0x00b16190,0x00aeb3b8,0x00b16190
@@ -68687,9 +68687,9 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 68686,data,GameModeCombat::vftable_at_1c,,0x00b1d82c,0x00b073ec,0x00b1d82c
 68687,data,GameModeCombat::vftable_at_8,,0x00b1d888,0x00b07448,0x00b1d888
 68688,data,GameModeCombat::vftable,,0x00b1d89c,0x00b0745c,0x00b1d89c
-68689,data,CameraControllerExplore::GetRoofCutoffHeight::s_roofCutoffHeights,"float[3] {3.0, 4.0, 5.5} metres, the camera height above the focus past which the roof fades, indexed by the area's ChunkManager +0x78 (0..2); fld [eax*4+0xB1D91C] at 0x0076FD54 (CAMERA.md 'A roof fade')",0x00b1d91c,0x00b074dc,0x00b1d91c
+68689,data,kRoofCutoffHeights,"float[3] {3.0, 4.0, 5.5} metres, the camera height above the focus past which the roof fades, indexed by the area's ChunkManager +0x78 (0..2); fld [eax*4+0xB1D91C] at 0x0076FD54 (CAMERA.md 'A roof fade'). A table at file scope, not a function-local static: it is the first item of CameraControllerExplore's .rdata, right after the previous unit's vftables (GameModeCombat 0x00B1D89C) and in front of the unit's plain EPSILON copy (0x00B1D930, read by four of its functions); VC8 gives a function-local static its own COMDAT section, after the unit's plain data.",0x00b1d91c,0x00b074dc,0x00b1d91c
 68690,data,,,0x00b1d924,0x00b074e4,0x00b1d924
-68691,data,CameraControllerExplore::SetPitchLockForView::s_pitchLockByView,"int[2] {0, 1} indexed by the view (ctl+0x90), copied to the pitch-lock flag ctl+0x5C; mov at 0x0076EA96. The entry count is INFERRED from the row's size",0x00b1d928,0x00b074e8,0x00b1d928
+68691,data,kPitchLockByView,"int[2] {0, 1} indexed by the view (ctl+0x90), copied to the pitch-lock flag ctl+0x5C; mov at 0x0076EA96. The entry count is INFERRED from the row's size. A table at file scope, not a function-local static: it lies in CameraControllerExplore's plain .rdata in front of its EPSILON copy (0x00B1D930, read by four of its functions), like kRoofCutoffHeights before it.",0x00b1d928,0x00b074e8,0x00b1d928
 68692,data,,,0x00b1d930,0x00b074f0,0x00b1d930
 68693,data,,,0x00b1d938,0x00b074f8,0x00b1d938
 68694,data,,,0x00b1d944,0x00b07504,0x00b1d944
@@ -74825,10 +74825,10 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 74824,data,,,0x00b598e0,0x00b0db90,0x00b598e0
 74825,data,AnimBaseParts::vftable,,0x00b598fc,0x00b0dbac,0x00b598fc
 74826,data,AnimBaseHead::vftable,,0x00b599b4,0x00b0dc64,0x00b599b4
-74827,data,MovementAnimController::EnterStart::s_straightStartMaxDegrees,"float 45.0 degrees: below it the straight start clip, above it the 90-degree clip (ANIMATION.md); fld at 0x00A6AEA9",0x00b59a6c,0x00b0dd1c,0x00b59a6c
-74828,data,MovementAnimController::EnterStart::s_halfTurnStartMinDegrees,"float 157.5 degrees: at and over it the 180-degree start clip, below it the 90-degree clip (ANIMATION.md); fld at 0x00A6AECD",0x00b59a70,0x00b0dd20,0x00b59a70
-74829,data,MovementAnimController::EnterTurnInPlace::s_turnRateExplore,"The float 120.0 (degrees per second) is the base turn rate for the turn-in-place clip outside combat, rate = min(1.3, 120 * clip seconds / angle) (0x00a6b091, ANIMATION.md)",0x00b59a78,0x00b0dd28,0x00b59a78
-74830,data,MovementAnimController::EnterTurnInPlace::s_turnRateCombat,"The float 240.0 (degrees per second) is the base turn rate for the turn-in-place clip in combat, with the clip rate capped at 3.0 (0xAE7130) (0x00a6b089, ANIMATION.md)",0x00b59a7c,0x00b0dd2c,0x00b59a7c
+74827,data,kMoveAnimStraightStartMaxDegrees,"float 45.0 degrees: below it the straight start clip, above it the 90-degree clip (ANIMATION.md); fld at 0x00A6AEA9. A constant at file scope, not a function-local static: it lies in MovementAnimController's plain .rdata block 0x00B59A60..0x00B59A80 between kMoveAnimSpeedEpsilon and kMoveAnimMinPlayRate, ahead of the constant at 0x00B59AB8 that five functions read; VC8 gives each function-local static its own COMDAT section, after the unit's plain data.",0x00b59a6c,0x00b0dd1c,0x00b59a6c
+74828,data,kMoveAnimHalfTurnStartMinDegrees,"float 157.5 degrees: at and over it the 180-degree start clip, below it the 90-degree clip (ANIMATION.md); fld at 0x00A6AECD. A constant at file scope, not a function-local static: it lies in MovementAnimController's plain .rdata block 0x00B59A60..0x00B59A80 between kMoveAnimSpeedEpsilon and kMoveAnimMinPlayRate, ahead of the constant at 0x00B59AB8 that five functions read; VC8 gives each function-local static its own COMDAT section, after the unit's plain data.",0x00b59a70,0x00b0dd20,0x00b59a70
+74829,data,kMoveAnimTurnRateExplore,"The float 120.0 (degrees per second) is the base turn rate for the turn-in-place clip outside combat, rate = min(1.3, 120 * clip seconds / angle) (0x00a6b091, ANIMATION.md). A constant at file scope, not a function-local static: it lies in MovementAnimController's plain .rdata block 0x00B59A60..0x00B59A80 between kMoveAnimSpeedEpsilon and kMoveAnimMinPlayRate, ahead of the constant at 0x00B59AB8 that five functions read; VC8 gives each function-local static its own COMDAT section, after the unit's plain data.",0x00b59a78,0x00b0dd28,0x00b59a78
+74830,data,kMoveAnimTurnRateCombat,"The float 240.0 (degrees per second) is the base turn rate for the turn-in-place clip in combat, with the clip rate capped at 3.0 (0xAE7130) (0x00a6b089, ANIMATION.md). A constant at file scope, not a function-local static: it lies in MovementAnimController's plain .rdata block 0x00B59A60..0x00B59A80 between kMoveAnimSpeedEpsilon and kMoveAnimMinPlayRate, ahead of the constant at 0x00B59AB8 that five functions read; VC8 gives each function-local static its own COMDAT section, after the unit's plain data.",0x00b59a7c,0x00b0dd2c,0x00b59a7c
 74831,data,,,0x00b59a84,0x00b0dd34,0x00b59a84
 74832,data,,,0x00b59a98,0x00b0dd48,0x00b59a98
 74833,data,,,0x00b59ab8,0x00b0dd68,0x00b59ab8
@@ -98451,8 +98451,8 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 98450,data,ECBase::ECDynArray<CutscenePlayer::BindRecord>::s_default,"The 0x4C-byte BindRecord CutscenePlayer::IsObjectBound (0x007D05B0) reads for an index past the array at this +0xF0/+0xF4 ((end - begin) / 0x4C by 0x6BCA1AF3, sar 5): ECDynArray's out-of-range element (decomp-agent, 2026-11-23)",0x00c117b8,0x00c05b60,0x00c117b8
 98451,data,,,0x00c117f4,0x00c05b9c,0x00c117f4
 98452,data,CCAreaOfEffectObject::typeinfo,,0x00c11804,0x00c05bac,0x00c11804
-98453,data,CProjectile::StickInTarget::s_spawnHookNodeName,,0x00c11830,0x00c05bd0,0x00c11830
-98454,data,CProjectile::StickInTarget::s_impactHookNodeName,,0x00c11834,0x00c05bd4,0x00c11834
+98453,data,g_spawnHookNodeName,"Pointer to L""spawnhook"", the model node CProjectile::StickInTarget (0x007E79D0) looks up. File scope, not a function-local static: it lies in CProjectile's plain .data block in front of s_gravity (0x00C11840) and g_projectileCache (0x00C11850, built by its own startup code 0x00AD3370); a function-local static would be a COMDAT after the unit's plain data.",0x00c11830,0x00c05bd0,0x00c11830
+98454,data,g_impactHookNodeName,"Pointer to L""impacthook"", the model node CProjectile::StickInTarget looks up. File scope, like g_spawnHookNodeName before it: in CProjectile's plain .data block in front of g_projectileCache (0x00C11850).",0x00c11834,0x00c05bd4,0x00c11834
 98455,data,CProjectile::s_gravity,"Vector of three floats (0, 0, -9.81) at 0x00C11840..0x00C1184B, multiplied by the projectile's Mass (+0x460) and dt and added to the velocity of a Simulation 1 projectile in UpdateFlying (0x007E9334, 0x007E9340, 0x007E934A); no immediate writer found (COMBAT.md line 208, 227).",0x00c11840,0x00c05be0,0x00c11840
 98456,data,,,0x00c11844,0x00c05be4,0x00c11844
 98457,data,,,0x00c11848,0x00c05be8,0x00c11848
