@@ -1236,31 +1236,31 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 1235,function,,,0x00428b60,0x00428de0,0x00428b60
 1236,function,,,0x00428ba0,0x00428e20,0x00428ba0
 1237,function,,,0x00428bb0,0x00428e30,0x00428bb0
-1238,function,,,0x00428bc0,0x00428e40,0x00428bc0
+1238,function,Fesl::TheaterService::RLST,"Clears the packet and makes it the theater ""RLST"" request (message type 0x524C5354, the code the command table 0x004238B0 gives the ""RLST"" command); no fields.",0x00428bc0,0x00428e40,0x00428bc0
 1239,function,,,0x00428be0,0x00428e60,0x00428be0
-1240,function,,,0x00428c10,0x00428e90,0x00428c10
-1241,function,,,0x00428c30,0x00428eb0,0x00428c30
-1242,function,,,0x00428ce0,0x00428f60,0x00428ce0
-1243,function,,,0x00428d60,0x00428fe0,0x00428d60
-1244,function,,,0x00428e50,0x004290d0,0x00428e50
-1245,function,,,0x00428e90,0x00429110,0x00428e90
-1246,function,,,0x00428ef0,0x00429170,0x00428ef0
-1247,function,,,0x00428f80,0x00429200,0x00428f80
-1248,function,,,0x00429020,0x004292a0,0x00429020
-1249,function,,,0x00429080,0x00429300,0x00429080
-1250,function,,,0x00429100,0x00429380,0x00429100
-1251,function,,,0x00429160,0x004293e0,0x00429160
-1252,function,,,0x004291c0,0x00429440,0x004291c0
-1253,function,,,0x00429200,0x00429480,0x00429200
-1254,function,,,0x004292a0,0x00429520,0x004292a0
-1255,function,,,0x00429350,0x004295d0,0x00429350
-1256,function,,,0x004293b0,0x00429630,0x004293b0
-1257,function,,,0x004293f0,0x00429670,0x004293f0
-1258,function,,,0x004294d0,0x00429750,0x004294d0
-1259,function,,,0x004295b0,0x00429830,0x004295b0
-1260,function,,,0x004295e0,0x00429860,0x004295e0
-1261,function,,,0x00429660,0x004298e0,0x00429660
-1262,function,,,0x004296c0,0x00429940,0x004296c0
+1240,function,Fesl::TheaterService::PING,"Clears the packet and makes it the theater ""PING"" request (message type 0x50494E47, the code the command table 0x004238B0 gives the ""PING"" command); no fields.",0x00428c10,0x00428e90,0x00428c10
+1241,function,Fesl::TheaterService::CONN,"Clears the packet and makes it the theater ""CONN"" request (message type 0x434F4E4E, the code the command table 0x004238B0 gives the ""CONN"" command) with PROT, PROD, VERS, PLAT, LOCALE and SDKVERSION.",0x00428c30,0x00428eb0,0x00428c30
+1242,function,Fesl::TheaterService::USER,"Clears the packet and makes it the theater ""USER"" request (message type 0x55534552, the code the command table 0x004238B0 gives the ""USER"" command) with CID, MAC, SKU, LKEY and NAME.",0x00428ce0,0x00428f60,0x00428ce0
+1243,function,Fesl::TheaterService::LLST,"Clears the packet and makes it the theater ""LLST"" request (message type 0x4C4C5354, the code the command table 0x004238B0 gives the ""LLST"" command) with the FILTER-* and FAV-* lobby filters.",0x00428d60,0x00428fe0,0x00428d60
+1244,function,Fesl::TheaterService::GDAT,"Clears the packet and makes it the theater ""GDAT"" request (message type 0x47444154, the code the command table 0x004238B0 gives the ""GDAT"" command) with LID and GID; GDATByUser 0x0042D600 and GDATByUid 0x0042D670 build the same request by USER and UID.",0x00428e50,0x004290d0,0x00428e50
+1245,function,Fesl::TheaterService::WriteJoin,"Writes the field JOIN as ""O"", ""W"" or ""C"" for status 0, 1 or 2; called by the UGAM builders 0x00428EF0 and 0x00428F80.",0x00428e90,0x00429110,0x00428e90
+1246,function,Fesl::TheaterService::UGAMMaxPlayers,"Clears the packet and makes it the theater ""UGAM"" request (message type 0x5547414D, the code the command table 0x004238B0 gives the ""UGAM"" command) with LID, GID, JOIN, MAX-PLAYERS, B-maxObservers and B-numObservers; UGAM 0x00428F80 is the other UGAM builder.",0x00428ef0,0x00429170,0x00428ef0
+1247,function,Fesl::TheaterService::UGAM,"Clears the packet and makes it the theater ""UGAM"" request (message type 0x5547414D, the code the command table 0x004238B0 gives the ""UGAM"" command) with LID, GID, NAME, the B-U- attributes, JOIN and RT.",0x00428f80,0x00429200,0x00428f80
+1248,function,Fesl::TheaterService::UGDE,"Clears the packet and makes it the theater ""UGDE"" request (message type 0x55474445, the code the command table 0x004238B0 gives the ""UGDE"" command) with LID, GID and the D- attributes.",0x00429020,0x004292a0,0x00429020
+1249,function,Fesl::TheaterService::UPLA,"Clears the packet and makes it the theater ""UPLA"" request (message type 0x55504C41, the code the command table 0x004238B0 gives the ""UPLA"" command) with LID, GID, PID, HMO and the P- attributes.",0x00429080,0x00429300,0x00429080
+1250,function,Fesl::TheaterService::UBRA,"Clears the packet and makes it the theater ""UBRA"" request (message type 0x55425241, the code the command table 0x004238B0 gives the ""UBRA"" command) with LID, GID and START.",0x00429100,0x00429380,0x00429100
+1251,function,Fesl::TheaterService::EGAM,"Clears the packet and makes it the theater ""EGAM"" request (message type 0x4547414D, the code the command table 0x004238B0 gives the ""EGAM"" command) through WriteEGAM 0x0042DB70, then LID and GID.",0x00429160,0x004293e0,0x00429160
+1252,function,Fesl::TheaterService::ECNL,"Clears the packet and makes it the theater ""ECNL"" request (message type 0x45434E4C, the code the command table 0x004238B0 gives the ""ECNL"" command) with LID and GID.",0x004291c0,0x00429440,0x004291c0
+1253,function,Fesl::TheaterService::EGRS,"Clears the packet and makes it the theater ""EGRS"" request (message type 0x45475253, the code the command table 0x004238B0 gives the ""EGRS"" command) with LID, GID, ALLOWED, PID and REASON.",0x00429200,0x00429480,0x00429200
+1254,function,Fesl::TheaterService::PENT,"Clears the packet and makes it the theater ""PENT"" request (message type 0x50454E54, the code the command table 0x004238B0 gives the ""PENT"" command) with LID, GID, PID and P-<name> pairs.",0x004292a0,0x00429520,0x004292a0
+1255,function,Fesl::TheaterService::PLVT,"Clears the packet and makes it the theater ""PLVT"" request (message type 0x504C5654, the code the command table 0x004238B0 gives the ""PLVT"" command) with LID, GID and PID.",0x00429350,0x004295d0,0x00429350
+1256,function,Fesl::TheaterService::RGAM,"Clears the packet and makes it the theater ""RGAM"" request (message type 0x5247414D, the code the command table 0x004238B0 gives the ""RGAM"" command) with LID and GID; RGAMByType 0x0042DF00 builds it with TYPE only.",0x004293b0,0x00429630,0x004293b0
+1257,function,Fesl::TheaterService::ABUS,"Clears the packet and makes it the theater ""ABUS"" request (message type 0x41425553, the code the command table 0x004238B0 gives the ""ABUS"" command) with LID, GID, PID, TYPE (Language, Harassment, Cheating, Illegal, General, Other) and REASON.",0x004293f0,0x00429670,0x004293f0
+1258,function,Fesl::TheaterService::RESV,"Clears the packet and makes it the theater ""RESV"" request (message type 0x52455356, the code the command table 0x004238B0 gives the ""RESV"" command) with LID, GID, UIDS, TIMO and ACTION HLD/REL/RAL.",0x004294d0,0x00429750,0x004294d0
+1259,function,Fesl::TheaterService::PCNT,"Clears the packet and makes it the theater ""PCNT"" request (message type 0x50434E54, the code the command table 0x004238B0 gives the ""PCNT"" command) with LID.",0x004295b0,0x00429830,0x004295b0
+1260,function,Fesl::TheaterService::QKCK,"Clears the packet and makes it the theater ""QKCK"" request (message type 0x514B434B, the code the command table 0x004238B0 gives the ""QKCK"" command) with LID, GID, PID and REASON.",0x004295e0,0x00429860,0x004295e0
+1261,function,Fesl::TheaterService::DQEG,"Clears the packet and makes it the theater ""DQEG"" request (message type 0x44514547, the code the command table 0x004238B0 gives the ""DQEG"" command) with LID, GID and PID.",0x00429660,0x004298e0,0x00429660
+1262,function,Fesl::TheaterService::UQUE,"Clears the packet and makes it the theater ""UQUE"" request (message type 0x55515545, the code the command table 0x004238B0 gives the ""UQUE"" command) with LID, GID and QUEUE.",0x004296c0,0x00429940,0x004296c0
 1263,function,,,0x004297c0,0x00429a40,0x004297c0
 1264,function,,,0x00429830,0x00429ab0,0x00429830
 1265,function,Fesl::TitleParametersImpl::GetServerInfo,"class TitleParametersImpl: implementation of TitleParameters (vftable 0x00AE40E8, 0x274 bytes, constructor 0x00429830) (DAODecomp's Fesl class work, 2026-12-02; the function sits in or writes that vftable in the exe)",0x004298d0,0x00429b50,0x004298d0
@@ -1366,19 +1366,19 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 1365,function,Fesl::RankingService::GetRankedStatsForOwners,"slot 9; sends ""GetRankedStatsForOwners"" with keys only (overload of slot 8) (DAODecomp's Fesl class work, 2026-12-02; its strings read in the function)",0x0042d2a0,0x0042d540,0x0042d2a0
 1366,function,ServiceHubImpl::Idle,,0x0042d310,0x0042d5b0,0x0042d310
 1367,function,,,0x0042d3b0,0x0042d650,0x0042d3b0
-1368,function,,,0x0042d4b0,0x0042d750,0x0042d4b0
-1369,function,,,0x0042d600,0x0042d8a0,0x0042d600
-1370,function,,,0x0042d670,0x0042d910,0x0042d670
-1371,function,,,0x0042d700,0x0042d9a0,0x0042d700
-1372,function,,,0x0042db70,0x0042de10,0x0042db70
-1373,function,,,0x0042dd20,0x0042dfc0,0x0042dd20
-1374,function,,,0x0042ddc0,0x0042e060,0x0042ddc0
+1368,function,Fesl::TheaterService::GLST,"Clears the packet and makes it the theater ""GLST"" request (message type 0x474C5354, the code the command table 0x004238B0 gives the ""GLST"" command) with LID, TYPE, the FILTER-* and FAV-* filters, GID and COUNT.",0x0042d4b0,0x0042d750,0x0042d4b0
+1369,function,Fesl::TheaterService::GDATByUser,"Clears the packet and makes it the theater ""GDAT"" request (message type 0x47444154, the code the command table 0x004238B0 gives the ""GDAT"" command) with USER and TYPE.",0x0042d600,0x0042d8a0,0x0042d600
+1370,function,Fesl::TheaterService::GDATByUid,"Clears the packet and makes it the theater ""GDAT"" request (message type 0x47444154, the code the command table 0x004238B0 gives the ""GDAT"" command) with UID and TYPE.",0x0042d670,0x0042d910,0x0042d670
+1371,function,Fesl::TheaterService::CGAM,"Clears the packet and makes it the theater ""CGAM"" request (message type 0x4347414D, the code the command table 0x004238B0 gives the ""CGAM"" command) (create game) with LID, RESERVE-HOST, NAME, PORT, the observer counts, B-U- attributes and RESERVE-IDS.",0x0042d700,0x0042d9a0,0x0042d700
+1372,function,Fesl::TheaterService::WriteEGAM,"Clears the packet and makes it the theater ""EGAM"" request (message type 0x4547414D, the code the command table 0x004238B0 gives the ""EGAM"" command) with the R-U- attributes, PORT, R-INT-PORT/R-INT-IP, GROUP.*, R-GROUPID and PTYPE; the EGAM builders 0x00429160, 0x0042DD20, 0x0042DDC0 and 0x0042DE80 start with it.",0x0042db70,0x0042de10,0x0042db70
+1373,function,Fesl::TheaterService::EGAMByUser,"Clears the packet and makes it the theater ""EGAM"" request (message type 0x4547414D, the code the command table 0x004238B0 gives the ""EGAM"" command) through WriteEGAM 0x0042DB70, then USER, R-USER and TYPE.",0x0042dd20,0x0042dfc0,0x0042dd20
+1374,function,Fesl::TheaterService::EGAMByUid,"Clears the packet and makes it the theater ""EGAM"" request (message type 0x4547414D, the code the command table 0x004238B0 gives the ""EGAM"" command) through WriteEGAM 0x0042DB70, then UID, R-UID and TYPE.",0x0042ddc0,0x0042e060,0x0042ddc0
 1375,function,,,0x0042de80,0x0042e120,0x0042de80
-1376,function,,,0x0042df00,0x0042e1a0,0x0042df00
-1377,function,,,0x0042df60,0x0042e200,0x0042df60
+1376,function,Fesl::TheaterService::RGAMByType,"Clears the packet and makes it the theater ""RGAM"" request (message type 0x5247414D, the code the command table 0x004238B0 gives the ""RGAM"" command) with TYPE only.",0x0042df00,0x0042e1a0,0x0042df00
+1377,function,Fesl::TheaterService::HLST,"Clears the packet and makes it the theater ""HLST"" request (message type 0x484C5354, the code the command table 0x004238B0 gives the ""HLST"" command) with LID, GID and HPID.",0x0042df60,0x0042e200,0x0042df60
 1378,function,,,0x0042dfc0,0x0042e260,0x0042dfc0
-1379,function,,,0x0042e000,0x0042e2a0,0x0042e000
-1380,function,,,0x0042e070,0x0042e310,0x0042e070
+1379,function,Fesl::TheaterService::HXFR,"Clears the packet and makes it the theater ""HXFR"" request (message type 0x48584652, the code the command table 0x004238B0 gives the ""HXFR"" command) with LID, GID, PID and HKEEP.",0x0042e000,0x0042e2a0,0x0042e000
+1380,function,Fesl::TheaterService::HTRS,"Clears the packet and makes it the theater ""HTRS"" request (message type 0x48545253, the code the command table 0x004238B0 gives the ""HTRS"" command) with LID, GID, PORT and INT-PORT/INT-IP.",0x0042e070,0x0042e310,0x0042e070
 1381,function,,,0x0042e130,0x0042e3d0,0x0042e130
 1382,function,,,0x0042e1a0,0x0042e440,0x0042e1a0
 1383,function,,,0x0042e1f0,0x0042e490,0x0042e1f0
