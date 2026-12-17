@@ -64836,7 +64836,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 64835,data,,,0x00affcb0,0x00ae34c8,0x00affcb0
 64836,data,"SmartData::Attribute<SmartData::SmartObject*,SmartData::PointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::vftable_at_4",,0x00affccc,0x00ae34e4,0x00affccc
 64837,data,"SmartData::Attribute<SmartData::SmartObject*,SmartData::PointerMemberLookup,SmartData::InternalStorage,SmartData::ObserverNotification>::vftable",,0x00affce4,0x00ae34fc,0x00affce4
-64838,data,SmartData::IAttribute::GetTypeTag::s_tag,Int 0 whose address SmartData::IAttribute::GetTypeTag (0x005C6280) returns as the base attribute type tag,0x00affd3c,0x00b2333c,0x00affd3c
+64838,data,SmartData::IAttribute::GetTypeTag::s_tag,"Int 0 whose address SmartData::IAttribute::GetTypeTag (0x005C6280, mov eax 0x00AFFD3C) returns as the base attribute type tag. A static local to that inline function: it lies among the COMDAT data of the unit that emits 0x005C6280, between the vftable of SmartData::Attribute<SmartObject*> (whose functions 0x005C6250..0x005C6300 that unit emits) and SmartData::TokenManager::vftable, where VC8 places a function's local statics, after the unit's plain data.",0x00affd3c,0x00b2333c,0x00affd3c
 64839,data,SmartData::TokenManager::vftable,,0x00affd44,0x00ae3558,0x00affd44
 64840,data,,,0x00affd48,0x00ae3564,0x00affd48
 64841,data,SmartData::TokenStringObserver::vftable,,0x00affd70,0x00ae3594,0x00affd70
@@ -97174,7 +97174,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 97173,data,CCCreature::CreateMeleeRings::s_meleeRingOffsetLimit,"Float 0.5: the limit CCCreature::CreateMeleeRings clamps the creature's MeleeRingOffset to (plus or minus, 0x006AC346..0x006AC393) before the multiplication by s_bodyRadiusScale (0.6). Its only reader.",0x00c02204,0x00bf5214,0x00c02204
 97174,data,CCCreature::FindDeathblowSyncPlacement::s_deathblowSyncMaxDistance,,0x00c02208,0x00bf5218,0x00c02208
 97175,data,CCCreature::SetGlow::s_glowColorHostile,,0x00c0220c,0x00bf521c,0x00c0220c
-97176,data,CCCreature::SetGlow::s_glowColorFriendly,,0x00c02218,0x00bf5228,0x00c02218
+97176,data,CCCreature::SetGlow::s_glowColorFriendly,"Three floats (120, 100, 50) / 255 in .data: CCCreature::SetGlow (push at 0x006A1BC7) passes their address as the glow tint of a creature that is not hostile, and the dynamic initializer of GameModePartyPicker::s_mouseOverTint (0x00AD29E0) copies them, so the name's SetGlow scope cannot be right (a static local to a non-inline function is not visible to another unit). Whether it is a file-scope global or a static local to an inline accessor both units call is open: it lies among CCCreature's .data statics 0x00C021B8..0x00C02220, which are interleaved with COMDAT typeinfos (CCPlayer::typeinfo 0x00C021A0, Physics::SCtrlDesc::typeinfo 0x00C02224).",0x00c02218,0x00bf5228,0x00c02218
 97177,data,,,0x00c0221c,0x00bf522c,0x00c0221c
 97178,data,,,0x00c02220,0x00bf5230,0x00c02220
 97179,data,Physics::SCtrlDesc::typeinfo,,0x00c02224,0x00bf5234,0x00c02224
