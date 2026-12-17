@@ -26924,7 +26924,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 26923,function,GFxJpegSupport::ReadSwfJpeg3,GFxJpegSupport vtable slot 5 at 0x00AF5340. GFx_DefineBitsJpeg3Loader invokes this at 0x00912073. Decodes RGB scanlines into an ARGB image before the loader applies the separate alpha channel.,0x0090cc40,0x008e3900,0x0090cc40
 26924,function,,,0x0090cd80,0x008e3a40,0x0090cd80
 26925,function,,,0x0090cdb0,0x008e3a70,0x0090cdb0
-26926,function,,,0x0090cde0,0x008e3aa0,0x0090cde0
+26926,function,GFxZlibSupport::InflateWrapper,"Slot 2 of GFxZlibSupport's vftable 0x00AF5348 (at 0x00AF5350); GFx_DefineBitsJpeg3Loader 0x00911F80 (its alpha) and GFx_DefineBitsLossless2Loader 0x00912110 call it to inflate tag data into a buffer. Its errors are logged as ""Error: GFx_InflateWrapper() InflateInit() returned %d"", ""... Inflate() returned %d"" and ""... InflateEnd() return %d"".",0x0090cde0,0x008e3aa0,0x0090cde0
 26927,function,GFxLog::LogMessageVarg,"Slot 1 of GFxLog's table 0x00AF53B0, ret 0xC (message type, format, va_list): vsnprintf into an 0x800 buffer and OutputDebugStringA. EclipseGFxLog overrides it with a no-op (decomp-agent, read 2026-11-24)",0x0090ced0,0x008e3b90,0x0090ced0
 26928,function,GFxFileOpener::OpenFile,"Slot 1 of GFxFileOpener's table 0x00AF54E0, the slot EclipseGFxFileOpener overrides with its OpenFile (0x005113A0); builds a GSysFile on the path with flags 0x21, mode 0x1B6 (decomp-agent, read 2026-11-24)",0x0090cf40,0x008e3c00,0x0090cf40
 26929,function,GFxFileOpener::GetFileModifyTime,"Slot 2 of GFxFileOpener's table: GSysFile::GetFileStat on the path, returning the 64-bit time in edx:eax (decomp-agent, read 2026-11-24)",0x0090cf80,0x008e3c40,0x0090cf80
@@ -27061,15 +27061,15 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 27060,function,,,0x00910950,0x008e7c30,0x00910950
 27061,function,GFxConstShapeCharacterDef::GetShapeAndPathCounts,Slot 20 shared with GFxShapeCharacterDef. Forwards both output pointers to slot 18 of the shape at +0x10.,0x00910960,0x008ef680,0x00910960
 27062,function,GFxConstShapeCharacterDef::`scalar deleting destructor',,0x00910970,0x008e7c40,0x00910970
-27063,function,,,0x009109a0,0x008e7c90,0x009109a0
+27063,function,GFx_DefineShapeMorphLoader,"SWF loader table slots 46 and 84 at 0x00C16E68 and 0x00C16F00 (DefineMorphShape, DefineMorphShape2); logs ""  ShapeMorphLoader: id = %d"", the morph counterpart of GFx_DefineShapeLoader 0x009117E0 (""  ShapeLoader: id = %d"").",0x009109a0,0x008e7c90,0x009109a0
 27064,function,GFx_DefineFontLoader,"logs "" Font: id = %d"" and builds GFxFontDataCompactedSwf/Gfx; tag loader; void(GFxLoadProcess*,GFxTagInfo*) (decomp-agent, its strings read in the function 2026-12-02)",0x00910a50,0x008e7d40,0x00910a50
-27065,function,,,0x00910be0,0x008e7ed0,0x00910be0
+27065,function,GFx_DefineFontInfoLoader,"SWF loader table slots 13 and 62 at 0x00C16DE4 and 0x00C16EA8 (DefineFontInfo, DefineFontInfo2); its own log line names it: ""GFx_DefineFontInfoLoader: can't find GFxFontResource w/ id %d"".",0x00910be0,0x008e7ed0,0x00910be0
 27066,function,GFx_SpriteLoader,,0x00910c80,0x008e7f70,0x00910c80
 27067,function,,,0x00910d30,0x008e8020,0x00910d30
 27068,function,,,0x00910de0,0x008e80d0,0x00910de0
-27069,function,,,0x00910f50,0x008e8240,0x00910f50
+27069,function,GFx_FileAttributesLoader,"SWF loader table slot 69 at 0x00C16EC4 (FileAttributes); reads the flags word and logs ""  fileAttr:"" with UseNetwork / HasMetadata.",0x00910f50,0x008e8240,0x00910f50
 27070,function,,,0x00911000,0x008e82f0,0x00911000
-27071,function,,,0x009110d0,0x008e83c0,0x009110d0
+27071,function,GFx_DefineExternalImageLoader,"SWF loader table slot 86 at 0x00C16F08, beside GFx_DefineExternalGradientImageLoader 0x00911290 at slot 88; logs ""  DefineExternalImage: tagInfo.TagType = %d, id = 0x%X, ..."".",0x009110d0,0x008e83c0,0x009110d0
 27072,function,GFx_DefineExternalGradientImageLoader,,0x00911290,0x008e8580,0x00911290
 27073,function,,,0x009113c0,0x008e86b0,0x009113c0
 27074,function,,,0x009113e0,0x008e86d0,0x009113e0
@@ -27085,10 +27085,10 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 27084,function,GFx_UndoAlphaPremultiply,,0x00911c10,0x008e8f60,0x00911c10
 27085,function,GFx_DefineBitsJpeg3Loader,SWF loader table slot 35 at 0x00C16E3C. The parse log names GFx_DefineBitsJpeg3Loader. The loader reads JPEG data and applies the separate alpha channel.,0x00911f80,0x008e92d0,0x00911f80
 27086,function,GFx_DefineBitsLossless2Loader,,0x00912110,0x008e9460,0x00912110
-27087,function,,,0x00912770,0x008e9ac0,0x00912770
+27087,function,GFx_FontTextureInfoLoader,"SWF loader table slot 87 at 0x00C16F0C; logs ""  FontTextureInfo: tagInfo.TagType = %d, id = 0x%X, ..."".",0x00912770,0x008e9ac0,0x00912770
 27088,function,GFxTextureGlyphData::`scalar deleting destructor',,0x00912f30,0x008ea280,0x00912f30
 27089,function,,,0x00912f70,0x008ea2c0,0x00912f70
-27090,function,,,0x00912fd0,0x008ea320,0x00912fd0
+27090,function,GFx_ImportLoader,"SWF loader table slots 57 and 71 at 0x00C16E94 and 0x00C16ECC (ImportAssets, ImportAssets2); logs ""  importAssets: SourceUrl = %s, count = %d"" or ""  importAssets2: ..."" by the tag type.",0x00912fd0,0x008ea320,0x00912fd0
 27091,function,,,0x009131c0,0x008ea510,0x009131c0
 27092,function,,,0x009131f0,0x008ea540,0x009131f0
 27093,function,GFxExporterInfoImpl::SetData,"INFERRED from shape (medium): fills version/flags and two GFxString from ReadExporterInfoTag; void __thiscall(ushort,uint,const char*,const char*,uint) (decomp-agent, 2026-12-02)",0x00913210,0x008ea560,0x00913210
@@ -28787,7 +28787,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 28786,function,GFxSprite::AddActionBuffer,,0x00967090,0x0093e910,0x00967090
 28787,function,GFxSprite::FindPreviousPlaceObjectInfo,,0x00967120,0x0093e9a0,0x00967120
 28788,function,GFxSprite::GotoFrame,"Scaleform 2.1.57 anchored vftable (GFxSprite slots 61..70 [GetStandardMember..ExecuteFunction] == sdk 59..68, slot 66)",0x00967460,0x0093ece0,0x00967460
-28789,function,,,0x00967510,0x0093ed90,0x00967510
+28789,function,GFxSprite::GotoLabeledFrame,"The sprite's goto-label: looks the label up in its definition and goes to that frame, else logs ""Error: MovieImpl::GotoLabeledFrame('%s') unknown label"", the text GFxMovieRoot::GotoLabeledFrame 0x009509E0 logs too; called by GASActionBuffer::Execute at 0x00941863 and GFxSprite::OnEvent at 0x00967CFB.",0x00967510,0x0093ed90,0x00967510
 28790,function,GFxSprite::Display,"Scaleform 2.1.57 anchored vftable (GFxSprite slots 13..27 [GetTopMostMouseEntity..OnEvent] == sdk 13..27, slot 24)",0x00967580,0x0093ee00,0x00967580
 28791,function,,,0x009676c0,0x0093ef40,0x009676c0
 28792,function,GFxSprite::ReplaceDisplayObject,"Scaleform 2.1.57 unique string match: ""Sprite::ReplaceDisplayObject(): unknown cid = %d\n""",0x00967740,0x0093efc0,0x00967740
