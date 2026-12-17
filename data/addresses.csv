@@ -32407,7 +32407,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 32406,function,CResRef::GetLength,,0x00a29f70,0x00821180,0x00a29f70
 32407,function,CResRef::IsNotEqualNoCase,,0x00a29f90,0x008211a0,0x00a29f90
 32408,function,CResRef::Equals,,0x00a29fe0,0x008211f0,0x00a29fe0
-32409,function,CResRef::CopyLowered,,0x00a2a090,0x008212a0,0x00a2a090
+32409,function,CResRef::operator=,"CResRef's assignment: lowers each of the source's 0x20 name bytes (tolower) into this at +0x21 and returns a copy of this by value through the hidden result, ret 8, as the C-string and wide-string assignments 0x00A2A0D0 and 0x00A2A140 do. Its 24 callers assign a reference from a GFF field (CResGFF::ReadFieldCResRef 0x00A37130) or another reference and drop the returned copy: CCPlaceable::LoadFromAreaInstance 0x0074EFE0, CCModule's module reader, ArrivalPoint::operator= 0x006C52B0, CSAreaList::ReadAreas 0x006FBFF0 and others.",0x00a2a090,0x008212a0,0x00a2a090
 32410,function,CResRef::SetFromCString,,0x00a2a0d0,0x008212e0,0x00a2a0d0
 32411,function,CResRef::SetFromWideCString,,0x00a2a140,0x00821350,0x00a2a140
 32412,function,CResRef::FromCString,,0x00a2a1c0,0x008213d0,0x00a2a1c0
