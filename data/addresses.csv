@@ -10215,7 +10215,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 10214,function,EC::ChunkManager::RemakeTreeBounds,,0x005c8520,0x006fb040,0x005c8520
 10215,function,std::_Tree<?>::_Max,,0x005c8580,0x006fb0a0,0x005c8580
 10216,function,std::_Tree<?>::_Rrotate,,0x005c85a0,0x006fb0c0,0x005c85a0
-10217,function,Core::PointerArray::DeleteAll,,0x005c8600,0x006fb120,0x005c8600
+10217,function,FixedArray<IRoomLayout*>::DeleteElements,"FixedArray<IRoomLayout*>::DeleteElements(): deletes each room through its virtual destructor and clears its slot (53 bytes), the same member as FixedArray<Pathfinding::AreaGridEntry*>::DeleteElements 0x0074D470 for the room array. Its four callers, ChunkManager::Unload 0x005C87A3, ChunkManager::LoadInteriorRooms 0x005C902C, IAreaLayout::Clear 0x005CFA52 and IAreaLayout::Load 0x005D1AA9, pass IAreaLayout::rooms (+0x424, a FixedArray<IRoomLayout*>).",0x005c8600,0x006fb120,0x005c8600
 10218,function,Unwind@005c8640,,0x005c8640,0x006fb160,0x005c8640
 10219,function,Core::PointerArray::Free,,0x005c8650,0x006fb170,0x005c8650
 10220,function,EC::ChunkManager::Unload,,0x005c8670,0x006fb2b0,0x005c8670
