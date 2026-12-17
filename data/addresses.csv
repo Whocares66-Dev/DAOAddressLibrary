@@ -74619,10 +74619,10 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 74618,data,,,0x00b58884,0x00b1ce90,0x00b58884
 74619,data,,,0x00b58894,0x00b1ceac,0x00b58894
 74620,data,,,0x00b588b4,0x00b1cecc,0x00b588b4
-74621,data,,,0x00b588c0,0x00b1ced8,0x00b588c0
-74622,data,,,0x00b588c4,0x00b1cedc,0x00b588c4
+74621,data,kNetUpdateClient,"Int 0x400000, the mode CNetLayer::Update (0x00A34470) runs session listing and join polling for; CNetLayerWindow's service step (0x00A42504) compares its mode with it and, on the idle timeout, clears the layer's host window index and returns to the start menu: the client losing its host.",0x00b588c0,0x00b1ced8,0x00b588c0
+74622,data,kNetUpdateServer,"Int 0x800000, the mode CNetLayer::Update (0x00A34470) purges stale endpoints in; CNetLayerWindow's service step (0x00A424E8) compares its mode with it and, on the idle timeout, removes the window's player: the host dropping a client.",0x00b588c4,0x00b1cedc,0x00b588c4
 74623,data,,,0x00b588d6,0x00b1ceee,0x00b588d6
-74624,data,,,0x00b588f0,0x00b1cf08,0x00b588f0
+74624,data,kNetDeflateLevel,"Int 7, the compression level CNetLayerWindow::ResetCompressionStreams (0x00A417C0) passes to zlib's deflateInit_ (0x00A417F3).",0x00b588f0,0x00b1cf08,0x00b588f0
 74625,data,,,0x00b58904,0x00b1cf1c,0x00b58904
 74626,data,INetLayer::vftable,,0x00b58914,0x00b1cf2c,0x00b58914
 74627,data,,,0x00b58a54,0x00b1d06c,0x00b58a54
@@ -74654,29 +74654,29 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 74653,data,,,0x00b58dcc,0x00b1d9ac,0x00b58dcc
 74654,data,,,0x00b58dd0,0x00b1d9b0,0x00b58dd0
 74655,data,,,0x00b58ddc,0x00b1d9bc,0x00b58ddc
-74656,data,,,0x00b58de0,0x00b1d9c8,0x00b58de0
-74657,data,,,0x00b58de4,0x00b1d9cc,0x00b58de4
-74658,data,,,0x00b58de8,0x00b1d9d0,0x00b58de8
-74659,data,,,0x00b58df0,0x00b1d9d8,0x00b58df0
-74660,data,,,0x00b58df1,0x00b1d9d9,0x00b58df1
-74661,data,,,0x00b58df4,0x00b1d9dc,0x00b58df4
+74656,data,kNetSocketCount,"Int 8, the length of CNetLayerInternal's socket array (+0x4); ~CNetLayerInternal (0x00A43760) closes each socket below it.",0x00b58de0,0x00b1d9c8,0x00b58de0
+74657,data,kNetUdpSocketIndex,"Int 1, the socket array slot CNetLayerInternal::OpenUdpSockets (0x00A43D10) fills with socket(AF_INET, SOCK_DGRAM), binds, reads the port of with getsockname and hands to the UDP receive task; CloseUdpSockets (0x00A43810) closes it.",0x00b58de4,0x00b1d9cc,0x00b58de4
+74658,data,kNetUdpBroadcastSocketIndex,"Int 3, the socket array slot OpenUdpSockets (0x00A43D10) sets SO_BROADCAST on (setsockopt at 0x00A43ED5) and reads the second port of; CloseUdpSockets (0x00A43810) closes it.",0x00b58de8,0x00b1d9d0,0x00b58de8
+74659,data,kNetEndpointKindNone,"Byte 0, the kind of a free endpoint slot: CNetLayerInternal::GetEndpointAddressString (0x00A43F60) returns the empty string for it; the endpoint table is zeroed when it is made or grown.",0x00b58df0,0x00b1d9d8,0x00b58df0
+74660,data,kNetEndpointKindUdp,"Byte 1, the kind of a UDP endpoint: GetEndpointAddressString (0x00A43F60) formats the endpoint's address with inet_ntoa only for it; FindOrAddEndpoint (0x00A40C00) stores 1 for a UDP endpoint.",0x00b58df1,0x00b1d9d9,0x00b58df1
+74661,data,kNetInvalidEndpointId,"Int 0xFFFFFFFD, no endpoint: FindOrAddEndpoint's not-found value, which ReceiveDatagram (0x00A43900) tests before queueing a datagram; CNetLayer, its windows and the buffer pages reset endpoint ids to it.",0x00b58df4,0x00b1d9dc,0x00b58df4
 74662,data,CNetLayerBufferPage::ChangeRefCount::s_maxRefCount,"Int 0x400 the page's reference count is clamped to (0x00A42FE2). Network layer, probably unused in single player.",0x00b58dfc,0x00b1d9e4,0x00b58dfc
-74663,data,,,0x00b58e00,0x00b1d9e8,0x00b58e00
+74663,data,kNetProtocolUdp,"Int 1, the UDP protocol kind CNetLayerInternal's OpenUdpSockets, CloseUdpSockets, ReceiveDatagram (recvfrom) and FillLocalAddressList act on; the start value of the global at 0x00C4BE88.",0x00b58e00,0x00b1d9e8,0x00b58e00
 74664,data,,,0x00b58e04,0x00b1d9ec,0x00b58e04
-74665,data,,,0x00b58e08,0x00b1d9f0,0x00b58e08
+74665,data,kNetMaxFrameSize,"Int 0x3C0 (960), the largest frame: the recvfrom length in ReceiveDatagram (0x00A4394B), the buffer pool's slot size, the limit CNetLayer fills each outgoing frame to.",0x00b58e08,0x00b1d9f0,0x00b58e08
 74666,data,CNetLayer::QueueOutgoingMessage::s_splitSize,"The integer 0x200 (512 bytes) is compared with the remaining message length in QueueOutgoingMessage (0x00a33625); at or above it the message goes on to be split or sent, below it a shorter path is taken; the meaning is INFERRED",0x00b58e0c,0x00b1d9f4,0x00b58e0c
-74667,data,,,0x00b58e10,0x00b1d9f8,0x00b58e10
-74668,data,,,0x00b58e14,0x00b1d9fc,0x00b58e14
-74669,data,,,0x00b58e18,0x00b1da00,0x00b58e18
-74670,data,,,0x00b58e1c,0x00b1da04,0x00b58e1c
-74671,data,,,0x00b58e20,0x00b1da08,0x00b58e20
-74672,data,,,0x00b58e2c,0x00b1da14,0x00b58e2c
+74667,data,kNetFrameHeaderSize,"Int 12, the size of a CNetLayerWindow frame header: SendFrame (0x00A41D00) allocates it for ack and nak frames, the receive side adds it to each part's payload length, StampFrameChecksum (0x00A346A0) needs a frame at least this long.",0x00b58e10,0x00b1d9f8,0x00b58e10
+74668,data,kNetFrameChecksumStart,"Int 3, where a frame's checksum starts, past the marker byte and the two checksum bytes: StampFrameChecksum (0x00A346A0) runs the CRC from it.",0x00b58e14,0x00b1d9fc,0x00b58e14
+74669,data,kNetFrameTypeData,"Int 0, the data frame type: CNetLayerWindow::SendFrame (0x00A41D00) takes its payload from the buffer pool and starts its slot's resend timer; the receive side (0x00A42B54) keeps data frames that fall in the window.",0x00b58e18,0x00b1da00,0x00b58e18
+74670,data,kNetFrameTypeAck,"Int 1, the acknowledgement frame type: sent without payload when a window's ack timer runs out (0x00A424CA) and by CNetLayer (0x00A34915).",0x00b58e1c,0x00b1da04,0x00b58e1c
+74671,data,kNetFrameTypeNak,"Int 2, the negative acknowledgement frame type: sent when a data frame arrives out of sequence (0x00A42B8F); on receipt (0x00A42D39) the window resends the frame after the acknowledged one.",0x00b58e20,0x00b1da08,0x00b58e20
+74672,data,kNetResolvePending,"Int 2, a host lookup still running: CNetLayerInternal::PollResolveHost (0x00A43AB0) returns it while the lookup is started and not finished; CNetLayer (0x00A343E6) then reports 2, pending.",0x00b58e2c,0x00b1da14,0x00b58e2c
 74673,data,,,0x00b58e30,0x00b1da18,0x00b58e30
 74674,data,,,0x00b58e34,0x00b1da1c,0x00b58e34
 74675,data,,,0x00b58e38,0x00b1da24,0x00b58e38
 74676,data,ReceiveUDPTask::vftable,,0x00b58e50,0x00b1da3c,0x00b58e50
 74677,data,AddressTranslationTask::vftable,,0x00b58e68,0x00b1da54,0x00b58e68
-74678,data,,,0x00b58ea8,0x00b1da9c,0x00b58ea8
+74678,data,kNetInvalidBufferId,"Short 0xFFFF, no buffer: the id CNetLayerBufferPool::AllocateId (0x00A431F0) returns when every page is full; CNetLayer::QueueFrame (0x00A33397) and the window's receive side test for it, CNetLayerInternal resets its read ids to it.",0x00b58ea8,0x00b1da9c,0x00b58ea8
 74679,data,,,0x00b58eb4,0x00b1daa8,0x00b58eb4
 74680,data,,,0x00b58ecc,0x00b1dac0,0x00b58ecc
 74681,data,,,0x00b58efc,0x00b1daf0,0x00b58efc
