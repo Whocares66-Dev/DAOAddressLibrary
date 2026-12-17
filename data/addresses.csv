@@ -10987,7 +10987,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 10986,function,ECBase::ECDynArray<AddInXmlEntry>::Clear(bool),GOG 0x005FA023 and 0x005FAA2F pass the array at AddInsManager +0x20 and a bool. The callee tests it at 0x005F8EF8 and calls vector<AddInXmlEntry>::erase at 0x005F8F24. VC8 matches.,0x005f8ed0,0x004e6500,0x005f8ed0
 10987,function,AddInsManager::AddInsManager,,0x005f8fd0,0x004e6600,0x005f8fd0
 10988,function,AddInsManager::ReleaseAllResources,,0x005f9070,0x004e66a0,0x005f9070
-10989,function,AddInsManager::SaveAddInsXml,,0x005fa090,0x004e76c0,0x005fa090
+10989,function,AddInsManager::SaveAddIns,"Rewrites OPTIONS AddIns.xml: drops the AddInItem elements of the removed add-ins, sets each remaining item's Enabled attribute from the manager's list and saves the file; called by WriteAddInsXmlIfDirty 0x005FA730. Both its failure lines start with its name, as LoadAddIns 0x005FA760 prints ""LoadAddIns()"": ""SaveAddIns() not a valid AddIns.xml file. Must begin with AddInsList element."" and ""SaveAddIns() : Failed to save AddIns.xml file."". CreateDefaultAddInsXml 0x005F16C0 reuses the prefix for its one line (""SaveAddIns() : Failed to create new default AddIns.xml file."").",0x005fa090,0x004e76c0,0x005fa090
 10990,function,AddInsManager::AddParsedEntry,,0x005fa590,0x004e7bc0,0x005fa590
 10991,function,AddInsManager::WriteAddInsXmlIfDirty,,0x005fa730,0x004e7d60,0x005fa730
 10992,function,AddInsManager::LoadAddIns,,0x005fa760,0x004e7d90,0x005fa760
