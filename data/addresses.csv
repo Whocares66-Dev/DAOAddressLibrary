@@ -58123,7 +58123,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 58122,function,`dynamic initializer for 'g_globalCriticalSection'',,0x00ace470,0x00ac8d00,0x00ace470
 58123,function,`dynamic initializer for 'g_feslTransactionTransport'',,0x00ace4a0,0x00ac8d30,0x00ace4a0
 58124,function,`dynamic initializer for 'g_theaterTransactionTransport'',,0x00ace4b0,0x00ac8d40,0x00ace4b0
-58125,function,,,0x00ace4c0,0x00ac8d50,0x00ace4c0
+58125,function,`dynamic initializer for 'g_theaterTransactionTransportV2'',,0x00ace4c0,0x00ac8d50,0x00ace4c0
 58126,function,,,0x00ace4d0,0x00acf230,0x00ace4d0
 58127,function,`dynamic initializer for 'Renderer::s_boundTargets'',Initializes Renderer::s_boundTargets and registers exit 0x00AD5400.,0x00ace510,0x00acf270,0x00ace510
 58128,function,`dynamic initializer for 'Renderer::s_renderContext'',Runs Renderer::RenderContext::RenderContext (0x00466120) on Renderer::s_renderContext 0x00C1E930 and registers 0x00AD5410 with atexit (0x00ACE530..0x00ACE544).,0x00ace530,0x00acf290,0x00ace530
@@ -58834,7 +58834,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 58833,function,,,0x00ad5350,0x00acfbe0,0x00ad5350
 58834,function,`dynamic atexit destructor for 'g_feslTransactionTransport'',,0x00ad5360,0x00acfbf0,0x00ad5360
 58835,function,`dynamic atexit destructor for 'g_theaterTransactionTransport'',,0x00ad5370,0x00acfc00,0x00ad5370
-58836,function,,,0x00ad5380,0x00acfc10,0x00ad5380
+58836,function,`dynamic atexit destructor for 'g_theaterTransactionTransportV2'',,0x00ad5380,0x00acfc10,0x00ad5380
 58837,function,`dynamic atexit destructor for 'g_globalCriticalSection'',,0x00ad5390,0x00acfc20,0x00ad5390
 58838,function,Stub::NoOp,,0x00ad53c0,0x00ad3000,0x00ad53c0
 58839,function,`dynamic atexit destructor for 'Renderer::s_smartObject'',SmartData::SmartObject::~SmartObject (0x005C5B30) on Renderer::s_smartObject 0x00C1E8D8 at exit.,0x00ad53d0,0x00ad3970,0x00ad53d0
@@ -60857,7 +60857,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 60856,data,,,0x00ae0ee8,0x00adaef8,0x00ae0ee8
 60857,data,,,0x00ae0ef8,0x00adaf08,0x00ae0ef8
 60858,data,,,0x00ae1000,0x00adb010,0x00ae1000
-60859,data,,,0x00ae1108,0x00adb118,0x00ae1108
+60859,data,kTxnFieldKeyChars,"Bytes, 256: the key characters of the transaction packet's text fields. Digits, letters (folded to upper case) and '_' map to their upper-case form, ':' and '=' (the end of a key) to 1, every other byte to 0. The field writer 0x0041FEB0, which 0x00420170 calls for TxnPacket's setters, finds a field's line by comparing keys through it (0x0041FF4F to 0x0041FF94).",0x00ae1108,0x00adb118,0x00ae1108
 60860,data,,,0x00ae1208,0x00adb218,0x00ae1208
 60861,data,,,0x00ae1225,0x00adb235,0x00ae1225
 60862,data,eastl::gPrimeNumberArray,EASTL's hashtable bucket counts: 256 ascending primes from 2 to 4294967291 and that last one again; eastl::prime_rehash_policy::GetRehashRequired 0x0042E400 takes the lower bound in it.,0x00ae12a0,0x00adb2b0,0x00ae12a0
@@ -61400,7 +61400,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 61399,data,,,0x00ae40e8,0x00ade0e8,0x00ae40e8
 61400,data,,,0x00ae4128,0x00ade128,0x00ae4128
 61401,data,,,0x00ae412c,0x00ade12c,0x00ae412c
-61402,data,,,0x00ae4158,0x00ade158,0x00ae4158
+61402,data,kDumpTitleFormat,"The format ""\n%s\n"": Fesl::TitleParametersImpl::Dump (0x004299D5) prints the dump's title with it, above the dashed line and the server, title and framework parameter dumps.",0x00ae4158,0x00ade158,0x00ae4158
 61403,data,,,0x00ae4160,0x00ade160,0x00ae4160
 61404,data,,,0x00ae4168,0x00ade168,0x00ae4168
 61405,data,,,0x00ae4184,0x00ade184,0x00ae4184
@@ -74618,12 +74618,12 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 74617,data,,,0x00b58874,0x00b1ce80,0x00b58874
 74618,data,,,0x00b58884,0x00b1ce90,0x00b58884
 74619,data,,,0x00b58894,0x00b1ceac,0x00b58894
-74620,data,,,0x00b588b4,0x00b1cecc,0x00b588b4
+74620,data,kNetNoConnectionId,"Int -2, no connection: CNetLayerWindow::Reset (0x00A41BA7) gives a free window this connection id, and CNetLayer::QueueOutgoingMessage (0x00A33420) leaves windows that hold it out of messages sent to all players (-1) or to the game masters (-9).",0x00b588b4,0x00b1cecc,0x00b588b4
 74621,data,kNetUpdateClient,"Int 0x400000, the mode CNetLayer::Update (0x00A34470) runs session listing and join polling for; CNetLayerWindow's service step (0x00A42504) compares its mode with it and, on the idle timeout, clears the layer's host window index and returns to the start menu: the client losing its host.",0x00b588c0,0x00b1ced8,0x00b588c0
 74622,data,kNetUpdateServer,"Int 0x800000, the mode CNetLayer::Update (0x00A34470) purges stale endpoints in; CNetLayerWindow's service step (0x00A424E8) compares its mode with it and, on the idle timeout, removes the window's player: the host dropping a client.",0x00b588c4,0x00b1cedc,0x00b588c4
 74623,data,,,0x00b588d6,0x00b1ceee,0x00b588d6
 74624,data,kNetDeflateLevel,"Int 7, the compression level CNetLayerWindow::ResetCompressionStreams (0x00A417C0) passes to zlib's deflateInit_ (0x00A417F3).",0x00b588f0,0x00b1cf08,0x00b588f0
-74625,data,,,0x00b58904,0x00b1cf1c,0x00b58904
+74625,data,kNetNoWindowIndex,"Int -1, no window: CNetLayerWindow::Service (0x00A4250D) stores it in the layer's host window index (+0x43204) when the host of a client times out, before returning to the start menu; CNetLayer's Initialize (0x00A32E90) and DisconnectFromHost (0x00A34190) reset the index to -1 too.",0x00b58904,0x00b1cf1c,0x00b58904
 74626,data,INetLayer::vftable,,0x00b58914,0x00b1cf2c,0x00b58914
 74627,data,,,0x00b58a54,0x00b1d06c,0x00b58a54
 74628,data,,,0x00b58a64,0x00b1d07c,0x00b58a64
@@ -95222,7 +95222,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 95221,data,,,0x00bf13ac,0x00beb3ac,0x00bf13ac
 95222,data,,,0x00bf13b0,0x00beb3b0,0x00bf13b0
 95223,data,Fesl::g_defaultLanBroadcastPort,"9999, the LAN broadcast port GameManagerParametersImpl::Reset 0x0041F070 stores; the parameters' dump prints that field as LanBroadcastPort.",0x00bf1480,0x00beb480,0x00bf1480
-95224,data,,,0x00bf1482,0x00beb482,0x00bf1482
+95224,data,g_txnFieldSeparator,"Char '\n', the separator the transaction packet's field writer 0x0041FEB0 puts after a key=value line and tests before adding one (0x0041FF05, 0x0041FFD4, 0x0042013A, 0x0042014F).",0x00bf1482,0x00beb482,0x00bf1482
 95225,data,,,0x00bf1484,0x00beb484,0x00bf1484
 95226,data,,,0x00bf1488,0x00beb488,0x00bf1488
 95227,data,Fesl::g_decodedSizeKey,"Points to ""decodedSize"", the field FeslTransactionTransport's slot 0x24 0x00425460 reads.",0x00bf148c,0x00beb48c,0x00bf148c
@@ -95689,8 +95689,8 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 95688,data,,,0x00bf1dd8,0x00bebdd8,0x00bf1dd8
 95689,data,g_feslTransactionTransport,The FeslTransactionTransport object (built at start-up by 0x00ACE4A0); ServiceHubImpl::InitializeTransport 0x00430000 gives it to the FESL transactor.,0x00bf1ddc,0x00bebddc,0x00bf1ddc
 95690,data,g_theaterTransactionTransport,The TheaterTransactionTransport object (built at start-up by 0x00ACE4B0); ServiceHubImpl 0x00430100 gives it to the theater transactor.,0x00bf1de0,0x00bebde0,0x00bf1de0
-95691,data,,,0x00bf1de4,0x00bebde4,0x00bf1de4
-95692,data,,,0x00bf1de8,0x00bebde8,0x00bf1de8
+95691,data,g_theaterTransactionTransportV2,"The TheaterTransactionTransportV2 object: its first word is the class's vftable 0x00AE279C from the start, 0x00ACE4C0 only registers its destructor 0x00AD5380, which puts the base vftable 0x00AE1BD4 back. Built beside g_feslTransactionTransport and g_theaterTransactionTransport.",0x00bf1de4,0x00bebde4,0x00bf1de4
+95692,data,g_feslLogAtLineStart,"Byte, 1 while the FESL console log is at the start of a line (1 at start-up): the log writer 0x0041DF70 prefixes the time to a message when it is 1 and the message does not start with a newline, then sets it to whether the message ended with '\n' (0x0041DFFA, 0x0041E003).",0x00bf1de8,0x00bebde8,0x00bf1de8
 95693,data,,,0x00bf1dec,0x00bebdec,0x00bf1dec
 95694,data,Fesl::AchievementGrantList::s_compare,"The comparison AchievementGrantList::Sort 0x0043AED0 sorts with (CompareGrants 0x004372D0 by default, the caller's when given, restored after); its insertion-sort predicate 0x004395A0 calls it.",0x00bf1e00,0x00bebe00,0x00bf1e00
 95695,data,Fesl::AchievementGroupList::s_compare,"The comparison AchievementGroupList::Sort 0x0043FAD0 sorts with (the name comparison 0x004373A0 by default, the caller's when given, restored after); its predicate 0x0043CD40 calls it.",0x00bf1e04,0x00bebe04,0x00bf1e04
@@ -99811,9 +99811,9 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 99810,data,,,0x00c1d9f0,0x00c179f0,0x00c1d9f0
 99811,data,,,0x00c1d9f2,0x00c179f2,0x00c1d9f2
 99812,data,,,0x00c1d9fa,0x00c179fa,0x00c1d9fa
-99813,data,,,0x00c1d9fc,0x00c179fc,0x00c1d9fc
-99814,data,,,0x00c1d9fd,0x00c179fd,0x00c1d9fd
-99815,data,,,0x00c1d9fe,0x00c179fe,0x00c1d9fe
+99813,data,g_feslOwnsAllocator,"Bool, set by the FESL start-up 0x004310B0 when it made the default allocator g_feslAllocator itself (0x00431105); the shutdown 0x00427E20 releases and clears g_feslAllocator only when it is set (0x00427E83).",0x00c1d9fc,0x00c179fc,0x00c1d9fc
+99814,data,g_feslOwnsDebug,"Bool, set by the FESL start-up 0x004310B0 when it made the debug log itself with Fesl::Debug::Init (0x0043111A); the shutdown 0x00427E20 deletes g_feslDebug only when it is set (0x00427E5B).",0x00c1d9fd,0x00c179fd,0x00c1d9fd
+99815,data,g_feslInIdle,"Bool, 1 while the FESL idle step 0x0042EBD0 runs (set at 0x0042EBDF, cleared at 0x0042EC1D): the step ticks g_feslConnectionManager or calls DirtySDK::NetConnIdle, then ServiceHubImpl::Idle.",0x00c1d9fe,0x00c179fe,0x00c1d9fe
 99816,data,,,0x00c1da02,0x00c17a02,0x00c1da02
 99817,data,,,0x00c1da04,0x00c17a04,0x00c1da04
 99818,data,g_feslTitleParameters,"The TitleParametersImpl singleton: 0x0042E130 creates it, ServiceHubImpl::GetTitleParameters 0x0042F920 returns it, Fesl::Allocator::Shutdown 0x004269C0 and 0x00427E20 delete it.",0x00c1da08,0x00c17a08,0x00c1da08
