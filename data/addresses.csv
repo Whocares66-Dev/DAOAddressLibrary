@@ -841,7 +841,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 840,function,,,0x0041e260,0x0041e4f0,0x0041e260
 841,function,,,0x0041e270,0x0041e500,0x0041e270
 842,function,Fesl::TransactionTransport::`scalar deleting destructor',"class TransactionTransport: the transactor's transport interface: request ids, packet status and TXN-to-service routing (vftable 0x00AE1BD4) (DAODecomp's Fesl class work, 2026-12-02; the function sits in or writes that vftable in the exe)",0x0041e290,0x0041e520,0x0041e290
-843,function,,,0x0041e2b0,0x0041e540,0x0041e2b0
+843,function,ServiceHubImpl::GetDomainPartition,Returns the host resolver's domain partition (HostResolverImpl::GetDomainPartition 0x00428190) or null; the partition is read from the Hello reply's domainPartition.domain/subDomain/Key fields by ReadDomainPartition 0x00422CF0. Slot 21 of ServiceHub.,0x0041e2b0,0x0041e540,0x0041e2b0
 844,function,,,0x0041e2d0,0x0041e560,0x0041e2d0
 845,function,,,0x0041e300,0x0041e590,0x0041e300
 846,function,,,0x0041e330,0x0041e5c0,0x0041e330
@@ -950,7 +950,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 949,function,,,0x00420ac0,0x00420d30,0x00420ac0
 950,function,,,0x00420ae0,0x00420d60,0x00420ae0
 951,function,,,0x00420b00,0x00420d80,0x00420b00
-952,function,,,0x00420b10,0x00420d90,0x00420b10
+952,function,Fesl::UserInfoImpl::SetMasterUserId,"Stores the id at +0x90 once; its one caller, the user lookup reply 0x004438B0, passes the masterUserId read from ""userInfo.%i.masterUserId"" by 0x00425C60.",0x00420b10,0x00420d90,0x00420b10
 953,function,,,0x00420b40,0x00420dc0,0x00420b40
 954,function,,,0x00420b70,0x00420df0,0x00420b70
 955,function,,,0x00420ba0,0x00420e20,0x00420ba0
@@ -963,12 +963,12 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 962,function,,,0x00420e70,0x004210f0,0x00420e70
 963,function,ErrorQueue::AddNewErrorCase,,0x00420f30,0x004211b0,0x00420f30
 964,function,ErrorQueue::AddNewErrorCase,"Status overload. GOG checks the ten-entry limit and uses stride 0x4C. Stores the code at queue +4, the six-word member callback at +0x1C and its context at +8. Returns bool and pops 0x20 bytes. Called by SendWithCallback at 0x00430703, QueueMemberError at 0x00438461 and AchievementAward at 0x0043F8D6 and 0x0043F96A. VC8 matches all 111 bytes.",0x00420ff0,0x00421270,0x00420ff0
-965,function,,,0x00421060,0x004212e0,0x00421060
+965,function,OutputDebugStringAndBreak,OutputDebugStringA(message) then a debug break; the initial value of the Fesl assert handler pointer.,0x00421060,0x004212e0,0x00421060
 966,function,,,0x00421070,0x004212f0,0x00421070
 967,function,,,0x004210e0,0x00421360,0x004210e0
 968,function,,,0x00421120,0x004213a0,0x00421120
-969,function,,,0x00421160,0x004213e0,0x00421160
-970,function,,,0x004211b0,0x00421430,0x004211b0
+969,function,eastl::RBTreeRotateLeft,Red-black tree left rotation (the right child takes the node's place); returns the new root. Called by eastl::RBTreeErase 0x00425630.,0x00421160,0x004213e0,0x00421160
+970,function,eastl::RBTreeRotateRight,Red-black tree right rotation (the left child takes the node's place); returns the new root. Called by eastl::RBTreeErase 0x00425630.,0x004211b0,0x00421430,0x004211b0
 971,function,,,0x00421200,0x00421480,0x00421200
 972,function,,,0x004213e0,0x00421660,0x004213e0
 973,function,"eastl::hashtable<unsigned int,eastl::pair<unsigned int const,Fesl::StateHandler *>,eastl::allocator,eastl::use_first<eastl::pair<unsigned int const,Fesl::StateHandler *> >,eastl::equal_to<unsigned int>,eastl::hash<unsigned int>,eastl::mod_range_hashing,eastl::default_ranged_hash,eastl::prime_rehash_policy,0,1,1>::DoFreeNodes","StateMachine table at +4. Call at 0x0042A15E. VC8 EASTL body and incoming references match GOG, EA and Steam.",0x00421420,0x004216a0,0x00421420
@@ -1021,7 +1021,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 1020,function,,,0x00422c70,0x00422e90,0x00422c70
 1021,function,,,0x00422c80,0x009a2940,0x00422c80
 1022,function,,,0x00422c90,0x00422ea0,0x00422c90
-1023,function,,,0x00422cf0,0x00422f00,0x00422cf0
+1023,function,ReadDomainPartition,"Reads domainPartition.domain, domainPartition.subDomain and domainPartition.Key (0x00AE2FBC, 0x00AE2FA0, 0x00AE2F8C) into a DomainPartition; the Hello reply handler sets the host resolver's partition from it.",0x00422cf0,0x00422f00,0x00422cf0
 1024,function,,,0x00422e30,0x00423040,0x00422e30
 1025,function,,,0x00422f20,0x00423130,0x00422f20
 1026,function,,,0x004230a0,0x004232b0,0x004230a0
@@ -1030,7 +1030,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 1029,function,,,0x004231c0,0x004233d0,0x004231c0
 1030,function,,,0x004232b0,0x004234c0,0x004232b0
 1031,function,,,0x004233c0,0x004235d0,0x004233c0
-1032,function,,,0x00423400,0x00423610,0x00423400
+1032,function,Fesl::StatsReader::ReadStat,"Reads the entry ""stats.%d."" (key, value, text) at an index into a Stat; ReadNext 0x004288E0 calls it with the next index.",0x00423400,0x00423610,0x00423400
 1033,function,,,0x00423460,0x00423670,0x00423460
 1034,function,,,0x00423500,0x00423710,0x00423500
 1035,function,,,0x00423550,0x00423760,0x00423550
@@ -1109,7 +1109,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 1108,function,,,0x00424fc0,0x004251e0,0x00424fc0
 1109,function,,,0x00425020,0x00425240,0x00425020
 1110,function,,,0x00425060,0x00425280,0x00425060
-1111,function,Fesl::TransactorImpl::ProcessIncoming,"'TID %i --- returning debug error override' strings; caller TransactorImpl::Idle; int __fastcall(void*) (decomp-agent, its strings read in the function 2026-12-02)",0x004250d0,0x004252f0,0x004250d0
+1111,function,TransactorImpl::ProcessDebugErrorOverrides,"Walks the pending transactions that carry a debug error and answers each with it, logging ""TID %i --- returning debug error override, err=%i"" or ""... ignoring debug error override ...""; called by TransactorImpl::Idle 0x0042F4C0 while overrides are pending.",0x004250d0,0x004252f0,0x004250d0
 1112,function,Fesl::FeslTransactionTransport::SetTransactionId,"Stores the transaction id in the packet; slot 1 of the FESL transport table 0x00AE36A8, called by TransactorImpl 0x004250D0 and 0x004305B0.",0x00425230,0x00425450,0x00425230
 1113,function,Fesl::FeslTransactionTransport::GetTransactionId,"Returns the low 24 bits of the packet flags, where slot 6 0x00425420 puts the transaction id; slot 2 of 0x00AE36A8.",0x00425240,0x00425460,0x00425240
 1114,function,,,0x00425250,0x00425470,0x00425250
@@ -1122,7 +1122,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 1121,function,Fesl::TheaterTransactionTransport::SetTransactionId,"Writes the transaction id as the field ""TID"" (0x00AE0C60), the id the transactor logs as ""TID %i --- ...""; slot 1 of the theater transport table 0x00AE2770.",0x004254c0,0x004256e0,0x004254c0
 1122,function,Fesl::TheaterTransactionTransportV2::SetTransactionId,"Writes the transaction id as the field ""TID""; slot 1 of the second theater transport table 0x00AE279C.",0x004254e0,0x00425700,0x004254e0
 1123,function,,,0x00425500,0x00425720,0x00425500
-1124,function,,,0x00425560,0x00425790,0x00425560
+1124,function,Fesl::UserInfoImpl::GetUserId,"Returns the userId at +0x88 that SetNameAndId 0x004255D0 stores from ""userInfo.%i.userId""; the user lookups 0x00442710 and 0x00443630 compare it with a user id. Slot 1 of UserInfo.",0x00425560,0x00425790,0x00425560
 1125,function,,,0x00425570,0x004257b0,0x00425570
 1126,function,,,0x00425580,0x004257c0,0x00425580
 1127,function,,,0x004255d0,0x00425810,0x004255d0
@@ -1278,7 +1278,7 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 1277,function,Fesl::AchievementManagerRegistration::Initialize,"INFERRED from DAODecomp's Fesl class work: class AchievementManagerRegistration: Name() returns ""AchievementManager""; Initialize creates the achievement service and manager (2026-12-02)",0x00429b60,0x00429de0,0x00429b60
 1278,function,,,0x00429b90,0x00429e10,0x00429b90
 1279,function,,,0x00429c00,0x00429e80,0x00429c00
-1280,function,Fesl::TransactorImpl::HandleTimeout,"'TID %i --- timeout of Block/Nonblock request' strings; void __thiscall(void*,int*,undefined4) (decomp-agent, its strings read in the function 2026-12-02)",0x00429f00,0x0042a180,0x00429f00
+1280,function,TransactorImpl::HandleTimeout,"'TID %i --- timeout of Block/Nonblock request' strings; void __thiscall(void*,int*,undefined4) (decomp-agent, its strings read in the function 2026-12-02)",0x00429f00,0x0042a180,0x00429f00
 1281,function,,,0x0042a010,0x0042a290,0x0042a010
 1282,function,,,0x0042a090,0x0042a310,0x0042a090
 1283,function,,,0x0042a0f0,0x0042a370,0x0042a0f0
