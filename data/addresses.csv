@@ -32129,12 +32129,12 @@ id,kind,name,comment,gog-1.05,ea-1.05,steam-1.05
 32128,function,AMDMultiGPU::GetGPUCount,,0x00a1e6d0,0x009f4d40,0x00a1e6d0
 32129,function,NvAPI_NoImplementationStub,,0x00a1e704,0x009f4d74,0x00a1e704
 32130,function,NvAPI_Initialize,,0x00a1e70a,0x009f4d7a,0x00a1e70a
-32131,function,,,0x00a1e7a4,0x009f4e14,0x00a1e7a4
-32132,function,,,0x00a1e7c2,0x009f4e32,0x00a1e7c2
-32133,function,,,0x00a1e7c8,0x009f4e38,0x00a1e7c8
-32134,function,,,0x00a1e86a,0x009f4eda,0x00a1e86a
-32135,function,,,0x00a1e870,0x009f4ee0,0x00a1e870
-32136,function,,,0x00a1e948,0x009f4fb8,0x00a1e948
+32131,function,NvAPI_GetErrorMessage,"NVAPI jump stub through slot 0 of the table at 0x00C1C128, whose interface id is 0x6C2D048C (NvAPI_GetErrorMessage); NvAPI_Initialize 0x00A1E70A fills the slot from nvapi_QueryInterface. D3DDriver::NvapiStatusIsError 0x0086E020 calls it with the status and a 0x40-byte buffer.",0x00a1e7a4,0x009f4e14,0x00a1e7a4
+32132,function,NvAPI_EnumPhysicalGPUs,"NVAPI jump stub through slot 5 of the table at 0x00C1C128, interface id 0xE5AC921F (NvAPI_EnumPhysicalGPUs). D3DGraphicsCapabilitiesDriver::Initialize 0x0086E110 passes a 64-handle array and the count it compares with the logical count.",0x00a1e7c2,0x009f4e32,0x00a1e7c2
+32133,function,NvAPI_EnumLogicalGPUs,"NVAPI jump stub through slot 6 of the table at 0x00C1C128, interface id 0x48B3EA59 (NvAPI_EnumLogicalGPUs). D3DGraphicsCapabilitiesDriver::Initialize 0x0086E110 passes a 64-handle array and the logical count.",0x00a1e7c8,0x009f4e38,0x00a1e7c8
+32134,function,NvAPI_D3D_GetCurrentSLIState,"NVAPI jump stub through slot 33 of the table at 0x00C1C128, interface id 0x4B708B54 (NvAPI_D3D_GetCurrentSLIState). D3DGraphicsCapabilitiesDriver::Initialize 0x0086E110 passes the device and a 0x1C-byte state whose version word is 0x1001C, and takes the GPU count from its third dword.",0x00a1e86a,0x009f4eda,0x00a1e86a
+32135,function,NvAPI_D3D_RegisterApp,"NVAPI jump stub through slot 34 of the table at 0x00C1C128, interface id 0xD44D3C4E (NvAPI_D3D_RegisterApp). D3DGraphicsCapabilitiesDriver::Initialize 0x0086E110 calls it with the device and 0x926239E2 and logs ""Failed to register the nVidia driver."" when it fails.",0x00a1e870,0x009f4ee0,0x00a1e870
+32136,function,NvAPI_D3D9_QueryAAOverrideMode,"NVAPI jump stub through slot 70 of the table at 0x00C1C128, interface id 0xDDF5643C (NvAPI_D3D9_QueryAAOverrideMode). D3DGraphicsCapabilitiesDriver::Initialize 0x0086E110 passes the device and three out-words and sets the capabilities' AA-override flag when either of the first two is non-zero.",0x00a1e948,0x009f4fb8,0x00a1e948
 32137,function,RtlUnwind,,0x00a1eca2,0x009f5312,0x00a1eca2
 32138,function,Renderer::GraphicsCommandRing::SkipBytes,,0x00a1ecb0,0x008a37d0,0x00a1ecb0
 32139,function,Renderer::RenderCommandProcessorTask::DrainAndReset,,0x00a1ece0,0x008a3800,0x00a1ece0
